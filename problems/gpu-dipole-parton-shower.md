@@ -10,7 +10,6 @@ tags:
 - dipole-shower
 - vectorization
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Showering would stop being the slow step in event generation, so large simulated samples could be produced on the same hardware as detector simulation.
@@ -45,9 +44,7 @@ The ask is a shower that runs on GPUs over batches of events, reproduces a refer
 
 Every collider analysis that compares data with simulation uses showered events. Faster showers reduce the cost of the largest simulated samples, and they let groups run more systematic variations for the same budget.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established shower with the same hard events, coupling and settings. The held-out part is a set of hard processes not used in development, such as a vector boson plus jets sample, with events generated after the shower is frozen. The harness compares distributions of jet multiplicity and jet transverse momentum, checks momentum and colour conservation, and times 10⁶ events on one H100 GPU and one 64-core CPU node.
 

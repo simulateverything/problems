@@ -10,7 +10,6 @@ tags:
 - yield table
 - plasma-wall
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Erosion codes could use yields for any wall alloy and ion mix from a table, without new calculations for each case.
@@ -39,9 +38,7 @@ This problem asks for an open binary-collision code that builds sputter yield ta
 
 Wall materials teams and erosion code developers need sputter yields across many conditions. On day one, a team would build the table for a new alloy, and check the yields against its last laboratory test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured sputter yields from published experiments on common wall materials across energies and angles. A held-out set of energies and angles is generated with a fixed seed after the code is frozen, and each yield is compared with the measured value at the nearest energy. The benchmark also checks that the table loads into a standard erosion code.
 

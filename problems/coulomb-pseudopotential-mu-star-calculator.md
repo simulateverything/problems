@@ -10,7 +10,6 @@ tags:
 - superconductivity
 - first-principles
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tc predictions would no longer depend on a hand-picked repulsion value, so the results of different groups can be compared more directly.
@@ -42,9 +41,7 @@ The task is to build a calculator that takes density functional output for a con
 
 Anyone predicting a transition temperature with Eliashberg theory would use it on day one to replace a guessed repulsion value with one that comes from the same calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are the pseudopotentials implied by measured transition temperatures for held-out conventional superconductors, computed from the same Eliashberg equations. The benchmark keepers choose 12 held-out compounds after the calculator is frozen. Reference hardware is one 16-core CPU node. The harness reports the mean difference and the run time per compound.
 

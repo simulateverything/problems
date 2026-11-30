@@ -10,7 +10,6 @@ tags:
 - neural-networks
 - monte-carlo
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: NLO samples with large event counts could be produced for the cost of a fraction of the calculations, which would make large NLO samples routine.
@@ -42,9 +41,7 @@ The ask is an emulator that predicts NLO event weights at held-out points, with 
 
 Large NLO samples are needed for precision measurements and for the training of other surrogates. Cheaper weights would let groups produce these samples more often and with more statistics.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is exact NLO weights for a standard process, computed with an established NLO code at fixed scales. The held-out part is a set of phase-space points from a different phase-space region or a different scale choice, chosen after the emulator is frozen. The harness compares predicted and exact weights, counts sign errors and totals, and times the calculation on one H100 GPU against one 64-core CPU node.
 

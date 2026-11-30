@@ -10,7 +10,6 @@ tags:
 - adaptive-mesh
 - alloys
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Alloy designers could predict how long an aging treatment keeps precipitates small enough to strengthen the part, without tuning a model for each alloy.
@@ -42,9 +41,7 @@ The ask is a phase-field model with adaptive mesh refinement, which resolves the
 
 Alloy and heat-treatment engineers would use it on day one. They would set an aging temperature and time, simulate the precipitate size they will get, and decide whether the aging schedule keeps the particles small enough.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the classic coarsening theory for a dilute precipitate set, which is an analytic result, and measured precipitate sizes from published aging studies of one alloy. Reference phase-field output on a uniform grid comes from the same code. The benchmark keepers hold back a held-out aging study that is not released.
 

@@ -10,7 +10,6 @@ tags:
 - particle transport
 - fusion safety
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Operators could predict where dust will build up and how much fuel it can carry, before the material is found in the machine.
@@ -39,9 +38,7 @@ This problem asks for a simulation that follows dust particles from their origin
 
 Fusion operators and safety teams need to know where dust collects and how much fuel it holds. On day one, a team would run the simulation on the planned machine geometry and find the places where dust is most likely to build up.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are dust size distributions and deposition locations from measured dust collected in published campaigns, and core-entry fractions from a reference particle code on public benchmark geometries. A held-out set of geometries and plasma states is generated with a fixed seed after the simulation is frozen, and each is checked against the reference code.
 

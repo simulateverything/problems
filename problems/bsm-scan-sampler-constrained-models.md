@@ -10,7 +10,6 @@ tags:
 - mcmc
 - constrained models
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Model builders could map the full allowed region of a new-physics model, with the data constraints included, rather than sampling a small corner of it.
@@ -42,9 +41,7 @@ The task is to build a sampler that finds and maps the allowed region of a const
 
 Model builders and fitting teams use these scans to show what is still allowed and to predict signals. On day one, a group could run the sampler on its own model and compare the allowed region with the reference scan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a scan of the same model with a standard scanner, using the full likelihood of a global fit framework. A model with 20 free parameters is generated, and a fresh set of constraints is used for the final check, drawn after the sampler is frozen. The harness reports the fraction of allowed samples, the effective sample size per evaluation, and the total time on one 64-core CPU node.
 

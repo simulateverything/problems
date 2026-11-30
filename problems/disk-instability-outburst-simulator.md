@@ -10,7 +10,6 @@ tags:
 - accretion
 - time-dependent models
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Observers could predict the timing and brightness of the next outburst from the state of a binary, and population studies could compare many systems on equal terms.
@@ -42,9 +41,7 @@ The problem asks for a fast outburst simulator that reproduces observed light cu
 
 X-ray astronomers use outburst models to plan observations and to judge which binaries are likely to flare. Theorists use them to test the physics of disk transport against data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference light curves come from public X-ray archives for a set of binaries. The benchmark keepers hold back a set of outbursts, chosen after the simulator is frozen, that are not used in calibration. The harness reports the timing error, the peak error on that set, and the time for a 10-year simulation on the stated laptop CPU.
 

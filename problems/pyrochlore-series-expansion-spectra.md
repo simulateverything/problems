@@ -10,7 +10,6 @@ tags:
 - neutron-scattering
 - frustrated-magnets
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could fit neutron scattering data on pyrochlore materials with a model whose spectrum is accurate beyond simple spin-wave theory.
@@ -41,9 +40,7 @@ The task is to write a series expansion code for the pyrochlore Heisenberg model
 
 Experimentalists fitting neutron data on pyrochlore compounds would use it on day one to test whether a proposed exchange model reproduces the measured excitations, before they commit to a full theory fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Converged reference spectra for the Heisenberg pyrochlore model come from published high-order series or from an independent code, and are compared at the same order. The benchmark keepers choose held-out exchange parameters after the code is frozen, and the reference values come from the independent code. Reference hardware is one 16-core CPU node. The harness reports the magnon errors, the energy error and the run time.
 

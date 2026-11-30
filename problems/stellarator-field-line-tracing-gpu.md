@@ -10,7 +10,6 @@ tags:
 - magnetic islands
 - poincaré map
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A designer could see the quality of a candidate field in minutes, rejecting shapes with bad islands before anyone spends time on coils.
@@ -39,9 +38,7 @@ This problem asks for a field-line tracing tool that runs on a GPU, produces the
 
 Stellarator designers use Poincaré maps to check each candidate field before they spend time on coils or confinement studies. On day one, a team would trace a few hundred candidate fields and list the ones with large islands.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are maps and island widths computed with a high-accuracy integrator and very small steps on published stellarator fields. A held-out set of fields is generated with a fixed seed after the tool is frozen, and each is checked against the reference integrator at tight tolerance. The test includes fields with known resonant islands.
 

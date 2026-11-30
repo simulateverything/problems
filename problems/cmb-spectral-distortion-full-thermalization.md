@@ -10,7 +10,6 @@ tags:
 - boltzmann
 - cosmology
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Future spectrometer experiments could test for energy release in the early universe, with theory accurate enough to separate real signals from model error.
@@ -39,9 +38,7 @@ The problem asks for a calculation of the full distorted spectrum that is fast e
 
 Theorists testing particle physics models that release energy in the early universe would use it on day one. Teams planning spectral surveys would use it to set the requirements for their instruments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full numerical solution of the photon Boltzmann equation, including Compton scattering, double Compton scattering and bremsstrahlung, for injection scenarios at redshifts from 10³ to 10⁶. Scenarios are drawn before freezing. A held-out set of injection histories is chosen by the benchmark keepers after freezing, including histories not in the training set. The harness compares spectra between 30 GHz and 1 THz, and times each run on one laptop CPU core.
 

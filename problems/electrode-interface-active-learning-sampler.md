@@ -10,7 +10,6 @@ tags:
 - sampling
 - dft
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation teams could build reliable interface models with a small fraction of the quantum calculations that current workflows need.
@@ -47,9 +46,7 @@ The task is to build a sampler that runs molecular dynamics, detects configurati
 
 Teams that build interface models use them to predict how a film forms and how ions cross the boundary. Cutting the number of quantum calculations shortens that work from months to weeks.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels are DFT energies and forces at a stated functional and settings. The benchmark keepers provide 200 held-out interface configurations, generated after the sampler is frozen and including two species not in the training pool. The harness counts DFT calls used to reach the target, and reports errors on the held-out set and the CPU time of the sampler per round on a 32-core node.
 

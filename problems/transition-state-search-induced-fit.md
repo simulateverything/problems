@@ -9,7 +9,6 @@ tags:
 - qm/mm
 - enzymes
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme studies could stop assuming a rigid protein, and see how the protein's own shifts lower or raise the barrier.
@@ -44,9 +43,7 @@ The problem asks for a method that finds the transition state of an enzyme react
 
 Mechanistic enzymology groups and drug design teams compare barriers across mutants, and the protein's response is often the difference between them. On day one, a team would run the method on a mutant series and see which mutants change the barrier through the protein, not the reaction itself.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from QM/MM calculations with a fully relaxed protein on enzyme reactions, generated with an open code such as CP2K. Reactions are held out by enzyme family, and a blind set generated after the method is frozen gives the final score. The harness reports transition-state energy error, the rate of correct saddle points confirmed by frequency analysis, and wall time on one H100 GPU and one 32-core CPU node.
 

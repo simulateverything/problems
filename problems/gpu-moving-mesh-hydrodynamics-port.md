@@ -10,7 +10,6 @@ tags:
 - shock
 - gas-dynamics
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Gas dynamics in large boxes could run on GPUs at a lower cost, so gas physics stops being the slowest part of a simulation.
@@ -39,9 +38,7 @@ The ask: a GPU version of a moving-mesh hydrodynamics solver that matches the or
 
 Teams running gas-rich galaxy simulations spend much of their time in the hydrodynamics. On day one, a group would run a set of zoomed galaxies with this solver and compare their gas properties with the CPU results.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the original CPU code run on the same inputs. Standard tests include the Sedov blast wave and other published shock problems, with analytic solutions for the check. Test inputs are fixed after the port is frozen. The harness reports the shock radius error, the energy drift over 1000 steps, and the time per step for 10⁷ cells on one H100 GPU.
 

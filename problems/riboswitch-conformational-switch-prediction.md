@@ -9,7 +9,6 @@ tags:
 - ligand binding
 - rna structure
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug teams could target a riboswitch in the shape it takes when it is switched on or off, and see which mutations would change the switch.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a riboswitch sequence and its ligand, and
 
 Antibacterial teams and RNA biology groups use riboswitches as both drug targets and sensors. On day one, a team would model a riboswitch from a pathogen in both states and choose the pocket that differs most, to design a ligand that locks the off state.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference shapes come from experimental riboswitch structures in the Protein Data Bank, in bound and free states where both exist, with families taken from Rfam. Families are held out, so the test riboswitches are unlike the training set. A blind set of recent riboswitch structures, held back by the benchmark keepers, gives the final score. The harness reports state assignment accuracy, RMSD of each state, and runtime on one H100 GPU.
 

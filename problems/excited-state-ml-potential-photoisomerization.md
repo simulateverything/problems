@@ -10,7 +10,6 @@ tags:
 - potential-energy-surface
 - dynamics
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of light-switchable drugs and molecular machines could simulate how a molecule changes shape after it absorbs light, over nanoseconds, before making it.
@@ -39,9 +38,7 @@ The task is to train a learned model of the excited-state energies and forces th
 
 Teams designing photoswitches, light-activated drugs and molecular machines would use it on day one. They could compare how fast and how cleanly candidate molecules switch, and use the simulations to decide which structures to synthesise.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from multireference calculations on geometries sampled along photoisomerisation paths of published photoswitches. Some geometries are held out and kept blind by the benchmark keepers, including geometries from paths not seen in training. The harness reports error on energies and forces and tests the crossing region separately on the stated GPU.
 

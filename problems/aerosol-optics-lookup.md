@@ -10,7 +10,6 @@ tags:
 - radiation
 - aerosols
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could compute aerosol effects on sunlight from their own particle sizes and mixtures, not from fixed tables.
@@ -39,9 +38,7 @@ This problem asks for a lookup or fast fit that gives the right optical properti
 
 Climate modellers and atmospheric scientists would use it on day one to link the aerosol they simulate to the sunlight it changes. It would also help when comparing model aerosol forcing with satellite and surface measurements.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is full Mie or core-shell calculations for a set of particle sizes, refractive indices and mixing states. The benchmark keepers hold back a hidden set of mixtures, generated after the lookup is frozen. The harness reports the optical property errors on the hidden mixtures, the direct radiative effect error on a test set of profiles and the cost of one mode on one 64-core CPU node.
 

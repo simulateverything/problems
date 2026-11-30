@@ -10,7 +10,6 @@ tags:
 - accelerated-dynamics
 - solids
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Atomic motion in solids at service temperature, such as in a cold battery or a cooled structural part, could be predicted without relying on extrapolation from high temperature.
@@ -45,9 +44,7 @@ The difficulty is cost. Each rate needs many trial trajectories, and an error in
 
 Designers of solid electrolytes and cold-service alloys need rates at operating temperature, where simple extrapolation is not trusted. On day one they would estimate the hop rate of a defect at service temperature and decide whether a material's transport is acceptable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from DFT nudged elastic band calculations for 20 hops, with fixed settings. Hop rates at 400 K are compared with long molecular dynamics runs at high temperature, extrapolated with the Arrhenius form. A held-out set of defects is kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - dirac-operator
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Propagators on fine lattices with light quarks would take far less machine time, so each ensemble would support many more measurements.
@@ -45,9 +44,7 @@ The ask is a solver that beats the best existing multigrid code on time to solut
 
 Every hadron spectrum, form factor and matrix element calculation on a lattice needs propagators. Faster solves let a group add more source positions and more quark masses to the same ensemble, which lowers statistical errors on every quantity they publish.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses a fixed set of fine-lattice gauge configurations with light Wilson-clover quarks, generated with a standard action and stored with their seeds. Held-out sources are chosen after the solver is frozen. The harness runs the QUDA multigrid baseline on the same hardware and compares time to solution, setup time and propagator agreement at residual 10⁻¹⁰. Reference hardware is eight H100 GPUs on one node.
 

@@ -10,7 +10,6 @@ tags:
 - variational monte carlo
 - lattice
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could study how strong electron-phonon coupling changes a metal's ground state, on lattices too big for exact methods.
@@ -42,9 +41,7 @@ The task is a neural wavefunction for the Holstein model that gives ground-state
 
 Researchers who study how lattice vibrations affect superconductivity and charge order use these ground states to test theories. A reliable neural method lets them reach lattice sizes where the strong-coupling behaviour is visible.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 12-site Holstein chain, and from a converged DMRG run on a 32-site chain. The benchmark uses couplings and phonon frequencies fixed after the code is frozen, plus a second set of couplings held back for the final check. The harness reports the energy error against exact and converged references, and the wall time for one coupling point on one reference GPU.
 

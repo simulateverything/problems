@@ -10,7 +10,6 @@ tags:
 - gpu
 - parallel computing
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sample-scale predictions, such as the strength of a full forged component, would rest on grain-level physics rather than on averaged models.
@@ -42,9 +41,7 @@ The task is a parallel crystal plasticity solver that runs a model of a million 
 
 Forging and casting engineers need to find stress hot spots in large parts. Grain-level results at this scale would let them check a part's design against the real microstructure.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from a verified solver on smaller grain sets that the new code can also run, with the same constitutive settings. Five million-grain sets are held out and generated after the code is frozen. The harness compares stress-strain curves, and it measures scaling on a 10⁸-voxel model.
 

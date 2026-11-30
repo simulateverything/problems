@@ -10,7 +10,6 @@ tags:
 - multiband-superconductivity
 - critical-temperature
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could predict the transition temperature and gap sizes of other multiband metals, not just single-band ones.
@@ -41,9 +40,7 @@ The task is to write a two-band Eliashberg solver that takes the coupling inputs
 
 Theorists and materials scientists studying multiband metals would use it on day one to test whether a proposed two-band material is likely to superconduct at a useful temperature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference for MgB₂ is its measured transition temperature and two-gap ratio. The six held-out two-band metals are chosen by the benchmark keepers after the solver is frozen, and their measured transition temperatures are the reference. Reference hardware is one 8-core CPU node. The harness reports the errors on both tests and the run time.
 

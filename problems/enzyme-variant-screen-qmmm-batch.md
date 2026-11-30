@@ -9,7 +9,6 @@ tags:
 - enzymes
 - workflow
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme engineering teams could test a whole mutant library against a reaction model each week, instead of a handful of mutants a month.
@@ -44,9 +43,7 @@ The problem asks for a pipeline that takes a library of enzyme variants and a re
 
 Enzyme engineering and drug design teams use these screens to prioritise mutants for experimental testing. On day one, a team would submit a mutant library and receive a ranked list of barriers, plus the variants that need a closer look.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rankings come from full QM/MM studies on a held-out set of enzyme variants, run by hand with the same settings as the pipeline. Variants are held out by enzyme family and by mutation type, and a blind set generated after the pipeline is frozen gives the final score. The harness reports rank agreement, throughput on one 64-core CPU node with one H100 GPU, and the share of variants that finish without help.
 

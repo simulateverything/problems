@@ -10,7 +10,6 @@ tags:
 - benchmarking
 - characterization
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could see which gates and which qubits limit a chip, and fix those first, using one set of benchmarking runs.
@@ -42,9 +41,7 @@ The task is a tool that takes benchmarking data and returns a full Pauli error m
 
 Hardware teams use layer-by-layer error rates to decide where to put error correction, which qubit pairs to use, and which pulse to re-tune. A team that gets a clear error map on day one can shift its next week of work toward the worst gates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The ground truth is a set of 1000 random 10-qubit Pauli noise models, each run through an open Clifford simulator to produce shot data. The models are generated from a random seed that is held back until the code is frozen, so the code cannot be tuned to the test set. The harness compares each recovered rate with the value used to generate the data and counts how many executions each method needed. Timing is measured on one 64-core CPU node.
 

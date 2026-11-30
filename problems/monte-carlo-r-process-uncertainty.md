@@ -10,7 +10,6 @@ tags:
 - nuclear rates
 - nucleosynthesis
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could say which nuclear measurements would most reduce the uncertainty in the predicted heavy-element pattern, and could direct experiments and theory where they matter most.
@@ -45,9 +44,7 @@ The problem asks for a tool that propagates rate uncertainties through r-process
 
 Nuclear physicists use these intervals to decide which experiments are worth running. Astrophysicists use them to judge whether a model can explain the observed pattern, or whether the disagreement is within nuclear uncertainty.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured abundance ratios for heavy elements in old, metal-poor stars and in the solar system, taken from published compilations. A held-out set of elements, chosen by the benchmark keepers, is never used for tuning. Coverage is checked on those elements. The harness also compares the sampling method with a brute-force run at smaller sample size, and times the full study on the stated CPU node.
 

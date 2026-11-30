@@ -10,7 +10,6 @@ tags:
 - subgrid
 - galaxies
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulated galaxy populations could be trusted for survey work, because the stars they make would match what the sky shows.
@@ -42,9 +41,7 @@ The ask: a calibration method for the star formation rule that matches the obser
 
 Teams building galaxy models for surveys need the stellar content right. On day one, a group would take a calibrated rule and use it to make a galaxy catalog for testing a lensing or clustering analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The targets are public measurements of the stellar mass function and the cosmic star formation rate density, taken from published galaxy surveys. Calibration uses one set of boxes, and the final check uses boxes with seeds chosen after the rule is frozen. The harness reports the per-bin error, the star formation rate density error, and the wall time for one run on one 64-core CPU node.
 

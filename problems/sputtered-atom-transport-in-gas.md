@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - thin-films
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chamber designers could place targets and substrates to get even coatings, and see how gas pressure changes the energy of atoms that arrive.
@@ -39,9 +38,7 @@ The ask is a fast transport model that takes the chamber geometry, gas pressure 
 
 Sputtering equipment designers and film process engineers would use it on day one. They would test a target tilt or a gas pressure in software, then pick a setting that gives even thickness and the energy they need for a dense film.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are full Monte Carlo transport runs on a fixed set of geometries, generated with an established transport code, and measured thickness maps from published sputtering papers. The benchmark keepers hold back two held-out chamber geometries that are not released.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - climate change
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could ask how a storm like one that hit last year would have behaved in a warmer climate, and get an answer in hours.
@@ -42,9 +41,7 @@ This problem asks for a fast, GPU-based way to run these storm simulations, chec
 
 Researchers use these runs to see how a damaging storm would change with warming. Results inform flood maps and infrastructure guidance. A faster approach would let a group run many storms, and test the sensitivity of each result to its assumptions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of full storm-resolving simulations of held-out storms under the same warming, run from a frozen reference model. The benchmark keepers generate these and keep them back until the method is set. Observed storms are used for the present-day case, as a check.
 

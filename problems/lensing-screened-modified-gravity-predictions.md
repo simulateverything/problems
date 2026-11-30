@@ -10,7 +10,6 @@ tags:
 - ray-tracing
 - predictions
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lensing surveys could test screened gravity against the signal from galaxy halos, with predictions that include the screening rather than assuming it away.
@@ -39,9 +38,7 @@ The problem asks for a fast predictor for the convergence power spectrum and the
 
 Lensing survey teams testing gravity would use it on day one. They could compare screened models with data on the scales where the screening acts, instead of relying on a fixed correction.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference predictions come from full simulations of screened gravity, with ray tracing through the simulated volume, for a set of models chosen before freezing. The held-out set is drawn by the benchmark keepers after freezing, with screening parameters outside the training set. The harness compares the convergence power spectrum and the halo profiles with the reference, and times one prediction on one 64-core CPU node.
 

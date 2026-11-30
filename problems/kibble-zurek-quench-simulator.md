@@ -10,7 +10,6 @@ tags:
 - quantum phase transition
 - dynamics
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experiments on quantum annealers and cold atoms could be checked against a model that gives defect counts for a given sweep speed.
@@ -42,9 +41,7 @@ The task is a simulator that takes a model, a sweep protocol and a system size, 
 
 Teams that run quantum annealers and cold-atom experiments use defect counts to judge how well a protocol works. A simulator that matches exact results lets them check whether their device is behaving as the model predicts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact time evolution of a 20-site transverse-field Ising chain under linear sweeps, with the exact scaling exponent known. The benchmark uses sweep protocols fixed after the simulator is frozen, and a second family of protocols kept back for the final check. The harness reports the defect density error, the exponent error, and the sweep run time on one reference node.
 

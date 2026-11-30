@@ -10,7 +10,6 @@ tags:
 - structure-search
 - validation
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Structure-search methods could be ranked against one another fairly, so a user would know which method to trust for their kind of compound.
@@ -45,9 +44,7 @@ The main difficulty is the matching step. Two structures can look alike but diff
 
 Developers of structure search methods, and groups choosing one of them for a real project, need an honest scorecard. On day one a group would run its own method through the harness and compare the result with published methods before committing to one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference answers come from exhaustive or long searches on small cells, plus known structures from a public database for the test compositions. The energy model is fixed, and the test set of 40 compositions is held back by the benchmark keepers and revealed only after a method's answers are submitted. Structure matching is checked on 500 pairs of crystals known to be the same or different. Reference hardware is one 32-core CPU node.
 

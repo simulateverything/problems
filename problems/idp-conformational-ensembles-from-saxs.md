@@ -9,7 +9,6 @@ tags:
 - saxs
 - structure
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers studying floppy proteins could describe them as populations of shapes, not one wrong picture, and compare those populations across mutants.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes a disordered protein's sequence and a mea
 
 Structural biology groups studying signalling and regulatory proteins use these ensembles to see how a mutation changes the shape of a floppy region. On day one, a lab would fit its scattering data for a wild-type and a mutant protein and compare the two ensembles.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published scattering curves and NMR-derived size measurements for proteins with known disordered regions, drawn from curated sources such as DisProt. Tuning uses one set of proteins, and scoring uses proteins held out from tuning. A blind set of recent measurements, held back by the benchmark keepers, gives the final score. The harness reports reduced chi-squared for each fit and compares ensemble size statistics to the NMR-derived values. Reference hardware is one 64-core CPU node.
 

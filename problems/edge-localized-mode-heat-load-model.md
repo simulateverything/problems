@@ -10,7 +10,6 @@ tags:
 - heat load
 - reduced model
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Divertor and wall lifetime estimates could include the bursts directly, instead of applying a safety factor to steady loads.
@@ -39,9 +38,7 @@ The problem asks for a model that predicts the energy lost per burst and the pea
 
 Divertor and wall designers need the peak burst load to set material limits and lifetime. On day one, a team could assess whether a candidate discharge would exceed those limits, and how much the operating point would need to change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured energy loss and divertor heat flux from public discharges, and a set of nonlinear MHD and edge crash simulations for a few shapes. The held-out discharges and simulations are chosen before the model is built, and a further set is generated after the model is frozen. The harness reports the energy and peak-load errors and times one estimate on one CPU node.
 

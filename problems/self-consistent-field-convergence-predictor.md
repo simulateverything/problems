@@ -10,7 +10,6 @@ tags:
 - electronic-structure
 - workflow
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: High-throughput screens would waste far fewer cluster hours on runs that stall, because stuck cases would be fixed or flagged before they start.
@@ -39,9 +38,7 @@ The ask is a predictor that reads a crystal's input and returns a risk score and
 
 Groups that run high-throughput electronic structure screens would use it on day one. They would check their input list before submitting, fix or drop the cases the predictor flags, and recover cluster time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the outcomes of past calculations on crystals from a public database, with their settings and iteration counts recorded. The benchmark keepers hold back a held-out set of crystals with their reference energies, which is not released. The harness reports the convergence fraction on the held-out set, the energy difference from the reference, and the prediction time on one laptop CPU.
 

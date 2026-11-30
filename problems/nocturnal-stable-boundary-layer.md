@@ -10,7 +10,6 @@ tags:
 - surface cooling
 - parameterization
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could predict night-time cooling, frost and the depth of the cold layer near the ground, which are poorly forecast today.
@@ -39,9 +38,7 @@ This problem asks for a scheme for the stable night-time boundary layer that rep
 
 Forecasters would use it on day one to predict the minimum temperature and frost risk. Agricultural scientists and climate researchers would use it to study the night-time heat balance and its change with warming.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations and tower observations of clear, still nights with a range of surface cooling and wind speed. Nights are split by site: some are used for fitting and a hidden set of nights is kept back by the benchmark keepers. The harness reports the temperature and depth errors, the heat flux error on the hidden nights and the cost on one 64-core CPU node.
 

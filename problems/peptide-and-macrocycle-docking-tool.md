@@ -10,7 +10,6 @@ tags:
 - flexible ligands
 - conformational search
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Peptide and macrocycle drugs, which can reach targets that small molecules cannot, could be screened in silico with the same ease as small molecules.
@@ -47,9 +46,7 @@ The task is to build an open docking tool for peptides and macrocycles, which ke
 
 Teams developing peptide and macrocycle drugs, and academic groups studying natural products. They use it on day one to see whether a candidate cyclic peptide can reach a binding site in a plausible shape, before they synthesise it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use experimental peptide and macrocycle complexes from the structure database, and hold out a set that was not used during development. Count a pose as correct when its heavy atoms are within 2 Å of the experimental pose. Report the success rate and the fraction of poses with valid geometry, and time one molecule on one H100.
 

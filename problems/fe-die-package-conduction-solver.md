@@ -10,7 +10,6 @@ tags:
 - die
 - open solver
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A small design team could check package cooling options on a laptop in minutes rather than booking a commercial licence.
@@ -42,9 +41,7 @@ The task is to build an open, checked solver for steady and transient heat flow 
 
 Package and thermal engineers use these solvers to choose lids, heat spreaders and solder materials. On day one, a team could run many package variants overnight and compare the hottest point in each, without a per-seat commercial licence.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Analytic problems with exact solutions, such as spreading from a small heat source in a layered slab, test the discretisation. For full packages, the reference is a finer-mesh solution from a well-tested open finite-element code, run on the same geometry. A held-out set of package geometries, defined after the solver is frozen, tests generalisation. Speed is timed on one 16-core CPU node for a fixed 10 million cell model. Report the mesh and solver settings with each result.
 

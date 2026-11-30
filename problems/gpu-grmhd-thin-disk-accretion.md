@@ -10,7 +10,6 @@ tags:
 - gpu
 - plasma physics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could run many accretion models with different spins and field setups, and compare each one with X-ray and radio observations, instead of running only a few expensive cases.
@@ -42,9 +41,7 @@ The problem asks for a GPU code that solves these equations accurately and conse
 
 Astrophysicists who model black holes in X-ray binaries and galactic nuclei use these simulations to predict the disk structure and the outflows. Observers use the output to interpret X-ray and radio data, so faster runs mean more models to compare.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from published test problems and from high-resolution runs of established public codes. The growth rate of the magneto-rotational instability in a standard setup is compared with the reference. Conservation is checked over long runs. A held-out set of accretion models, with spins and field geometries the code was not tuned on, is kept by the benchmark keepers, and their time-averaged outputs are compared with the reference. Timing is on the stated GPU.
 

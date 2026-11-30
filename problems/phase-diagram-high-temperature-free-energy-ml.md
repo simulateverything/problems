@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - alloys
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The phase diagram of a new alloy could come straight from atomic simulations at high temperature, so the first map of a new metal mixture would not depend on any fitted thermodynamic database.
@@ -45,9 +44,7 @@ The difficulty is cost. Each point needs well-converged free energies, and small
 
 Alloy developers and metallurgists need reliable phase diagrams for new mixtures, especially where no measured diagram exists. On day one they would compute the diagram of a candidate binary and use it to decide which compositions to cast and test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Liquidus, solidus and solubility limits from measured binary phase diagrams in the literature are the external reference, for 10 binary alloys. The potential is trained on DFT with fixed settings, and a blind set of multicomponent structures is labelled after the code is frozen by the benchmark keepers. The held-out alloys and their measured boundaries are kept by the benchmark keepers. Reference hardware is one H100 GPU and one 64-core CPU node.
 

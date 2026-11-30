@@ -9,7 +9,6 @@ tags:
 - loop modelling
 - structure
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Antibody designers could check the shape of each loop before ordering sequences, which cuts the number of variants they need to test.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes an antibody sequence and returns three-di
 
 Antibody engineers and computational immunology groups need loop shapes to compare binding sites across many sequences. On day one, a team would model a batch of candidate antibodies and group them by the predicted shape of CDR-H3.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures are experimental antibody variable-region structures in the Protein Data Bank, with loops labelled by a standard numbering scheme. The loop library is built from structures deposited before a cut-off date. The final score uses antibodies deposited after the code is frozen, together with a blind set held by the benchmark keepers. The harness reports backbone RMSD per loop and the time per antibody on one 8-core CPU node.
 

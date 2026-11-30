@@ -10,7 +10,6 @@ tags:
 - hierarchical bayes
 - statistics
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies could be rerun for each new catalogue release in hours, with selection effects included consistently, so that the mass distribution of merging black holes can be tracked as detectors improve.
@@ -42,9 +41,7 @@ The problem asks for a fast, accurate way to compute the selection function over
 
 Astronomers use population results to say how common different black hole and neutron star mergers are, and how their masses change over cosmic time. Accurate selection effects are needed for any such claim.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference detection efficiencies come from a brute-force injection campaign with a public detection pipeline on a set of population models. The benchmark keepers hold back a set of population models, chosen after the method is frozen, for the efficiency check. A blind injection challenge with synthetic events and a population the method has not seen is run by the keepers. The harness reports the efficiency error, the recovered slope bias, and the runtime on the stated CPU node.
 

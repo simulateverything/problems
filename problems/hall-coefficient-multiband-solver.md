@@ -10,7 +10,6 @@ tags:
 - transport
 - correlated metal
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could check whether a measured Hall sign or size fits a given band model, instead of guessing which carriers dominate.
@@ -42,9 +41,7 @@ The task is a solver that takes a multiband model with scattering rates, and ret
 
 Researchers who study correlated metals and quantum materials use the Hall coefficient to test their band models. A reliable solver lets them see if a model can explain a measured sign change, before they build a longer theory around it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a trusted Boltzmann solver run on the same multiband models and scattering rates. The benchmark uses band models fixed after the code is frozen, plus a set of 30 held-out models kept back for the sign test. The harness reports the relative error across the temperature range, the sign agreement, and the wall time for a scan on one reference node.
 

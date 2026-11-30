@@ -9,7 +9,6 @@ tags:
 - admet
 - drug absorption
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could flag molecules that will not get into cells or the gut before they are made, which narrows the list of candidates for animal studies.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule and returns its per
 
 Drug discovery teams use permeability predictions to decide which molecules to take forward to cell-based tests. On day one, a team would score a candidate list and see which molecules are predicted to cross poorly and need a structural change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public permeability datasets, with the assay type recorded, such as those in Therapeutics Data Commons. Scoring uses a blind set of permeability measurements released after the predictor was frozen, held back by the benchmark keepers. The harness reports the error, class accuracy, and runtime on one 8-core laptop CPU, with results split by assay type.
 

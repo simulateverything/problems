@@ -10,7 +10,6 @@ tags:
 - tight binding
 - quantum chemistry
 difficulty: 16
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could screen tens of thousands of molecular structures in a day on one graphics card, with a known tolerance against the reference method.
@@ -45,9 +44,7 @@ A fast and faithful port would turn large structure screening into a routine bat
 
 Conformer search and virtual screening teams need energies for many thousands of structures before they spend time on higher-level methods. On day one, a team could rank a library of ten thousand conformers overnight and send the best hundred to a more accurate calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and gradients come from the CPU implementation of the same method, on held-out molecules chosen once by the benchmark keepers and never used in development. The harness compares every energy and gradient component with the reference, and times a batch of 1000 structures of 50 atoms on one H100 GPU and on one 32-core CPU node.
 

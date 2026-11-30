@@ -10,7 +10,6 @@ tags:
 - machine learning
 - bsm
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models whose predictions are only available from simulations could be fitted to data in the same way as models with analytic likelihoods, so fewer models are left out of global fits.
@@ -44,9 +43,7 @@ The task is to build a simulation-based inference method that gives calibrated p
 
 Model builders who rely on detailed simulations of new physics can use the method to fit their models to data. On day one, a team could train the method on its simulator and check the calibration on test simulations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A benchmark model with an analytic likelihood is used to compare the method with a reference posterior from a nested sampler. For the calibration test, 10³ data sets are generated from known true parameters after the method is frozen. The harness reports the coverage of the posterior regions and the agreement with the reference.
 

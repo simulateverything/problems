@@ -10,7 +10,6 @@ tags:
 - bayesian inference
 - machine learning
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could get a full posterior for each new event in minutes, and could rerun the analysis with different waveform models for comparison.
@@ -42,9 +41,7 @@ The problem asks for a learned sampler that produces posteriors for single merge
 
 Observers need posteriors for each event in time to point telescopes at it. Theorists use the same posteriors to test population models, so accuracy matters as much as speed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference posteriors come from nested sampling with a public library on a set of simulated events. The benchmark keepers hold back a set of simulated events, generated after the sampler is frozen, that were not used in training. The harness compares the learned and reference posteriors on those events, checks interval coverage, and times one posterior on the stated GPU.
 

@@ -10,7 +10,6 @@ tags:
 - scaling
 - variational
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A network trained once on small clusters could give ground states on large lattices, which would make phase scans much cheaper.
@@ -42,9 +41,7 @@ The task is a neural wavefunction, built with translation and lattice symmetry, 
 
 Physicists who scan phase diagrams of lattice electron models need many ground states. A transferable network would reduce the cost of each state, and make larger lattices part of routine scans.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of 4 by 4 lattices, and from a converged reference method on 10 by 10 lattices. The benchmark uses parameter values fixed after the method is frozen, and a second set of parameters held back for the final check. The harness reports the energy per site error on each size, and the transfer cost as a fraction of training from scratch on one reference GPU.
 

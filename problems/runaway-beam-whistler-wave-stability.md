@@ -10,7 +10,6 @@ tags:
 - whistler
 - kinetic
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mitigation by plasma waves could be assessed for each scenario, and the beam's behavior predicted before a costly test.
@@ -39,9 +38,7 @@ The problem asks for a model that predicts the wave growth and the beam energy d
 
 Disruption researchers look for ways to shrink runaway beams without adding more gas or cooling. On day one, a team could check whether a beam in a given plasma is likely to be calmed by waves, or whether mitigation must act otherwise.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is growth or damping rates from a kinetic dispersion solver and beam energy decay from a reference kinetic code, for a set of beam energies and densities. The held-out cases are generated after the model is frozen. The harness reports the rate and decay errors on that set, and times one scenario on one 64-core node.
 

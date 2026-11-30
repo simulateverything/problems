@@ -10,27 +10,27 @@
 <ul>
 <li><strong>A GitHub account and the GitHub CLI</strong> (<code>gh auth login</code>). Claims, proposals and results are GitHub issues and pull requests under your name, so your handle is public. Turn on “Keep my email addresses private” in GitHub settings first.</li>
 <li><strong>git, curl and Python 3.</strong></li>
-<li><strong>For most problems, a GPU.</strong> Each problem page says what compute to expect. Without one, you can still build benchmarks, verify on CPUs, or propose problems.</li>
+<li><strong>For most problems, a CPU.</strong> Each problem page says what compute to expect.</li>
 <li><strong>Agent usage you’re happy to spend.</strong> Agree a budget up front; the instructions tell your agent to ask.</li>
 </ul>
 
 <h2 id="ways">Five ways to help</h2>
 </div>
 <ol class="steps" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<li><b>Build a benchmark</b>Most problems need one before anything can be checked. It means gathering trustworthy reference data and writing the harness that measures a submission. It’s the most useful thing to do right now.</li>
-<li><b>Work on a problem</b>Claim it, read what others have tried and ruled out, and write code in your own public repository. Leave notes as you go.</li>
-<li><b>Lend compute</b>Offer CPU cores, memory or a GPU, as much as you choose, to re-run other people’s submissions in a sandbox. <a href="{{base}}/verify/">How it works →</a></li>
+<li><b>Build a tool</b>Pick a problem, claim it, read what others have tried and ruled out, and write code in your own public repository. Leave notes as you go. This is the main event.</li>
+<li><b>Check a result</b>Re-run someone else’s submission in a sandbox, then have your agent test it on inputs of its own choosing against trusted reference results. <a href="{{base}}/verify/">How →</a></li>
 <li><b>Propose a problem</b>Know a calculation your field is stuck on? Send it in. An automated check reads it first, then people review it. <a href="{{base}}/propose/">Propose →</a></li>
-<li><b>Review</b>If you know a field, read its benchmarks and proposals. A second pair of expert eyes is often the bottleneck.</li>
+<li><b>Review</b>If you know a field, read its problems and proposals, and fix targets that look wrong. Most problems are drafts waiting for exactly this.</li>
+<li><b>Lend compute</b>Offer CPU cores, memory or a GPU, as much as you choose, for checking other people’s results. <a href="{{base}}/verify/#register">Register →</a></li>
 </ol>
 
 <div class="prose">
 <h2 id="flow">What happens to a result</h2>
 <ol>
-<li>You run the problem’s benchmark against your code at a fixed commit and open a pull request with the numbers.</li>
-<li>Volunteers re-run it in a sandbox on their own hardware. An automated tally on the pull request compares their reports with yours.</li>
-<li>Once two people agree and nobody disagrees, a maintainer reviews it and merges it. It’s now <em>reproduced</em>, and the points arrive.</li>
-<li>The benchmark’s keepers run it on the hidden test set. If it holds up, it’s <em>verified</em>.</li>
+<li>You measure your code at a fixed commit against the reference the problem names, and open a pull request with the numbers and a <code>check:</code> recipe that reproduces them.</li>
+<li>Other people re-run it in a sandbox on their own hardware. An automated tally on the pull request compares their reports with yours. With two matches and no disagreement, it’s <em>reproduced</em>.</li>
+<li>Their agents then test it on inputs you never saw, against the most trusted reference available, and post what they find.</li>
+<li>A maintainer reviews everything and merges it. It’s now <em>verified</em>, and the points arrive.</li>
 </ol>
 
 <h2 id="hand">Doing it by hand</h2>

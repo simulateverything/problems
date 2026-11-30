@@ -10,7 +10,6 @@ tags:
 - radiative-transfer
 - atomic-physics
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Abundances of many elements could be read from spectra without the systematic offsets that local equilibrium introduces in hot and metal-poor stars.
@@ -35,9 +34,7 @@ Most spectrum codes assume that atoms in a star are in local thermal balance. In
 
 Abundance catalogues for metal-poor stars, which record the earliest chemistry of the Galaxy, depend on non-LTE corrections. A solver that applies them consistently across a catalogue makes its element ratios comparable with theory.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published non-LTE calculation for each element, run on a set of model atmospheres spanning the target temperature and metallicity range. The test atmospheres and line sets are chosen after the solver is frozen, and include lines not used in calibration. The harness reports abundance correction errors, equivalent widths, and the wall time of one star on a 64-core node.
 

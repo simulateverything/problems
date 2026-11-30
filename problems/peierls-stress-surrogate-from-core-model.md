@@ -10,7 +10,6 @@ tags:
 - bcc metals
 - peierls-nabarro
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials scientists could screen many alloy compositions for the stress needed to move dislocations, and pick candidates for slow testing.
@@ -42,9 +41,7 @@ The goal is a surrogate that predicts the Peierls stress from a small set of inp
 
 Alloy designers and dislocation modelers use Peierls stresses as inputs to plasticity models. A fast estimate lets them rank candidate compositions before a costly test or a detailed simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from atomistic core calculations, with the core energy landscape relaxed in the same way for each case. Hold out 50 compositions and orientations that are chosen before the surrogate is trained, and do not let the surrogate see their values.
 

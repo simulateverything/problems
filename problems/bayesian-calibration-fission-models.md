@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - emulator
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Evaluators could publish fission predictions with error bars that follow from the data, and update them whenever a new measurement arrives.
@@ -37,9 +36,7 @@ Fission models have many parameters. Fitting them one at a time gives single val
 
 Evaluators and reactor data groups need predictions with error bars, not single numbers. On day one, a user points the pipeline at a model code and gets calibrated yields with an uncertainty band for the nuclei they care about.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured fission yields, total kinetic energies and barriers from public compilations. The data are split by whole nuclei into training and held-out sets. Twenty observables form a blind, held-out set that benchmark keepers hold back and the author never sees. The harness scores prediction error and interval coverage on them, then times the calibration on the reference hardware.
 

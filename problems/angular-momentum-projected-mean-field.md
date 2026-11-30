@@ -10,7 +10,6 @@ tags:
 - deformed-nuclei
 - symmetry-restoration
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mean-field models could give excitation spectra with the right spins for deformed nuclei, which is what spectroscopy experiments measure.
@@ -35,9 +34,7 @@ Mean-field states are not eigenstates of angular momentum. A deformed nucleus in
 
 Spectroscopy theorists would use projected spectra to interpret measured levels and to choose which states to study. On day one, a user projects a deformed state and compares the predicted spin sequence with the measured one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured excitation energies and spins of low-lying states in deformed nuclei, and projected energies from an established code for three nuclei. The benchmark fixes the nuclei and functional before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports energy errors against the levels, spin assignments, and run time on one 64-core CPU node.
 

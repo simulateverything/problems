@@ -10,7 +10,6 @@ tags:
 - gpu
 - resistive
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tearing mode growth could be checked over a grid of plasma profiles in an afternoon, to pick out the risky ones for a full nonlinear run.
@@ -42,9 +41,7 @@ The problem asks for a GPU eigensolver that finds the growth rate and structure,
 
 Operators and MHD theorists use tearing growth rates to set safe pressure and current limits. On day one, a team could screen many profile shapes and send the risky ones to a nonlinear run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the growth rate and eigenfunction from a full resistive MHD code on a set of benchmark cylindrical and toroidal profiles. A second set of profiles is generated after the solver is frozen and held out. The harness compares growth rates and eigenfunction overlaps on that set, and times one solve on one H100.
 

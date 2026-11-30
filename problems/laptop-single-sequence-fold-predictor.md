@@ -10,7 +10,6 @@ tags:
 - fast inference
 - cpu
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Any biologist with a laptop could get a usable shape for a new protein while reading a paper, without queuing for a cluster or waiting for a sequence database search.
@@ -47,9 +46,7 @@ The task is to build an open predictor that takes one sequence and returns a 3D 
 
 Structural biologists, teachers and graduate students who need a quick model of a new protein. They use it on day one to decide whether a protein is worth a deeper study, to plan a mutation, or to check a construct before ordering DNA.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use experimentally solved structures from the Protein Data Bank that were released after the training cutoff of the model, so no test protein was seen in training. Only the single sequence is given as input. Score each predicted model against the experimental structure with TM-score, and report the median and the spread across the held-out set. Time and memory are measured on a fixed laptop-class CPU with no GPU.
 

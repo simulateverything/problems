@@ -10,7 +10,6 @@ tags:
 - alloys
 - workflow
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A metallurgist could move from an alloy composition to a phase-field run in a day, with the thermodynamic link checked automatically.
@@ -42,9 +41,7 @@ The ask is a tool that reads a standard thermodynamic database, builds the free 
 
 Materials modellers who run phase-field simulations of solidification and precipitation would use it on day one. They would choose an alloy, get the energy inputs in minutes, and move straight to the microstructure runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the free energies and equilibrium compositions from a published thermodynamic database, computed by an established equilibrium code. The benchmark keepers hold back three alloys that are not released to developers. Measured equilibrium compositions from published phase diagram studies are used where available.
 

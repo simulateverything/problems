@@ -10,7 +10,6 @@ tags:
 - global-optimisation
 - dft
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: New binary compounds for batteries or hard coatings could be searched across composition in weeks, with each predicted structure ready for experiment or a closer study.
@@ -45,9 +44,7 @@ The hard part is cost. Each candidate needs a quantum relaxation, so the search 
 
 Researchers looking for stable new binary phases, such as a new oxide or intermetallic for a battery or coating, need a list of candidate structures they can trust. On day one they would run the search for a composition of interest and pass the best structures to experiment or a finer study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses 30 binary compounds whose lowest-energy structures are known from measurement or a published database, with the DFT settings fixed in advance. Each search is run with a fixed budget of relaxations and a set of random seeds, and the benchmark keepers hold back 10 compounds that are revealed only after the method is frozen. The score counts how often the known structure is found and the energy gap otherwise. Reference hardware is one 64-core CPU node.
 

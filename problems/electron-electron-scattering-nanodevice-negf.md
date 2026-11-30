@@ -10,7 +10,6 @@ tags:
 - many-body
 - quantum-transport
 difficulty: 90
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could tell when electron collisions matter for a nanoscale channel, instead of assuming they are negligible.
@@ -44,9 +43,7 @@ The physics is well known in the abstract, with many-body self-energies such as 
 
 Researchers who study ultrashort channels need to know whether electron collisions change the current or the heat. An open method would show when the usual mean-field model is safe and when it is not.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference currents come from exact diagonalisation for 3 one-dimensional channels with few electrons, and from a reference many-body calculation on 5 short channels with 50 atoms, both run on a 64-core CPU node. The held-out set consists of channels generated after the method is frozen, with new interaction ranges.
 

@@ -10,7 +10,6 @@ tags:
 - ab-initio
 - wavefunction
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Benchmark energies and wavefunctions for light nuclei would be cheap to produce, and could be used to test faster methods and train emulators.
@@ -35,9 +34,7 @@ Quantum Monte Carlo methods use random sampling to solve the Schrödinger equati
 
 Theorists and experimentalists who need accurate light-nucleus benchmarks would use it to check cheaper methods and to plan measurements with light nuclei. On day one, a user runs the code on a chosen light nucleus and compares the energy with the table.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured energies for the light nuclei, plus results from an established quantum Monte Carlo code for helium-4 and lithium-6 with the same interaction. A set of nuclei and interactions is fixed before the freeze. A held-out set, chosen by the benchmark keepers after the freeze, is used for the final score. The harness runs each case on one H100 GPU, records the statistical error, and compares energies and timings against the references.
 

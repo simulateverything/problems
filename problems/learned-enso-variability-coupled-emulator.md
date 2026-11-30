@@ -10,7 +10,6 @@ tags:
 - long runs
 - climate model
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Studies of extreme El Niño and La Niña events could use thousands of years of emulated variability, instead of a few centuries of model output.
@@ -44,9 +43,7 @@ This problem asks for a coupled learned emulator that reproduces ENSO variabilit
 
 Forecasters and climate researchers want to know how often strong ENSO events will occur, and how that changes with warming. A thousand-year emulator would give a much better sample of the rare events than the model runs available today.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a 1000-year control run from a full coupled model, of which a held-out segment is kept back by the benchmark keepers. The emulator is trained on the earlier part, and is checked on the held-out segment and on a further run generated after the code is frozen. The harness compares the variability spectrum and extreme event frequency.
 

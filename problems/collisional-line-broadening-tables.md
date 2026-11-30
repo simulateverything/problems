@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - atomic-data
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spectral models could use line shapes that match quantum calculations for many lines, so that the wings of strong lines, which set abundances, stop depending on rough formulas.
@@ -35,9 +34,7 @@ A spectral line is not infinitely sharp. Nearby charged particles and neutral at
 
 Abundance analyses of stars depend on how strong lines are measured. Wrong wings make a strong line look too weak or too strong, which shifts the derived abundance. Fixing the broadening improves abundances for every star analysed with that line list.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of quantum-mechanical broadening profiles for a selection of lines at a grid of temperatures and electron densities, taken from published calculations. Lines and conditions not used to build the library form the held-out test set, selected after the library is frozen. The harness reports half-width and wing errors against the reference, equivalent width errors in synthetic spectra, and the time for 10⁵ lines on one CPU core.
 

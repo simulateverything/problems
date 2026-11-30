@@ -10,7 +10,6 @@ tags:
 - dmrg
 - magnetic-moments
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could check the phase diagram of heavy-fermion models on lattices, where mean-field theories give different answers.
@@ -44,9 +43,7 @@ The task is to build a solver for the Kondo lattice that handles mixed sites wit
 
 Theorists modelling heavy-fermion metals would use it on day one to test whether a mean-field phase picture holds on a lattice where the physics can be checked accurately.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on 24-site one-dimensional chains gives exact energies for the chain test. Ladder cases are compared with a converged reference from the same code at higher bond dimension and with an independent code, on held-out couplings chosen by the benchmark keepers after the solver is frozen. Reference hardware is one 32-core CPU node. The harness reports energy errors, correlation errors and time.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - batch
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts of gravitational-wave data could compare thousands of dense-matter models in one run, instead of a few at a time.
@@ -37,9 +36,7 @@ A neutron star's mass, radius and tidal response are set by its equation of stat
 
 Gravitational-wave and neutron star researchers compare thousands of equations of state with observations. On day one, a researcher runs the batch on a library of models and reads off the tidal deformability for each.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from an established open structure solver run on fresh equations of state, which benchmark keepers hold back as a blind set. The author does not see their outputs. The harness compares mass, radius and tidal deformability on that set, and times 10⁴ equations of state with 100 stars each on one H100 GPU.
 

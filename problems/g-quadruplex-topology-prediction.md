@@ -10,7 +10,6 @@ tags:
 - topology
 - sequence
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could find likely G-quadruplex sites in a genome and predict their fold, which tells them which ones a drug could stabilise.
@@ -42,9 +41,7 @@ The problem asks for a tool that takes a G-rich sequence and its context, and pr
 
 Chemical biology and drug discovery groups use quadruplex maps to pick sites where a stabiliser might act. On day one, a team would scan a set of promoters, see which sites are likely to fold, and pick the ones to test with a binder.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference folds come from solved G-quadruplex structures in the Protein Data Bank and from measured folding data for short G-rich sequences in published studies. Sequences are held out by family and loop pattern. A blind set of recently measured sequences, held by the benchmark keepers, gives the final score. The harness reports topology accuracy, top-three accuracy, and scan time on one 8-core CPU node.
 

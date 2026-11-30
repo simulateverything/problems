@@ -10,7 +10,6 @@ tags:
 - ozone
 - reduction
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Regional air-quality forecasts could include a fuller picture of organic emissions, at a cost that fits operational runs.
@@ -42,9 +41,7 @@ The task is to build a lumping method with a stated error that matches the full 
 
 Air-quality agencies and regional modellers would use it on day one to make a model fit their computing budget. Policy teams would use the ozone results to judge which emissions matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are ozone predictions from the full mechanism in urban scenarios, and measured ozone from published smog-chamber experiments. The benchmark keepers hold out scenarios and chamber runs not used in the grouping rules. The harness reports ozone errors and species counts on the stated CPU node.
 

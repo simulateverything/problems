@@ -10,7 +10,6 @@ tags:
 - integrals
 - polymers
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hybrid functional and Hartree-Fock calculations on polymers and long chain molecules could become affordable, which are currently cut down to shorter models.
@@ -45,9 +44,7 @@ Such a code would make hybrid functional calculations on polymers, DNA-like stra
 
 Polymer chemists and materials researchers need electronic structure for long chains that behave differently from short models. On day one, a group could run a hybrid functional calculation on a 1000-atom polymer segment and compare it with a shorter model to see whether the model is adequate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference exchange energies come from an unscreened trusted code on the same chains and basis, produced before the code is frozen. A held-out set of chain molecules of different lengths is chosen once by the benchmark keepers. The harness reports the energy difference from the reference and the time scaling from 200 to 1000 atoms on one H100 GPU.
 

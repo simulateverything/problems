@@ -10,7 +10,6 @@ tags:
 - data assimilation
 - variational
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new model could get a working variational analysis in weeks, rather than the years that hand-written adjoints take.
@@ -42,9 +41,7 @@ This problem asks for an automatic way to build the adjoint of a forecast model,
 
 Variational assimilation is central at many forecast centres. Automatic adjoints would let smaller teams and new models use it, and would cut the time spent keeping adjoint code in step with the forward model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Gradients are checked against finite differences, computed on random directions held out by the benchmark keepers. The reference analysis is from a hand-written adjoint of the same model, run on the same observations and window. Test cases include a regional model, and a held-out case is generated after the code is frozen.
 

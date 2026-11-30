@@ -10,7 +10,6 @@ tags:
 - stellar-interiors
 - gpu
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar and supernova codes could evaluate the gas physics in every cell of a simulation without the cost that makes detailed tables the bottleneck.
@@ -38,9 +37,7 @@ Inside stars and supernovae, gas can be a mix of ions, electrons, radiation, and
 
 Stellar evolution, core-collapse and white dwarf codes all need the equation of state in each zone. Better values near the boundary between degenerate and ideal gas improve the predicted stellar radii and the timing of ignition.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-precision free-energy model evaluated on a dense grid of density and temperature, including the regimes where the tables are weakest. A separate set of points, chosen randomly after the table is frozen, forms the test. The harness reports pressure and energy errors on those points and throughput on one CPU core and one GPU.
 

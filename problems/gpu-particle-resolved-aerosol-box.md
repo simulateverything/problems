@@ -10,7 +10,6 @@ tags:
 - gpu
 - coagulation
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Aerosol models in climate codes could be tested against a particle-by-particle reference on every change.
@@ -42,9 +41,7 @@ This problem asks for a particle-resolved aerosol simulator that runs on a graph
 
 Aerosol scientists use particle-resolved models to test simpler models and to understand how mixing state changes aerosol effects. A fast version would let them run tests across many cases, and let model developers check each change to a simpler scheme.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU particle-resolved code run on a set of standard cases with different starting size distributions, chemical mixes and gas levels. These cases are fixed before the GPU code is written. Scoring uses a hidden set of cases from the same ranges, generated after the code is frozen and run by the benchmark keepers. The harness reports the distribution distance, the conservation error and the wall time on one H100 GPU.
 

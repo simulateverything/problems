@@ -10,7 +10,6 @@ tags:
 - polyamide
 - molecular weight
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Plastic processors could estimate melt flow for new grades before making samples, and narrow down which grades to test.
@@ -44,9 +43,7 @@ The task is a surrogate that predicts zero-shear viscosity from chain length, sp
 
 Plastic compounders and mould designers pick melt grades by flow. On day one, a surrogate lets them rank a list of grades before buying samples, and it flags the grades that need a real measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a public collection of measured zero-shear viscosities for polyethylene and polyamide melts at several temperatures, drawn from the literature. The held-out part is a set of grades and molecular weights left out of training, with one extra set outside the training range. The harness compares predicted and measured log viscosity and reports the time for one prediction on a laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - forecasting
 - epidemiology
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Officials could see the most recent days of case data with honest error bars, instead of waiting a week for reports to settle.
@@ -41,9 +40,7 @@ The problem asks for a tool that gives calibrated nowcasts for many regions at o
 
 Health departments and hospital planners read the latest counts every morning. On day one, an analyst would run the tool on the previous day's feed, see which regions show real rises once delays are corrected, and flag them for the daily briefing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses public surveillance datasets that record both the date of each case and the date it was reported, from several countries. For each dataset, the tool sees only the data available at a cut-off date and must predict the counts published by the agency later. These published counts are the reference. The 50 test cut-offs are chosen by the benchmark keepers and kept hidden until the code is frozen. The harness scores median absolute percentage error, interval coverage and wall time on a 4-core laptop CPU.
 

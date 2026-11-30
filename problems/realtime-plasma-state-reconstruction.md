@@ -10,7 +10,6 @@ tags:
 - magnetic sensors
 - control
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Controllers could act on an accurate picture of the plasma within the same discharge, instead of on a delayed one.
@@ -39,9 +38,7 @@ This problem asks for a reconstruction method that gives the plasma boundary and
 
 Control teams need a live picture of the plasma to hold its position and shape. On day one, a team would run the method on replayed past discharges and check that the boundary it reports matches the offline result during the fast moves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are offline equilibrium reconstructions from public discharge records, with the sensor readings for each frame. A held-out set of discharges is chosen with a fixed rule after the method is frozen, and each frame is compared with the offline result. The set includes fast transients and rapid position changes.
 

@@ -9,7 +9,6 @@ tags:
 - spectra
 - automation
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: NMR labs could assign a new protein in a day instead of months, and move quickly to structure or binding studies.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes the standard spectra of a protein and its
 
 Protein NMR groups use assignments as the first step for almost every study of a protein's structure or binding. On day one, a lab would load its spectra, run the tool, and check the flagged peaks instead of assigning the whole protein by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference assignments are manual assignments of published proteins held in the BMRB, with their spectra where available. Proteins are held out, and a blind set of new spectra, kept back by the benchmark keepers and assigned by experts, gives the final score. The harness reports backbone and side-chain assignment accuracy, and runtime on one 8-core laptop CPU.
 

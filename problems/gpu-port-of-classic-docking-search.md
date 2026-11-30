@@ -10,7 +10,6 @@ tags:
 - port
 - monte carlo
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A docking run could fit on a single GPU for a whole pocket, instead of waiting in a queue of CPU cores.
@@ -47,9 +46,7 @@ The task is to write a GPU version of a well-known docking search, with the same
 
 Structure-based drug teams who dock many ligands to one pocket. They use it on day one to run a set of ligands on a single workstation GPU rather than a cluster of CPU cores.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use protein-ligand complexes with experimental structures, and hold out a set that was not used during development. Run the reference program and the port with the same inputs, scoring function and search settings, and compare the best pose and score. Time one ligand on one H100 and report the median.
 

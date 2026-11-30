@@ -10,7 +10,6 @@ tags:
 - gpu
 - molecular simulation
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Free energy analysis would stop being a bottleneck after each simulation, so that a full set of ligand pairs could be analysed in minutes rather than hours.
@@ -47,9 +46,7 @@ The task is to write a GPU version of the estimator that gives the same free ene
 
 Teams that run alchemical free energy calculations on many ligands. They use it on day one to cut the analysis step after each simulation, so that the queue of finished runs clears faster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use stored energy matrices from published free energy runs and from synthetic data with known answers, and compare each estimate with the reference implementation on the same inputs. The test set is generated after the GPU code is frozen, so it was not used in development. Time 40 windows with 500,000 samples each on one H100, and report the median.
 

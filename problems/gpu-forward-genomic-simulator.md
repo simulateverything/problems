@@ -10,7 +10,6 @@ tags:
 - simulation
 - evolution
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test how well a genetic inference method works on a realistic population in hours, instead of queuing the job on a shared cluster for days.
@@ -45,9 +44,7 @@ The problem asks for a GPU forward simulator that reproduces a trusted reference
 
 Researchers who infer selection or demographic history from genomes use simulators to check their methods. On day one, a group would simulate a set of scenarios with known answers, run their inference pipeline on them, and see how often it recovers the right history.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is SLiM, run on the same scenario files, including published demographic models from stdpopsim. The benchmark uses 12 test models covering a bottleneck, an expansion, migration and selection. Their parameter files are a held-out set, generated and kept by the benchmark keepers until the code is frozen. The harness compares nucleotide diversity, the site frequency spectrum and linkage disequilibrium, and records wall time on one H100 GPU and on a 64-core CPU node.
 

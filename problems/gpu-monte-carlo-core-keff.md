@@ -10,7 +10,6 @@ tags:
 - gpu
 - reactor-core
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reactor designers could run full-core Monte Carlo checks on each design change within a working day, instead of waiting days on a cluster.
@@ -37,9 +36,7 @@ A reactor core works only if, on average, each fission sets off exactly one more
 
 Reactor designers check each core layout with neutron transport before a fuel loading. On day one, a designer runs the code on a proposed layout and reads the multiplication factor and the power map.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from measured critical experiments in the International Criticality Safety Benchmark Evaluation Project, and from a reference Monte Carlo run on a full-core test model. Forty benchmark assemblies form a blind, held-out set kept by benchmark keepers, with measured values the author does not see. The harness compares the multiplication factor on that set, the power map on the test model, and times the full-core run on one H100 GPU.
 

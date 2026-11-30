@@ -10,7 +10,6 @@ tags:
 - kinetics
 - particulates
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engine and burner designers could compare fuels for soot formation before testing, and see which steps in the chemistry make soot.
@@ -42,9 +41,7 @@ The task is to build a soot precursor model that predicts measured precursor con
 
 Engine developers and burner designers would use it on day one to compare fuels for soot. It shows which fuel blends reduce soot and which steps in the chemistry need better data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured soot precursor concentrations and soot volume fractions from published flame experiments. The benchmark keepers hold out flames and fuels not used in tuning the mechanism. The harness reports precursor and soot errors on held-out flames and the run time on the stated CPU node.
 

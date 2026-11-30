@@ -10,7 +10,6 @@ tags:
 - nuclear-data
 - cross-sections
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dose measurements at accelerators could be checked with evaluated monitor reactions that carry uncertainties, which reduces the error in beam calibration.
@@ -35,9 +34,7 @@ Accelerator beams are often measured by activating small foils of known metals. 
 
 Accelerator physics and dosimetry groups would use the evaluation to calibrate beams and to report doses with traceable uncertainties. On day one, a user takes a foil activation measurement, looks up the monitor cross section, and gets the fluence with its uncertainty.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured monitor-reaction cross sections for proton and deuteron beams, and the recommended values from a published dosimetry reference for the same reactions. The benchmark fixes the reactions and energy ranges before the freeze. A held-out set of reactions, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports agreement with the measured and recommended values, and the run time on one 64-core CPU node.
 

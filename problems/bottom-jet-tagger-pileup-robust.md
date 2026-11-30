@@ -10,7 +10,6 @@ tags:
 - machine learning
 - collider
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses of Higgs decays and top quark events could keep their bottom-jet efficiency at high pileup, instead of losing signal as the collision rate goes up.
@@ -42,9 +41,7 @@ The task is to build a bottom-jet tagger that keeps its efficiency and mistag ra
 
 Physicists studying Higgs decays and top quark production use b tagging to select their events. On day one, an analysis group could run the new tagger on its high-pileup simulation and see the change in signal efficiency compared with its current tagger.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated jets with bottom, charm and light quark origin are generated with and without pileup, and the harness uses a separate sample generated after the code is frozen. It reports the bottom-jet efficiency at a fixed light-jet mistag rate, and the change from the no-pileup case.
 

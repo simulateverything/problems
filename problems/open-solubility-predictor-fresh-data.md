@@ -9,7 +9,6 @@ tags:
 - property prediction
 - drug-likeness
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could see the solubility risk of a candidate before it is made, and choose structures that will dissolve in a test assay.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule and returns its sol
 
 Med chem and formulation teams use solubility predictions to rank candidates before synthesis or testing. On day one, a team would score a batch of virtual analogues and drop the ones predicted to be poorly soluble.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public solubility datasets, such as those in Therapeutics Data Commons, with measurement conditions recorded. Scoring uses a blind set of solubility measurements released after the predictor was frozen, held back by the benchmark keepers. The harness reports error, rank correlation, and runtime on one 8-core laptop CPU, and it checks whether errors grow for molecules far from the training set.
 

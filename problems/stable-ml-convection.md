@@ -5,7 +5,6 @@ short: Replace a climate model's convection and cloud physics with ML trained on
 field: climate
 tags: [parameterization, climate models, hybrid ML, ClimSim]
 difficulty: 75
-benchmark: draft
 status: open
 unlocks: Climate projections where clouds come from physics-resolving simulations instead of hand-tuned guesses.
 target:
@@ -40,9 +39,9 @@ We can simulate clouds properly at high resolution, just not for the whole plane
 
 This problem asks for an ML scheme that survives a century online and makes the climate better, not just the offline score.
 
-## The benchmark
+## How it gets checked
 
-Status: **draft**. The benchmark uses an open host model and an open storm-resolving reference, runs the submission online for 100 years, and compares, on years of reference simulation held out from training, climatologies and a warming experiment against the reference and the conventional scheme.
+Checkers use an open host model and an open storm-resolving reference, run the submission online for 100 years, and compare, on years of reference simulation held out from training, climatologies and a warming experiment against the reference and the conventional scheme.
 
 ## Where to start
 

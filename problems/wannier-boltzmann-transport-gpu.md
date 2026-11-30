@@ -10,7 +10,6 @@ tags:
 - conductivity
 - band structure
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials teams could screen transport properties for many candidate metals in an afternoon, before measuring any of them.
@@ -42,9 +41,7 @@ The task is a GPU code that takes Wannier bands and returns the conductivity ten
 
 Materials engineers use these numbers to screen thermoelectric and conducting materials. Teams who study metals need them to compare a band model with measured resistivity, and a fast code lets them check many candidates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a trusted CPU Boltzmann code run on the same Wannier bands and grids. The benchmark uses materials and scan ranges fixed after the code is frozen, plus a second set of Wannier models held back for the final check. The harness reports the conductivity error, the grid convergence, and the wall time for one tensor on one reference GPU.
 

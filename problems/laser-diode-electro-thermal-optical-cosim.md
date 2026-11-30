@@ -10,7 +10,6 @@ tags:
 - electro-optics
 - packaging
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Laser module designers could check whether a heat sink and drive circuit keep output inside spec before building prototype modules.
@@ -39,9 +38,7 @@ The ask is an open co-simulation that solves the drive circuit, the junction tem
 
 Laser module and LiDAR designers would use it on day one. They would set a drive waveform, a heat sink and a pulse length, and see whether the output power and temperature stay within limits. They would use this to choose a package before making prototypes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured pulse power, voltage and thermal resistance for several packaged laser diode modules, taken from published datasheets or papers. Test modules kept as a hidden set by the benchmark keepers, with package data not released to developers, check that the model generalizes. The harness compares power, voltage and junction temperature with these measurements, and times one pulse on a reference CPU node.
 

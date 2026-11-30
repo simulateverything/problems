@@ -10,7 +10,6 @@ tags:
 - reduced model
 - tokamak
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mitigation settings could be chosen per scenario in a design study, instead of using a single fixed gas amount for everything.
@@ -39,9 +38,7 @@ The problem asks for a fast model of the radiated energy fraction and the timing
 
 Operators use gas injection as the standard protection against disruptions. On day one, an operator could set the gas amount for a new scenario from a calculation, and see how much heat the wall would take.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured radiated energy fractions and thermal quench times from public massive gas injection discharges, on several devices. The held-out devices are chosen before the model is built, and a further set of discharges is generated after the model is frozen. The harness reports the radiated fraction and timing errors on that set, and times one scenario on one laptop CPU.
 

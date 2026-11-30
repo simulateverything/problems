@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - parallel
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Polymer researchers could simulate systems large enough to see long-range structure in gels and melts, not just small boxes.
@@ -47,9 +46,7 @@ The task is a code that runs a bead-spring model across many GPUs and gives the 
 
 Groups studying gel network structure and large polymer blends use these runs to test theories of long-range order. On day one, a scaling code lets them run a full-sized system, instead of a small box that hides the effect they want to see.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a single-GPU run of the same model with the same random seed, which anyone can regenerate with the open reference code. The held-out part is a set of system shapes and bead counts that are not in the public tests. The harness compares energies and chain size with the reference run and measures parallel efficiency and wall time on 64 H100 GPUs.
 

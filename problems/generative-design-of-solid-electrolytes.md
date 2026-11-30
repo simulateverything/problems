@@ -10,7 +10,6 @@ tags:
 - electrochemical-stability
 - inverse-design
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Battery researchers could choose candidate solid electrolytes from a list that already meets the stability target, and focus lab work on the ones most likely to conduct well.
@@ -42,9 +41,7 @@ The ask is a generative model that proposes solid electrolytes with a wide stabi
 
 Battery researchers and cell designers would use it on day one. They would generate proposals, filter them by stability, and send the top ones to conductivity measurements or to a detailed simulation of ion transport.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are electrochemical stability windows from reference calculations on proposed and known compounds, and measured ionic conductivities of known solid electrolytes from published studies. The benchmark keepers hold back a held-out set of compounds with their windows, which is not released. The harness reports the window error, the stable fraction and the ranking accuracy on the held-out set.
 

@@ -9,7 +9,6 @@ tags:
 - complex prediction
 - structure
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Antibody engineers could see where a new antibody binds before any lab work, and choose which variants to make.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes an antibody sequence and an an
 
 Antibody discovery and antibody drug teams use these models to decide which residues to mutate and which patch of the target to aim at. On day one, a team would rank candidate antibodies by how plausibly they bind the intended patch, and flag designs whose predicted loops clash with the target surface.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are experimental antibody-antigen complexes from the Protein Data Bank, sorted by deposition date. Models are frozen before a cut-off date, then scored on complexes deposited afterwards, so the code cannot have seen the answers. Scoring uses DockQ against the experimental structure, plus CDR-H3 backbone RMSD. A blind set of recent complexes, held back by the benchmark keepers, gives the final score. Reference hardware is one H100 GPU, and the harness reports wall time and failure rates alongside accuracy.
 

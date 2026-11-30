@@ -10,7 +10,6 @@ tags:
 - nmr
 - structure-elucidation
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A chemist with an unidentified sample could get a ranked list of likely structures from a spectrum in minutes, and see which candidates the data support and which they do not.
@@ -42,9 +41,7 @@ The task is to build a matching tool that ranks candidate structures against a m
 
 Analytical and synthetic chemists identifying unexpected products would use it on day one. It is a way to narrow a large candidate list before a costly confirmation step.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured spectra of molecules from public libraries, with the true structure known. Candidate sets of decoy structures are built for each unknown. The benchmark keepers hold out a set of unknowns not used in tuning the matching score. The harness reports top-5 hit rate and matching time on the stated CPU node.
 

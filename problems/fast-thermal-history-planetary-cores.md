@@ -10,7 +10,6 @@ tags:
 - planetary-interiors
 - ode
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could check, for every set of assumptions, whether a core could still drive a magnetic field today, in an afternoon.
@@ -39,9 +38,7 @@ The ask is an open, documented thermal-history code that reproduces a full model
 
 Planetary scientists use the model to test whether a core can still be convecting today, which matters for whether a planet has a present-day magnetic field. Mission teams use it to set prior ranges for core size and temperature before fitting gravity or magnetic data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from a full one-dimensional thermal-evolution calculation for an Earth-like core, run with the same physical inputs. The harness runs the candidate over a grid of core sizes and heat-flow assumptions, in a hidden grid kept by the benchmark keepers, fixed before the code is frozen. It compares heat flow and inner-core radius at 4.5 billion years, and checks the closed-form cooling limit. Speed is measured on one laptop CPU core.
 

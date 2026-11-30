@@ -10,7 +10,6 @@ tags:
 - focused ultrasound
 - acoustics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neurosurgery teams could choose transducer position and power for each patient before the session, and check bone safety limits in advance.
@@ -39,9 +38,7 @@ The problem is to build a fast model that predicts focal position and peak press
 
 Teams planning focused-ultrasound treatments would use the model to choose transducer position and power before each session, and to check pressure near the skull against safety limits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are full-wave simulations in k-Wave on skull models built from CT scans, with tissue acoustic properties taken from published values and transducer geometries fixed for all runs. Benchmark keepers hold out a set of skull models that the code never sees during development, and score them once. The harness compares focal position and peak pressure with the reference on these skulls, and times one skull on the stated GPU.
 

@@ -10,7 +10,6 @@ tags:
 - jets
 - collider
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses that involve charm quarks, such as searches for the Higgs decaying to charm pairs, could select charm jets with far less background.
@@ -39,9 +38,7 @@ The task is to build a charm tagger that rejects light and gluon jets better tha
 
 Analysts searching for Higgs decays to charm pairs and other charm final states use these taggers to select events. On day one, a group could test the tagger on its own simulated charm sample and compare the light-jet rejection with its current choice.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated jets from charm, bottom, light quark and gluon origin are generated for training and validation. A separate sample is generated after the code is frozen and used only for the final test. The harness reports light-jet rejection at 30 % charm-jet efficiency, and the agreement between the submitted score and its reference on fresh jets.
 

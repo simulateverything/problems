@@ -10,7 +10,6 @@ tags:
 - coupled cluster
 - training data
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A standard density functional code could give coupled cluster quality energies for many molecules, changing the default accuracy that chemists get for everyday work.
@@ -45,9 +44,7 @@ A functional that generalizes would give chemists coupled cluster quality in mos
 
 Drug and materials chemists rely on density functional energies for many decisions each day. On day one, a team could rank candidate molecules with energies close to coupled cluster accuracy at the cost of a standard calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data are coupled cluster energies and densities computed before the model is frozen, from a published set of molecules. A held-out set of molecules, including some with elements and bonding patterns absent from training, is chosen once by the benchmark keepers and kept out of all training and tuning. The harness reports errors on the held-out set and on the transfer set, and times one 80-atom single point on one 32-core CPU node.
 

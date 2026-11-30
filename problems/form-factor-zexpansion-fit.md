@@ -10,7 +10,6 @@ tags:
 - electron-scattering
 - nucleon-structure
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could use one curve for the proton's shape at all momentum transfers, and check how well lattice results agree with the scattering data.
@@ -39,9 +38,7 @@ The ask is a tool that fits the z-expansion to lattice and scattering data toget
 
 The proton radius and the form factors are inputs to atomic physics comparisons and to tests of the proton's structure. A joint fit lets groups compare lattice predictions with the measured curve on one footing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic form factors with known shapes and truncation are generated, with noise matching published data quality. The held-out part is a set of published electron-scattering data sets and public lattice results, added after the tool is frozen. The harness reports the recovered radius on the synthetic sets, the interval coverage over 500 data sets, and the joint fit's agreement with the held-out data. Reference hardware is a laptop CPU.
 

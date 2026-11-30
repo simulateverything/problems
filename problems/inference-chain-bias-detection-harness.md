@@ -10,7 +10,6 @@ tags:
 - coverage
 - cosmology
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysis teams could check their whole chain, from simulation to constraint, before unblinding data, which catches errors that single-step tests miss.
@@ -45,9 +44,7 @@ The problem asks for a test harness that runs a full analysis on mock datasets w
 
 Survey analysis teams would use it on day one, before unblinding a real dataset. It gives a checked answer to the question of whether the pipeline can be trusted, and what its bias is.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The harness is tested on a set of 500 mock datasets with known input parameters, generated before freezing. A set of 50 planted errors is chosen by the benchmark keepers after freezing, with each error hidden from the authors. The harness reports the recovered parameters in units of the posterior width and the number of planted errors detected. Run time is measured on one 64-core CPU node for a pipeline with a sampler and likelihood.
 

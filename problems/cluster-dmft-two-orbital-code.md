@@ -10,7 +10,6 @@ tags:
 - two-orbital
 - correlated-metals
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could predict momentum-resolved band structure in correlated metals, which is what angle-resolved photoemission measures, instead of a single average.
@@ -44,9 +43,7 @@ The task is to build a cluster DMFT code for a two-orbital model. It should give
 
 Theorists modelling correlated metals would use it on day one to compare their model with angle-resolved photoemission data, which shows how electron energy depends on momentum.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Test clusters with two sites are solved by exact diagonalization, so their answers are exact. Larger clusters are checked against a converged 8-site result from a trusted reference code, on parameter sets that the benchmark keepers choose after the code is frozen. Reference hardware is one 64-core CPU node. The harness reports the self-energy error, the band ordering and the run time.
 

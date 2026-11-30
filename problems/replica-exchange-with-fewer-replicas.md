@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - optimisation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Replica exchange runs for large proteins could fit on a smaller allocation, which would bring the method within reach of more groups.
@@ -47,9 +46,7 @@ The task is to build an open method that chooses replica settings from a short p
 
 Groups that run replica exchange for protein folding, peptide binding or conformational studies. They use it on day one to plan a run with fewer copies for the same sampling quality.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use fifteen systems with long reference runs, and hold out a set that was not used to design the spacing rule. Run the standard spacing and the optimised spacing at equal total compute, and compare the round-trip times and free energy estimates. Report the replica counts needed for each target mixing rate, and time the spacing choice on one CPU node.
 

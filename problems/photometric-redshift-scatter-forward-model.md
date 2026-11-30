@@ -10,7 +10,6 @@ tags:
 - mocks
 - galaxy-surveys
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Photometric surveys could test their redshift-binned analyses on mocks that include the same redshift errors, so biases show up before the data arrive.
@@ -39,9 +38,7 @@ The problem asks for a forward model that adds photometric redshift errors to a 
 
 Photometric survey teams would use it on day one to test their redshift-binned clustering and lensing analyses for bias. They can then decide how much redshift error the analysis can tolerate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference redshifts come from a standard photometric-redshift code applied to simulated photometry for 20 survey configurations, fixed before freezing. A held-out set of configurations is chosen by the benchmark keepers after freezing. The harness compares the scatter and outlier fraction, and the clustering after binning against a reference with full photometry. Timing is measured on one 64-core CPU node for 10⁸ galaxies.
 

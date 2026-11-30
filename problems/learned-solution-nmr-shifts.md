@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - structure-elucidation
 difficulty: 34
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Organic chemists could match a measured NMR spectrum to a short list of candidate structures in minutes, which is a common and slow step in identifying new products.
@@ -39,9 +38,7 @@ The task is to build a learned predictor that gives proton and carbon shifts for
 
 Organic chemists identifying reaction products and natural-product researchers would use it on day one. It ranks candidate structures against the measured spectrum, which narrows the set that needs confirmation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured proton and carbon shifts from published solution spectra and public spectral databases, with the solvent recorded. The benchmark keepers hold out a set of molecules from families absent in training. The harness reports mean absolute errors on held-out molecules and timing on one laptop.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - gas-physics
 difficulty: 90
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Star formation could be modelled from first principles in a full cosmological box, which would remove the main calibration step in galaxy simulations.
@@ -39,9 +38,7 @@ The ask: a method that resolves star-forming clouds in a 10 Mpc box, matches the
 
 Galaxy simulations that resolve star formation could test the rules that other models assume. On day one, a team would use a zoomed version of this method to check the star formation rule in a single galaxy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Efficiency is compared with observed local clouds from published surveys. The zoomed reference is a run of the same method at the same resolution on a single galaxy. Test volumes use seeds chosen after the method is frozen. The harness reports the efficiency offset, the dense gas mass difference against the zoom reference, and the wall time on 512 H100 GPUs for the 10 Mpc box.
 

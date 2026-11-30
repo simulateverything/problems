@@ -10,7 +10,6 @@ tags:
 - nuclear-data
 - uncertainty
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Energy grids in libraries could be built from measured data with honest uncertainties between points, which makes processing and comparison more reliable.
@@ -35,9 +34,7 @@ Measured cross sections are given at discrete energies, and users often need val
 
 Nuclear data users who need cross sections on a particular grid would use the tool to build their inputs and to see where the data are thin. On day one, a user supplies measured data for one channel and gets a curve on the energy grid they need, with its uncertainty.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured neutron cross sections for a set of channels, split into a set used for fitting and held-out measurements at intermediate energies, chosen by the benchmark keepers after the freeze. The benchmark fixes the kernel and its settings before the freeze. The harness reports the coverage of the held-out points, the covariance checks, and the run time on one laptop CPU.
 

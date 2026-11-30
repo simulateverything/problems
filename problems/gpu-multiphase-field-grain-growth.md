@@ -10,7 +10,6 @@ tags:
 - microstructure
 - heat-treatment
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heat-treatment engineers could simulate a full grain structure in an afternoon, and compare annealing schedules before running a furnace.
@@ -42,9 +41,7 @@ The ask is a GPU version of a multi-order-parameter grain growth model. It shoul
 
 Metallurgists and heat-treatment engineers would use it on day one. They would enter an annealing temperature and time, simulate the grain structure that results, and compare it with the grain size they need for strength.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the analytic von Neumann-Mullins law for grain growth in two and three dimensions, which is exact for a single curved grain, and output from a reference phase-field code on a fixed set of inputs. The benchmark keepers hold back a held-out set of initial grain structures that is not released.
 

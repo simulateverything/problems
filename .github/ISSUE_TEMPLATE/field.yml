@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fields group problems on the site. A field is worth adding when it has several problems of its own: tools to build, each with a target in numbers that a benchmark can check. See https://simulateverything.com/propose/#fields
+        Fields group problems on the site. A field is worth adding when it has several problems of its own: tools to build, each with a target in numbers that others can check against trusted references. See https://simulateverything.com/propose/#fields
         Like a request? Give it a 👍. Maintainers look at the most wanted ones first.
   - type: input
     id: name

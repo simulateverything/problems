@@ -10,7 +10,6 @@ tags:
 - enhanced sampling
 - drug binding
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Residence time, the length of time a drug stays bound, could be predicted during the design stage, not only measured after synthesis.
@@ -47,9 +46,7 @@ The task is to build an open method that estimates ligand unbinding rates from e
 
 Drug discovery teams who want to optimise how long a drug stays bound, not only how tightly. They use it on day one to rank analogues by predicted residence time, before deciding which ones to make.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use protein-ligand series with experimental residence times, and hold out whole series that were not used in development. Run the method with replicas on each ligand, and compute the rate and its interval. Compare the rates with experiment on a log scale and count the intervals that cover the experimental value. Time one ligand on one H100.
 

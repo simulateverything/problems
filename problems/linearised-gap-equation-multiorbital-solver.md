@@ -10,7 +10,6 @@ tags:
 - superconductivity
 - eigenvalue-solver
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could state which pairing pattern a multi-orbital model predicts, and compare it directly with phase-sensitive or gap-mapping experiments.
@@ -41,9 +40,7 @@ The task is to write a solver for the linearised gap equation for multi-orbital 
 
 Theorists modelling multi-orbital superconductors would use it on day one to see which gap pattern a model favours, and whether that matches the gap structure that experiments measure.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference calculation on the same 2-orbital test model gives the leading eigenvalue. The 15 held-out multi-orbital models are chosen by the benchmark keepers after the solver is frozen, and the reference pairing symmetries come from an independent calculation on a finer grid. Reference hardware is one 32-core CPU node. The harness reports the eigenvalue error, the symmetry agreement and the run time.
 

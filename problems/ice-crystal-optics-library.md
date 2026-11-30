@@ -10,7 +10,6 @@ tags:
 - cirrus
 - radiation
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could tell how ice clouds of different shapes warm or cool the planet, which is one of the largest open questions in cloud radiation.
@@ -39,9 +38,7 @@ This problem asks for a compact library or parameterization of ice crystal optic
 
 Cloud physicists and climate modellers would use it on day one to test how cirrus clouds change the energy budget. The result would show whether the ice shape assumption matters for the warming in their models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is high-accuracy light-scattering calculations for a set of ice crystal shapes and sizes, computed with an established method. The benchmark keepers hold back a hidden set of shapes, generated after the library is frozen. The harness reports the optical property errors on the hidden shapes, the cloud radiative effect error in a test cirrus case and the cost of one evaluation on one 64-core CPU node.
 

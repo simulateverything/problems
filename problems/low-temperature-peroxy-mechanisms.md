@@ -10,7 +10,6 @@ tags:
 - mechanism-generation
 - combustion
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engine modellers could predict knock and cool-flame behaviour for new fuels, which current models often miss.
@@ -42,9 +41,7 @@ The task is to build a generated low-temperature mechanism with validated rules,
 
 Engine developers working on knock and low-temperature combustion would use it on day one. Fuel developers would use it to compare candidate fuels for ignition behaviour before testing them in an engine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays from published rapid-compression and shock-tube experiments at low temperature, and measured hydroperoxide and other low-temperature species from published studies. The benchmark keepers hold out fuels not used in rule development. The harness reports the ignition error and the species recall on the stated CPU node.
 

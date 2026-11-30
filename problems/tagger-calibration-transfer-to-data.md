@@ -10,7 +10,6 @@ tags:
 - domain adaptation
 - collider
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each analysis could apply a tagger's efficiency correction from a single, validated method, instead of repeating a long manual calibration for every new tagger.
@@ -42,9 +41,7 @@ The task is to build a method that transfers a tagger's calibration from simulat
 
 Analysis groups apply these scale factors to every tagged jet in their data. On day one, a group could run the method on its control sample and compare the resulting corrections with the published values for its reference tagger.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A pseudo-data sample is built from simulation with a known, injected shift in the tagger's efficiency, so the true correction is known. The method is also run on control samples from real collision data, and its output is compared with the published calibration of a reference tagger. The pseudo-data are generated after the code is frozen. The harness reports the closure on pseudo-data and the agreement with the reference corrections.
 

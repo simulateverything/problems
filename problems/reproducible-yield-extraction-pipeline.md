@@ -10,7 +10,6 @@ tags:
 - simulation output
 - software
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could compare yields from different codes without rewriting analysis scripts, and published yield tables would be reproducible from the raw output.
@@ -42,9 +41,7 @@ The problem asks for a shared, tested pipeline that reads the output of several 
 
 Astrophysicists who compare explosion and merger models need consistent yield tables. Galactic chemical evolution modellers use these tables as inputs. A shared pipeline saves each group from writing its own accounting code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference yields are the tables published by the original authors for runs whose raw output is openly available. The benchmark keepers keep a held-out set of runs and output formats, which the pipeline was not built around, and check the extracted yields on those. The harness reports the relative difference in ejected mass and the processing time on the stated CPU node.
 

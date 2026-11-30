@@ -10,7 +10,6 @@ tags:
 - rna-stability
 - ode
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could estimate the mRNA half-life of every gene from a single time course, and predict which transcripts will fall after a drug or knockdown.
@@ -39,9 +38,7 @@ The ask is a solver that fits decay rates for all human genes from a short time 
 
 Molecular biologists studying gene regulation would use it on day one to pick the right time points for a knockdown study. Drug discovery teams would use it to see which transcripts a compound is likely to change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public metabolic labelling and transcription inhibition time courses in human cell lines. Genes are split at random with a fixed seed into calibration and held-out sets, and a blind set from a later dataset is kept by the benchmark keepers. The harness reports correlation, fold change error and fitting time on one 16-core CPU node.
 

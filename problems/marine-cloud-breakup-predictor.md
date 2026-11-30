@@ -10,7 +10,6 @@ tags:
 - climate feedback
 - prediction
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate projections could say how much marine cloud is lost with warming, which is one of the largest unknowns in warming estimates.
@@ -39,9 +38,7 @@ This problem asks for a predictive tool for the break-up of marine cloud decks. 
 
 Climate scientists would use it on day one to estimate how much cloud is lost in a warmer climate. It bears directly on the spread of projected warming, and on how much emissions cut is needed for a given temperature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of marine cloud decks across a grid of sea surface temperatures, inversion strengths and subsidence rates. The benchmark keepers hold back a hidden grid of cases, generated after the tool is frozen. The harness reports the threshold error, the cloud fraction error on the hidden cases and the cost on one 64-core CPU node.
 

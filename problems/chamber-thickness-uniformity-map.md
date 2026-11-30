@@ -10,7 +10,6 @@ tags:
 - ray-tracing
 - thin-films
 difficulty: 14
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could check a new chamber layout from its CAD file before building it, and avoid a round of costly rework.
@@ -39,9 +38,7 @@ The ask is a tool that reads a chamber layout and source position, returns the t
 
 Equipment and coating engineers would use it on day one. They would test a new source position or mask shape in software, and see the thickness pattern before any coating run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured thickness maps from published evaporation experiments and from chamber measurement reports, with the chamber geometry recorded. The benchmark keepers hold back five chamber layouts that are not released.
 

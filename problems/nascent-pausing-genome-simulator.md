@@ -10,7 +10,6 @@ tags:
 - genome-wide
 - simulation
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could predict how a pausing-factor drug or a promoter mutation shifts polymerase density along genes, and check this against nascent transcription maps before any experiment.
@@ -39,9 +38,7 @@ The ask is a genome-wide simulator that predicts polymerase density along held-o
 
 Transcription biologists and drug developers working on pausing factors would use it on day one. They could predict which genes respond to a pausing-factor drug and where the pattern should change, and choose experiments accordingly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public nascent transcription sequencing in human cell lines, with and without pausing-factor perturbation. Genes are split by chromosome, and perturbation data from a later study, released after the code is frozen, is held back by the benchmark keepers. The harness reports correlation of density profiles, the pause shift error and wall time on one H100 GPU.
 

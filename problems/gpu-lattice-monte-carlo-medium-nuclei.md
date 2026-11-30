@@ -10,7 +10,6 @@ tags:
 - nuclear-structure
 - sign-problem
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lattice methods could give energies and clustering for medium nuclei with a clear link to the forces, and give other ab initio methods a shared check.
@@ -35,9 +34,7 @@ Lattice effective field theory puts nucleons on a grid in space and time, then u
 
 Physicists who study clustering and the link between forces and structure would use it to predict observables that other methods do not reach. On day one, a user runs a set of lattice settings on an A = 40 system and compares the binding energies with a benchmark table.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are experimental binding energies for nuclei with mass numbers 12 to 40, and an established code's values for four-nucleon systems on the same lattice. The benchmark fixes a set of interactions and lattice settings before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reruns each case on one H100 GPU, records the statistical error from the sampling, and compares the energies with the references.
 

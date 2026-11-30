@@ -10,7 +10,6 @@ tags:
 - turbulence
 - generalisation
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design teams could drop a trained turbulence model into a RANS workflow and expect reasonable results on new shapes, cutting the need for full simulations on every candidate.
@@ -42,9 +41,7 @@ The task is to build a learned Reynolds-stress closure that is accurate on flows
 
 Aerospace and automotive teams would use it to screen designs at RANS cost while getting better stress predictions. On day one, a model that generalises lets them evaluate new shapes without generating fresh DNS data each time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from DNS and high-fidelity LES of a family of flows, split into training and test sets. Several geometries and Reynolds numbers are held out, and the benchmark keepers generate their reference data after the model is frozen. The harness reports stress and velocity error on the held-out flows and the convergence rate of coupled runs. Speed is measured on one 16-core CPU node.
 

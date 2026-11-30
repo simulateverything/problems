@@ -10,7 +10,6 @@ tags:
 - distribution function
 - gpu
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wave stability could be checked for measured or simulated distributions directly, instead of for an idealized shape.
@@ -39,9 +38,7 @@ The problem asks for a fast solver for the complex roots of the dispersion relat
 
 Plasma physicists use the wave stability of a distribution to test whether it will hold together. On day one, a team could check a measured or simulated distribution for unstable waves across a range of wave numbers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is complex roots from an established dispersion solver on 50 benchmark distributions, including beams and flattened tails. A held-out set of distributions is generated after the solver is frozen. The harness compares the complex frequencies on that set, counts the roots found, and times a full scan on one H100.
 

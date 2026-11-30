@@ -10,7 +10,6 @@ tags:
 - parameter fitting
 - multiscale
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Clinicians and researchers could fit a personal brain model to a patient's scan, and test how a planned intervention might change activity.
@@ -44,9 +43,7 @@ The problem is to build a simulator and fitting method that runs a whole-brain m
 
 Groups studying epilepsy, depression and ageing use whole-brain models to ask how brain activity changes. On day one a group would fit the model to a cohort of scans in one overnight run instead of over several weeks.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a public set of resting-state fMRI scans that includes repeat scans of the same people, with a standard brain parcellation and structural connectome, such as the Human Connectome Project data. The held-out part is individuals and scans not used for choosing settings, and the repeat scans are used to score reliability. The harness reports the connectivity fit, reliability and wall time on one H100, and speed against The Virtual Brain on one 64-core CPU node.
 

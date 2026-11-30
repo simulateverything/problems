@@ -10,7 +10,6 @@ tags:
 - tomography
 - profiles
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Profiles could be inferred from raw signals with uncertainty, in the same step that checks the model against the instrument.
@@ -42,9 +41,7 @@ This problem asks for a differentiable synthetic diagnostic for a standard tomog
 
 Profile analysis teams invert diagnostic data on every shot. On day one, a team would run the inversion on a set of measured discharges and see how much of the profile the data actually constrain.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are synthetic signals generated from known profiles on public machine geometries, with a fixed noise model, and finite-difference gradients from the same forward model. A held-out set of profiles is generated with a fixed seed after the code is frozen, and each inversion is checked against the known truth.
 

@@ -10,7 +10,6 @@ tags:
 - convection
 - parameterization
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models would show when storms die out and when they spread, which changes rain totals over land.
@@ -39,9 +38,7 @@ This problem asks for a downdraft scheme that matches storm-resolving cold pools
 
 Regional modellers and forecasters would use it on day one to get the strength and timing of storm outflows. Better cold pools help them forecast gusts and the next round of storms.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is storm-resolving simulations of single and repeated storms over several dry-air profiles and rain rates. The benchmark keepers hold back a hidden set of profiles, generated after the scheme is frozen. The harness reports the mass flux and cold pool depth errors on the hidden set, the surface cooling error and the cost on one 64-core CPU node.
 

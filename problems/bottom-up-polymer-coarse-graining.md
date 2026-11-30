@@ -10,7 +10,6 @@ tags:
 - multiscale
 - inverse methods
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A chemist could turn a new polymer into a fast bead model in a day, without expert hand-tuning of each bead.
@@ -47,9 +46,7 @@ The task is a tool that takes an atomistic trajectory and returns a bead model f
 
 Polymer chemists use coarse models to screen new materials before making them. On day one, an automatic tool lets them test ten candidate chemistries in a week, instead of spending months on each by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of atomistic trajectories for each test polymer, produced with a public force field in GROMACS. The held-out part is a set of polymers and temperatures the developers do not see during tuning. The harness compares pair structure and chain size with the atomistic data and measures the build time on one 64-core node.
 

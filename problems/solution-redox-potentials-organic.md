@@ -10,7 +10,6 @@ tags:
 - organic-molecules
 - batteries
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Battery and electrochemistry teams could screen organic redox molecules for a target voltage before synthesising them.
@@ -39,9 +38,7 @@ The task is to build a method that predicts reduction potentials of organic mole
 
 Battery and flow-cell developers would use it on day one to shortlist organic redox materials for a target voltage. Electrosynthesis chemists would use it to choose the right reagent for a reduction.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured reduction potentials of organic molecules in the same solvent, from the published electrochemistry literature. The benchmark keepers hold out a set of molecules not used in tuning, including one solvent not used in training. The harness reports potential errors and ranking on the stated CPU node.
 

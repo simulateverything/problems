@@ -10,7 +10,6 @@ tags:
 - nuclear-forces
 - coulomb
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mirror nuclei and the energies of neutron-rich nuclei could be predicted with the small charge effects included, which matters for tests of the forces.
@@ -35,9 +34,7 @@ Nuclear forces are close to the same for protons and neutrons, but not exactly. 
 
 Nuclear structure groups would use the forces to test whether the mirror energy differences and the charge dependence are understood. On day one, a user computes the energy difference of a mirror pair and compares it with a measured value.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured scattering lengths, the binding energies of few-nucleon systems, and the measured energy differences of mirror nuclei. The benchmark fixes the training set and the nuclei before the freeze. A held-out set of mirror pairs, chosen by the benchmark keepers after the freeze, is used for the final test. The harness reports the scattering-length and mirror-pair errors and the run time on one 64-core CPU node.
 

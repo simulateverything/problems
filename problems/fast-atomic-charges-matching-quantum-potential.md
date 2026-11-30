@@ -10,7 +10,6 @@ tags:
 - quantum chemistry
 - parametrisation
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: New molecules and modified proteins could be given accurate charges in minutes, without a separate quantum calculation for each one.
@@ -47,9 +46,7 @@ The task is to build an open, fast charge model that reproduces the quantum elec
 
 Force field builders and drug designers who need charges for new ligands or modified residues. They use it on day one to set up a batch of molecules in minutes, instead of running a quantum calculation for each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use quantum electrostatic potentials computed on a fixed protocol for a set of drug-like molecules and protein residues, and hold out a set of molecules that was not used to fit the model. Compare the potentials on the molecular surface and the dipole moments with the quantum references. Time one 60-heavy-atom molecule on one CPU node.
 

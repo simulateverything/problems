@@ -10,7 +10,6 @@ tags:
 - numerical methods
 - step control
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every barrier calculation would come with a confirmed reactant and product, so mislabelled reactions and skipped paths would be caught automatically.
@@ -45,9 +44,7 @@ Reliable tracing would make the reaction map behind each barrier trustworthy.
 
 Mechanism studies depend on knowing where a barrier leads. On day one, a team could check a set of barriers for a reaction family and see which transition states connect the reactants they expect and which do not.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference paths come from high-quality tracing with small steps on a set of reactions, generated before the control is frozen. A held-out set of transition states is chosen once by the benchmark keepers and not used in tuning. The harness reports the end-point correctness and the energy difference along the path on that set, and counts quantum calls on one 8-core node.
 

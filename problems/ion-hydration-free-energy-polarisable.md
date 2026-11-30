@@ -10,7 +10,6 @@ tags:
 - hydration
 - electrolytes
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrolyte and battery researchers could predict ion solvation and transfer energies for new salts and solvents, without fitting the model to each one.
@@ -42,9 +41,7 @@ The task is to build a polarisable model and workflow that predicts ion hydratio
 
 Electrolyte chemists and battery researchers would use it on day one to screen salts and solvent mixtures for solubility and conduction. Analytical chemists use the same energies to understand ion behaviour in water.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured hydration free energies for ions and salts from published thermochemistry compilations, with the convention for splitting salt values recorded. The benchmark keepers hold out ions not used in fitting. The harness reports ion and salt errors and the run time on one H100 GPU.
 

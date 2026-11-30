@@ -10,7 +10,6 @@ tags:
 - spin-liquid
 - field-theory
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could study spin models in the two-dimensional thermodynamic limit with a method that does not depend on cluster size.
@@ -41,9 +40,7 @@ The task is to write a pseudofermion functional renormalization group code for s
 
 Theorists studying frustrated magnets in two dimensions would use it on day one to get infinite-lattice energies and transition points for models that finite clusters cannot resolve.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference energy for the triangular Heisenberg model comes from a published high-accuracy calculation and an independent method. The held-out square-lattice J2/J1 transition is compared with a converged quantum Monte Carlo or series reference, on couplings chosen by the benchmark keepers after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports the energy error, the transition error and the run time.
 

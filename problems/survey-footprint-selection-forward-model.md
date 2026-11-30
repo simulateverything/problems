@@ -10,7 +10,6 @@ tags:
 - forward-model
 - galaxy-surveys
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could compare theory with survey data through the same forward model, instead of correcting the data by hand after the fact.
@@ -39,9 +38,7 @@ The problem asks for a forward model that applies the survey selection to a simu
 
 Survey teams building mock catalogs for analysis, and theorists comparing predictions with data, would use it on day one. The same model gives mocks that match the data for covariance estimates and pipeline tests.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference selection functions come from the published documentation of a survey in a public data release, for 20 footprint and depth configurations chosen before freezing. A held-out set of configurations is chosen by the benchmark keepers after freezing. The harness compares the number density and redshift distribution after selection, and checks that a known input clustering signal is recovered. Timing is measured on one 64-core CPU node for a catalog of 10⁸ galaxies.
 

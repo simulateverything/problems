@@ -10,7 +10,6 @@ tags:
 - drift kinetic
 - coupling
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fast-particle and bulk-plasma physics could be studied together, with the fast particles resolved and the cost kept at fluid level elsewhere.
@@ -39,9 +38,7 @@ The problem asks for a hybrid kinetic-fluid method that conserves energy across 
 
 Theorists studying fast-particle waves and their effect on the bulk plasma need both descriptions in one run. On day one, a group could simulate a fast-particle instability with the bulk plasma included, rather than fixing its effect by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full kinetic calculation of the benchmark cases, with wave frequency and damping from a full dispersion calculation. A held-out case with different fast-particle content is generated after the method is frozen. The harness checks energy conservation over a long run and compares the wave responses on that case, and times one coupled run on one 8-GPU node.
 

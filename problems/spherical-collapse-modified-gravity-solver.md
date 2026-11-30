@@ -10,7 +10,6 @@ tags:
 - dark-energy
 - ode
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Halo mass functions, which connect theory to cluster counts, could be computed for any model in the family without special cases.
@@ -42,9 +41,7 @@ The problem asks for a fast solver for the spherical collapse in a wide class of
 
 Cosmologists predicting cluster counts from dark energy or modified gravity would use it on day one. Each cluster-count forecast needs this calculation for every model, and the solver makes those scans cheap.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a high-resolution numerical integration of the collapse equation, and from exact results for ΛCDM and constant equation-of-state models. The models are a grid chosen before freezing. A held-out set of models with new dark energy and gravity parameters is chosen by the benchmark keepers after freezing. The harness compares collapse redshift, virial overdensity and the linear threshold, and times one model on one laptop CPU core.
 

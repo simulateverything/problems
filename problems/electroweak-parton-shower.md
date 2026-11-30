@@ -10,7 +10,6 @@ tags:
 - sudakov-logarithms
 - event-generation
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: High-energy predictions for W and Z production in the tails of distributions would include the electroweak corrections, with the showers handled consistently.
@@ -45,9 +44,7 @@ The ask is a shower with photon and weak boson emissions that reproduces the ele
 
 Precision measurements of the W mass and tests of the Standard Model at high energy depend on the electroweak tails of distributions. Showers with these emissions are used to estimate the size of the corrections in searches for new physics at high mass.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fixed-order electroweak calculation for Z boson production and lepton pairs at the stated scales, with a published photon emission rate. The held-out part is a set of energies and mass ranges not used in tuning, chosen after the shower is frozen. The harness compares the tails and photon emission rates with the fixed-order results and times 10⁶ events on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - symmetry
 - small-cells
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every structure search could be checked against a complete answer for small cells, so a method that misses the true minimum would be caught before it is trusted on large cells.
@@ -45,9 +44,7 @@ The difficulty is making the enumeration complete without drowning in duplicates
 
 Developers of structure search methods need a complete reference to test against, and groups choosing a method need evidence that it finds the true minimum. On day one a developer would run the enumerator on a set of small cells and compare the results with their own search.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Completeness is checked on 20 compositions, against an independent brute-force count using a separate enumeration code. The lowest structures are checked by DFT relaxations with fixed settings, and the energies are compared with those of the enumerator's cheap model. A held-out set of 10 compositions with small cells is kept by the benchmark keepers and revealed after the enumerator is frozen. Reference hardware is one 64-core CPU node.
 

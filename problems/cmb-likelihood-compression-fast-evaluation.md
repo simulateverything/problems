@@ -10,7 +10,6 @@ tags:
 - sampling
 - cosmology
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fits to CMB data, including extensions with many parameters, would run much faster, so more models can be tested against the same data in the same budget.
@@ -42,9 +41,7 @@ The problem asks for a compressed likelihood that gives the same parameter const
 
 Cosmologists fitting extended models to CMB data would use it on day one. Each chain for a new model then finishes in a fraction of the time, and the results match the full likelihood.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference constraints come from the full CMB likelihood on 20 test datasets, for ΛCDM and five standard extensions, with the datasets fixed before freezing. A held-out set of extensions not used in building the compression is chosen by the benchmark keepers after freezing. The harness compares posterior means and widths with the full likelihood, and checks the Fisher information for a 10-parameter extension. Timing is measured on one laptop CPU core.
 

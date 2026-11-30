@@ -10,7 +10,6 @@ tags:
 - droplets
 - coagulation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cloud models could check their simple droplet schemes against a detailed reference that runs in minutes, not days.
@@ -39,9 +38,7 @@ This problem asks for a bin microphysics solver written for graphics cards. It s
 
 Researchers who study cloud physics, and teams building faster cloud schemes, use bin solvers as the reference answer. A fast version lets them test a simple scheme against a detailed one on every run, not once per project. On day one they would use it to check their own droplet growth recipes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged CPU bin code run on a set of standard initial conditions: different aerosol loads, updraft speeds and humidities. These cases are generated once and frozen before the solver is written. Submissions are scored on a hidden set of conditions the team never sees, drawn from the same ranges and generated after the code is frozen. The harness runs each case on one H100 GPU and reports the distribution error, the water budget drift and the wall time.
 

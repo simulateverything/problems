@@ -9,7 +9,6 @@ tags:
 - structure prediction
 - nucleic acids
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Biologists and drug teams could see the shape of an RNA they have only sequenced, and choose which part to target with a small molecule.
@@ -44,9 +43,7 @@ The problem asks for an open tool that takes an RNA sequence and returns a set o
 
 Structural RNA biology groups and small-molecule drug teams want to see RNA targets in three dimensions before they screen for binders. On day one, a team would model a viral or disease-linked RNA and pick the pocket-like regions to test in an assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures are experimental RNA structures from the Protein Data Bank, split by deposition date and by RNA family from Rfam. The model is frozen before the held-out structures are released, and a blind set held back by the benchmark keepers gives the final score. The harness reports backbone RMSD, base-pair network accuracy and wall time on one H100 GPU.
 

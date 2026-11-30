@@ -10,7 +10,6 @@ tags:
 - nuclear-forces
 - order-by-order
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users would attach a truncation error to every chiral prediction, which makes differences between orders meaningful and stops overconfident claims about fits.
@@ -35,9 +34,7 @@ Chiral effective field theory organizes nuclear forces into orders. Each order a
 
 Theorists who compare chiral interactions would use the bands to judge whether two predictions differ beyond the expected error. On day one, a user passes in order-by-order results and gets a band for each observable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are public nucleon-nucleon scattering observables, with the order-by-order predictions from a published chiral interaction. The benchmark fixes a set of observables and energies before the freeze. A held-out set of observables and energies, chosen by the benchmark keepers after the freeze, is used for the coverage test. The harness compares observed errors with the predicted bands and reports the ratio distribution and run time on a laptop CPU.
 

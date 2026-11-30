@@ -10,7 +10,6 @@ tags:
 - ensemble
 - precipitation
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Impact studies could get regional climate change for any warming level in seconds, consistent with the full model ensemble.
@@ -42,9 +41,7 @@ This problem asks for a regional emulator that gives temperature and precipitati
 
 Impact groups for water, agriculture and health need regional change at specific warming levels. An emulator that is consistent with the full ensemble, and that shows its errors, lets them compare many scenarios quickly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the regional change from full climate models in the public archive, for held-out ensemble members and a held-out scenario. The benchmark keepers withhold a set of models from training, and add a further scenario after the code is frozen. The emulator's regional maps are compared with the full models' maps, cell by cell.
 

@@ -5,13 +5,12 @@ short: Evolve thousands of isotopes inside every cell of a neutron-star-merger s
 field: astrophysics
 tags: [r-process, reaction networks, stiff ODEs, GPU]
 difficulty: 50
-benchmark: needed
 status: open
 unlocks: Merger and supernova simulations where nuclear heating and composition feed back on the flow, instead of being added afterwards.
 target:
   - metric: Network size
     goal: ≥ 5,000 species, full reaction library including fission
-  - metric: Final abundances vs a reference CPU network, benchmark trajectories
+  - metric: Final abundances vs a reference CPU network, reference trajectories
     goal: Within 1% for every species above 10⁻⁶ mass fraction
   - metric: Throughput, 100,000 independent trajectories
     goal: ≤ 1 hour on one 8-GPU node
@@ -38,9 +37,9 @@ That bookkeeping, a "reaction network", is a stiff set of equations that is expe
 
 This problem asks for a network fast enough to run in every cell, on the GPUs the fluid already runs on.
 
-## The benchmark
+## How it gets checked
 
-Status: **needed**. The benchmark needs a set of thermodynamic trajectories from merger simulations, pinned reaction rates, final abundances from an established CPU network, and a throughput harness on reference hardware. Every input already exists in public form; this is assembly work. Trajectories for the final check come from a hidden pool, so a network can't be tuned to the public ones.
+Checking needs a set of thermodynamic trajectories from merger simulations, pinned reaction rates, final abundances from an established CPU network, and a throughput test on stated hardware. Every input already exists in public form; this is assembly work. Checkers pick trajectories the author didn't use, so a network can't be tuned to them.
 
 ## Where to start
 

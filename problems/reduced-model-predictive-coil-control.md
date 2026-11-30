@@ -10,7 +10,6 @@ tags:
 - shape control
 - real-time
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shape controllers could plan several steps ahead and avoid limits, instead of only correcting errors as they appear.
@@ -39,9 +38,7 @@ This problem asks for a reduced model of plasma shape response that is accurate 
 
 Shape control teams need controllers that avoid limits during fast transients. On day one, a team would replay a planned scenario with the reduced model in the loop and check that the predicted shape stays inside the wall clearance.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are plasma shape responses from a full simulator on a public set of scenarios with coil-current inputs. A held-out set of scenarios is generated with a fixed seed after the model is frozen, and each closed-loop run is compared with the full-simulator controller on the same inputs. Constraint limits are fixed in the benchmark spec.
 

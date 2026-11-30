@@ -10,7 +10,6 @@ tags:
 - plasma response
 - reduced model
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Control engineers could tune feedback gains on a model that behaves like the machine, and cut the number of costly test shots.
@@ -42,9 +41,7 @@ This problem asks for a reduced model of the plasma response that runs much fast
 
 Plasma control teams need to test gains before a shot. On day one, a team would run a set of candidate gains through the emulator and keep the three with the best margin for a test on the machine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are responses from a full plasma response simulator on a public set of scenarios, plus the stability margins of controllers designed on that simulator. A held-out set of scenarios is generated with a fixed seed after the emulator is frozen, and each response is checked against the full simulator with the same coil inputs.
 

@@ -10,7 +10,6 @@ tags:
 - exact-solutions
 - validation
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Code authors and reviewers could check new models quickly, and users would know which codes pass the checks before trusting a result.
@@ -45,9 +44,7 @@ The problem asks for a public suite of cases that covers background and linear p
 
 Authors of dark energy and modified-gravity codes would use the suite on day one to check their code before release. Survey teams would use the reports to pick a code they can trust for each model class.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from exact formulas where they exist, and from a high-precision numerical solution for the other models. The suite cases are fixed before freezing. A held-out set of models is chosen by the benchmark keepers after freezing, and their reference values stay private until codes are scored. The harness compares the background and the growth factor for each code and reports the worst case. Run time is measured on one 64-core CPU node.
 

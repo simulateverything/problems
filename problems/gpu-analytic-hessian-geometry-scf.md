@@ -10,7 +10,6 @@ tags:
 - second derivatives
 - hartree-fock
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Vibrational frequencies and thermodynamic corrections for medium molecules could be computed in hours on one graphics card instead of days.
@@ -45,9 +44,7 @@ Fast Hessians would make frequency checks and thermodynamic corrections routine 
 
 Computational chemists need frequencies to confirm that a computed structure is a real minimum and to add thermal energy corrections to reaction energies. On day one, a team could confirm the structures in a reaction pathway in an afternoon rather than sending them to a queue.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference frequencies come from the analytic CPU Hessian in a trusted code, for the same method and basis, produced before the port is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness compares harmonic frequencies, and times the Hessian of a 60-atom molecule on one H100 and on one 32-core CPU node.
 

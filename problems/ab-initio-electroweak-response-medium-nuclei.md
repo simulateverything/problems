@@ -10,7 +10,6 @@ tags:
 - electron-scattering
 - neutrino-nucleus
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electron and neutrino scattering experiments could be read with nuclear inputs that come from the forces, rather than from simpler models.
@@ -35,9 +34,7 @@ When a nucleus absorbs a photon, an electron or a neutrino, its response depends
 
 Physicists analysing neutrino and electron scattering data use nuclear responses as inputs. On day one, a user computes a response at several momentum transfers for a target nucleus and compares it with a data set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are published electron-scattering measurements for nuclei with mass numbers 4 to 16, and exact sum rules that the response must satisfy. For the lightest nuclei, an established calculation with the same interaction serves as a second check. The benchmark fixes the test momenta and nuclei before the freeze. A held-out set of momenta, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports peak position error, sum rule violation, and wall time on one 64-core CPU node.
 

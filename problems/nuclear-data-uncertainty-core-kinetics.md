@@ -10,7 +10,6 @@ tags:
 - nuclear-data
 - reactor-core
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reactor safety analysts could state the uncertainty in control and safety margins from the data they use, rather than from fixed conservative factors.
@@ -37,9 +36,7 @@ Reactors respond to change at a rate set by a few kinetic parameters, such as th
 
 Reactor safety analysts set control limits from the kinetic parameters. On day one, an analyst runs the study for a core and replaces a fixed safety factor with a computed uncertainty band.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a full Monte Carlo sampling study of the kinetic parameters on five fresh core models, run with an established code. Ten measured critical experiments form a blind, held-out set kept by benchmark keepers, and the author never sees their kinetic data. The harness compares the spreads and interval coverage, and times one study on the reference hardware.
 

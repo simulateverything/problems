@@ -10,7 +10,6 @@ tags:
 - fermion cluster
 - quench
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every approximate real-time method could be tested against exact runs of a realistic cluster, not only very small ones.
@@ -42,9 +41,7 @@ Because the code is exact up to rounding, its value is as a judge: other methods
 
 Method developers who build approximate real-time solvers need exact references that are larger than a few sites. A fast exact propagator gives them a trusted judge for quench and pulse tests, and gives students a way to see real-time dynamics without approximation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a trusted exact code run on the same clusters, at small sizes where both fit. The benchmark uses quench parameters fixed after the code is frozen, and a set of 28-site runs kept back for the final check, with the reference run on a large cluster node. The harness reports the state error at fixed times, the wall time, and the peak memory on one reference GPU.
 

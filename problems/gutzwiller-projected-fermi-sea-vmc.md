@@ -10,7 +10,6 @@ tags:
 - fermi-sea
 - frustrated-magnets
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could rank many candidate spin liquid states by energy on lattices much larger than exact diagonalization can handle.
@@ -41,9 +40,7 @@ The task is to write a variational Monte Carlo code that takes a projected Fermi
 
 Theorists comparing spin liquid proposals for a frustrated magnet would use it on day one to see which trial state has the lowest energy on a lattice too large for exact diagonalization.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 24-site triangular cluster gives the reference energies and ranking. The 144-site timing runs use held-out candidate states chosen by the benchmark keepers after the code is frozen, and their reference energies come from a converged DMRG or another independent variational code. Reference hardware is one 32-core CPU node. The harness reports the energy error, the ranking accuracy and the run time.
 

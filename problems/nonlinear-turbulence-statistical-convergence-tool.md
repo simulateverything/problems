@@ -10,7 +10,6 @@ tags:
 - time averaging
 - workflow
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scans could stop each run as soon as its answer is settled, instead of using a fixed and often wasteful run length.
@@ -45,9 +44,7 @@ The problem asks for a stopping rule, with a clear error estimate, that ends eac
 
 Anyone running a parameter scan pays for each simulated time unit. On day one, a scan could save much of its compute by stopping each run at the right time, and report an honest error bar for every point.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set is 50 nonlinear runs with long reference histories, produced before the rule is frozen, plus 20 further runs produced after it is frozen and held out. For each run, the harness applies the rule to the early part of the history, then compares the stopped average to the long-run average. It reports error, the rate of early stops, and the time saving on one H100 GPU.
 

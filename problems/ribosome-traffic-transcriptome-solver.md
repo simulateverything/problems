@@ -10,7 +10,6 @@ tags:
 - codon
 - mrna
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could rank silent mutations and codon-optimised genes by predicted protein output in minutes, before any DNA is ordered.
@@ -39,9 +38,7 @@ The ask is a solver that handles a full transcriptome in about an hour on one CP
 
 Synthetic biologists designing expression constructs and molecular biologists studying synonymous variants would use it on day one. They could rank codon-optimised versions by predicted output before ordering DNA. Clinical geneticists studying variants that may alter translation could use the ranking to decide which variants deserve a lab test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public ribosome profiling and proteomics sets measured in human cell lines. Genes are split by chromosome: chromosomes 1 to 16 are used for calibration, and chromosomes 17 to 22 and X are held out. A blind set of newly released measurements, not seen by the code authors, is kept by the benchmark keepers. The harness reports correlation, per-codon error and wall time on one 64-core CPU node.
 

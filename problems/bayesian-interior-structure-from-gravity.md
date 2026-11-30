@@ -10,7 +10,6 @@ tags:
 - planetary-interiors
 - mcmc
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mission teams could report a full set of interior-structure ranges for a new moon within a day of receiving gravity data, with honest uncertainties.
@@ -42,9 +41,7 @@ The ask is a Bayesian inversion code that takes gravity harmonics, rotation and 
 
 Planetary geophysicists and mission teams use the posterior to judge whether a moon likely has a subsurface ocean and how thick its ice is. On day one they would compare the spread of possible structures with the measured data, and choose which measurements to prioritise.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic interiors are generated with a known layer structure, using a public forward model for gravity and rotation. Noise is added at levels typical of published spacecraft tracking precision. The harness runs the inversion on a fixed set of such cases, kept in a hidden set by the benchmark keepers, and reports the error in each layer radius and the coverage of the 90 % intervals. Speed is measured on one 8-core laptop CPU.
 

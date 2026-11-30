@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - surrogate
 difficulty: 63
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses of feedback could sweep many settings in seconds, which would let surveys fit feedback alongside cosmology.
@@ -39,9 +38,7 @@ The ask: an emulator for gas fractions and power spectrum suppression across fee
 
 Survey analyses need to know how much feedback can change the matter power spectrum. On day one, a team would use the emulator to sweep feedback settings for an analysis and see which ones the data can reject.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data comes from full simulations with seeds fixed before the emulator is built. Observed gas fractions come from published, measured cluster data. The held-out feedback settings and the fresh seeds are chosen after the emulator is frozen. The harness reports the gas fraction error in halos above 10¹³ solar masses, the power spectrum suppression error, and the prediction time on one 64-core CPU node.
 

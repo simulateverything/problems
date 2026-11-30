@@ -10,7 +10,6 @@ tags:
 - oxides
 - ionic-solids
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Oxide ceramics and solid electrolytes could be simulated at realistic scale and temperature, including surfaces and interfaces where charge is redistributed.
@@ -47,9 +46,7 @@ The main difficulty is combining the learned part with a long-range sum that sta
 
 Materials scientists modelling oxide catalysts, electrolytes and protective coatings need to see how surfaces and interfaces behave at temperature. On day one they would run slab simulations of oxide surfaces, or of surfaces near a dopant, for properties they cannot yet compute.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from DFT with one functional and fixed settings, on bulk, surface and doped structures of MgO, Al₂O₃ and zirconia, with charges from a standard partitioning scheme. Phonon frequencies of MgO are compared with published measurements. A blind set of 500 structures is generated after the code is frozen and labelled by the benchmark keepers. The harness reports energy, force, surface energy and phonon errors, and timing on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - cross-beam energy transfer
 - plasma
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Target designers could set beam pointing and power for each shot from simulation, with the energy losses already counted.
@@ -39,9 +38,7 @@ This problem asks for a ray-based code that predicts absorbed laser energy and t
 
 Target designers and laser facility teams need the absorbed energy for each shot before it is fired. On day one, a team would run the code on a set of planned beam configurations and pick the one that puts the most energy where it is needed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are absorbed fractions from wave-based calculations on public target geometries, and transfer fractions from published experimental campaigns. A held-out set of beam configurations is generated with a fixed seed after the code is frozen, and each one is checked against the wave-based reference. Experimental cases are used only as a final check, never for tuning.
 

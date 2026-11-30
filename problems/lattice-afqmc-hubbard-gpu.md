@@ -10,7 +10,6 @@ tags:
 - sign-problem
 - gpu
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could study Hubbard clusters away from half filling with a controlled sign-problem bias, where determinant methods stop working.
@@ -41,9 +40,7 @@ The task is to build an auxiliary-field QMC code for Hubbard clusters at moderat
 
 Theorists studying electrons on lattices away from half filling would use it on day one to get ground-state energies that tell them which states are competitive, before they commit to larger runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 4×4 cluster gives the exact ground-state energy. The 8×8 reference is a converged result from an independent QMC or DMRG-style code at the same filling, and the held-out fillings and interaction strengths are chosen by the benchmark keepers after the code is frozen. Reference hardware is one H100 GPU. The harness reports the energy errors and run time.
 

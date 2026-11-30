@@ -10,7 +10,6 @@ tags:
 - reaction-rates
 - automatic-differentiation
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists and modellers could find the few rates that control a result in minutes, rather than running hundreds of perturbed networks.
@@ -37,9 +36,7 @@ A reaction network has hundreds of rates, and each one can change the final abun
 
 Experimental nuclear physicists plan beam and detector time around the rates that matter most. On day one, a physicist runs the tool for one astrophysical scenario and receives a ranked list of rates with error bars to plan a measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a finite-difference sensitivity study on the same network, with small and large perturbations, run by the benchmark keepers. Five fresh scenarios form a blind set that the author never sees. The harness compares adjoint and finite-difference sensitivities and checks the top-10 rankings, and it times the cost of all sensitivities against one network run.
 

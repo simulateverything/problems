@@ -10,7 +10,6 @@ tags:
 - criterion
 - stellar evolution
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Binary evolution codes could decide the fate of every mass-transfer episode from a single validated rule, instead of using rules that disagree with detailed models.
@@ -42,9 +41,7 @@ The problem asks for a criterion that tells stable from unstable mass transfer a
 
 Population modellers need the boundary to decide which binaries merge and which survive. Errors in the boundary change predicted merger rates and the fraction of systems that form X-ray binaries.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference classifications come from detailed binary evolution runs with a public stellar code, at conditions the criterion was not fitted to. The benchmark keepers hold back a set of models, chosen after the criterion is frozen. The harness reports the fraction classified correctly on that set and the critical mass ratio error, and times evaluation on the stated CPU core.
 

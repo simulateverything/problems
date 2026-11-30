@@ -10,7 +10,6 @@ tags:
 - reaction classes
 - uncertainty
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A researcher could choose a sensible functional for a new reaction type with a calibrated error estimate, rather than trying several at random.
@@ -45,9 +44,7 @@ A reliable choice with an error bar would let a chemist work in a new area with 
 
 Chemists who move into a new reaction class, such as a new catalyst family, need to pick a functional before they can screen anything. On day one, a team could run thirty reference calculations, choose a functional with a stated error bar, and start screening the rest of the family.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from published coupled cluster calculations for a set of reaction classes, collected before the selection rule is frozen. A held-out set of reactions from each class is chosen once by the benchmark keepers. The harness reports the barrier error of the chosen functional, the coverage of the stated error bars on that set, and the wall time for a selection on one 32-core CPU node.
 

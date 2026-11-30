@@ -10,7 +10,6 @@ tags:
 - characterization
 - active-learning
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A calibration run could stop once it has enough information, rather than following a fixed list of scans.
@@ -39,9 +38,7 @@ The task is a planner that picks each next experiment to reduce the uncertainty 
 
 Groups that calibrate large numbers of qubits or spin devices have limited machine time each week. A planner that finds the informative measurements first lets them finish a full characterization sooner and spend the rest of the week on experiments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set has 200 simulated devices with 12 uncertain parameters, drawn from a seed the benchmark keepers hold back until the code is frozen. Each device is measured under a fixed budget of experiments, using the planner and a random-choice baseline. The harness reports the final error for each parameter and compares it with the Fisher-information bound computed from the true device. Planning time is measured on one laptop CPU.
 

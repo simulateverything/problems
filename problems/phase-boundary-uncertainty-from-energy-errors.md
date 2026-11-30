@@ -10,7 +10,6 @@ tags:
 - error-propagation
 - alloys
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A predicted phase diagram would come with honest error bars, so a designer could tell which boundaries to trust and which to measure before committing to an alloy.
@@ -42,9 +41,7 @@ The difficulty is building an ensemble that reflects the real error, not just th
 
 Alloy designers choosing compositions for heat treatment need to know whether a boundary is reliable enough to act on. On day one they would compute the ranges for a candidate system, and decide which boundary needs a measurement before a production run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured phase boundary points for 20 binary systems from the literature are the external reference, with 10 systems held back by the benchmark keepers and revealed after the method is frozen. The ensemble is built from DFT energies with fixed settings and from the fitting method used in the benchmark. Coverage is checked on the 200 measured points. Reference hardware is one 64-core CPU node.
 

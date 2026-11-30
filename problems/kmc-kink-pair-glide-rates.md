@@ -10,7 +10,6 @@ tags:
 - dislocation glide
 - bcc metals
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Metal modelers could predict the low-temperature strength of a metal from atomic rates, and see which kink process controls it.
@@ -42,9 +41,7 @@ The task is to build a kinetic Monte Carlo model. It takes rates for kink format
 
 Physical metallurgists use these models to predict yield stress and to decide which alloying elements raise it. They would use the same model to screen compositions where a full simulation is not possible.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference velocities come from accelerated molecular dynamics runs of a screw dislocation in a single bcc metal. Hold out 20 stress-temperature points and check the model against experimental yield stresses for three metals that were not used in fitting. Measured values come from published tensile or micro-pillar data.
 

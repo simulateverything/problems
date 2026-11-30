@@ -10,7 +10,6 @@ tags:
 - potential
 - transferability
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A single trained model could predict melt properties for a new polymer family across chain lengths, instead of one fit per chain length.
@@ -44,9 +43,7 @@ The task is a learned potential that predicts chain size, structure and melt dyn
 
 Polymer designers want to know how a plastic will flow at production chain lengths, which are often too long to simulate atomically. On day one, a transferable model lets them screen chain lengths for a new material with one trained model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of atomistic melts of one polymer family, at several chain lengths, generated with a public force field. The held-out part is a set of longer chains that are not used in training. The harness compares chain size and structure factor on the held-out chains, checks melt viscosity or relaxation time against a long reference run, and measures speed on one H100 GPU.
 

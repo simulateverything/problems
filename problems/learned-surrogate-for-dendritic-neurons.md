@@ -10,7 +10,6 @@ tags:
 - neuron model
 - emulator
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A network with thousands of detailed cells could run on a workstation, so questions about dendritic computation could be asked at circuit scale.
@@ -47,9 +46,7 @@ A good result is a surrogate that is accurate and fast, together with a stated r
 
 Circuit modellers who want dendritic detail in networks of thousands of cells are blocked by cost. A group studying cortical pyramidal cells would use a surrogate on day one to run network simulations with dendritic input processing, and keep the detailed model for spot checks.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are simulated responses of a published detailed neuron model, run in NEURON on a fixed set of input patterns that is generated before the surrogate is built. The held-out part includes input patterns with other firing rates and synapse placements, and cell models with parameters the training set did not contain. The harness reports voltage and spike error against the reference, the trusted input range, and wall time on one H100 and on one 64-core CPU node.
 

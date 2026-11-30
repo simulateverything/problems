@@ -10,7 +10,6 @@ tags:
 - cmb
 - testing
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Code authors and survey teams could state, for each code and setting, how far its answer is from the reference, and pick settings with confidence.
@@ -45,9 +44,7 @@ The problem asks for a public suite: a fixed set of models, reference spectra wi
 
 Developers of Boltzmann codes and survey teams that choose their settings would use it on day one. Developers would see where their default settings fail, and survey teams would know which settings are safe for their precision.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra are produced by two independent solvers at tight settings, for ΛCDM and a few standard extensions drawn before freezing. The blind set of 200 models is chosen by the benchmark keepers after freezing, and its reference values are kept private until the results are scored. The harness reports the maximum error in C_ℓ^TT over ℓ ≤ 2500 for each code and setting. Reference generation time is measured on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - polymer melt
 - rheology
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulators could predict strain hardening for a new polymer, the property that keeps a melt from breaking during blow moulding and fibre drawing.
@@ -47,9 +46,7 @@ The task is a method that simulates extensional flow of entangled melts and give
 
 Fibre and film makers use extensional viscosity to predict whether a melt will draw without breaking. On day one, a simulation tells them which molecular changes raise the hardening, before a trial line is run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published set of bead-spring extensional runs at several strain rates, which can be regenerated with a public code. The held-out part is a set of strain rates and chain lengths not used while tuning the method. The harness compares transient and steady viscosities with the reference and measures wall time for strain 4 on one H100 GPU.
 

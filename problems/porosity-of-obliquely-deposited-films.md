@@ -10,7 +10,6 @@ tags:
 - shadowing
 - simulation
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sensor and optics teams could pick a deposition angle that gives the porosity they need, without building a series of test coatings.
@@ -39,9 +38,7 @@ The ask is a simulator that grows such films atom by atom, includes basic diffus
 
 Optical coating and gas sensor engineers would use it on day one. They would set a deposition angle and a surface mobility, check the density and pore size, and decide which angle to try in the chamber.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured column tilts and film densities from published angled-deposition experiments on several metals and oxides, with the source of each value listed. The benchmark keepers hold back a set of angles and materials that is not released.
 

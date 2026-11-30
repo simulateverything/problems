@@ -10,7 +10,6 @@ tags:
 - approximation
 - cosmology
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutrino-mass analyses could run many more model variants per day, because the slowest part of the solver would shrink without losing survey-level accuracy.
@@ -45,9 +44,7 @@ The problem asks for a truncation scheme, or a closure that stands in for the dr
 
 Survey analysts testing neutrino-mass limits run thousands of models per analysis. They would use a faster scheme on day one to scan mass and cosmology grids in less time, then confirm key results with the full code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from a code that keeps the full hierarchy, such as CLASS at its tightest settings. Training models are drawn before freezing, covering Σm_ν from 0 to 0.6 eV and the usual ΛCDM ranges. The held-out set is drawn by the benchmark keepers after freezing and includes masses and redshift ranges not in the training set. The harness compares C_ℓ^TT, the matter power spectrum and the neutrino density, and times each model on one 64-core CPU node.
 

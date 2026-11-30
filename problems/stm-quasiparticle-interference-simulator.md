@@ -10,7 +10,6 @@ tags:
 - scattering
 - fermi surface
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could match measured interference patterns to a band and scattering model, and identify which scattering vectors are real.
@@ -42,9 +41,7 @@ The task is a simulator that takes a band model and a disorder model, and predic
 
 Surface and materials scientists use interference maps to map the Fermi surface and to check theories of electronic order. A simulator gives them the patterns to compare with measured maps.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a reference calculation of the same two-band model with disorder, computed with a converged method. The benchmark uses band models and disorder settings fixed after the simulator is frozen, and a second model held back for the final check. The harness reports the scattering vector intensity error, the momentum error of the features, and the map time on one reference GPU.
 

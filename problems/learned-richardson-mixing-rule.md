@@ -10,7 +10,6 @@ tags:
 - machine learning
 - turbulence closure
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could mix the upper layers in line with turbulence-resolving simulations, rather than with a fixed set of thresholds.
@@ -42,9 +41,7 @@ This problem asks for a learned mixing rule that gives smooth and physical diffu
 
 Ocean and coupled model developers would use it on day one to set the mixing in the upper ocean. The depth of the warm layer affects the sea surface temperature and the heat exchanged with the air.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of the upper ocean over a range of winds, cooling rates and stratifications. A hidden set of cases, generated after the rule is frozen, is held back by the benchmark keepers. The harness reports the diffusivity error on the hidden cases, the mixed layer error in a one-dimensional test and the cost on one 64-core CPU node.
 

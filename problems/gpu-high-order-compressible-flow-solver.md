@@ -10,7 +10,6 @@ tags:
 - gpu
 - cfd
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Aerodynamics and aeroacoustics teams could resolve shocks and turbulence at high accuracy on a single GPU node, instead of tuning coarse grids to fit cluster time.
@@ -44,9 +43,7 @@ The problem asks for a GPU high-order solver for compressible flow that reproduc
 
 Aerodynamics and aeroacoustics engineers simulate airflow around aircraft, rotors and engine components. On day one, an engineer would run a new geometry through the solver, check the predicted surface pressure against a reference case, and decide whether the design is worth a wind-tunnel test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published data from established high-order and spectral codes on standard cases: the Taylor–Green vortex at several Reynolds numbers, and a supersonic shock case. The benchmark also includes manufactured smooth solutions on grids that the keepers refine after the code is frozen. The harness reports the decay-rate error, convergence order on the held-out grids, and wall time for a 10⁸-degree-of-freedom case on one H100 GPU.
 

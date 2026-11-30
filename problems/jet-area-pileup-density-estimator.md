@@ -10,7 +10,6 @@ tags:
 - collider
 - estimator
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Jet energies in busy events could be corrected on the fly in the trigger, with an estimate of the background for every jet.
@@ -39,9 +38,7 @@ The task is to build a fast and accurate background density estimator that works
 
 Experimental physicists use these corrections on every jet in every event. On day one, a team could apply a new background estimate to their simulated events and see whether the jet energy resolution improves at high pileup.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated events are generated with a known number of pileup vertices, so the true background energy under each jet is known. The estimator is tested on a fixed set generated after the code is frozen. The harness reports the bias per unit area and the agreement with the reference corrected jet energies.
 

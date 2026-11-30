@@ -10,7 +10,6 @@ tags:
 - gravitational waves
 - inference
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tests of general relativity from black hole ringdowns could use several tones, not just the strongest one, with consistent error bars across all events.
@@ -42,9 +41,7 @@ The problem asks for a pipeline that fits the overtones in a ringdown with hones
 
 Physicists testing general relativity use these fits to check the black hole description. A consistent method across events makes it possible to combine results and compare them honestly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference tones come from the known quasinormal-mode frequencies and damping times for each injected final black hole. The benchmark keepers hold back a set of simulated ringdowns, with noise and start times chosen after the pipeline is frozen. The harness reports recovery error for the first two overtones, interval coverage on the held-out set, and the time for one analysis on the stated CPU node.
 

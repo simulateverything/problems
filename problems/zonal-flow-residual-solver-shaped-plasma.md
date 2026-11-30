@@ -10,7 +10,6 @@ tags:
 - tokamak
 - stellarator
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could see whether a candidate shape lets zonal flows suppress turbulence, before running full simulations.
@@ -42,9 +41,7 @@ The problem asks for a fast solver for the zonal flow residual and frequency tha
 
 Stellarator and tokamak design teams use zonal flow damping to judge whether a shape will hold turbulence down. On day one, a team could compare candidate shapes by their residual and drop the ones with poor damping.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are the residual and oscillation frequency from GS2 or GENE for a set of shaped geometries, and the test geometries are generated after the solver is frozen. The harness reports the residual error, the frequency error on held-out shapes, and the time per geometry on one 64-core CPU node.
 

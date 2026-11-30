@@ -10,7 +10,6 @@ tags:
 - alloys
 - solver
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A metallurgist could map the phases of a five-element alloy over temperature and composition in minutes, instead of hours per point with a slow solver.
@@ -42,9 +41,7 @@ The difficulty is robustness. A fast solver must not miss a phase or get stuck i
 
 Alloy designers and process engineers use phase maps to choose heat treatments and compositions. On day one they would scan a new alloy family over a grid of temperatures and compositions to see where the useful phases appear.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a trusted CALPHAD-style calculation with the same thermodynamic databases, run on 1,000 random points of a ternary and a quaternary system. A held-out set of 50 grid cases for a quinary alloy is labelled by the benchmark keepers after the solver is frozen, with stable phase sets from the reference code. Timing is measured on one 16-core CPU node.
 

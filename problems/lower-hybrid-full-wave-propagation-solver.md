@@ -10,7 +10,6 @@ tags:
 - absorption
 - waves
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lower hybrid current drive could be designed for high-temperature plasmas, where the ray picture is known to be unreliable.
@@ -39,9 +38,7 @@ The problem asks for a full-wave lower hybrid solver that gives the absorbed pow
 
 Current drive planners need the deposition and the current drive efficiency in hot plasmas, where the simple picture fails. On day one, a team could check whether a planned launch will drive the current it needs, and where it will be absorbed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of full-wave solutions from an established code for a hot benchmark plasma, with absorbed power profiles and current drive efficiencies. A second plasma, generated after the solver is frozen, is held out. The harness compares profiles and efficiencies on that plasma, and times one full-wave solve on one H100 at the fixed resolution.
 

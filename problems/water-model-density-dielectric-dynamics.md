@@ -10,7 +10,6 @@ tags:
 - density
 - molecular dynamics
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein and ligand simulations would stop depending on one water model being good at one property and poor at others.
@@ -49,9 +48,7 @@ The task is to fit an open water model that matches density, dielectric constant
 
 Anyone who runs biomolecular simulations in explicit water, including drug binding and protein folding groups. They use it on day one as the default water model, rather than choosing a model that is good for one property and poor for others.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use experimental densities, dielectric constants, diffusion coefficients and hydration free energies as the references. Hold out the solute set and a temperature other than the fitting temperature, and check the model there. Run the water boxes with a fixed protocol, and report each property against experiment. Time a 10 ns run for 2,000 water molecules on one H100.
 

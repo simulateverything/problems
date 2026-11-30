@@ -10,7 +10,6 @@ tags:
 - 1/s-expansion
 - neutron-scattering
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could quickly check the magnon spectrum of a proposed model for an ordered magnet, with a quantum correction they can trust.
@@ -44,9 +43,7 @@ The task is to build a spin-wave calculator for noncollinear magnets that includ
 
 Neutron scattering groups analysing data on magnets with a known or proposed order would use it on day one to see whether spin-wave theory with a quantum correction is good enough to explain the measured magnon energies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on small clusters and converged quantum Monte Carlo results for the sublattice magnetisation are the references. The benchmark keepers choose held-out exchange parameters and spin sizes after the tool is frozen. Reference hardware is one 8-core CPU node. The harness reports the magnon error, the magnetisation error and the run time.
 

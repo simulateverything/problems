@@ -10,7 +10,6 @@ tags:
 - solvation
 - molecular dynamics
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ion-solvent clusters could be sampled over long timescales with near-quantum energies, giving chemists a way to study ion pairing and early solvation.
@@ -45,9 +44,7 @@ A good model would let researchers study the early steps of solvation with relia
 
 Electrochemists and atmospheric chemists need to know how ions cluster with solvent before they build larger models. On day one, a group studying ion pairing in a new electrolyte could run long dynamics of the first solvation shell and compare the binding patterns with their measurements.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from complete basis set coupled cluster calculations on cluster geometries, generated before training is frozen. A held-out set of clusters with ion and solvent combinations not used in training is chosen once by the benchmark keepers. The harness reports binding energy and force errors on that set and times a 10-picosecond run of a 30-atom cluster on one H100 GPU.
 

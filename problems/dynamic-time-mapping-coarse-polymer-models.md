@@ -10,7 +10,6 @@ tags:
 - relaxation
 - mapping
 difficulty: 83
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coarse polymer runs would give real relaxation times in seconds, so plastics could be ranked by flow behaviour before making them.
@@ -47,9 +46,7 @@ The task is a method that sets the coarse clock from reference data and then pre
 
 Polymer engineers need to know how long a melt takes to relax, since that sets processing speed. On day one, a calibrated coarse model gives a relaxation time for a candidate polymer in an hour, instead of a week of atomistic runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is atomistic melt dynamics from public force fields, plus experimental relaxation times for a few polymers. The held-out part is a set of polymers and chain lengths not used to set the clock. The harness checks relaxation time and segment mean-squared displacement against these references, and measures wall time on one H100 GPU.
 

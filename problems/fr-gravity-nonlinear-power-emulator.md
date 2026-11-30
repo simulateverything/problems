@@ -10,7 +10,6 @@ tags:
 - nonlinear
 - matter-power
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys could test f(R) gravity on small scales, where the signal is strongest, with the same speed they now use for standard cosmology.
@@ -42,9 +41,7 @@ The problem asks for an emulator that predicts the nonlinear matter power spectr
 
 Teams analysing galaxy clustering and weak lensing to test gravity would use it on day one. They would scan f(R) parameters against survey data without running a simulation for each point.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from full N-body simulations of f(R) gravity, with the modified-gravity equation solved on a grid, using a fixed set of parameter values chosen before freezing. The held-out set is chosen by the benchmark keepers after freezing, with a few models at the edge of the prior and a few beyond it. The harness compares the power spectrum against the simulations over k ≤ 5 h/Mpc at each redshift. Evaluation time is measured on one laptop CPU core.
 

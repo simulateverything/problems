@@ -10,7 +10,6 @@ tags:
 - continuum
 - rate-tables
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Atmosphere and spectrum codes could use one trusted continuum library, so that differences between models come from physics and not from different opacity choices.
@@ -35,9 +34,7 @@ The light we see from a cool star comes from a thin layer where the gas becomes 
 
 Abundance analysis of cool stars and the modelling of their colours depend on the continuum opacity. A library that all groups share makes their results comparable, and makes differences between codes easier to trace.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of high-precision continuum calculations at a dense grid of temperature and wavelength, computed from the published physics of each source. A test grid chosen after the library is frozen, and a set of wavelengths not used in construction, form the held-out part. The harness reports the absorption error against the reference, the evaluation time for 10⁷ points on one CPU core, and the derivative smoothness at table boundaries.
 

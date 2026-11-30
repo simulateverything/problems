@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - packing
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Any polymer simulation, from a new plastic to a new nylon blend, could start from a well-relaxed melt in minutes instead of days of hand-tuned equilibration.
@@ -44,9 +43,7 @@ The task is a builder that makes equilibrated melts quickly. It should place cha
 
 Polymer engineers and computational chemists need a reliable melt before they can measure viscosity or chain stretching. On day one, a builder that gives the correct entanglement state lets them start a new polymer study without first spending a week on equilibration.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference melts come from long, slow equilibration runs in LAMMPS of the same chemistry, which can be regenerated from public force fields. The held-out part is a set of chain lengths and densities that the developers do not test during tuning. The harness measures the entanglement length by primitive path analysis, the density and chain size after relaxation, and the wall time on one 64-core CPU node.
 

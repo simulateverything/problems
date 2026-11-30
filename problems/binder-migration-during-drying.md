@@ -10,7 +10,6 @@ tags:
 - battery electrodes
 - multiphase flow
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could tune drying temperature and airflow to keep binder evenly spread, which keeps the electrode bonded and its performance uniform.
@@ -42,9 +41,7 @@ A working tool would let a coating line be tuned in advance, and would point out
 
 Coating engineers choose drying settings for each new electrode recipe. On day one, an engineer would run a set of drying profiles, see which ones move the binder towards the surface, and change the oven zones before the line is restarted.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference profiles come from a fine-grid coupled simulation using a fixed open multiphase code, run on a held-out set of 15 drying conditions chosen and kept by the benchmark keepers. Those conditions are not used when the model is fitted. The harness compares full profiles and final surface binder fractions, and measures run time on one 32-core CPU node.
 

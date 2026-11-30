@@ -10,7 +10,6 @@ tags:
 - drug design
 - protein ligand
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Binding and stacking energies for drug-sized molecules could be estimated with a fast and reliable method, instead of a heavy calculation or a crude force field.
@@ -45,9 +44,7 @@ A correction with these properties would let a computational chemist estimate bi
 
 Drug discovery teams use binding energy estimates to decide which candidate molecules to make and test. On day one, a team could rank a set of ligands for a pocket and send the top few to synthesis, with a physics-based estimate instead of only a docking score.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference interaction energies come from complete basis set CCSD(T) published for small dimers and fragments, generated before the correction is frozen. A held-out set of drug-like ligand and fragment pairs is chosen once by the benchmark keepers, with reference energies from high-level calculations. The harness reports the dimer error, the time for a 300-atom complex on one 32-core CPU node, and the rank correlation for the held-out set.
 

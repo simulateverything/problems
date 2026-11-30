@@ -10,7 +10,6 @@ tags:
 - atomic physics
 - inertial fusion
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radiation transport in capsule codes could use accurate opacities for each shot, instead of tables tuned to past experiments.
@@ -39,9 +38,7 @@ This problem asks for a fast, open opacity code that handles non-equilibrium pop
 
 Radiation transport teams in capsule design depend on opacity values for every material and state. On day one, a team would generate a new table for a shell material and check it against the transmission measurements from its last campaign.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are opacities from detailed atomic-kinetics calculations on a public set of plasma states, and transmissions from published experiments. A held-out set of plasma states is generated with a fixed seed after the code is frozen, and each one is checked against the detailed reference. Experimental transmission is used only as a final check.
 

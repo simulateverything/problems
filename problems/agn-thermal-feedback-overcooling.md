@@ -10,7 +10,6 @@ tags:
 - overcooling
 - subgrid
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of galaxy growth could use black hole heating that works as intended, which would remove a known source of artificial cooling.
@@ -42,9 +41,7 @@ The ask: a thermal feedback rule that avoids overcooling, matches a high-resolut
 
 Black hole heating controls the gas content of massive galaxies. On day one, a team would run a set of massive galaxies with this rule and check how much gas they keep.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution run of the same heating event that resolves the gas over the first few kiloparsecs. Test boxes use seeds chosen after the rule is frozen. Observed stellar masses come from public galaxy catalogs. The harness reports the temperature difference against the reference, the stellar mass offset in a 50 Mpc box, and the heating step overhead on one 64-core CPU node.
 

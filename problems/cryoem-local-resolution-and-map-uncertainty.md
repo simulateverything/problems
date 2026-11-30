@@ -9,7 +9,6 @@ tags:
 - map quality
 - uncertainty
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Model builders would know which parts of a map to trust before they fit atoms, which cuts errors in deposited models.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a cryo-EM map and returns a per-region re
 
 Structural biology labs use these maps to decide which parts of a model to refine and which to leave out of a paper. On day one, a lab would run the tool on a new map and see which loops need more data or a different class.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference resolutions come from known atomic models in deposited maps, where the atoms can be matched back to the density, held in the EMDB and wwPDB archives. Maps are held out by protein family, and a blind set of recent deposited maps, kept back by the benchmark keepers, gives the final score. The harness reports resolution agreement, the rate of flagged residues that are wrong, and runtime on one 8-core CPU node.
 

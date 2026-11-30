@@ -10,7 +10,6 @@ tags:
 - statistics
 - confidence interval
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches with few events could publish limits whose coverage is known, so that claims of exclusion mean the same thing across experiments.
@@ -39,9 +38,7 @@ The task is to build a method that gives correct coverage across a range of back
 
 Search groups publish upper limits for small-count signal regions and for new-physics reinterpretations. On day one, a group could replace its limit method and check that the coverage holds at its background levels.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the exact Feldman-Cousins construction for Poisson counts with known background. Toy experiments are generated on a grid of background rates, and a fresh set is generated after the code is frozen for the final coverage test. The harness reports the coverage at each grid point and the average excess of the limit over the reference.
 

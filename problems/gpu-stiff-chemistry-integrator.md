@@ -10,7 +10,6 @@ tags:
 - chemical-kinetics
 - solver
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reacting-flow codes could use detailed chemistry in every cell of a large simulation, instead of falling back on crude approximations to save time.
@@ -37,9 +36,7 @@ Graphics cards can do many small calculations at once, but stiff solvers are bui
 
 Engine and gas turbine designers, and teams building reacting-flow codes. On day one a team would switch on detailed chemistry in a full three-dimensional simulation and see how much the flame structure changes, rather than tuning a simplified model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from a CPU stiff solver, CVODE, on the same mechanism and initial conditions. Held-out part: initial states, equivalence ratios and pressures that are not used during development and are generated after the code is frozen. Reference hardware is one H100 GPU for the speed test and one 64-core CPU node for the baseline. The harness reports the worst case species error and total wall time.
 

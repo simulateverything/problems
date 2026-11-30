@@ -10,7 +10,6 @@ tags:
 - physics-constraints
 - uncertainty
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Global predictions could be improved without giving up the physics of the functional, and each improvement would come with a measured error.
@@ -35,9 +34,7 @@ Standard nuclear energy functionals are simple and fast, but they miss some feat
 
 Groups that make global predictions for astrophysics and for reactor and decay studies would use the corrected functional where the standard one is weak. On day one, a user evaluates the corrected masses for a set of nuclei of interest and checks the error estimate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured masses and radii from standard compilations, and known limits of nuclear matter from established calculations. The benchmark fixes the training nuclei and the constraints before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score, and nuclei far from the training data are used to test the error estimate. The harness reports mass errors, constraint violations, and run time on one H100 GPU.
 

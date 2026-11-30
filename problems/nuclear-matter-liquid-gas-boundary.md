@@ -10,7 +10,6 @@ tags:
 - symmetry-energy
 - supernova
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Supernova modellers could use one consistent phase boundary for the matter in collapse simulations, and check it against heavy-ion data.
@@ -37,9 +36,7 @@ Nuclear matter can separate into a dense liquid and a dilute gas, in the way wat
 
 Supernova and heavy-ion modellers need the boundary to know where their matter is unstable. On day one, a modeller takes the boundary for their model and checks the regions where the simulated matter separates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from published calculations of the liquid-gas boundary for a set of nuclear models, using standard thermodynamic methods. Twenty fresh models form a blind, held-out set kept by benchmark keepers, and the author does not see their reference results. The harness compares critical points and coexistence densities, checks the equal pressure and chemical potential condition, and times one model on an 8-core CPU node.
 

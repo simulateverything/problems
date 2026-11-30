@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - cosmology
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses that use emulators could quote honest error bars, which would remove a source of hidden overconfidence in published constraints.
@@ -42,9 +41,7 @@ The problem asks for a method that carries the emulator error into the likelihoo
 
 Teams using emulators to analyse survey data would use it on day one. Their constraints would then be honest about the emulator's own error, which a referee or a later analysis can check.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full analysis with the solver itself on 50 test datasets, with the emulator and the solver fixed before freezing. A held-out set of 500 datasets is drawn by the benchmark keepers after freezing, with parameters across and beyond the emulator's training range. The harness measures the 68% coverage and the shift of the posterior mean relative to the reference. Timing is measured on one laptop CPU core.
 

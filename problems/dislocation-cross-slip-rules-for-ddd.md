@@ -10,7 +10,6 @@ tags:
 - fcc metals
 - mesoscale
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mesoscale simulations of hardening and strain localization could include cross-slip, which controls much of the strain hardening in fcc metals.
@@ -42,9 +41,7 @@ The task is to write a cross-slip rule for discrete dislocation dynamics. It mus
 
 Plasticity researchers use these codes to predict hardening and the size effect in thin films. A cross-slip rule that is tied to atomic behavior makes their predictions less dependent on fitted constants.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Atomistic reference rates come from accelerated molecular dynamics of screw dislocations in an fcc metal at several stresses and temperatures. Hold out 15 of these points and two loading paths from the calibration of the mesoscale rule. Fix all reference data before calibration.
 

@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - homogeneous-catalysis
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Catalyst designers could rank a library of hundreds of ligand designs in an afternoon, and send only the top ones to detailed study.
@@ -39,9 +38,7 @@ The task is to build a learned screening model that ranks catalysts by turnover,
 
 Teams developing catalysts for pharmaceutical synthesis or fuel conversion would use it on day one to choose which ligand designs to make and test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured turnover frequencies from published catalysis studies, with the conditions recorded. The benchmark keepers hold out catalysts from families absent in training. The harness reports rank correlation and the error on held-out catalysts, and the timing on the stated CPU node.
 

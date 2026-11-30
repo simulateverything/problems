@@ -10,7 +10,6 @@ tags:
 - jets
 - event-generation
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Multi-jet backgrounds in searches could be modelled with one sample that has correct total rates and correct shapes at high jet multiplicity.
@@ -45,9 +44,7 @@ The ask is a merging scheme that produces a sample with up to six jets, each at 
 
 Searches with many jets, and studies of QCD radiation at high multiplicity, depend on background samples with correct rates. Merged samples with correct totals reduce the uncertainty that comes from scaling the samples by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the sum of fixed-order NLO cross sections for each multiplicity at the same scales, plus published measured jet cross section ratios at the same energy. The held-out part is a set of jet rate ratios measured after the scheme is frozen, and a process not used in tuning. The harness compares total rates and ratios, and records the wall time on a 64-core CPU node.
 

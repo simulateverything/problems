@@ -9,7 +9,6 @@ tags:
 - coarse-grained
 - disordered proteins
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cell biologists and drug teams could screen sequences for droplet formation before testing them in cells, and design mutations that switch droplets on or off.
@@ -44,9 +43,7 @@ The problem asks for a coarse-grained model and a fast method that takes a seque
 
 Biophysics and drug discovery groups studying condensate-linked diseases want to know which variants change droplet behaviour. On day one, a team would run a list of patient mutations and flag the ones predicted to shift droplet formation for follow-up experiments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured saturation concentrations and mutational effects for sequences from published phase separation studies. Sequences are split by family, so the model is tested on proteins that did not set its parameters. A blind set of recently measured sequences, held by the benchmark keepers, gives the final score. Reference hardware is one H100 GPU, and the harness reports both accuracy and runtime.
 

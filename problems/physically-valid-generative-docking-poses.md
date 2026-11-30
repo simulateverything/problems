@@ -10,7 +10,6 @@ tags:
 - diffusion
 - physical validity
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pose predictions could be made quickly for many ligands, with the checks giving users a reason to trust or reject each one.
@@ -47,9 +46,7 @@ The task is to build an open generative docking tool with physical validity chec
 
 Medicinal chemists and structural biologists who dock many ligands and need a plausible pose for each one. They use it on day one to see where a ligand sits in a pocket and whether the pose is good enough to plan a modification.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use held-out protein-ligand complexes released after the model's training cutoff, so no test complex was seen in training. Measure the RMSD of the top pose against the experimental pose, and run the physical checks on all returned poses. Report the success rate, the valid-pose fraction and the time per ligand on one H100.
 

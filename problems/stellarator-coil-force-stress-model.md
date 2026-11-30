@@ -10,7 +10,6 @@ tags:
 - magnets
 - finite element
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coil designs could be screened for structural safety in the same loop that checks the field, so mechanical problems are found early.
@@ -39,9 +38,7 @@ This problem asks for a fast model that predicts peak stress and inter-coil forc
 
 Stellarator designers must show that each coil design can carry its own forces. On day one, a team would run the model on each candidate coil pack and flag the shapes with high stress before they reach a full analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are finite-element results for a public set of coil packs with defined geometry, materials and load cases. A held-out set of coil packs is generated with a fixed seed after the model is frozen, and each is checked against a full finite-element run with the same mesh. The set includes packs with sharp bends, where simple models fail.
 

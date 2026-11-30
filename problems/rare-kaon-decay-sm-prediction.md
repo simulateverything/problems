@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - standard model
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches for new physics in rare kaon decays could compare their measurements with a prediction that has its uncertainties propagated, not only a central value.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts the rate of these rare kaon decays, wi
 
 Flavour physicists compare the prediction with measurements of rare kaon decays to test the Standard Model. On day one, a group could change one input and see how the prediction and its band move.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published Standard Model prediction for the reference inputs, and a Monte Carlo propagation of the same inputs as the reference for the coverage test. Fresh input sets are drawn after the tool is frozen. The harness reports the central value, and the coverage of the stated band against the reference propagation.
 

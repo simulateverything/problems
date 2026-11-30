@@ -10,7 +10,6 @@ tags:
 - massive-stars
 - explosions
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of the most massive stellar explosions could predict their energy and light, and show which stars leave black holes and which are fully disrupted.
@@ -35,9 +34,7 @@ In very massive stars, the core becomes hot enough that light turns into electro
 
 The most massive stars set the upper limit of stellar black hole masses seen by gravitational-wave detectors. Predicting which progenitors explode fixes that limit, and modellers need an explosion model to test their predictions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published one-dimensional hydrodynamic calculation of pair-instability explosions for progenitors from 100 to 250 M☉, using the same equation of state. Progenitor masses not used in tuning are chosen after the model is frozen. The harness reports the explosion energy and ejected mass errors, the energy drift over a run, and the wall time on one 64-core node.
 

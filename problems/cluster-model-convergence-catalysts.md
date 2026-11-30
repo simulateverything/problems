@@ -10,7 +10,6 @@ tags:
 - automation
 - catalyst-design
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Catalysis teams could compare many catalyst designs on a common footing, with each model shown to be large enough for the question asked.
@@ -42,9 +41,7 @@ The task is to build a tool that generates a series of catalyst models of growin
 
 Catalyst designers would use it on day one to make sure that a comparison of ligands is fair. A model that has been checked for convergence is much more useful than one chosen by intuition.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are barriers from published high-level calculations on full-size homogeneous catalysts, and measured turnover data where available. The benchmark keepers hold out catalysts not used in tuning the model-building rules. The harness reports barrier error against the full-size reference and checks the convergence flag on the stated CPU node.
 

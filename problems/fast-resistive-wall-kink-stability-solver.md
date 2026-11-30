@@ -10,7 +10,6 @@ tags:
 - stability
 - tokamak
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pulse designs could check the wall-limited beta for a new shape in minutes, instead of waiting for a full stability study.
@@ -39,9 +38,7 @@ The problem asks for a fast solver that gives the beta limit and the wall mode g
 
 Tokamak designers need the beta limit to set the power target and the wall design. On day one, a team could scan candidate shapes and see which ones reach the target pressure with the wall as designed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the beta limit and the wall mode growth rate from a full resistive-wall stability code on a set of benchmark shapes. The held-out shapes are generated after the solver is frozen. The harness compares the beta limits and growth rates on the held-out set, and times one beta scan on one 64-core node.
 

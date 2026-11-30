@@ -10,7 +10,6 @@ tags:
 - tokamak
 - lookup table
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario codes could include impurity radiation for any mix of impurities, without a separate atomic calculation for each run.
@@ -39,9 +38,7 @@ This problem asks for a fast, open table of radiated power for the common impuri
 
 Scenario codes use radiated power to predict whether a discharge will cool down or stay hot. On day one, a scenario team would swap in the new table and check how the predicted radiated power changes for a discharge with neon seeding.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are radiated power values from detailed collisional-radiative calculations on a public set of temperature and density points, and atomic data from public databases. A held-out set of points is generated with a fixed seed after the table is frozen, and each is checked against the detailed reference. The benchmark checks that the table loads into a standard scenario code.
 

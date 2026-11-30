@@ -10,7 +10,6 @@ tags:
 - thin-film
 - colour
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Display designers could tune layer thicknesses for colour and brightness before building a test panel, and see the colour shift at wide viewing angles.
@@ -39,9 +38,7 @@ The ask is an open model that solves the layer optics and the emitter position t
 
 Display engineers and phone and TV panel designers would use it on day one. They would change one layer's thickness and see the colour and brightness at normal and side viewing. This cuts the number of test panels they need.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured emission spectra and angular colour data for several OLED stacks, taken from published papers that give full layer thicknesses and refractive indices. Stacks kept as a hidden set by the benchmark keepers, with thicknesses not released to developers, test whether the model generalizes. The harness compares spectra and colour shifts with these measurements and times an angular sweep on a reference laptop CPU.
 

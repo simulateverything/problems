@@ -10,7 +10,6 @@ tags:
 - deformation
 - chart
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction and decay studies could use barrier heights for unmeasured heavy nuclei, so that predictions for new isotopes rest on a consistent map.
@@ -37,9 +36,7 @@ A heavy nucleus can split only after it climbs an energy hill, called the fissio
 
 Fission barriers set how heavy nuclei decay and which reactions can produce them. On day one, a nuclear physicist or data group maps barriers for a list of unmeasured nuclei and uses them to guide model fits or to screen reactions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured fission barriers from neutron- and charged-particle-induced reactions on actinides, and from spontaneous fission data, taken from public compilations. Twenty-five nuclei form a blind, held-out set kept by benchmark keepers. The harness compares barrier heights and their ordering on that set. It times the chart-wide run on one 64-core CPU node with a fixed set of inputs.
 

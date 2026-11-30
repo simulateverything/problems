@@ -10,7 +10,6 @@ tags:
 - solids
 - electronic-structure
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Screening groups could report band gaps that match measurements within a small error, for many crystals, without the cost that keeps hybrid calculations off most screening lists.
@@ -42,9 +41,7 @@ The ask is a fast and accurate hybrid calculation for solids, which runs on one 
 
 Groups that screen semiconductors for solar cells, LEDs and electronics would use it on day one. They would run their list of candidates, and rank them by a gap that they can trust before choosing what to synthesise.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured band gaps from published compilations of experiments on semiconductors and insulators, and total energies from the reference hybrid code on the same inputs. The benchmark keepers hold back 50 crystals with their measured gaps, which are not released. The harness reports the gap error on the held-out set, the speed against the reference code, and the energy agreement.
 

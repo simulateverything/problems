@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - coatings
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coating teams could find a recipe that avoids curling and cracking before running a single wafer, which cuts months of trial runs.
@@ -41,9 +40,7 @@ The task is a tool that takes a deposition recipe and returns the stress with it
 
 Coating and MEMS engineers would use it on day one. They would enter a planned recipe, check whether the predicted stress is within the limit for their part, and change the gas pressure or bias before a costly run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published wafer-curvature measurements of sputtered metal films and from in-house series from public papers, with the source of each value recorded. The benchmark keepers hold back at least one held-out material family, such as a refractory metal, and do not release its recipes.
 

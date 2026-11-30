@@ -10,7 +10,6 @@ tags:
 - dark-matter
 - subhalos
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Halo masses and profiles would be free of stray particles, which would sharpen tests of halo models and of the mass function.
@@ -39,9 +38,7 @@ The ask: an unbinding method that agrees with a reference energy calculation on 
 
 Halo mass functions and profiles are sensitive to unbound particles. On day one, a team would run the unbinding step on a set of snapshots and compare their halo masses with a reference catalog.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an exact energy calculation for each halo, run on a 64-core CPU node, on snapshots that were not used to set the method. Test snapshots come from held-out simulations, with seeds chosen after the method is frozen. The harness reports the bound fraction, the mass function difference above 10¹² solar masses against a published reference code, and the time to unbind a 1024³-particle snapshot.
 

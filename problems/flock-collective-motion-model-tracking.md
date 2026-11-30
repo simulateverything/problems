@@ -10,7 +10,6 @@ tags:
 - agent-based
 - ecology
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wildlife teams could simulate how a herd or school would react to a road, a boat or a predator, and plan routes or barriers before building them.
@@ -41,9 +40,7 @@ The problem asks for a group-movement model that reproduces the motion of held-o
 
 Wildlife managers and transport planners need to know how animal groups will react to roads, boats or new structures. On day one, a planner would simulate the expected response of a group near a proposed crossing, compare it across two designs, and pick the one with less disruption for the next site review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses published tracking datasets for one bird species and one fish species, recorded with GPS, video or acoustic tags, plus disturbance recordings from the same studies. The benchmark keepers hold back a set of tracks and disturbance events, released only after the code is frozen. Scores compare speed and heading distributions and the spread of groups after disturbances. The harness reports wall time on one 16-core CPU node for 1,000 simulated groups.
 

@@ -10,7 +10,6 @@ tags:
 - wave-driven mixing
 - parameterization
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could get the depth of the mixed layer, and so the sea surface temperature response to storms, closer to observations.
@@ -42,9 +41,7 @@ This problem asks for a surface mixing scheme that includes the effect of Langmu
 
 Ocean forecasters and coupled climate and hurricane modellers would use it on day one. Getting the sea surface cooling right after a storm matters for the storm's future strength.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of the ocean surface layer under a range of winds, waves and stratifications, and observed sea surface temperature responses to storms. A hidden set of events is kept back by the benchmark keepers, and the scheme is frozen before they are run. The harness reports the mixed layer error on the hidden simulations, the storm response error on the hidden events and the cost on one 64-core CPU node.
 

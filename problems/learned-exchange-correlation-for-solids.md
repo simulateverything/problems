@@ -10,7 +10,6 @@ tags:
 - band-gap
 - solids
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Screening groups could get accurate gaps and moments for solids at the cost of a standard calculation, without choosing a functional by hand for each class.
@@ -39,9 +38,7 @@ The ask is a learned exchange-correlation term for solids, which keeps the key e
 
 Computational materials groups who screen solids for many properties would use it on day one. They would switch their screening to the learned functional, and rank candidates with more accurate gaps and energies at the same cost.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured band gaps from published compilations, and high-accuracy cohesive energies from quantum Monte Carlo or coupled-cluster reference calculations on solids. The benchmark keepers hold back 100 solids for gaps and 30 for cohesive energies, which are not released. The harness reports the errors on the held-out sets and the timing on one H100 GPU, against the standard functional.
 

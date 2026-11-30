@@ -10,7 +10,6 @@ tags:
 - edge plasma
 - divertor
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutral gas and recycling could be modeled inside every edge scan, not only in a few expensive runs.
@@ -39,9 +38,7 @@ The problem asks for a GPU Monte Carlo neutral solver that matches a reference c
 
 Edge modelers and divertor designers use neutral sources to find where the plasma cools and detaches from the plate. On day one, a team could run the neutral model inside each design scan, rather than fixing it once.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an EIRENE run on a published benchmark divertor case, with neutral density and ionization source maps. A second geometry is generated after the solver is frozen and held out. The harness compares the maps on both cases, reports the statistical error of the ionization source, and times one solve on one H100.
 

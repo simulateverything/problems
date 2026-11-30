@@ -10,7 +10,6 @@ tags:
 - equilibration
 - lattice-free
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Melt equilibration and chain-statistics studies could run in hours, freeing molecular dynamics for the dynamics questions it is best at.
@@ -47,9 +46,7 @@ The task is a GPU Monte Carlo code for dense melts that relaxes chain statistics
 
 Simulators who build melt structures use these methods to get equilibrated starting states and chain statistics. On day one, a fast melt equilibrator lets them move on to dynamics studies without waiting days for relaxation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a long molecular dynamics run of the same bead-spring melt, using a public code such as LAMMPS or HOOMD-blue. The held-out part is a set of melt densities and chain lengths the developers do not tune on. The harness checks chain statistics against the reference, runs a detailed-balance test against exact enumeration on a small system, and measures wall time on one H100 GPU.
 

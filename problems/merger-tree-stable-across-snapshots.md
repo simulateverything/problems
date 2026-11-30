@@ -10,7 +10,6 @@ tags:
 - snapshots
 - catalogs
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy formation models could draw on full halo histories from very large simulations, which would connect small and large scales.
@@ -42,9 +41,7 @@ The ask: a merger tree builder that links halos across 100 snapshots of a 2048³
 
 Galaxy formation and halo assembly studies depend on halo histories. On day one, a team would build trees for a full run and use the main branches to compute the accretion history of a set of clusters.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated tree builder run on the same snapshots on a CPU cluster. Test snapshots come from held-out runs with seeds chosen after the builder is frozen. The harness reports the unbroken main branch fraction above 10¹² solar masses, the accretion history difference at redshifts 0 to 5, and the time for 100 snapshots on one node with 8 H100 GPUs.
 

@@ -10,7 +10,6 @@ tags:
 - fast ions
 - fusion
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could reject shapes that throw away fusion heat early, and check each candidate in the design loop.
@@ -42,9 +41,7 @@ This problem asks for a tool that estimates the alpha loss fraction for a given 
 
 Stellarator design teams need to know how much fusion heat a shape keeps. On day one, a team would run the estimator on each candidate boundary and drop the shapes that lose too many alphas before any detailed study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are loss fractions from full orbit-following runs on published stellarator fields, with a known set of particle energies and starting points. Held-out configurations are generated with a fixed seed after the tool is frozen, and each is checked against a full orbit-following run. The suite includes shapes with large field ripple, where losses are hardest to predict.
 

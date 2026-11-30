@@ -10,7 +10,6 @@ tags:
 - stability
 - heating
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Beam and heating plans could be checked for fast-ion losses before the plasma is run, using a stability map that updates with the profiles.
@@ -39,9 +38,7 @@ The problem asks for a fast tool that finds the unstable modes and the fast-ion 
 
 Heating and fast-ion physics teams use the losses to set beam and heating plans. On day one, a team could check whether a planned beam scenario risks losing fast ions to the wall, and change the plan if so.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is growth rates and frequencies from an established hybrid MHD and kinetic code on a set of benchmark equilibria, plus measured fast-ion losses from public discharges. A held-out set of equilibria and beam settings is generated after the tool is frozen. The harness compares the growth rate and frequency on that set, compares losses with the measured values, and times one stability map on one 64-core node.
 

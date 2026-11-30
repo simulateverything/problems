@@ -10,7 +10,6 @@ tags:
 - geometry optimization
 - caspt2
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Geometry optimizations of strongly correlated molecules, such as bond-breaking and transition metal complexes, could run without finite-difference cost.
@@ -45,9 +44,7 @@ Fast gradients would turn multireference geometry searches from a rare, expensiv
 
 Inorganic and organometallic chemists need optimized structures for metal complexes where several spin states compete. On day one, a team could find the geometry of a manganese catalyst intermediate and check which spin state is lowest, without spending weeks on finite differences.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference gradients come from finite differences on a set of small molecules with known multireference character, generated before the method is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness compares analytic and numerical gradient components, then optimizes a set of geometries and compares bond lengths. Timings are measured on one 32-core CPU node.
 

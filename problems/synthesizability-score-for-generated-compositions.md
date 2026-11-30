@@ -10,7 +10,6 @@ tags:
 - materials-design
 - screening
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Synthesis teams could drop the proposals that no lab is likely to make, and spend their time on the ones that could be grown.
@@ -39,9 +38,7 @@ The ask is a fast score that takes a composition and returns how likely it is to
 
 Teams that propose new compounds for batteries and catalysts would use it on day one. They would sort the generated list by the score, and pick the top candidates for synthesis planning.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are known compositions from a public inorganic database, and hypothetical compositions generated with the same chemistry rules. The benchmark keepers hold back a held-out set of compositions, and a set of compounds reported after the training data were frozen, neither of which is released. The harness reports the area under the ROC curve on the held-out set, the ranking of the later compounds, and the time on one laptop CPU.
 

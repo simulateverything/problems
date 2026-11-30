@@ -10,7 +10,6 @@ tags:
 - fragments
 - plasma
 difficulty: 44
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pellet injection plans could be checked for penetration and spread before any shot, for each machine and plasma state.
@@ -39,9 +38,7 @@ The problem asks for a model of the fragment cloud that predicts penetration and
 
 Disruption mitigation teams plan pellet injection for protecting the vessel. On day one, a team could check whether a planned pellet would reach the core in time to matter, and adjust its speed or size.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured penetration and radiated energy from public pellet experiments, and ablation results from a detailed code for a set of pellet sizes and speeds. Held-out experiments are chosen before the model is built, and further cases are generated after the model is frozen. The harness reports the penetration, ablation and radiation errors on those cases, and times one scenario on one 64-core node.
 

@@ -10,7 +10,6 @@ tags:
 - dipole
 - machine-learning
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could predict how a solvent or a hydrogen-bonding molecule changes its infrared bands, which affects how they read measurements of real samples.
@@ -42,9 +41,7 @@ The task is to build a learned workflow that predicts the infrared spectrum of a
 
 Physical chemists studying solvents and electrolytes would use it on day one to interpret infrared measurements of liquids and to test how a solvent changes a bond's vibration.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured infrared spectra of held-out liquids from the published literature and public data, with the water spectrum as a fixed test. The benchmark keepers hold out liquids not used in training. The harness reports band-position error and the water shape test on one H100 GPU, after the same spectral processing is applied to simulated and measured data.
 

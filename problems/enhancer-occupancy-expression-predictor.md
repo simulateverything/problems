@@ -10,7 +10,6 @@ tags:
 - gene-expression
 - cell-type
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Developmental biologists could predict how an enhancer deletion changes gene output in each tissue, and prioritise which noncoding variants to test in the lab.
@@ -39,9 +38,7 @@ The ask is a model that predicts expression across genes and cell types, matches
 
 Developmental biologists and clinical geneticists studying noncoding variants would use it on day one. They could choose which enhancer deletions to test, and predict the tissues a variant is most likely to affect.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public single-cell RNA sequencing, chromatin accessibility maps and CRISPR enhancer deletion screens in human cell types. Loci are split by chromosome, and a set of deletions from a later screen, released after the model is frozen, is kept by the benchmark keepers. The harness reports correlation across cell types, deletion error and wall time on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - reproducibility
 - test-suite
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could see at a glance whether a new mean-field code agrees with established ones, which removes a common source of doubt in published results.
@@ -35,9 +34,7 @@ Several codes solve the mean-field equations for nuclei, and they are used for g
 
 Developers of mean-field codes would use the suite to validate their work before publishing. On day one, a user runs it on their own code and sees which nuclei disagree with the references.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from converged runs of two or more established codes on the same functional, for a fixed set of nuclei. The benchmark fixes the test set before the freeze, and adds a held-out set of nuclei and functionals, chosen by the benchmark keepers after the freeze, to check that the suite does not overfit. The harness reports differences in energies, radii and deformations, and the run time on one 64-core CPU node.
 

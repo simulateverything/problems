@@ -10,7 +10,6 @@ tags:
 - ionization energy
 - electron transfer
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electron-transfer rates and ionization energies could be predicted reliably by standard density functional codes, opening up battery and photocatalyst studies.
@@ -45,9 +44,7 @@ A reliable fix would let materials and electrochemistry researchers use the same
 
 Battery and organic electronics researchers need ionization energies and electron affinities to predict redox potentials. On day one, a team could screen a set of candidate electron-transfer molecules and estimate their redox behaviour without switching to a more expensive method.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference ionization energies and electron affinities come from experimental values and coupled cluster calculations for small organic molecules, collected before the correction is frozen. Charge-transfer energies come from high-level calculations on donor-acceptor complexes. A held-out set of molecules is chosen once by the benchmark keepers. The harness reports the errors on those sets and the relative cost of the correction on one 16-core CPU node.
 

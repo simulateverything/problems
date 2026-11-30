@@ -10,7 +10,6 @@ tags:
 - gpu
 - growth
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could test a deposition recipe on a computer and see the likely film structure the same day, before using a coating chamber.
@@ -42,9 +41,7 @@ The ask is a GPU version that reproduces the growth of a simple metal film, such
 
 Coating and electronics engineers would use it on day one. They would choose a deposition temperature or deposition rate, run the simulator on a few settings, and rank them by roughness and island density before printing a test batch of wafers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from two sources. The first is published in situ growth measurements of simple metal films, such as intensity oscillations in reflection high-energy electron diffraction. The second is established kinetic models for submonolayer island growth, which give closed-form scaling laws. The benchmark keepers hold back a held-out set of growth conditions that is not released to developers.
 

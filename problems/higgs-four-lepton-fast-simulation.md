@@ -10,7 +10,6 @@ tags:
 - detector-resolution
 - surrogate
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Studies of the Higgs four-lepton channel could use large reconstructed samples for systematic checks, which is useful for tests of the Higgs couplings.
@@ -42,9 +41,7 @@ The ask is a fast simulator for this channel that reproduces the four-lepton mas
 
 Measurements of the Higgs boson properties in this channel depend on the shape of the mass peak. Fast simulation lets analysts test the sensitivity to resolution and to modelling of the tails with larger samples.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full simulation of the Higgs four-lepton process with a published detector geometry and reconstruction. The held-out part is a set of events at a different Higgs mass or a different lepton flavour mix, chosen after the simulator is frozen. The harness compares the mass distribution and resolution with the full simulation and times sampling on one H100 GPU against the full chain on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - crystals
 - screening
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A chemist could list the crystal structures most likely to hold a new compound, based on known families, before running any search or calculation.
@@ -45,9 +44,7 @@ The hard part is ranking. Many substitutions look reasonable, and only a few giv
 
 Materials chemists proposing a new ceramic or intermetallic need a shortlist of structures to test. On day one they would run the tool for a composition, check the top ten candidates, and send the best to a full structure search.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Held-out compounds with known structures are taken from a public database, grouped by number of elements, and their true structures are hidden during tuning. The main score counts how often the true structure appears among the top ten candidates. Energies come from DFT relaxations of the top candidates with fixed settings. The benchmark keepers hold the held-out set, which is released after the ranking method is frozen.
 

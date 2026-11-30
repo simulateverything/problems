@@ -10,7 +10,6 @@ tags:
 - gpu
 - gravitational waves
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Full Bayesian analyses of each detected merger could finish in minutes on one GPU, so rapid follow-up of new events becomes practical.
@@ -42,9 +41,7 @@ The problem asks for a GPU version of the likelihood that matches the exact like
 
 Analysts who must report results for a new merger within hours depend on this step. A faster likelihood lets them run more analyses, including checks with different waveform models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference likelihoods come from the exact calculation in a public inference library on a set of simulated and archived events, with posterior samples drawn from that reference. The benchmark keepers hold back a set of events, chosen after the code is frozen, to test the tolerance. The harness reports the largest log-likelihood difference over the posterior samples, and the timings on the stated GPU.
 

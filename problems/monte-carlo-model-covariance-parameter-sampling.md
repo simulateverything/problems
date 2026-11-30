@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - reaction-models
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Evaluated cross sections could ship with covariances that come from the model itself, so that users can propagate uncertainty into reactor and shielding calculations.
@@ -35,9 +34,7 @@ Evaluated nuclear data libraries give cross sections with uncertainties and the 
 
 Reactor and shielding groups use covariances to estimate the uncertainty of their predictions, and they need them to be consistent across channels. On day one, a user generates the covariance for one target nucleus and propagates it to a simple reactor quantity.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are the spread of cross sections in published evaluations for neutron-induced reactions on a set of target nuclei up to 20 MeV. The benchmark fixes the target nuclei and the parameter priors before the freeze. A held-out set of targets, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the ratio of standard deviations, the correlation test, and the run time on one 64-core CPU node.
 

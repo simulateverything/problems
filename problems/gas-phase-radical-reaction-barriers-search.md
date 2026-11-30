@@ -10,7 +10,6 @@ tags:
 - spin
 - reaction barriers
 difficulty: 47
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Barriers for radical reactions in flames and in the atmosphere could be found automatically for new species, instead of being estimated from analogy.
@@ -45,9 +44,7 @@ A reliable search would let combustion and atmospheric modellers replace analogy
 
 Combustion and atmospheric modellers need barriers for many radical reactions to build their mechanisms. On day one, a modeller could calculate the barriers for a set of reactions of a new fuel component and check which ones matter for the predicted ignition behaviour.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from coupled cluster calculations extrapolated to the complete basis set for radical reactions, generated before the search is frozen. A held-out set of reactions is chosen once by the benchmark keepers and not used in tuning. The harness reports barrier errors, the fraction of correct transition states, and the number of calculations on one 32-core CPU node.
 

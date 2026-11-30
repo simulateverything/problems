@@ -10,7 +10,6 @@ tags:
 - divertor
 - solps
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Edge and divertor design scans could run on one workstation, so more design options get tested before a reference run is booked.
@@ -39,9 +38,7 @@ The problem asks for a solver for the edge fluid equations that runs on a GPU an
 
 Divertor designers and edge theorists need many runs to explore fuel, seeding and geometry options. On day one, a group could sweep a design space overnight and send only the best options to the full code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a SOLPS-ITER converged run on a published benchmark divertor case, with its profiles and target heat fluxes. A second geometry is generated after the solver is frozen and held out. The harness compares profiles and target heat flux on both cases, run under the same boundary conditions, and times one converged run on one 64-core node.
 

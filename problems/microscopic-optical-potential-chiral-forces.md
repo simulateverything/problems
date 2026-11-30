@@ -10,7 +10,6 @@ tags:
 - nucleon-nucleus
 - folding
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction calculations for nuclei without scattering data could use potentials that follow from the forces, which makes predictions for rare isotopes more systematic.
@@ -35,9 +34,7 @@ Optical potentials are usually fitted to scattering data, which makes them relia
 
 Groups that need reaction inputs for nuclei far from stability would use it where no fitted potential exists. On day one, a user generates the potential for a chosen target, computes the proton elastic distribution, and compares it with a fitted potential.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured proton elastic angular distributions for targets with mass numbers 12 to 208, and the predictions of a fitted global potential for the same cases. The benchmark fixes the targets and energies before the freeze. A held-out set of targets, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the agreement with the data and with the fitted potential, and the run time on one 64-core CPU node.
 

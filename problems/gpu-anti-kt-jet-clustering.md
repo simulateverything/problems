@@ -10,7 +10,6 @@ tags:
 - trigger
 - collider
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Trigger and offline groups could cluster jets on GPUs in the same job as the rest of their event processing, instead of shipping events to a CPU farm first.
@@ -39,9 +38,7 @@ The task is to build a GPU code for anti-kt clustering that gives the same jets 
 
 Trigger and reconstruction software engineers use this to speed up event selection. Physicists running large simulation campaigns would use it to recluster events quickly while testing new jet definitions. On day one, a team could replace a CPU step in its pipeline with the GPU version and compare the outputs jet by jet.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the FastJet anti-kt implementation, run on a fixed set of simulated proton-proton events that are generated after the code is frozen, so the code cannot be tuned to them. The harness counts how many jets agree with the reference, comparing constituent lists and the summed four-momentum to a fixed tolerance.
 

@@ -10,7 +10,6 @@ tags:
 - heating
 - microwave
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heating beam placement could be optimized in a design study, with many steering angles tested in minutes.
@@ -39,9 +38,7 @@ The problem asks for a GPU ray tracer that gives the deposition profile across m
 
 Heating and control teams place the microwave beams before every discharge. On day one, a team could scan steering angles and pick the one that deposits heat at the target radius.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of full-wave deposition profiles from an established code on benchmark plasmas and beam angles. A second set of plasmas and angles is generated after the tracer is frozen and held out. The harness compares the profile peak location, width and absorbed power on that set, and times a full angle scan on one H100.
 

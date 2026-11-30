@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - ionic-conductivity
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrolyte chemists could screen hundreds of solvent and salt mixtures on a workstation before making any cell.
@@ -50,9 +49,7 @@ The task is to build a machine-learned potential, trained on quantum reference d
 
 Battery developers use ionic conductivity to rank electrolyte formulations. A trusted model lets them test many mixtures on a desk workstation and send only the best few to the laboratory.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are DFT energies and forces computed with a stated functional and settings, on configurations the benchmark keepers provide. Conductivity values are measured experimental data for liquid electrolytes at 298 K. A set of 30 electrolytes is held out: the measurements were made for the benchmark and stay private until scoring. Conductivity is computed from the Green-Kubo relation over runs of at least 10 ns, with a finite-size correction. The harness reports the mean absolute error on the blind set, the energy error on held-out DFT configurations, and time per nanosecond on the stated GPU.
 

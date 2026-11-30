@@ -10,7 +10,6 @@ tags:
 - combustion
 - kinetics
 difficulty: 56
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fuel developers could test a new blend in simulation before it is made, with the blend's chemistry set by its components rather than by a fixed recipe.
@@ -42,9 +41,7 @@ The task is to build an automatic method for blend mechanisms, and to show that 
 
 Fuel developers and engine teams would use it on day one to test blends for ignition and flame behaviour. It cuts the number of physical blends that need to be made and measured.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays and laminar flame speeds of published fuel blends. The benchmark keepers hold out blends not used in tuning the cross-reaction rules. The harness reports ignition and flame speed errors on held-out blends and the run time on the stated CPU node.
 

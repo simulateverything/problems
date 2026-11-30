@@ -10,7 +10,6 @@ tags:
 - solvation
 - catalysts
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Catalyst and battery researchers could compare candidate metal complexes by their voltage before making them, and narrow the search to a few that have the right potential.
@@ -39,9 +38,7 @@ The task is to build a method that predicts reduction potentials for transition-
 
 Catalysis groups and battery developers would use it on day one to compare complexes and pick candidates with suitable potentials. It shortens the list of complexes that need synthesis and electrochemical testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured reduction potentials of metal complexes in the same solvent, from published electrochemistry studies. The benchmark keepers hold out complexes with metals and ligands not used in tuning. The harness reports potential errors and checks that spin choices are made automatically, on the stated CPU node.
 

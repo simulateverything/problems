@@ -10,7 +10,6 @@ tags:
 - data analysis
 - open source
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shot results could be compared across facilities on the same footing, with error bars that every team can check.
@@ -39,9 +38,7 @@ This problem asks for open analysis software that takes raw diagnostic signals f
 
 Experiment teams and shot reviewers need yields and sizes they can trust across campaigns. On day one, a team would run the analysis on a set of past shots and see whether a change in the drive really changed the yield.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are synthetic signals generated from known yields and sizes, with a fixed noise model, plus public raw data from published shots where the analysis is documented. A held-out set of synthetic cases is generated with a fixed seed after the software is frozen, and each is checked against the known truth. Published values are used only as a final consistency check.
 

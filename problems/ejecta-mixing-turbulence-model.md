@@ -10,7 +10,6 @@ tags:
 - subgrid-model
 - instabilities
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Light curves from simulations could follow the mixing of heavy and light material, so that the early and late light of supernovae is predicted with the right chemistry in the right places.
@@ -35,9 +34,7 @@ When an explosion pushes dense material into light material, instabilities form 
 
 Light curves and spectra of supernovae depend on where the heavy elements are. Modellers who fit these observables need a mixing rule that does not depend on a tuned coefficient for each explosion.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is resolved three-dimensional simulations of ejecta instabilities at several density contrasts, run with the same initial conditions. Density contrasts not used in calibration are generated after the model is frozen. The harness reports the mixing width error, the velocity distribution error, and the cost of the sub-grid model in a full 3D explosion run.
 

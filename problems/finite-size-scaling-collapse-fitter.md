@@ -10,7 +10,6 @@ tags:
 - corrections to scaling
 - quantum phase transition
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Critical exponents from small-system runs could be reported with honest error bars and consistent correction terms.
@@ -42,9 +41,7 @@ The task is a fitter that performs a scaling collapse, includes correction terms
 
 Researchers who run quantum simulations of finite lattices use this step to turn numbers into exponents. A shared fitter makes the choice of corrections visible, and gives reproducible error bars.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic datasets with known critical points, exponents and corrections, plus published finite-size data for five standard models with their reported exponents. The benchmark uses synthetic parameters fixed after the code is frozen, and a second set of published datasets held back for the final check. The harness reports the recovered values, the agreement with published exponents, and the fit time.
 

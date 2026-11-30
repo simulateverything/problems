@@ -10,7 +10,6 @@ tags:
 - gpu
 - thin films
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chip designers could check heat flow in nanoscale features before building them, instead of relying on rough rules of thumb.
@@ -42,9 +41,7 @@ The task is to build an open, GPU-based solver that handles thin films and small
 
 Thermal engineers at chip and power-device companies, and academic groups studying nanoscale heat, would use it to check how thin layers conduct heat before committing to a design. On day one they could screen many film thicknesses and materials in an afternoon, instead of waiting days per case on a CPU cluster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from published full phonon Boltzmann calculations for silicon films, run with the same inputs (force constants from density functional theory) for both codes. A held-out set of film thicknesses and materials, chosen after the solver is frozen, tests whether the answers hold beyond the cases used in development. Speed is measured on one H100 GPU for a fixed sweep of ten thicknesses. Each result is compared to the reference as a relative error on thermal conductivity. Hardware and inputs must be listed with every number.
 

@@ -10,7 +10,6 @@ tags:
 - density-functional
 - collective-motion
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Giant resonance energies and widths for many nuclei could be predicted from the functional, which tests the functional against a wide set of data.
@@ -35,9 +34,7 @@ Giant resonances are collective vibrations of the whole nucleus, in which proton
 
 Nuclear theorists testing functionals use the resonance energies to choose between candidate functionals. On day one, a user runs the code on one nucleus and compares the predicted centroid with measured values.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured giant quadrupole and monopole resonance centroids for nuclei with mass numbers 16 to 208, and exact sum rules. The benchmark fixes the functional and the grid before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports centroid errors, sum-rule violations, and wall time on one H100 GPU.
 

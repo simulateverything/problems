@@ -10,7 +10,6 @@ tags:
 - post-processing
 - radiative transfer
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation groups could produce synthetic radio maps for every run in a study, so that jet models are judged against images as well as power.
@@ -42,9 +41,7 @@ The problem asks for a fast emission model that takes a jet snapshot and returns
 
 Radio astronomers compare synthetic images with observed jets to test models of their speed and magnetic field. Simulation groups use the same images to judge whether a jet model is realistic before they publish it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference fluxes come from a full ray-traced calculation with a public code, on a set of test jets with known geometry. Some test jets are held back by the benchmark keepers and chosen after the tool is frozen. The harness reports the relative flux error on that set and the time to make one image on the stated CPU node.
 

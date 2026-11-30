@@ -10,7 +10,6 @@ tags:
 - correlation
 - thermochemistry
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Routine calculations on medium molecules could reach double-hybrid accuracy, which is markedly better than standard hybrids for many energies.
@@ -45,9 +44,7 @@ A cheap double hybrid would bring a noticeably more accurate energy into the rou
 
 Organic and medicinal chemists choosing between mechanistic routes or conformers rely on accurate relative energies. On day one, a group could rank conformers of a 100-atom drug candidate with an energy that is closer to coupled cluster than a standard hybrid gives.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference atomization and reaction energies come from complete basis set coupled cluster calculations for small and medium molecules, collected before the method is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness reports the mean energy error on that set and times one 100-atom single point on one 32-core CPU node, along with the ratio to a standard hybrid.
 

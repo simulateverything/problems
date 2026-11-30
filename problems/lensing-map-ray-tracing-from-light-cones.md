@@ -10,7 +10,6 @@ tags:
 - convergence-maps
 - mocks
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lensing survey teams could produce many realistic lensing maps for covariance and pipeline tests, which the current cost makes difficult.
@@ -45,9 +44,7 @@ The problem asks for a method that produces convergence maps from a light cone, 
 
 Lensing survey teams would use it on day one to produce mock maps for covariance estimates and to test their map-level statistics. They use these mocks to check whether their analysis recovers the input cosmology.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference maps come from a full multiple-plane ray-tracing calculation through 20 light cones from N-body simulations, with the light-cone setup fixed before freezing. A held-out set of light cones is chosen by the benchmark keepers after freezing, with cosmologies not used in tuning. The harness compares the convergence power spectrum and the non-Gaussian statistics. Timing is measured for one all-sky map at nside = 8192 on one 64-core CPU node.
 

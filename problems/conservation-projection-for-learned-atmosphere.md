@@ -10,7 +10,6 @@ tags:
 - projection
 - emulator
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Learned atmosphere models could run for years without slowly losing or gaining mass and energy, which is a common cause of drift.
@@ -44,9 +43,7 @@ This problem asks for a conservation step that can be attached to any learned at
 
 Anyone running a learned atmosphere model for long periods needs the budgets to close. A reusable correction step would let different teams add it to their models, and would remove a common reason for long runs to fail.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the same learned model's output without correction, and a physics-based reference run for the same forcing. Test runs use held-out years of forcing that the benchmark keepers generate after the code is frozen. The correction is scored on drift in the global budgets, and on forecast error at five days.
 

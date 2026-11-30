@@ -10,7 +10,6 @@ tags:
 - forward-model
 - instrument
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could test foreground removal and instrument calibration on realistic simulated data, which is needed before the faint signal can be trusted.
@@ -39,9 +38,7 @@ The problem asks for a forward model that turns a sky and a 21-cm signal into si
 
 Radio cosmology teams would use it on day one. They can test their foreground removal and calibration on simulated nights, and find out which instrument errors cause bias before the telescope data are in hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Sky models come from public radio catalogs and simulated foreground maps, fixed before freezing. The instrument layout is the design of an array of 500 antennas, with a held-out set of instrument configurations chosen by the benchmark keepers after freezing. The harness recovers the input 21-cm power spectrum after foreground removal over 50 simulated observations, and measures foreground leakage. Timing is measured on one 64-core CPU node for one night of observations.
 

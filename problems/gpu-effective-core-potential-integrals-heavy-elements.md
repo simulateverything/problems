@@ -10,7 +10,6 @@ tags:
 - heavy elements
 - relativistic
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hartree-Fock and density functional runs on molecules with heavy metals could use the same fast GPU path as light-element molecules.
@@ -45,9 +44,7 @@ A working port would bring heavy-metal chemistry onto the same fast path as the 
 
 Catalyst and materials chemists working with palladium, gold or lanthanides often run dozens of calculations for each study. On day one, a team could screen a set of heavy-metal ligand variants in an afternoon on one GPU.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference matrices come from the CPU effective core potential code for the same potentials and basis sets, produced before the port is frozen. A held-out set of heavy-element molecules from periods 4 to 6 is chosen once by the benchmark keepers. The harness compares matrix elements and the converged energy, and times a 20-atom Hartree-Fock single point on one H100 and on one 32-core CPU node.
 

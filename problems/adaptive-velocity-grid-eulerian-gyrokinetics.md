@@ -10,7 +10,6 @@ tags:
 - velocity space
 - numerical method
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Eulerian turbulence codes could fit on smaller machines or resolve finer features in the same memory.
@@ -45,9 +44,7 @@ The problem asks for an adaptive velocity grid that keeps the heat fluxes correc
 
 Plasma theorists and code developers pay for every velocity point in memory and time. On day one, a group could run a larger scan on the same GPUs, or resolve a sharper feature in a single case.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the uniform-grid result on the Cyclone base case and on a set of shaped cases. The shaped cases are generated after the grid method is frozen and are held out. The harness compares ion and electron heat fluxes, counts the velocity points at the target accuracy, and times one nonlinear run on one H100.
 

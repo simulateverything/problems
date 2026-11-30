@@ -10,7 +10,6 @@ tags:
 - magnetic field
 - tracing
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heat footprints could be checked for every coil and shape change in a design study, in the time it takes to make coffee.
@@ -39,9 +38,7 @@ The problem asks for a fast field-line tool that predicts the heat footprint and
 
 Divertor designers check footprints after every change to coils or plate shape. On day one, a team could scan coil settings and reject the ones that put heat onto a narrow area.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a footprint map from a full edge code and a field-line connection length map from an established field-line tracer, both for a published benchmark geometry. A second geometry is generated after the tool is frozen and held out. The harness compares the footprints and connection lengths on both, and times a full map on one laptop CPU.
 

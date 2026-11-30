@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - uncertainty
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Melt viscosity could be estimated for a new polymer in an afternoon of simulation, with a clear sign of when the run is too short to trust.
@@ -47,9 +46,7 @@ The task is an estimator that gives a viscosity and an honest error bar from a s
 
 Polymer modellers use viscosity to rank candidate melts for processing. On day one, a reliable short-run estimator lets them drop poor candidates early, and it stops them trusting numbers from runs that were too short.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a long equilibrium run of each bead-spring melt, using a public engine such as LAMMPS. The held-out part is a set of chain lengths and temperatures that are not used to set the tail correction. The harness compares the estimate with the reference, checks the coverage of the error bar across independent runs, and measures wall time on one 64-core node.
 

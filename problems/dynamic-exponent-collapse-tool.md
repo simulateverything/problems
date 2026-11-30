@@ -10,7 +10,6 @@ tags:
 - quantum criticality
 - spectral data
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The dynamical exponent of a new critical point could be measured from simulations that are cheaper than full real-time runs.
@@ -42,9 +41,7 @@ The task is a tool that takes imaginary-time correlation data for a range of siz
 
 Physicists who study quantum critical points need the dynamical exponent to identify the universality class. A consistent tool lets them compare results from different simulation codes on a common footing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic imaginary-time datasets with known scaling forms, and from the exact imaginary-time correlations of the one-dimensional transverse-field Ising chain. The benchmark uses synthetic parameters fixed after the tool is frozen, and a second set of Ising data kept back for the final check. The harness reports the dynamical exponent error on synthetic and Ising data, and the fit time.
 

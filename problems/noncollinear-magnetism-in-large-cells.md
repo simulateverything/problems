@@ -10,7 +10,6 @@ tags:
 - spin
 - solids
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could predict the magnetic order of frustrated or spin-canted bulk solids in one run, instead of guessing the pattern and checking each case by hand.
@@ -42,9 +41,7 @@ The ask is a non-collinear solver that handles large magnetic cells on one GPU, 
 
 Researchers in spintronics and quantum materials would use it on day one. They would set a crystal structure, let the solver find the magnetic order and its moments, and decide which compounds to study in the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured magnetic moments and ordering patterns from published neutron diffraction studies of magnetic compounds. The benchmark keepers hold back a held-out set of compounds that is not released. The harness reports the moment error, the ordering accuracy on the held-out set, and the wall time for a 200-atom cell on one H100 GPU.
 

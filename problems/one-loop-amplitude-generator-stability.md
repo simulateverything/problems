@@ -10,7 +10,6 @@ tags:
 - feynman-rules
 - code-generation
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new model could get one-loop amplitudes for its processes in a day, with the stability of published codes, instead of months of hand work.
@@ -45,9 +44,7 @@ The ask is a generator that takes a Lagrangian and a process, produces a one-loo
 
 Theorists building beyond-Standard-Model predictions and experimentalists preparing precision measurements need one-loop amplitudes for many processes and models. Automated generation with a stability check makes these predictions faster to produce and easier to trust.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established one-loop generator run on the same processes and models. The held-out part is a new set of processes and phase-space points chosen after the generator is frozen, including points near collinear and soft limits. The harness compares amplitudes at random points, counts how many points need higher precision, and times generation and compilation on a 64-core CPU node.
 

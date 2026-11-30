@@ -10,7 +10,6 @@ tags:
 - quench
 - real time
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scientists could run quench studies of many model metals on one GPU, and screen them before committing to a larger calculation.
@@ -42,9 +41,7 @@ The task is a GPU code that solves the second-order Kadanoff-Baym equations for 
 
 Theorists who study how a solid relaxes after light excites it need these runs to find out which processes drive the relaxation. A fast code lets them scan interaction strength and quench size, and compare the results against measured transient signals.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from an existing, well-tested CPU Kadanoff-Baym code run on the same lattice model and quench, with the outputs compared at fixed times. The benchmark uses quench parameters that are fixed after the GPU code is frozen, and a few lattice sizes kept back from the public tests. The harness reports the occupation and energy deviations, the energy drift, and the wall time on one reference GPU.
 

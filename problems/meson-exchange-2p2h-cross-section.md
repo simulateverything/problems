@@ -10,7 +10,6 @@ tags:
 - nuclear model
 - 2p2h
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The two-nucleon contribution, which is a large source of uncertainty in neutrino energy reconstruction, could be predicted with a physically based model in event generators.
@@ -39,9 +38,7 @@ The task is to build a meson-exchange model of the two-nucleon contribution that
 
 Neutrino event generators need the two-nucleon contribution to reproduce the data. On day one, a group could add the model to its generator and see the change in the reconstructed neutrino energy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published calculation of the two-nucleon neutrino cross section, and measured transverse electron-scattering data on carbon. Ten fresh energy points are chosen after the model is frozen. The harness reports the cross section against the reference and the response against the electron data, and times the grid on one 64-core CPU node.
 

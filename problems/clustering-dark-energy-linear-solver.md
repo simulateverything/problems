@@ -10,7 +10,6 @@ tags:
 - boltzmann
 - cosmology
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys that test dark energy could cover models that clump, which the standard fits leave out, without writing a new solver for each one.
@@ -45,9 +44,7 @@ The problem asks for a solver that handles the full range of equation of state a
 
 Dark energy theorists and survey analysts testing the nature of dark energy would use it on day one. They need to know whether a clustering model fits the data, and this solver lets them check that across the whole parameter range.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from a high-precision Boltzmann solver run at tight settings, over a grid of equation of state and sound speed values chosen before freezing. A held-out set of random points across the allowed range is chosen by the benchmark keepers after freezing. The harness compares the spectra with the reference and counts unstable or non-finite outputs. Timings are measured on one 64-core CPU node.
 

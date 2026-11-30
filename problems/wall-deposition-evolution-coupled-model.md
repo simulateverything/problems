@@ -10,7 +10,6 @@ tags:
 - deposition
 - tokamak
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wall lifetime and fuel retention could be forecast over a full campaign, with the wall state updated as the machine runs.
@@ -39,9 +38,7 @@ This problem asks for a model that follows the wall over a sequence of pulses, u
 
 Wall and fuel-cycle teams plan maintenance and tritium inventory from the wall state. On day one, a team would run the model on the planned pulse schedule and see when the layer thickness reaches a threshold that requires a wall change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are layer thicknesses and compositions from measured wall samples in published campaigns, and retention results from a reference coupled code on a public set of pulse sequences. A held-out set of pulse sequences is generated with a fixed seed after the model is frozen, and each is checked against the reference code.
 

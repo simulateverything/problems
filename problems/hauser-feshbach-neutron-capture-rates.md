@@ -10,7 +10,6 @@ tags:
 - r-process
 - nuclear data
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Networks could use computed capture rates for the many unstable nuclei that will never be measured, and experiments could be aimed at the rates that matter most.
@@ -39,9 +38,7 @@ The problem asks for a fast implementation of this method for neutron capture on
 
 Nuclear astrophysicists use these rates in r-process networks. Experimental groups use the same calculations to choose which nuclei to measure. A faster method lets them test many model choices instead of picking one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference cross sections are measured values for stable and near-stable nuclei, taken from published nuclear data libraries. The benchmark keepers hold back a blind set chosen after the code is frozen. Stellar rates are checked against a trusted reference statistical code on a grid of nuclei that the method was not tuned on. The harness reports the factor-of-two coverage and the log error. Timing runs on the stated GPU.
 

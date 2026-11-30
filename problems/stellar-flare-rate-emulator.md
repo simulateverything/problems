@@ -10,7 +10,6 @@ tags:
 - time-series
 - machine-learning
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Planet habitability studies could estimate flare exposure for stars that have only a few observations, without a full monitoring campaign.
@@ -35,9 +34,7 @@ Sun-like stars and cooler dwarfs produce flares, sudden bursts of light that com
 
 Exoplanet teams planning atmospheric studies need to know how much flaring a host star produces. A trained emulator gives them an estimate and a range for stars that have only a few observations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training uses published flare catalogues from public space photometry of nearby Sun-like and cool stars. Held-out stars are selected by catalogue sample, not at random, and are fixed before the emulator is trained. The harness reports the log error in flare rate, the slope of the flare energy distribution, and the time per prediction on one laptop CPU.
 

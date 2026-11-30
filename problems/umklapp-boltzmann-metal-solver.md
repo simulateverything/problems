@@ -10,7 +10,6 @@ tags:
 - resistivity
 - transport
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Resistivity of very clean metals, where electron collisions dominate, could be predicted from the band structure, not fitted to data.
@@ -42,9 +41,7 @@ The task is a solver for the resistivity of a clean metal from electron-electron
 
 Researchers who study very clean metals, and who need to know their intrinsic resistance, use these estimates to see whether electron collisions explain the data. A fast solver lets them test many band models and temperatures.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a converged Monte Carlo solution of the Boltzmann equation for a square-lattice model, and from an exact collision integral on a coarse grid. The benchmark uses band parameters fixed after the code is frozen, and a second set of models held back for the final check. The harness reports the resistivity error at each temperature and the wall time for the scan on one reference GPU.
 

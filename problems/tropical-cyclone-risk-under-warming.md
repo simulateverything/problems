@@ -10,7 +10,6 @@ tags:
 - return period
 - limited data
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coastal planners could see how the odds of the strongest storms shift with warming, with a test of how much to trust the answer.
@@ -42,9 +41,7 @@ This problem asks for an estimator that gives return periods and their change wi
 
 Coastal planning, insurance and infrastructure design rely on the odds of rare storms. An estimator that states how much it can be trusted, given a limited sample, would make these decisions more careful.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a held-out set of high-resolution simulations, with different initial conditions and warming levels from those used by the estimator. The benchmark keepers generate it from a frozen model, and withhold it until the method is set. The estimator sees only a subset of the runs, to mimic the short records available in practice.
 

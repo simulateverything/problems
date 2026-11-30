@@ -10,7 +10,6 @@ tags:
 - nuclear-forces
 - solver
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fits and predictions that depend on the delta resonance, such as those for heavier nuclei and dense matter, could use one consistent model instead of a patchwork.
@@ -35,9 +34,7 @@ Chiral effective field theory describes nuclear forces using pions and nucleons 
 
 Groups that build nuclear forces and compare theory variants would use it to test whether the delta changes their predictions. On day one, a user computes phase shifts for a delta-full potential and compares them with a published analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are published phase shifts and χ² values for a delta-full potential, along with the public nucleon-nucleon scattering data. The benchmark fixes the potential definition and energy grid before the freeze. A held-out set of energies and partial waves, chosen by the benchmark keepers after the freeze, is used for the final check. The harness reports phase-shift differences, the χ² per point, and timing on one 64-core CPU node.
 

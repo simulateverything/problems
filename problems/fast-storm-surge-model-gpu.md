@@ -10,7 +10,6 @@ tags:
 - shallow water
 - tropical cyclones
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Emergency managers could see a surge forecast that updates within minutes as a storm changes course.
@@ -42,9 +41,7 @@ This problem asks for a GPU surge model that is fast enough to update during a s
 
 Emergency managers decide on evacuations based on surge forecasts. A fast model that updates as the forecast changes would let them act on the latest track, rather than an older run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is tide gauge observations of water level during past storms, together with output from a detailed surge model on the same grid. Storms are held out by the benchmark keepers, and their track and wind forcing is given. The model is run on each held-out storm and compared at the gauges.
 

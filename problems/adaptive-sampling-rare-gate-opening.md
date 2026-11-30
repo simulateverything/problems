@@ -10,7 +10,6 @@ tags:
 - gate opening
 - molecular dynamics
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rare opening and closing of gates in drug targets could be observed in a few weeks of GPU time, so that the gate's role in binding can be studied.
@@ -47,9 +46,7 @@ The task is to build an open adaptive sampling method that observes a rare gate 
 
 Structural and computational biologists working on channels, transporters or enzymes with gated pockets. They use it on day one to see how a gate opens, which tells them where a drug might bind or block.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use proteins with a known slow gate opening and an experimental open-state structure, and hold out ten that were not used in development. Run the method and a plain-MD baseline with the same total GPU-hours, and record the time to first observed opening. Compare the open-state structure against experiment on the gate residues. Report results per protein, with the GPU model and count.
 

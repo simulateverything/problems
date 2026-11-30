@@ -10,7 +10,6 @@ tags:
 - machine learning
 - binding affinity
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could rank hundreds of ligands in a day, with a ranking that is more reliable than a plain end-state score.
@@ -45,9 +44,7 @@ The task is to build an open end-state scorer with a learned correction, judged 
 
 Medicinal chemists who screen a large set of ligands and need a ranking before they spend money on free energy runs. They use it on day one to order a list of analogues for synthesis or testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use public binding affinity sets with experimental values, and hold out whole protein targets so that no target in the test set appears in training. Compare rankings with experimental values using rank correlation, and compare a subset of pairs with a relative free energy reference. Time the scoring of one ligand on one H100.
 

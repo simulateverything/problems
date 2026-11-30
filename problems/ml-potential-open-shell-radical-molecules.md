@@ -10,7 +10,6 @@ tags:
 - spin
 - reactive intermediates
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dynamics of radical intermediates in combustion and organic synthesis could be followed at quantum-level energies, without a separate quantum calculation for each step.
@@ -45,9 +44,7 @@ A radical-aware model would let combustion and synthesis groups follow radical i
 
 Combustion and polymerization chemists need to follow radical intermediates over time. On day one, a group could run dynamics of a suspected radical intermediate and see whether it fragments in the way their mechanism predicts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from unrestricted coupled cluster calculations on radical geometries, with spin contamination checked before the model is frozen. A held-out set of radicals is chosen once by the benchmark keepers and kept out of training. The harness reports energy and force errors on that set, including stretched geometries, and times one evaluation of a 30-atom radical on one 32-core CPU node.
 

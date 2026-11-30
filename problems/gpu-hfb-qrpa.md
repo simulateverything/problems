@@ -5,7 +5,6 @@ short: A GPU-accelerated nuclear density functional code with deformed QRPA, fas
 field: nuclear
 tags: [HFB, QRPA, finite-amplitude method, beta decay, GPU]
 difficulty: 65
-benchmark: needed
 status: open
 unlocks: Global, consistent tables of beta-decay rates, giant resonances and photo-absorption for r-process and reactor physics, instead of mixing models.
 target:
@@ -46,16 +45,14 @@ This problem asks for a code that does the whole chart, properly, in about a day
 
 r-process simulations, reactor antineutrino spectra and nuclear data evaluations all need the same numbers for thousands of nuclei, computed with one consistent theory. Today they get a patchwork. A fast, open, verified code would make consistent global tables something anyone can regenerate whenever the functional improves.
 
-## The benchmark
-
-Status: **needed**. Nobody has built it yet. The plan:
+## How it gets checked
 
 1. **Correctness.** A fixed list of about 50 nuclei, spherical and deformed, light and heavy. For each, the reference ground state from an established HFB code and reference strength functions from an established FAM-QRPA code, with the functional, pairing and basis pinned in a config file.
-2. **Throughput.** The benchmark runs the submission over the full even–even chart on reference hardware and checks a random sample of 100 nuclei against the reference codes.
+2. **Throughput.** Checkers run the submission over the full even–even chart on stated hardware and compare a random sample of 100 nuclei, chosen by them, against the reference codes.
 
 The final check also includes nuclei drawn at random, hidden until a submission is frozen, so a code can't be tuned to the published list.
 
-Building this benchmark mostly means running existing codes carefully and writing down every input. It is a good first contribution.
+Running the reference codes carefully, with every input written down, makes these checks quick for everyone; shared reference runs are welcome alongside any attempt.
 
 ## What exists today
 

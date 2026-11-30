@@ -10,7 +10,6 @@ tags:
 - parton-distributions
 - perturbative-qcd
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lattice calculations could supply the shape of the proton's quark distributions at fixed momentum, which would constrain global fits in regions where data are sparse.
@@ -42,9 +41,7 @@ The ask is a matching tool that takes a quasi-distribution on a lattice ensemble
 
 Global PDF fits have poor constraints at some momentum fractions and for some flavours. Lattice-based shapes could give an independent input, and groups that study hadron structure use them to test fits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a global PDF fit at the same scale, used only as a comparison in the overlap region. The held-out part is a set of quasi-distributions on a new ensemble generated after the tool is frozen, with momentum values chosen in advance. The harness compares the matched distributions with the global fit, tests the scale dependence, and records the wall time. Reference hardware is one 64-core CPU node.
 

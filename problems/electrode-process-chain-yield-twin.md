@@ -10,7 +10,6 @@ tags:
 - multiscale
 - yield
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Manufacturers could trace the effect of a change in mixing on final rate capability and yield, and tune the whole line on a computer before any production run.
@@ -45,9 +44,7 @@ A working tool would let manufacturers test process changes on a computer, and s
 
 Manufacturers of battery electrodes want to know which step drives a performance loss before they change equipment. On day one, a process team would run the chain on a proposed recipe change, see which step moves the rate capability, and target trial runs at that step.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from a chain of open codes, one for each step, linked with a fixed documented hand-off rule and run on 50 process settings. The benchmark keepers choose these settings and do not disclose them until the chain is frozen. The harness compares rate capability and sensitivity ranking on the held-out settings and measures run time for one full chain on a 64-core CPU node.
 

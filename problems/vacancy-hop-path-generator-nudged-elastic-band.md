@@ -10,7 +10,6 @@ tags:
 - diffusion
 - crystals
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new crystal's diffusion pathways could be listed in an afternoon, so a researcher would not miss a fast route by hand.
@@ -45,9 +44,7 @@ The main difficulty is completeness. Missing one hop can change the predicted di
 
 Battery and solid-electrolyte researchers need the list of pathways to know which hops control transport. On day one they would run the tool on a new candidate structure and use the lowest barriers to decide which hops to study further.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Symmetry-distinct hop lists for 30 test crystals are taken from published expert studies, and migration barriers from published DFT nudged-elastic-band calculations serve as the reference. The energy model and relaxation settings are fixed in advance. A held-out set of 10 crystals is kept by the benchmark keepers and revealed after the tool is frozen. Reference hardware is one H100 GPU.
 

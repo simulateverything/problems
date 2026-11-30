@@ -10,7 +10,6 @@ tags:
 - prandtl
 - closure
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cooling and heat-exchanger designers could predict heat transfer for liquid metals, oils and gases with one model, instead of rebuilding wall functions for each fluid.
@@ -42,9 +41,7 @@ The task is to build a turbulent heat closure in which the ratio, or its equival
 
 Designers of nuclear and liquid-metal cooling loops, heat exchangers and electronics cold plates use heat-transfer predictions to size equipment and set safety margins. A model that works across fluids would let them screen designs without a separate calibration for each coolant.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published direct numerical simulations of channel flow at several molecular Prandtl numbers, and from measured heat-transfer data on impinging jets. One Prandtl number and one jet geometry are held out. The benchmark keeps those cases blind and runs them only after the model is frozen. The harness reports Nusselt-number error and profile error. Speed is measured on one 8-core CPU node.
 

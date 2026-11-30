@@ -10,7 +10,6 @@ tags:
 - emulator
 - 21-cm
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of the early heating of the universe could be fitted to 21-cm and forest data directly, with the gas temperature included as a fitted quantity.
@@ -42,9 +41,7 @@ The problem asks for an emulator that gives the gas temperature as a function of
 
 Teams fitting models of early heating to 21-cm and forest data would use it on day one. The temperature history is a key input to both, and the emulator makes the joint fit practical.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference thermal histories come from a full heating calculation for source models drawn before freezing. A held-out set is drawn from the prior, and a second set drawn after freezing by the benchmark keepers reaches 20% beyond the prior edges. The harness compares the gas temperature over redshift 5 to 30 and times the evaluation on one laptop CPU core.
 

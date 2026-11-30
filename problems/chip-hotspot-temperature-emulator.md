@@ -10,7 +10,6 @@ tags:
 - neural network
 - emulator
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Layout tools could show a temperature map while an engineer moves blocks around, rather than after a slow overnight run.
@@ -42,9 +41,7 @@ The task is to build an open emulator with a checked error bound. It is trained 
 
 Floorplanning and thermal engineers would use it to check hot spots while they move functional blocks around. On day one they could screen hundreds of block placements per hour and send only the worst few to a full solve.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from a finite-element conduction solver run on randomly generated power maps and package settings. A held-out set of layouts, including block shapes and package settings absent from training, is solved with the reference and used only for testing. The harness reports the average map error and the error at the hottest point, on fixed hardware (one laptop CPU for inference). Every reported number includes the reference solver settings.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - fusion
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellarator designers could check transport for every candidate shape, not just a sample, and catch bad shapes before optimization.
@@ -42,9 +41,7 @@ This problem asks for a GPU solver for the drift-kinetic equation that returns t
 
 Stellarator design teams use transport coefficients to rank shapes and to set the target for turbulence studies. On day one, a team would run the solver on a few hundred candidate boundaries overnight and sort them by predicted loss.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are drift-kinetic coefficients computed with high-accuracy codes on a public set of stellarator configurations. A held-out set of configurations is generated with a fixed random seed after the solver is frozen, and each one is checked against the high-accuracy code. The test suite includes sharp-gradient cases where simple models usually fail.
 

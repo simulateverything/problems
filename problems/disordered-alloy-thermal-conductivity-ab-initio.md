@@ -10,7 +10,6 @@ tags:
 - disorder
 - phonon
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials teams could screen alloy compositions for heat-spreading layers before growing any samples.
@@ -42,9 +41,7 @@ The task is to build an open method that predicts alloy conductivity within a st
 
 Thermoelectric and thermal-barrier researchers use these predictions to choose compositions before growing samples. On day one a team could shortlist the compositions worth growing from a list of hundreds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured thermal conductivities of disordered alloys from the published literature, each source listed in the release. A held-out set of compositions, chosen after the method is frozen, tests generalisation. Ranking performance is measured with the rank correlation over ten compositions. Costs are timed on one 64-core CPU node. Report the supercell size and the anharmonic treatment.
 

@@ -10,7 +10,6 @@ tags:
 - metals
 - transport
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Thermal design of metal films and devices could use one consistent number for electron and lattice heat flow.
@@ -42,9 +41,7 @@ The task is a solver that gives the electronic and phonon thermal conductivities
 
 Engineers who design metal films, heat sinks and thermal contacts need the total thermal conductivity. A consistent solver lets them judge which channel limits heat flow in their design.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a converged reference calculation of electron and phonon transport for a set of calibration metals, and from measured room-temperature values for a held-out metal. The benchmark uses metals fixed after the code is frozen, and a second set kept back for the final check. The harness reports the total conductivity error, the channel split, and the scan time on one reference node.
 

@@ -10,7 +10,6 @@ tags:
 - merger
 - gravitational waves
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Detector analyses would have one accurate description of the whole signal, from the first seconds to the ringdown, which removes a major source of bias in mass and spin estimates for heavy mergers.
@@ -42,9 +41,7 @@ The problem asks for a waveform model that joins analytic inspiral to simulated 
 
 Gravitational-wave analysts use these waveforms to measure the masses and spins of the heaviest mergers, and to test general relativity. Biases from a poor join can change those conclusions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference waveforms come from numerical relativity runs in public catalogues. The benchmark keepers hold back a set of runs, including high-mass and precessing cases, that are chosen after the model is frozen and not used for calibration. Mismatch is computed over the detector band with the standard noise curve. The harness also times one evaluation on the stated CPU node.
 

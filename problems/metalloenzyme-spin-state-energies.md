@@ -9,7 +9,6 @@ tags:
 - transition metals
 - quantum chemistry
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Metal-containing enzymes, which are common drug targets, could be modelled in their right spin state, so their reaction barriers are not off by a large margin.
@@ -44,9 +43,7 @@ The problem asks for a method that finds the lowest-energy spin state of a metal
 
 Drug design groups that work on metalloenzymes need the right spin state before they can trust a reaction barrier. On day one, a team would screen the spin states of a metal site in a target enzyme and see which one a reaction model should use.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference gaps come from high-level calculations, DLPNO-CCSD(T) or better, on small metal sites cut from enzyme structures, generated with an open or academic code such as ORCA. Sites are held out by metal type and ligand set, and a blind set generated after the method is frozen gives the final score. The harness reports spin-gap errors and the fraction of correct lowest states, and times one site on one 32-core CPU node.
 

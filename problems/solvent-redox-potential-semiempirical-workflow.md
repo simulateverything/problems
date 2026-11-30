@@ -10,7 +10,6 @@ tags:
 - high-throughput
 - workflow
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrolyte chemists could check a long list of solvent candidates for stability in an afternoon, before choosing which to test.
@@ -45,9 +44,7 @@ The task is to build a workflow that takes a list of molecules, computes oxidati
 
 Electrolyte designers use these potentials to remove unstable solvents early. A ranked list lets them spend lab time only on the most promising candidates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are oxidation and reduction potentials from measured or high-level quantum calculations, chosen from published work by the benchmark keepers. One hundred molecules are held out and were not used when the workflow was set up. The harness runs the workflow on the list, times it on a fixed 64-core node, and reports the error and rank agreement.
 

@@ -10,7 +10,6 @@ tags:
 - qcd
 - generative-models
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Parton-level samples for jet studies could be produced in seconds per million events, which frees compute for the detector and shower steps.
@@ -42,9 +41,7 @@ The ask is a flow that generates unweighted parton-level dijet events with a sta
 
 Jet studies, such as calibration of jet energy scales and tests of jet substructure, start from parton-level samples. Faster generation lets analysts run more variations of the settings and keep their statistics high at large dijet masses.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a parton-level sample from an established generator, with the same process, scales and parton distribution set. The held-out part is a set of settings, such as a different collision energy or a minimum transverse momentum cut, not used in training, with reference events generated after the flow is frozen. The harness compares the distributions, measures the unweighting efficiency and times generation on one H100 GPU.
 

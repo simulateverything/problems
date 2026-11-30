@@ -10,7 +10,6 @@ tags:
 - thermodynamics
 - nucleosynthesis
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Supernova and merger models could start from accurate equilibrium compositions everywhere on their temperature and density grid, rather than from approximate fits.
@@ -37,9 +36,7 @@ When matter is hot and dense enough, nuclear reactions are fast enough to reach 
 
 Supernova and merger modellers need equilibrium compositions for the hot core of their simulations. On day one, a modeller generates a table on the grid they need and uses it as the starting state for a network run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a trusted open NSE solver, run on fresh temperature, density and electron-fraction points that benchmark keepers hold back as a blind set. The author does not see those points or their outputs. The harness compares mass fractions above the threshold, checks conservation at every point, and times a 200 by 200 table on one H100 GPU.
 

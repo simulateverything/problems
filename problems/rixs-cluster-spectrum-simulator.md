@@ -10,7 +10,6 @@ tags:
 - excitations
 - correlated oxides
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Low-energy excitations in correlated oxides, such as magnons and orbital excitations, could be assigned from simulated spectra.
@@ -42,9 +41,7 @@ The task is a simulator that computes RIXS spectra from a correlated cluster mod
 
 Experimentalists who study correlated oxides use RIXS to measure excitations across the Brillouin zone. A simulator gives them a model spectrum to compare with, and tells them which excitations a model predicts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a four-site cluster with a core hole, where the full intermediate-state calculation is exact. The benchmark uses parameters fixed after the simulator is frozen, and a 12-site cluster with a converged reference held back for the final check. The harness reports the intensity error over energy loss, the lowest excitation error, and the momentum scan time on one reference node.
 

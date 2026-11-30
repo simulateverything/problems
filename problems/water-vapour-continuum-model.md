@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - greenhouse effect
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could place the heat trapped by humid air with better accuracy, which matters most in warm, wet regions and in a warmer world.
@@ -42,9 +41,7 @@ This problem asks for a continuum model that matches laboratory spectra across t
 
 Radiation developers and climate scientists would use it on day one to test how well their models trap heat in humid air. The result also matters for studies of how the greenhouse effect changes with warming.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is laboratory measurements of the water vapour continuum across a range of temperatures and pressures, plus line-by-line calculations for a set of profiles. Some laboratory conditions are held back, and the benchmark keepers generate a hidden set of profiles after the model is frozen. The harness reports the continuum error on held-out laboratory conditions, the flux error on the hidden profiles and the cost on one 64-core CPU node.
 

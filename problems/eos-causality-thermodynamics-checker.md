@@ -10,7 +10,6 @@ tags:
 - causality
 - thermodynamics
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every published equation of state could be checked the same way before it is used, which would catch unphysical tables early.
@@ -37,9 +36,7 @@ A neutron star equation of state must obey a few basic rules. The speed of sound
 
 Anyone who builds or uses dense-matter tables needs a quick check before running a stellar calculation. On day one, a user runs the checker on their table and gets a list of rules it passes or fails.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a set of valid published tables and from a set of deliberately broken tables. Benchmark keepers hold back fifty broken tables as a blind set, and the author does not see them. The harness counts how many broken tables are flagged and how many valid tables are wrongly flagged, and times one check on a laptop CPU.
 

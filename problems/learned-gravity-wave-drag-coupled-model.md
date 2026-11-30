@@ -10,7 +10,6 @@ tags:
 - stability
 - climate model
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could get a better stratosphere and polar winter circulation from a learned scheme, trained on high-resolution runs.
@@ -42,9 +41,7 @@ This problem asks for a learned gravity wave drag scheme that is more accurate t
 
 The polar vortex and stratospheric winds affect winter weather and the storm tracks below. Better gravity wave drag would improve seasonal forecasts and climate projections of these features.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of high-resolution simulations that resolve a large share of the gravity waves, with the drag diagnosed from them. Held-out periods are kept back by the benchmark keepers, and a further set of coupled runs is generated after the code is frozen. The learned scheme is compared with the current scheme on the same host model.
 

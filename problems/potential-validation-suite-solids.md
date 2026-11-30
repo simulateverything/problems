@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - solids
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone who builds or downloads a potential could learn within hours which physical properties it gets wrong, before a costly study depends on it.
@@ -45,9 +44,7 @@ The difficulty is not the physics, which is well known. It is in making the suit
 
 Developers who publish new potentials, and researchers who download one for a study, both need a quick and honest check before they trust it. A group screening ten candidate potentials for a new alloy would use the suite on day one to drop the failures and keep the best few for detailed work.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from public DFT databases and from published experimental elastic constants for common metals. The suite is first checked on potentials that have already been published, including some known to fail particular tests, so its checks can be shown to separate good from bad. A set of 50 potentials, some with known faults and submitted by volunteers after the code is frozen, is kept by the benchmark keepers and scored with the same suite. Reference hardware is one 64-core CPU node.
 

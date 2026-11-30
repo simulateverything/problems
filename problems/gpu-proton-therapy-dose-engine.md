@@ -10,7 +10,6 @@ tags:
 - monte carlo
 - gpu
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Medical physicists could recheck a proton plan after each daily setup change, instead of waiting for an overnight calculation.
@@ -47,9 +46,7 @@ The problem is to build a GPU dose engine for protons that matches a Geant4 refe
 
 Medical physicists check every treatment plan before a patient is treated. A faster and accurate engine lets them recalculate plans on hospital hardware after setup changes, or compare more beam options.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are Geant4 simulations of proton beams in water and in patient CT phantoms, with beam setups defined in TOPAS and physics lists fixed before the code is frozen. Benchmark keepers generate a held-out set of beam arrangements and phantoms after the code is frozen, and score them once. The harness computes gamma pass rates and depth points against the reference, and times one plan on the stated GPU.
 

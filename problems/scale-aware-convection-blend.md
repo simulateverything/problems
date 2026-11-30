@@ -10,7 +10,6 @@ tags:
 - resolution
 - parameterization
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could change grid size without retuning their convection, which would make resolution studies much more reliable.
@@ -39,9 +38,7 @@ This problem asks for a scale-aware convection scheme that shifts smoothly from 
 
 Model developers would use it on day one to run the same model at several resolutions without retuning. Regional and climate modellers would use it to plan resolution choices.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is storm-resolving runs of the same cases at several grid spacings, plus runs at the coarse spacings for comparison. The benchmark keepers hold back a hidden set of cases, generated after the scheme is frozen. The harness reports the rainfall and heating errors at each grid spacing, the change in rain between resolutions and the cost on one 64-core CPU node.
 

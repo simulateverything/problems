@@ -10,7 +10,6 @@ tags:
 - aerosols
 - parameterization
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could say how dust and soot change cold cloud ice and rain, instead of relying on one fixed guess.
@@ -39,9 +38,7 @@ This problem asks for a predictive ice nucleation scheme that uses the particle 
 
 Climate modellers and cloud physicists would use it on day one to test how dust changes precipitation and cloud brightness in cold regions. A tested predictive scheme would replace the guesses that now stand in for these processes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published laboratory chamber data on ice nucleation by mineral dust, soot and biological particles. Campaigns are split by study: part is used for fitting and part is a hidden set kept back by the benchmark keepers, so the test checks transfer to a new lab and a new particle type. The harness reports the share of cases within a factor of 2, the onset temperature error and the cost on one 64-core CPU node.
 

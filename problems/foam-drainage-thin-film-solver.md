@@ -10,7 +10,6 @@ tags:
 - lubrication
 - surfactant
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Foam formulators could test a new surfactant recipe on a computer and see how fast it drains before they pour a batch.
@@ -39,9 +38,7 @@ The ask is a reusable, validated solver that takes a surfactant description and 
 
 Food, cosmetic and cleaning-product formulators would use it on day one to judge whether a foam will stay wet long enough to be useful. It cuts the number of test pours needed to choose a surfactant and a foaming process.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a trusted finite-volume code for the same lubrication model, run on a fine grid for 50 random parameter sets. The 50 sets are generated after the solver is frozen, so they cannot be used for tuning. A second check compares the predicted half-drainage time with published drainage measurements for a few common surfactant solutions. The harness reports the relative error in the liquid-fraction profile and the wall time on the reference CPU node.
 

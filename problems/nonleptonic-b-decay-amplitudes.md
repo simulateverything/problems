@@ -10,7 +10,6 @@ tags:
 - qcd factorisation
 - hadronic amplitudes
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: CP asymmetries in B decays to two hadrons could be predicted with controlled uncertainties, which would let them test quark mixing and search for new phases.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts the branching ratios and CP asymmetrie
 
 Flavour physicists use these decays to extract quark-mixing phases and to search for new CP violation. On day one, a group could enter the decay set it studies and compare the predicted asymmetries with the measurements.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published measurements of the branching ratios and direct CP asymmetries of the chosen decays, with their experimental uncertainties. Predictions are compared with these values, and fresh decay inputs are drawn after the tool is frozen for the final test. The harness reports the mean difference in units of the experimental uncertainty for each quantity.
 

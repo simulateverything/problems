@@ -10,7 +10,6 @@ tags:
 - surrogate
 - generative-models
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cross sections and distributions at a new collision energy could be estimated from one trained model, which would help plan future colliders and compare energies.
@@ -42,9 +41,7 @@ The ask is a conditional model that produces hadron collider events at an unseen
 
 Planning of future collider programs and comparisons of measurements at different energies need event samples at many energies. A single conditional model would give these at a fraction of the cost, with a clear statement of its accuracy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is full generator runs for a set of energies at a fixed process, jet algorithm and parton distribution set. The held-out part is an energy inside the stated range that was not used in training, with its full run generated after the model is frozen. The harness compares distributions and total cross sections with the full run and times event generation on one H100 GPU.
 

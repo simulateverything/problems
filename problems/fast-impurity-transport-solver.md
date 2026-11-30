@@ -10,7 +10,6 @@ tags:
 - transport code
 - plasma
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario planners could check impurity build-up in every planned discharge, and adjust the plan before it runs.
@@ -39,9 +38,7 @@ This problem asks for a fast, open impurity transport code. It must follow each 
 
 Scenario planners at tokamak facilities need to know whether impurities will build up in a planned discharge. On day one, a team would run the solver across a set of planned discharges and flag those where the radiated power crosses its limit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are impurity profiles from a reference transport code on a public set of discharge profiles and transport coefficients. A held-out set of discharges is generated with a fixed seed after the solver is frozen, and each is checked against the reference code on the same inputs. The suite includes steady and transient cases.
 

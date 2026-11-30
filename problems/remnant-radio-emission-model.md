@@ -10,7 +10,6 @@ tags:
 - surveys
 - magnetic-fields
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radio surveys could be used to count and classify remnants across the Galaxy, because the expected brightness of each remnant would be known for its size and age.
@@ -35,9 +34,7 @@ Supernova remnants shine in radio light. Electrons spiral around magnetic fields
 
 Radio astronomers classify new remnants in survey images and check whether a faint shell is a remnant. A brightness model with calibrated errors makes these identifications more reliable and helps estimate the number of remnants in the Galaxy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured radio surface brightness and spectral indices of Galactic remnants with independently known distances, drawn from published radio surveys. Remnants used to fit the model are a separate subset, and the held-out remnants are chosen after the model is frozen. The harness reports the brightness and index errors on held-out remnants, and the time for one remnant on a laptop CPU.
 

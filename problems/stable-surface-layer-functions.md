@@ -10,7 +10,6 @@ tags:
 - stability functions
 - observations
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could predict night-time frost and surface cooling more accurately, which matters for crops and for minimum temperature forecasts.
@@ -39,9 +38,7 @@ This problem asks for stability functions that work across the full range of obs
 
 Forecasters use surface temperature on clear nights to predict frost. Agricultural and climate scientists use the same surface cooling to study frost risk and the night-time heat balance.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is tower and eddy-covariance measurements from several sites, with wind, temperature and flux data at multiple heights. Sites and nights are split by site: part is used for fitting and part is a hidden set of sites, kept back by the benchmark keepers. The harness reports the profile errors and the flux error on the hidden set, and the cost on one 64-core CPU node.
 

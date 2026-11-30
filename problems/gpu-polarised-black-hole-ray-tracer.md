@@ -10,7 +10,6 @@ tags:
 - general relativity
 - gpu
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Image models could be run for each simulation snapshot, and polarisation patterns could be fitted to observed images in a few minutes per model.
@@ -42,9 +41,7 @@ The problem asks for a GPU ray tracer that renders polarised images quickly and 
 
 Imaging groups use these renders to fit models to polarised observations of black hole surroundings. Theorists use them to see how a change in the magnetic field or spin changes the image before they publish a result.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference images come from exact solutions for simple black holes and from an established polarised ray tracer for realistic emission models. A set of emission models is held back by the benchmark keepers and chosen after the tool is frozen. The harness reports the polarisation error on the test cases, the intensity error on the held-out models, and the render time on the stated GPU.
 

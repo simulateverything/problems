@@ -10,7 +10,6 @@ tags:
 - emulator
 - band structure
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches over many candidate structures could get model Hamiltonians in seconds, and send only the best to full calculations.
@@ -45,9 +44,7 @@ The task is an emulator that predicts Wannier tight-binding Hamiltonians for a c
 
 Materials researchers who screen compounds for correlated or topological behaviour need model bands for many candidates. An accurate emulator lets them narrow the list before running full calculations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from full Wannier constructions for held-out structures, chosen after the emulator is frozen, including some with unusual bonding. The benchmark compares band energies on a dense grid and the Fermi surface area with those references. The harness reports the band error near the Fermi level, the Fermi surface error, and the prediction time for 1,000 structures on one reference GPU.
 

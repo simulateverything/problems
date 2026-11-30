@@ -10,7 +10,6 @@ tags:
 - shear
 - systematics
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lensing analyses could be tested with a realistic alignment signal in the mocks, which tells teams how much bias their methods leave.
@@ -39,9 +38,7 @@ The problem asks for an alignment model that can be applied to a mock catalog, r
 
 Lensing survey teams would use it on day one to test their alignment-removal methods. A mock with a known alignment signal shows whether the cosmology they measure is biased.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference alignment signals come from a hydrodynamical simulation that includes galaxy shapes, using a galaxy sample fixed before freezing. A held-out set of halo mass and redshift bins is chosen by the benchmark keepers after freezing. The harness compares the intrinsic alignment contribution to the shape correlation with the reference over 10 mass bins. Bias in the cosmological shear is checked on a mock with the alignment model removed. Timing is measured on one 64-core CPU node.
 

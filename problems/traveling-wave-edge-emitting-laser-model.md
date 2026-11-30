@@ -10,7 +10,6 @@ tags:
 - gain
 - device-design
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chip laser makers could predict output power and spectrum for a new layout, cutting the number of wafer runs needed to reach a target.
@@ -39,9 +38,7 @@ The ask is an open model that treats the light and carrier density along the cav
 
 Chip laser designers and optical link engineers would use it on day one. They would change the strip length, a mirror reflectivity or the doping, and see how the power and colour shift. They would then pick a layout for a wafer run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published light-current curves and spectra for several edge-emitting lasers, taken only from papers that report full device geometry and material parameters. A set of devices kept as a hidden set by the benchmark keepers, with parameters not released to developers, is tested for power and wavelength. The harness compares each curve and spectrum with the measurement and times one sweep on a reference CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - reproducibility
 - two-probe
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A device study could be repeated by anyone with the same input file, which is rare for first-principles transport today.
@@ -45,9 +44,7 @@ None of the individual steps is new. The challenge is the glue: making the steps
 
 Device groups use this to compare structures and contacts, and to publish results that others can check. A recorded pipeline lets a reviewer rerun a study without asking the original author for their scripts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set holds 20 two-probe devices, including silicon nanowires and simple two-dimensional channels, with reference transmissions from a trusted run by the pipeline authors on a fixed machine. Ten devices are visible during development, and ten are added after the code is frozen.
 

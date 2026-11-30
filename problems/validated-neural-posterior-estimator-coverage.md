@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - cosmology
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey analyses could use simulation-based inference for models where a likelihood is too hard to write down, with error bars that a referee can check.
@@ -42,9 +41,7 @@ The problem asks for a neural posterior estimator for a cosmology problem whose 
 
 Cosmologists analysing survey data with complex simulators would use it on day one. They get constraints in seconds, and a coverage check that a referee can run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference posteriors come from an exact likelihood where one exists, and from nested sampling on a set of test datasets otherwise. The simulator and parameter priors are fixed before freezing. A held-out set of 1000 simulated datasets, drawn by the benchmark keepers after freezing with some parameter values outside the training set, is used for coverage. The harness measures the coverage at 68% and 95%, compares the widths with the reference, and times one posterior on one laptop CPU core.
 

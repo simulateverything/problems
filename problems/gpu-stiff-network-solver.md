@@ -10,7 +10,6 @@ tags:
 - stiff-solver
 - ode
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation groups could run full nucleosynthesis for every tracer particle in a supernova or merger model, instead of a small sample, and test many rate sets in one batch.
@@ -43,9 +42,7 @@ A nucleosynthesis network tracks how many atoms of each isotope exist, and how t
 
 Astrophysicists use these networks to predict which elements a stellar explosion makes. On day one, a modeller runs a batch of ejecta trajectories from a merger simulation and gets the isotope pattern for each piece of ejected matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference abundances come from two established open network codes on fresh trajectories generated after the solver is frozen, covering a range of temperatures, densities and electron fractions. The harness compares final abundances for all isotopes above a fixed threshold, and checks mass conservation along each trajectory. It times 10⁴ trajectories on one H100 GPU with the same network and rate files.
 

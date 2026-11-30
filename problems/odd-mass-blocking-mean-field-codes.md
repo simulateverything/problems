@@ -10,7 +10,6 @@ tags:
 - mean-field
 - quasiparticle
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Global mass and deformation predictions for odd-mass nuclei, which are about half of the chart, could be made with the same care as even-even nuclei.
@@ -35,9 +34,7 @@ Nuclei with an odd number of neutrons or protons have one unpaired nucleon. In a
 
 Teams that predict masses and radii across the chart would use it so that odd-mass results are as reliable as even-even ones. On day one, a user runs the method on a set of odd-mass nuclei and compares the predicted masses with the measured ones.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured masses of odd-mass nuclei, and exhaustive blocking results for a set of nuclei where the search is complete. The benchmark fixes the functional and the test set before the freeze, and a held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports mass errors, whether the lowest state was found, and run time on one 64-core CPU node.
 

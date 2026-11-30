@@ -10,7 +10,6 @@ tags:
 - surfactant
 - surface-viscosity
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Formulators could characterise a new surfactant in a day, from one drop-shape test, instead of running a long series of separate tests.
@@ -39,9 +38,7 @@ The ask is a fitting tool that reads a drop-shape record and returns the surface
 
 Surfactant suppliers and coating chemists would use it on day one to compare candidate surfactants by surface stiffness and stickiness, and to choose the one most likely to stabilise a foam or emulsion.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The main check uses 50 synthetic drops with known surface properties, plus noise at a stated level, generated after the fitting code is frozen. The forward model is checked against a trusted boundary-integral solver on 30 fresh cases. The harness reports the recovered-value errors, the agreement with the reference forward solver, and the fit time on the reference laptop. Cases where the two properties are not separable are counted and reported.
 

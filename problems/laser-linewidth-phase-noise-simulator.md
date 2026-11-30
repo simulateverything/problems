@@ -10,7 +10,6 @@ tags:
 - coherence
 - simulation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coherent communication and sensing engineers could predict the linewidth of a new laser design and decide whether it meets their needs before ordering parts.
@@ -39,9 +38,7 @@ The ask is an open simulator that tracks the field, carriers and noise in time, 
 
 Coherent optics engineers and laser designers would use it on day one. They would change the cavity length, the output coupling or the feedback, and see how the linewidth and noise change. This guides the choice of laser for a coherent link or a sensing system.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured linewidths and phase noise spectra for several published semiconductor and fibre lasers that report their cavity and gain parameters. A set of lasers kept as a hidden set by the benchmark keepers, with parameters not released to developers, tests whether the model generalizes. Analytic Schawlow-Townes linewidths serve as an exact check in the simple limit. The harness compares linewidth and noise with the measurements, and times a run on a reference laptop CPU.
 

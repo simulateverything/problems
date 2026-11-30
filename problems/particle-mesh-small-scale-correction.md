@@ -10,7 +10,6 @@ tags:
 - fft
 - correction
 difficulty: 41
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large boxes could be run on a few nodes with particle-mesh speed while keeping the small-scale clustering that matters for halos.
@@ -42,9 +41,7 @@ The ask: a particle-mesh solver with a correction that works across a range of s
 
 Survey teams need many large boxes to compare against data, and cannot afford a full tree code for each. On day one, a group would generate a set of boxes with this solver for a covariance study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a tree code run on the same initial conditions, which are generated from fixed seeds. The test set uses fresh seeds chosen after the code is frozen. The harness reports the power spectrum error between k of 0.1 and 1 h/Mpc, the two-point correlation error below 1 Mpc/h, and the wall time on one 64-core CPU node.
 

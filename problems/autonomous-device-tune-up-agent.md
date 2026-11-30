@@ -10,7 +10,6 @@ tags:
 - control-agent
 - qubits
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A chip could be brought back to working order overnight, without an expert in the loop, and the time saved could go into experiments.
@@ -41,9 +40,7 @@ The task is to build a control agent that tunes a simulated multi-qubit device f
 
 Hardware teams that run several devices need to bring each back to working order after maintenance or a power cut. An agent that does this overnight lets an engineer start the day with tuned devices and a short list of problems to check.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses 500 simulated devices with random imperfections, form a hidden set, generated from a seed the benchmark keepers hold back until the code is frozen. The simulator reports measurement results with realistic noise, and the true optimum for each device is computed by a slower reference optimizer. The harness counts the devices that reach the target fidelity, the final gate error and the measurements used. Decision time is measured on one 64-core CPU node.
 

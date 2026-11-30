@@ -10,7 +10,6 @@ tags:
 - stellar abundances
 - galaxies
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galactic chemists could fit all their input choices together, including the yields of each site, and report honest intervals on the element histories of the Milky Way.
@@ -39,9 +38,7 @@ The problem asks for a fast model that can be fitted with full Bayesian calibrat
 
 Galactic archaeologists use these models to date when elements formed and to link stellar populations to their birthplaces. A calibrated model lets them compare site yields directly with the observed history.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured abundances of stars in the Milky Way from published surveys and compilations. A held-out set of elements and trends, kept by the benchmark keepers, is never used in calibration. The harness reports the fit quality on the fitted elements and the coverage on the withheld trends, and times one model evaluation on the stated CPU core.
 

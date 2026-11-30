@@ -10,7 +10,6 @@ tags:
 - n-body
 - periodic-boundary
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large gravity runs could use much less GPU time, so more boxes and more random seeds fit in a fixed budget.
@@ -39,9 +38,7 @@ The ask: a periodic force kernel that mixes number formats, with a measured erro
 
 Groups that run many simulations with the same code use this to fit more runs in one allocation. On day one, a lab would rerun its standard box with a new set of seeds and compare the results.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a double-precision Ewald sum computed on a CPU node, using the same particle positions. Test configurations use random seeds generated after the kernel is frozen. The harness checks relative force error, reports throughput on one H100 GPU against the double-precision kernel on the same card, and measures energy drift over a fixed run length.
 

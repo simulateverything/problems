@@ -9,7 +9,6 @@ tags:
 - protein complexes
 - structure
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users of predicted complexes could tell a trustworthy interface from a guess, and skip the time spent on wrong models.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a predicted complex and its scores, and r
 
 Structural biology labs and drug teams decide which predicted complexes to test based on these scores. On day one, a team would filter a batch of predicted pairs by calibrated confidence and send only the top ones to a binding assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Labels come from experimental complexes in the Protein Data Bank, compared with each predicted model using a standard interface quality measure. Calibration is fitted on complexes deposited before a cut-off date and tested on complexes deposited afterwards. A blind set held by the benchmark keepers gives the final score. The harness reports calibration error, ranking quality, and coverage across interface types. Speed is measured on one consumer GPU.
 

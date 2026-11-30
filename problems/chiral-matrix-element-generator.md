@@ -10,7 +10,6 @@ tags:
 - ab-initio
 - interaction-files
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could generate interaction files for any chiral potential and basis size on demand, without porting old code each time.
@@ -35,9 +34,7 @@ Ab initio codes do not work with chiral forces directly. They need matrix elemen
 
 Users of ab initio codes who want to try a new chiral potential would use it to produce the input without writing their own generator. On day one, a user defines a potential, picks a basis size, and runs a many-body calculation with the output.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference matrix elements come from an established generator for the same potential and basis. The benchmark fixes a set of potentials and basis sizes before the freeze, and a held-out set of potentials, chosen by the benchmark keepers after the freeze, is used for the final check. The harness compares every element with the reference, times the generation on one 64-core CPU node, and tests that two standard many-body codes read the output and give the same ground-state energy.
 

@@ -10,7 +10,6 @@ tags:
 - yields
 - surrogate
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reactor analysts could check yields over a whole range of neutron energies for every nucleus in a fuel inventory, in seconds rather than days.
@@ -37,9 +36,7 @@ An emulator is a fast stand-in for a slow model. It learns the pattern from exam
 
 Nuclear data users need yields for many conditions but can afford only a few full physics runs. On day one, a reactor analyst evaluates yields over a range of neutron energies for every nucleus in a fuel inventory, in seconds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from public measured yield compilations for neutron- and photon-induced fission of actinides and a few lighter systems. Benchmark keepers hold back a blind, held-out set of yield measurements that the author never sees, including several systems with no training neighbours. The harness scores mean error and interval coverage on that set. It times evaluation on a laptop CPU with a fixed input file.
 

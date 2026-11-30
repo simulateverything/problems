@@ -10,7 +10,6 @@ tags:
 - reaction-theory
 - radioactive-beams
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Breakup data from rare halo nuclei could be interpreted with a model that treats the two neutrons together, which gives direct information on their correlation.
@@ -35,9 +34,7 @@ Halo nuclei are loosely bound systems in which a core and one or two neutrons fo
 
 Experimentalists using rare halo-nucleus beams would use the model to interpret breakup measurements and to infer the neutron correlations. On day one, a user computes the breakup distribution for a halo nucleus at one energy and compares it with the measured data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured breakup momentum distributions for two-neutron halo nuclei on light targets, and the known separation energies and radii for the same nuclei. The benchmark fixes the nuclei and the core-neutron potentials before the freeze. A held-out set of halo nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the distribution agreement, the ground-state properties, and the run time on one 64-core CPU node.
 

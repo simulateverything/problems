@@ -10,7 +10,6 @@ tags:
 - power-spectrum
 - surrogate
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radio experiments could fit the 21-cm signal with models that include reionization physics, in the same time they now spend on simple models.
@@ -42,9 +41,7 @@ The problem asks for an emulator of the 21-cm power spectrum over a range of sca
 
 Teams analysing 21-cm data from radio telescopes would use it on day one. They can fit models of the source population directly, instead of simulating each point.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from full 21-cm simulations with a design of source parameters fixed before freezing. A held-out set of parameter sets is drawn from the prior, and a second set is drawn by the benchmark keepers after freezing, reaching 20% beyond the prior. The harness compares the power spectrum for 0.05 ≤ k ≤ 1 Mpc⁻¹ over redshifts 6 to 20, and times the evaluation on one laptop CPU core.
 

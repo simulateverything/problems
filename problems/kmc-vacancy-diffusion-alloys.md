@@ -10,7 +10,6 @@ tags:
 - diffusion
 - rare-events
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Diffusion in a new alloy could be predicted over the time scales of heat treatments, which molecular dynamics alone cannot reach.
@@ -45,9 +44,7 @@ The difficulty is that the barriers depend on the local composition, so the engi
 
 Metallurgists predicting how fast an alloy homogenises or creeps need diffusion coefficients over long times and wide temperature ranges. On day one they would run the engine for a candidate alloy and check whether the predicted diffusion fits the heat treatment window.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured tracer diffusion coefficients for binary fcc alloys from the literature are used as the reference, at three temperatures for each alloy. Barriers come from published DFT values and fixed settings. A held-out set of two alloys is kept by the benchmark keepers and revealed after the engine is frozen. Reference hardware is one 64-core CPU node.
 

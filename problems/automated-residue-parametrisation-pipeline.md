@@ -10,7 +10,6 @@ tags:
 - automation
 - reproducibility
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers working on unusual residues, such as cofactor-linked or non-standard amino acids, could get parameters in an afternoon instead of building them by hand.
@@ -47,9 +46,7 @@ The task is to build an open workflow that takes a new residue and produces chec
 
 Researchers who simulate non-standard amino acids and modified residues, and who need parameters that others can check. They use it on day one to build a set of parameters for a new residue, with the steps saved for review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a set of residues with hand-fitted parameters from published work as the reference, and hold out 25 residues that were not used in building the pipeline. Run the pipeline on each residue without manual edits, count the runs that finish, and compare the energies on the test conformers. Time one residue on one CPU node, excluding the quantum calculations.
 

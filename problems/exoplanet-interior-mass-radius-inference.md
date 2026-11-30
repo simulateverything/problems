@@ -10,7 +10,6 @@ tags:
 - bayesian
 - interior-structure
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey teams could give every newly measured planet a set of likely interior compositions, with error bars, on the day its mass and radius are published.
@@ -39,9 +38,7 @@ The ask is a fast, open inference tool that takes mass and radius, with their er
 
 Astronomers studying planet formation and planetary scientists use the posterior to decide which newly measured planets are likely rocky and which are water-rich. On day one they would sort a new catalogue by likely composition, and choose targets for follow-up observations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic planets are generated from a full structure solver, with known composition and realistic mass and radius errors. A set is held back from the developer. The harness runs the inference on each case and reports the error in iron fraction and the calibration of the credible intervals. A second check compares predicted radii with a full structure solver on fresh inputs. Speed is measured on one laptop CPU core.
 

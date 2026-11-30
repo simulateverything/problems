@@ -11,7 +11,6 @@ tags:
 - gpu
 - chip design
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could check coupling between dozens of qubits and resonators in one run, instead of splitting the chip into small pieces by hand.
@@ -46,9 +45,7 @@ The open problem is a GPU solver that handles a whole multi-qubit layout in one 
 
 Chip designers use the capacitance matrix to set resonator frequencies, coupling strengths and the expected crosstalk. Groups that design and fabricate their own devices run this step for every new layout, so a faster and complete solver shortens each design loop.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference matrices come from converged runs of a well-known open finite-element solver on the same geometry, with the mesh refined until the result stops changing. The test set contains layouts from several families, including ones with long, thin resonators and ones with dense qubit arrays, and these layouts are generated after the solver code is frozen. The harness compares every matrix entry above a fixed threshold and records wall time and peak memory on one H100 GPU.
 

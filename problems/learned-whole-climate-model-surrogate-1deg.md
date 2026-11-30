@@ -10,7 +10,6 @@ tags:
 - long runs
 - stability
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate projections could explore many forcing scenarios and parameter settings, each run in hours, with the full model used only to check the result.
@@ -47,9 +46,7 @@ This problem asks for a learned surrogate of a global climate model at 1°, cove
 
 Climate projection and policy studies need many scenarios and many uncertain settings. A surrogate that matches the full model, and that is checked against it, would let groups explore the space of outcomes and focus the full model on the cases that matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full global climate model run at 1°, with a set of forcing scenarios. The benchmark keepers hold back one scenario from training, and generate a second held-out scenario from the frozen full model after the code is frozen. The surrogate is compared with the full model's temperature and precipitation, and its budgets and drift are checked over 500 years.
 

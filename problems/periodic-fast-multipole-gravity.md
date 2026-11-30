@@ -10,7 +10,6 @@ tags:
 - gpu
 - n-body
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Periodic boxes could be simulated with no grid artifacts at small scales, which would remove a known source of bias in clustering studies.
@@ -39,9 +38,7 @@ The ask: a periodic FMM gravity solver that runs well on one GPU, reaches very h
 
 Cosmology groups need exact periodic forces for tests of new codes and for small-box studies where grid artifacts matter. On day one, a team would run a set of small boxes to measure how grid errors affect clustering.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference forces come from an Ewald direct sum on a 64-core CPU node, for fixed particle sets that are generated after the code is frozen. The harness reports the relative force error, the time per evaluation on one H100 GPU for 10⁸ particles, and the scaling exponent between 10⁷ and 10⁸ particles.
 

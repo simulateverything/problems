@@ -10,7 +10,6 @@ tags:
 - local-minima
 - mean-field
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shape predictions for many nuclei could be trusted without manual checks, which is currently a common cause of error in global studies.
@@ -35,9 +34,7 @@ Many nuclei have shapes that are not spherical. The mean-field energy of a nucle
 
 Teams running global mean-field calculations use the lowest shape to predict masses and radii. On day one, a user runs the solver on a chart region and gets the lowest shape for each nucleus with a check against the scan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from an exhaustive scan over the deformation space on a fine grid, for a fixed set of nuclei and one functional. The benchmark fixes the test set before the freeze, and a held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness records whether the lowest state was found, the energy difference from the scan, and the number of solutions, on one 64-core CPU node.
 

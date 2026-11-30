@@ -10,7 +10,6 @@ tags:
 - ab-initio
 - medium-mass-nuclei
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could compute energies and some excited states for medium-mass nuclei from the forces, including nuclei that other ab initio methods do not reach reliably.
@@ -35,9 +34,7 @@ The in-medium similarity renormalization group, or IMSRG, is a method that chang
 
 Nuclear theory groups use it to predict energies and spectra of medium-mass nuclei, and to test interactions against data. On day one, a user runs the flow for a chosen nucleus and compares the energy with a measured value or an existing calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from converged coupled-cluster calculations for the same interactions and basis. The harness runs nuclei with mass numbers 16 to 40 using fixed interaction files, checks the dependence on the flow cutoff, and compares the energies with the reference. A held-out set of nuclei and interactions, chosen by the benchmark keepers after the solver is frozen, is used for the final score. The harness records wall time on one 64-core CPU node with one GPU.
 

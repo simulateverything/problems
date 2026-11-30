@@ -10,7 +10,6 @@ tags:
 - active site
 - validation
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzymes for new reactions could be designed from a sketch of the active site, and screened on a computer before any protein is made.
@@ -50,9 +49,7 @@ The task is to build an open pipeline that designs a scaffold for a given motif 
 
 Enzyme designers and biochemists who want new catalysts for synthesis or for breaking down pollutants. They use it on day one to turn a sketch of a reactive site into a short list of designs to test in the lab, with the checks already applied.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a set of natural active sites with known geometry, and hold out a motif set that was not used to tune the design method. Count the designs at each stage of the pipeline and report pass rates at each check, using fixed predictors and fixed MD settings. Motif placement is measured against the reference geometry, and MD runs are timed on one H100.
 

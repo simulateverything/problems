@@ -10,7 +10,6 @@ tags:
 - modified-gravity
 - nonlinear-pde
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cosmological simulations of DGP-type and galileon gravity could run at the resolution needed to test them on galaxy scales, rather than on coarse grids that hide the screening.
@@ -39,9 +38,7 @@ The problem asks for a solver for the nonlinear equation in a periodic box that 
 
 Teams simulating galaxy and cluster formation in modified gravity would use it on day one. They could then test whether these theories are consistent with galaxy observations on the scales where screening matters.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from the exact spherically symmetric solution of the nonlinear equation, and from a high-resolution solve on a finer grid for periodic cases. Test cases are fixed before freezing. A held-out set of masses, couplings and box configurations is chosen by the benchmark keepers after freezing. The harness compares the fifth-force profile with the exact solution, measures convergence by doubling the grid, and times the 512³ solve on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - observations
 - machine learning
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Monthly maps of ocean carbon uptake that carbon budgets and models can be checked against, with honest uncertainty.
@@ -42,9 +41,7 @@ This problem asks for a gridding method that fills the gaps, respects the season
 
 Carbon budget assessments and ocean model evaluation use these maps as their reference. A transparent and reusable method lets groups rerun the map with new data, test their own models against it, and see how much the answer depends on the method.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Observations come from the public SOCAT database, filtered by its quality flags. Held-out data are whole cruises or whole float years, not random points, so the test checks the method's ability to predict new regions and seasons. A held-out set of recent observations is kept by the benchmark keepers and added after the code is frozen.
 

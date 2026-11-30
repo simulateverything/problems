@@ -10,7 +10,6 @@ tags:
 - star-clusters
 - spin-down
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ages of field stars could be estimated from their rotation periods with known error, which feeds exoplanet and galactic archaeology studies.
@@ -35,9 +34,7 @@ Sun-like stars spin fast when young and slow down as they age. The main cause is
 
 Exoplanet host ages and the age spreads of Milky Way populations are often estimated from rotation. A model that is checked on held-out clusters tells those teams how far they can trust a rotation age.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are rotation periods of Sun-like stars in open clusters with independently known ages, and field stars with ages from asteroseismology or binary systems. The model is fitted on some clusters, and the test clusters and field stars are chosen after the model is frozen. The harness reports the period error for held-out clusters, the age bias for field stars, and the population run time on a 64-core node.
 

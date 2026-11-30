@@ -9,7 +9,6 @@ tags:
 - low resolution
 - refinement
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Crystallographers could finish structures that stall at low resolution, which covers many membrane proteins and large complexes.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a low-resolution crystallographic map and
 
 Crystallographers who work on large or membrane proteins rely on low-resolution maps for their projects. On day one, a team would run the tool on a stalled dataset and get a first model to refine, rather than waiting months for hand building.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference models are deposited crystal structures in the wwPDB archive, with their maps from the same deposition, held out by protein family. A blind set of recent low-resolution structures, kept back by the benchmark keepers, gives the final score. The harness reports backbone placement, register accuracy, and wall time on one 16-core CPU node, and checks that flagged regions match the poorly defined density.
 

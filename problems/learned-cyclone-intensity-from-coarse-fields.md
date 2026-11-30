@@ -10,7 +10,6 @@ tags:
 - forecasting
 - rapid intensification
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecasters and emergency planners could get a fast second opinion on storm strength, with a clear rate of rapid intensification.
@@ -45,9 +44,7 @@ This problem asks for a trained model that predicts peak intensity three days ah
 
 Forecasters, shipping and coastal emergency planners use intensity forecasts to decide on evacuation and closures. A tested learned model that is good at rapid intensification would add a useful opinion, especially in basins with little observation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the observed peak wind in the IBTrACS best track, and the inputs are ERA5 fields at the storm centre. Held-out seasons are assigned by the benchmark keepers, and the model is frozen before testing. Scores include mean absolute error at 72 hours, and rapid intensification hit rate, compared with a persistence baseline in which the storm keeps its current intensity.
 

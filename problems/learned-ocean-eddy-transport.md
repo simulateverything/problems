@@ -10,7 +10,6 @@ tags:
 - machine learning
 - heat transport
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coarse climate ocean models could move heat and carbon the way eddy-resolving models do, which matters for the ocean's share of warming.
@@ -42,9 +41,7 @@ This problem asks for a learned eddy transport rule that depends on the local fl
 
 Climate and ocean modellers would use it on day one to get heat uptake and the overturning circulation right. These set how fast the ocean takes up heat and how fast the warming reaches the deep sea.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is eddy-resolving simulations of the global or regional ocean, from which the eddy fluxes are diagnosed. The benchmark keepers hold back a hidden set of regions, generated after the rule is frozen. The harness reports the eddy flux errors on the hidden regions, the sea surface temperature and overturning errors in a coarse global run, and the cost on one 64-core CPU node.
 

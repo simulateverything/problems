@@ -10,7 +10,6 @@ tags:
 - nuclear-structure
 - open-shell
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could predict the energies of many mid-mass nuclei that have never been measured, and check theory against new beam data within days.
@@ -35,9 +34,7 @@ Coupled-cluster theory is one of the few ways to compute the energy of a heavy a
 
 Nuclear theory groups and experimental groups planning beam time use these energies to choose measurements and to check interactions. On day one, a user computes energies and excitation patterns for an isotope that has not been measured, and uses them to decide which experiment to run next.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from a converged calculation with an established code, using the same two-nucleon and three-nucleon interactions and the same basis. The benchmark uses open-shell nuclei with mass numbers 16 to 56, fixed before the solver is frozen. A held-out set of nuclei, picked by the benchmark keepers after the freeze, is used for the final score. The harness runs each case from a fixed input file, compares ground-state energies, and records wall time and peak memory on one H100 GPU node.
 

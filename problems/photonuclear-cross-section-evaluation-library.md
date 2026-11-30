@@ -10,7 +10,6 @@ tags:
 - nuclear-data
 - radiation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Transport codes for high-energy photons could use evaluated photonuclear data, which matter for shielding of accelerators and for medical beams.
@@ -35,9 +34,7 @@ When a photon of high energy hits a nucleus, it can knock out nucleons or break 
 
 Accelerator shielding and radiation-physics groups would use the evaluation to estimate neutron yields and activation from high-energy photons. On day one, a user looks up the photoneutron cross section for a target and feeds it into a shielding calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured photonuclear cross sections for targets with mass numbers 9 to 209, and the measured giant-resonance parameters of the reference nuclei. The benchmark fixes the targets and the model before the freeze. A held-out set of targets, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports agreement with the measured curves, the resonance parameters, and the run time on one 64-core CPU node.
 

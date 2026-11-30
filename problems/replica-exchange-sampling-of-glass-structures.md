@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - amorphous
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass scientists could generate a set of realistic structures for a new composition in a day, and use it to test theories of glass structure against diffraction data.
@@ -42,9 +41,7 @@ The ask is a sampling method that generates a set of realistic glass structures 
 
 Glass scientists and researchers who design oxide and metallic glasses would use it on day one. They would sample structures for a composition, compute their properties, and compare the spread with diffraction data before choosing which compositions to test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are long melt-quench runs on small systems that are fully equilibrated, which give the reference energy distribution and pair distribution function, and measured diffraction data from published studies of glass compositions. The benchmark keepers hold back a held-out composition that is not released. The harness reports the energy and pair distribution errors on this composition, and times the generation on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - dft
 - fcc
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ordering and mixing in three-metal alloys could be simulated at realistic sizes, so a designer could check which mixtures stay homogeneous before making them.
@@ -45,9 +44,7 @@ The difficulty is in the term selection and the risk of overfitting, which give 
 
 Alloy designers and computational metallurgists need a fast energy model to study ordering and mixing. On day one they would use the fitted model to estimate the temperature at which a ternary alloy orders or separates, and to pick compositions for experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Formation energies come from DFT on ordered supercells, with fixed settings. The fit uses 200 structures, and a hidden set of 300 ordered ternary structures generated after the code is frozen is labelled by the benchmark keepers. Measured calorimetry or phase diagram data for one ternary fcc alloy family are the external check. Reference hardware is one 64-core CPU node for fitting, with DFT on the same node type.
 

@@ -10,7 +10,6 @@ tags:
 - climate
 - ecology
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Conservation planners could map which protected areas a species will reach by mid-century, and where wildlife corridors would help most.
@@ -41,9 +40,7 @@ The problem asks for a range model that includes dispersal and barriers, predict
 
 Conservation planners and land managers use these models to decide where to protect land and build wildlife corridors. On day one, a planner would run the model for a focal set of species under two warming scenarios and compare where each one could reach within the planning horizon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured species occurrence records for 40 species across a continent, paired with gridded climate data for past and present periods. Models are fitted on one period and scored on sites and years held out by the benchmark keepers, who release the held-out data only after the code is frozen. Observed expansion rates come from a separate, independent set of records, also held out. The harness reports area under the ROC curve, expansion rank correlation and wall time on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - proton-structure
 - inverse-problem
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Physicists could map how quarks are distributed across the proton's transverse plane, a question that current data only partly answer.
@@ -39,9 +38,7 @@ The ask is a neural or other flexible fit that recovers GPDs from exclusive data
 
 GPDs connect to the spatial distribution of quarks and to the proton's angular momentum. Experiments at electron facilities collect these data, and theorists need a tool that turns the measurements into a usable map of the proton.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic deeply virtual Compton scattering data are generated from known GPD models, with kinematics and errors matching a published experiment. The held-out part is a set of experimental cross sections published after the fit method is frozen. The harness measures the recovered GPDs against the known model and the χ² on the withheld data. Reference hardware is one H100 GPU.
 

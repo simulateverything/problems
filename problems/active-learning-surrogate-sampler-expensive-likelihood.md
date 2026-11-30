@@ -10,7 +10,6 @@ tags:
 - sampling
 - likelihood
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses of costly models, such as full simulations or slow solvers, could finish in days rather than months, which makes more model choices testable.
@@ -45,9 +44,7 @@ The problem asks for a sampler that combines a surrogate with active learning, f
 
 Cosmologists analysing expensive models would use it on day one. They get the same constraints and evidence values for a fraction of the cost, which makes model comparisons practical.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference posteriors and evidences come from a standard MCMC or nested-sampling run with the full likelihood, on 20 test problems chosen before freezing. A held-out set of problems with different dimensions and multimodal shapes is chosen by the benchmark keepers after freezing. The harness compares posterior means, widths and log evidence, and counts full-likelihood calls against the standard run. Evidence timing is measured on one 64-core CPU node.
 

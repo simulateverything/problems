@@ -10,7 +10,6 @@ tags:
 - machine learning
 - column physics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could get the sunlight reflected by stacked cloud layers right without a separate cloud resolving calculation.
@@ -42,9 +41,7 @@ This problem asks for an overlap rule that depends on the local cloud structure.
 
 Radiation developers and climate scientists would use it on day one to reduce the error in cloud radiative effect. It would also help satellite and observation teams interpret reflected sunlight from clouds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is Monte Carlo radiative transfer on a set of cloud profiles from high-resolution simulations and observations. The benchmark keepers hold back a hidden set of profiles, generated after the rule is frozen. The harness reports the flux errors on the hidden profiles, the global cloud radiative effect difference in a climate run and the cost on one 64-core CPU node.
 

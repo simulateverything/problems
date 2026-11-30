@@ -10,7 +10,6 @@ tags:
 - bsm
 - parameter scan
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Global scans over many new-physics parameters could run for millions of points in a few hours, using the same likelihoods as the full analysis.
@@ -42,9 +41,7 @@ The task is to train an emulator for a global likelihood over a multi-dimensiona
 
 Model builders in phenomenology use global fits to decide which parameter regions are still allowed. On day one, a team could train the emulator on its own model and compare the allowed regions with the full scan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full likelihood evaluation of a global fit framework, run on a training set and on a validation set. The final test set is generated after the emulator is frozen. The harness reports the log-likelihood error, the classification at the exclusion boundary, and the evaluation time on one NVIDIA H100 GPU.
 

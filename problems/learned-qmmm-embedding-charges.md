@@ -10,7 +10,6 @@ tags:
 - enzymes
 - electrostatics
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme simulations of nanoseconds instead of picoseconds with a quantum-level active site could become routine, so that slow motions and their effect on reactions can be studied.
@@ -42,9 +41,7 @@ The task is to train a model that predicts the environment charges for the quant
 
 Computational enzymologists who study how protein motion affects catalysis would use it on day one. It makes it practical to check whether a proposed mechanism survives realistic motion, which short runs cannot show.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are exact QM/MM embedding energies and fields computed on enzyme snapshots from published simulations. The benchmark keepers hold out enzymes and snapshot sets not used in training. The harness reports reaction energy and field errors on held-out snapshots, and the timing on the stated hardware.
 

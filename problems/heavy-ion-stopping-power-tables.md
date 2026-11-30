@@ -10,7 +10,6 @@ tags:
 - dosimetry
 - tables
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ion beam and detector teams could get stopping powers for compound and new materials from one consistent method, rather than from a mix of fits.
@@ -37,9 +36,7 @@ A heavy ion loses energy as it passes through matter, and the rate of loss depen
 
 Ion therapy and detector groups use the ranges to plan beams and to predict signals. On day one, a planner builds a table for a new compound and checks the range of an ion beam against a measured depth profile.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured stopping powers and projected ranges for heavy ions in a range of materials, from public experimental compilations. Thirty combinations form a blind, held-out set kept by benchmark keepers, and the author does not see those measurements. The harness compares stopping powers and ranges on that set, and times the table build on one 8-core laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - crystal-structure-prediction
 - high-throughput
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A full map of stable ternary oxides could be produced by computer, showing which unknown compounds are worth making and which are not stable at all.
@@ -45,9 +44,7 @@ The difficulty is the scale. The search must be cheap enough to cover many chemi
 
 Teams searching for new oxides for batteries, catalysts or electronics need to know which compositions are worth making. On day one they would run the scan for a chemical system of interest and take the predicted stable compositions to a synthesis or a finer study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a DFT convex hull for each system in a held-out set of 100 known ternary oxides, computed with one functional and settings fixed in advance. The scan is scored on whether it predicts stability within 25 meV per atom of that hull. The held-out set is kept by the benchmark keepers and revealed after the method is frozen, and a second set of new compositions is labelled by DFT after the code is frozen. Reference hardware is one H100 GPU and one 64-core CPU node.
 

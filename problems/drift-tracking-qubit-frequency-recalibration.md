@@ -10,7 +10,6 @@ tags:
 - online-estimation
 - control
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A device could stay tuned for days between full recalibrations, so far less machine time goes to routine tune-up.
@@ -39,9 +38,7 @@ The task is to build an online tracker that updates each qubit's frequency and t
 
 Quantum computing and sensing groups that run long experiments need their qubits at the right frequency for hours. A tracker lets a group decide, each morning, whether the device needs a full tune-up or only a small correction. That keeps the machine running more of the day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses simulated 24-hour drift for ten qubits, with a 1/f noise model and occasional jumps. The drift histories form a hidden set, generated from random seeds that the benchmark keepers hold back until the code is frozen. Each tracker's estimate is compared with the true frequency at every time step. The harness also counts the extra measurements each strategy uses. Timing is measured on one laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - frustrated-magnets
 - spectroscopy
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutron experimentalists could check a proposed spin model against the measured response, rather than comparing only with simplified spin-wave predictions.
@@ -41,9 +40,7 @@ The task is to write a code that takes a frustrated spin model on a cluster and 
 
 Neutron scattering groups studying frustrated magnets would use it on day one to test a spin model against a measured spectrum, which is the usual way to decide whether a candidate model is right.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 24-site triangular cluster gives the reference structure factor. The 36-site kagome peak position is compared with a converged result from an independent code, on held-out exchange parameters chosen by the benchmark keepers after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports the weight error, the peak-position error and the run time.
 

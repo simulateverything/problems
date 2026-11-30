@@ -10,7 +10,6 @@ tags:
 - barriers
 - protein-engineering
 difficulty: 76
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein engineers could rank hundreds of possible mutations by their predicted effect on the reaction before making any of them in the lab.
@@ -42,9 +41,7 @@ The task is to build a screen that estimates barrier changes for single mutants 
 
 Protein engineers working on industrial enzymes and drug-target enzymes would use it on day one to choose a short list of mutants. A good list saves many rounds of expression and testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured changes in rate or barrier for single mutants of catalytic enzymes, from published enzyme kinetics. The benchmark keepers hold out mutants and enzymes not used in tuning the protocol. The harness reports the error and the direction accuracy on the stated CPU node.
 

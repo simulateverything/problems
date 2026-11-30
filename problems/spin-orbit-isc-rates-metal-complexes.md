@@ -10,7 +10,6 @@ tags:
 - metal-complexes
 - rates
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams making phosphorescent emitters for displays and sensors could rank candidate metal complexes by how efficiently they emit, before they synthesise them.
@@ -39,9 +38,7 @@ The task is to build a tool that computes the coupling and the rate for metal co
 
 Materials chemists designing phosphorescent emitters would use it on day one to rank complexes. A good estimate before synthesis saves time on the bench and points chemists to the molecular features that matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured phosphorescence and intersystem-crossing rates from published work, for a set of complexes. Relativistic multireference spin-orbit couplings for small model complexes give a second check. The benchmark keepers hold out complexes. The harness reports the rate error and the coupling error on the stated CPU node.
 

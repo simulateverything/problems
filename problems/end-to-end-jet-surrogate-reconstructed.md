@@ -10,7 +10,6 @@ tags:
 - detector-response
 - surrogate
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Studies of jet energy scale and missing energy in many scenarios could run on fast reconstructed samples, which speeds up detector design and analysis optimization.
@@ -45,9 +44,7 @@ The ask is a surrogate that maps parton-level jets to reconstructed jets and mis
 
 Searches for new particles that escape the detector rely on the missing energy distribution, and jet energy scale uncertainties drive many precision measurements. A fast, faithful surrogate would let analysts test these effects with much larger samples.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full simulation and reconstruction of a published detector geometry, for jets and events with missing energy at a stated energy. The held-out part is a set of events from a different process not used in training, generated after the surrogate is frozen. The harness compares the jet response and resolution, the missing energy distribution and the timing, using one H100 GPU for the surrogate and one 64-core CPU node for the full chain.
 

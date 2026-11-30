@@ -10,7 +10,6 @@ tags:
 - anomalous hall
 - correlated metal
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hall measurements on dirty correlated materials could be interpreted with a theory that keeps both interaction and disorder.
@@ -42,9 +41,7 @@ The task is a solver that computes the disorder-averaged Hall conductivity of an
 
 Researchers who measure Hall effects in dirty or correlated materials need a theory for the interacting, disordered case. A solver gives a check on whether a measured Hall response is consistent with the model they hold.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact disorder-averaged calculations on a 12-site cluster, averaged over 200 samples, and from a converged reference on a 64 by 64 lattice. The benchmark uses disorder strengths and interaction values fixed after the code is frozen, plus a second set of samples kept back for the final check. The harness reports the averaged Hall conductivity error, the Hall angle error, and the wall time for 100 samples.
 

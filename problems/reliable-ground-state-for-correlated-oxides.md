@@ -10,7 +10,6 @@ tags:
 - electronic-structure
 - magnetism
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Oxide researchers could predict whether a new compound is an insulator, a metal or a magnet, and its gap, before a sample is grown.
@@ -42,9 +41,7 @@ The ask is a ground-state method for bulk correlated oxides, that predicts the i
 
 Researchers who design oxide catalysts, battery cathodes and spintronic materials would use it on day one. They would enter a new oxide, get its state and gap, and decide whether it is worth growing or testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured band gaps and transport results from published studies of correlated oxides, and the magnetic order from neutron diffraction where available. The benchmark keepers hold back 40 oxides with their measurements, which are not released. The harness reports the gap error, the state accuracy on the held-out set, and the wall time on one H100 GPU for a 40-atom cell.
 

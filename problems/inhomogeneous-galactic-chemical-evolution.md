@@ -10,7 +10,6 @@ tags:
 - stellar abundances
 - scatter
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of element build-up could explain why stars born at the same time show different abundances, and could predict the spread for each element and each galaxy type.
@@ -39,9 +38,7 @@ The problem asks for a model of inhomogeneous chemical evolution, calibrated aga
 
 Galactic archaeologists use the spread in stellar abundances to date stars and to trace their birthplaces. A model that predicts the spread helps them separate true variations from measurement error.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are abundances of stars from published spectroscopic surveys, grouped by age and location. Galaxy-simulation reference runs come from public codes. The benchmark keepers hold back a set of stellar populations, chosen after the model is frozen, that are not used in calibration. The harness reports the spread and trend errors on that set and times one model run on the stated CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - validation
 - polymer solutions
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could run many mesoscale flow studies of polymer solutions and blends on one workstation, with confidence that the flow physics is right.
@@ -47,9 +46,7 @@ The open task is a GPU code that is both fast and faithful. It should reproduce 
 
 Teams studying polymer solutions, membranes and printed inks use DPD to see how many molecules organise during flow. On day one, a trusted GPU solver lets them scan many shear rates and blend ratios overnight, instead of waiting weeks on a cluster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from the analytic Poiseuille solution and from a CPU DPD run in LAMMPS with the same parameters. Both are public and can be regenerated. The held-out part is a set of channel geometries and parameter sets the developers do not see until the code is frozen. The harness checks the velocity profile, the viscosity from a shear run, and the wall time on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - mechanical-properties
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass designers could rank candidate compositions by stiffness before making them, which narrows the trial batches for strong cover glass and fibres.
@@ -39,9 +38,7 @@ The ask is a model that takes a simulated oxide glass structure, or a compositio
 
 Glass developers for displays, fibres and protective covers would use it on day one. They would rank a list of candidate compositions by predicted stiffness, and send the top few to melting and measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured Young's moduli of oxide glasses from published studies, and structures of the same glasses from molecular simulations with a published force field. The benchmark keepers hold back a held-out set of compositions that is not released. The harness reports the modulus error and the rank correlation on the held-out set, and times one prediction on a laptop CPU.
 

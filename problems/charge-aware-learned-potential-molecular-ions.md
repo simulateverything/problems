@@ -10,7 +10,6 @@ tags:
 - long range
 - ions
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Charged drug molecules, ionic liquid components and protonated intermediates could be simulated with quantum-level electrostatics at a fraction of the cost.
@@ -45,9 +44,7 @@ Such a model would let chemists simulate charged intermediates and ionic species
 
 Electrochemists and protein chemists need to simulate charged groups and ions in their molecules. On day one, a team studying a protonated intermediate could run dynamics that keeps the charge in the right place and check the predicted dipole against their measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies, forces and dipole moments come from coupled cluster calculations on charged molecules, generated before the model is frozen. A held-out set of cations and anions is chosen once by the benchmark keepers and kept out of training. The harness reports energy, dipole and force errors on that set, and times one evaluation of a 40-atom cation on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - quantum-monte-carlo
 - search
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Some models that are out of reach for Monte Carlo could become routine, if a basis that removes their sign problem can be found automatically.
@@ -41,9 +40,7 @@ The task is to write a tool that searches over local basis changes and reports a
 
 Physicists studying new electron or spin models would use it on day one to test whether a sign-free route exists, which decides whether a long Monte Carlo project is worth starting.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Models with known sign-free bases come from the published literature and from exact checks, and they are used as the positive set. The reference search results on the other models come from an exhaustive or long search on small systems. The benchmark keepers choose 30 held-out models after the tool is frozen. Reference hardware is one 64-core CPU node. The harness reports how many sign-free bases are found, the average sign error and the run time.
 

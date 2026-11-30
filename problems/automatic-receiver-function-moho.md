@@ -10,7 +10,6 @@ tags:
 - seismology
 - automation
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Crustal thickness maps could be produced for every permanent station in a network as soon as new data arrives, rather than only for stations a specialist has time to check.
@@ -42,9 +41,7 @@ The task is to write an automatic tool that selects events, computes receiver fu
 
 Geologists and hazard teams use crustal thickness to understand how mountains and basins form, and to build better velocity models for earthquake location. On day one, a group could process a whole network and flag the stations that need a closer look.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Recordings for a withheld set of 200 stations come from public archives such as the IRIS Data Management Center (https://www.iris.edu). Expert Moho picks are made by the benchmark keepers on those stations, using a procedure fixed before the tool is frozen. The tuning set is separate, and the tool is not allowed to see the withheld picks. The harness reports median depth difference, the fraction of reliable estimates and time per station on one laptop CPU. Reference numbers come from the benchmark keepers' own runs of the trusted reference code on the same inputs, and the held-out inputs are generated after the code is frozen.
 

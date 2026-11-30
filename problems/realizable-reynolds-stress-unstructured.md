@@ -10,7 +10,6 @@ tags:
 - turbulence
 - unstructured-mesh
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could run full Reynolds-stress models on complex geometries with confidence that the solver will not crash or quietly clip the physics.
@@ -42,9 +41,7 @@ The task is to build a Reynolds-stress solver that keeps every cell realizable b
 
 Aerodynamics and turbomachinery teams use Reynolds-stress models when two-equation models miss secondary flows. A solver that never breaks realizability lets them trust those runs without manually checking each mesh.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a classic measured backward-facing step experiment and from a set of published DNS duct cases. A set of unstructured meshes, and two duct Reynolds numbers, are held out. Those cases are run by the benchmark keepers after the code is frozen. The harness counts realizability violations at every step and reports reattachment and profile error. Speed is measured on one 16-core CPU node.
 

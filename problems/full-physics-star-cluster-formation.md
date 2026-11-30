@@ -10,7 +10,6 @@ tags:
 - magnetic fields
 - simulation
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cluster formation could be predicted from the cloud it forms in, including the stars' masses, binaries and the gas they leave behind, instead of being put in by hand.
@@ -39,9 +38,7 @@ The problem asks for a simulation that forms a cluster from a turbulent cloud wi
 
 Cluster theorists use these simulations to predict the stars, binaries and gas that a cloud leaves behind. Galaxy modellers need the outcome to set the star formation rate and the feedback in larger models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from runs with the same physics by established public codes on cloud models that the benchmark keepers hold back, chosen after the code is frozen. The harness reports the stellar mass error on that set, the conservation drift on a standard run, and the wall time on the stated GPU node.
 

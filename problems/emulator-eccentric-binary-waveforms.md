@@ -10,7 +10,6 @@ tags:
 - numerical relativity
 - waveforms
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches for binaries in dense star clusters, where orbits keep some eccentricity, could use accurate templates instead of ignoring eccentricity or accepting large mismatches.
@@ -42,9 +41,7 @@ The problem asks for a fast emulator that reproduces eccentric waveforms across 
 
 Analysts who search for mergers in clusters and in active galactic nuclei need accurate eccentric templates. Without them, true signals can be missed or their masses misestimated.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference waveforms come from eccentric numerical relativity runs in public catalogues. The benchmark keepers hold back a set of eccentric runs, chosen after the emulator is frozen, that were not used in training. Mismatch is computed over the detector band with the standard noise curve. The harness also checks the circular limit and times one evaluation on the stated CPU node.
 

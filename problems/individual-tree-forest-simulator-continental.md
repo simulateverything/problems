@@ -10,7 +10,6 @@ tags:
 - carbon
 - simulation
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forest managers and carbon accountants could compare harvest, fire and climate scenarios stand by stand, not just regional averages, and see how carbon stocks change over decades.
@@ -41,9 +40,7 @@ The problem asks for a tree-level simulator that runs across a continent, reprod
 
 Forest managers and national carbon accountants need stand-level forecasts for reporting and planning. On day one, a forester would run harvest and fire scenarios for a set of stands, compare expected carbon stocks, and choose a rotation length to take into a management plan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured tree data in public national forest inventory plots, with repeat measurements of tree size, species and status across several decades. Models are fitted on earlier remeasurements only. The 500 held-out plots and their later measurements are kept by the benchmark keepers and released after the code is frozen. The harness reports stem and basal-area error, carbon change correlation and wall time on one H100 GPU for a continental run.
 

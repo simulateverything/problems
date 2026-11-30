@@ -10,7 +10,6 @@ tags:
 - lagrangian
 - implosion
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Capsule designers could run hundreds of one-dimensional implosions overnight on one GPU, and tune the drive before any expensive 2D or 3D run.
@@ -42,9 +41,7 @@ This problem asks for an open, GPU-accelerated version of a one-dimensional radi
 
 Capsule design teams run thousands of one-dimensional implosions to set the drive shape and the fuel layers. On day one, a team would run a sweep of drive pulses overnight and select the twenty with the highest predicted yield for two-dimensional study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are results from a reference one-dimensional CPU code on a public set of benchmark capsules and drive pulses, with settings fixed in the input files. A held-out set of capsules is generated with a fixed seed after the GPU code is frozen, and each one is checked against the reference code. The harness uses the same grid and time-step rules for both codes.
 

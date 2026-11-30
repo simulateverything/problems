@@ -10,7 +10,6 @@ tags:
 - turbulence
 - ocean surface
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean mixing scheme developers could check their surface schemes against a turbulence-resolving reference on every change.
@@ -39,9 +38,7 @@ This problem asks for a GPU version of an ocean large-eddy model for the mixed l
 
 Ocean mixing scheme developers would use it on day one to test surface mixing across many cases. Climate and forecast modellers would use the results to set their surface mixing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU large-eddy model for the ocean mixed layer, run on standard cases with different winds, surface cooling and stratifications. A hidden set of cases, generated after the GPU code is frozen, is held back by the benchmark keepers. The harness reports the mixed layer error on the standard and hidden cases, the budget error and the wall time for a 3-day case on one H100 GPU.
 

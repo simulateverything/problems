@@ -10,7 +10,6 @@ tags:
 - kinetics
 - transcriptome
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could predict how a splice-site mutation shifts the isoform mix of a gene, and whether the shift changes protein output, before running the experiment.
@@ -39,9 +38,7 @@ The ask is a tool that fits splicing rates across the transcriptome, predicts is
 
 Clinical genetics groups interpreting splice-site variants would use it on day one to judge whether a variant shifts isoforms enough to matter. Transcriptomics labs would use it to model isoform changes in disease samples.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public long-read and short-read RNA sequencing of human cell lines, with isoform fractions set by long-read consensus where available. Genes are split by chromosome, and a set of minigene splicing assays from a later study, released after the model is frozen, is kept by the benchmark keepers as a blind test. The harness reports isoform correlation, the variant error and wall time on one 32-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - spatial-kinetics
 - safety
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Safety analysts could see where the power peaks during a transient, rather than only how the total power rises, and check fuel limits at that point.
@@ -37,9 +36,7 @@ A reactivity insertion transient happens when a control rod is withdrawn, or som
 
 Reactor safety teams check that a fast reactivity insertion keeps the fuel within its limits. On day one, a team runs a set of rod ejection cases and reads the peak power and its location for each.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a published reference transient calculation on eight fresh benchmark transients, generated after the method is frozen. Benchmark keepers hold back these transients as a blind set, and the author does not see their reference results. The harness compares peak power, peak location and the total power history, and times one transient on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - detector-simulation
 - surrogate
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses that need many simulated tracks could use hit-level samples at a small fraction of the cost, with their resolution checked against the full simulation.
@@ -42,9 +41,7 @@ The ask is a surrogate that produces tracker hits for charged particles, reprodu
 
 Track reconstruction efficiency and momentum resolution enter almost every precision measurement. Fast hit-level samples let detector groups study these effects with more statistics and faster design iterations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full simulation of a published tracker geometry and magnetic field with a standard transport code, for a set of single-particle and jet samples. The held-out part is a set of momenta and angles not used in training, chosen after the surrogate is frozen. The harness compares hit distributions, cluster widths and the track resolution after a standard reconstruction, and times sampling on one H100 GPU against the full simulation on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - dmft
 - real time
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of light-driven correlated metals could run for the full time of an experiment, not just the first few femtoseconds.
@@ -42,9 +41,7 @@ The solver is a tool that a DMFT code can call at each step of a driven calculat
 
 People who model light-driven correlated metals and insulators use DMFT to link a lattice model to measured signals such as transient optical response. A solver that holds accuracy over long times lets them check whether an effect survives long enough to be seen.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of the same driven Anderson impurity model on small baths, which is exact for the bath size used. The benchmark compares the impurity Green's function over a fixed time window, with drive parameters that are chosen and sealed after the code is frozen. A separate set of bath discretisations is kept back for the final run. The harness reports the error against time, and the time at which error passes 5 %.
 

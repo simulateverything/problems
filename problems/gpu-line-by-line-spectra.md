@@ -10,7 +10,6 @@ tags:
 - absorption
 - hitran
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radiation codes could be checked against a line-by-line reference across many atmospheric profiles, which is now too slow to do routinely.
@@ -42,9 +41,7 @@ This problem asks for a line-by-line code that runs on a graphics card. It shoul
 
 Radiation developers and spectroscopists would use it on day one to test fast codes across many profiles. It would make routine checks possible on each change to a radiation scheme.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established line-by-line code run on a set of atmospheric conditions and spectral ranges, using line data from the standard database. The benchmark keepers hold back a hidden set of conditions, generated after the GPU code is frozen. The harness reports the absorption error on the hidden conditions, the run-to-run agreement and the wall time for one spectrum on one H100 GPU.
 

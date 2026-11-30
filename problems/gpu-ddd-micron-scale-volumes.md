@@ -10,7 +10,6 @@ tags:
 - micron scale
 - parallel computing
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Metal researchers could run realistic plasticity tests on small samples overnight, and compare them with micro-pillar experiments at the same size.
@@ -42,9 +41,7 @@ The task is to build a GPU code that keeps the physics of a reference CPU code. 
 
 Experimentalists who test micro-pillars and thin films use these simulations to interpret size effects. Fast runs would let them match a simulation to a sample on the same schedule as the test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Check cases come from a reference CPU DDD code on fixed micron-scale volumes with several loading paths. Keep 10 loading and orientation combinations as a blind set held by the benchmark keepers, generated after the GPU code is frozen, and fix the reference outputs before the code is run on them.
 

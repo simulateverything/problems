@@ -10,7 +10,6 @@ tags:
 - conformers
 - catalysis
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ligand designers could measure and compare steric crowding fairly across many flexible ligands, instead of using a single frozen structure.
@@ -39,9 +38,7 @@ The task is to write a reproducible steric descriptor that averages over a state
 
 Catalyst designers choosing bulky ligands for selective reactions would use it on day one. A common descriptor lets them compare ligand families from different papers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured selectivity differences for published ligand series, with the reaction and conditions recorded. The benchmark keepers hold out ligand series not used in tuning the ensemble settings. The harness reports the correlation on held-out series and checks that repeated runs on the same input return the same descriptor.
 

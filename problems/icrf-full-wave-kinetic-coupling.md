@@ -10,7 +10,6 @@ tags:
 - heating
 - coupling
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ion heating predictions for a design could include the feedback between the wave and the heated ions, not a fixed deposition profile.
@@ -39,9 +38,7 @@ The problem asks for a coupled code that updates the wave field and the kinetic 
 
 Heating groups need the ion temperature response to plan heating power and antenna settings. On day one, a team could predict how much the ion temperature rises for a planned antenna setting, and whether the power is absorbed where expected.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published self-consistent calculation of ICRF heating on a benchmark plasma, with absorbed power per species and the ion temperature profile. A second plasma, with a different frequency and density, is generated after the code is frozen and held out. The harness compares absorbed power and temperature on both cases, and times one coupled run on one 8-GPU node.
 

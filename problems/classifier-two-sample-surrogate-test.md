@@ -10,7 +10,6 @@ tags:
 - surrogate-models
 - statistics
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surrogate samples could be accepted or rejected with a stated sensitivity, so that users know how large a mismodelling the check can find.
@@ -42,9 +41,7 @@ The ask is a test that uses a classifier to compare two event samples, reports a
 
 Users of surrogate samples need to know whether the samples are good enough for their analysis. A standard, calibrated test lets each group choose a safe threshold and report the result in a comparable way.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses synthetic event samples drawn from analytic distributions that are set by a script with a fixed seed, and injected mismodellings of known size in one or more variables. The held-out part is a set of mismodelling types, such as correlations or tails, added after the test is frozen. The harness measures the false-positive rate on identical samples and the detection rate for injected effects, and times the test on one 64-core CPU node.
 

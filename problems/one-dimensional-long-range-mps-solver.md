@@ -10,7 +10,6 @@ tags:
 - electrons
 - dmrg
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum simulators with long-range couplings could be checked against a trusted classical solver for chains with many sites.
@@ -44,9 +43,7 @@ The task is to build an MPS solver for electrons with power-law hopping and inte
 
 Researchers comparing trapped-ion or Rydberg-type quantum simulators with a classical reference would use it on day one to check the simulator's ground state on chains too large for exact diagonalization.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on short chains of up to about 20 sites gives exact energies. Longer chains are compared with a converged reference from the same method at higher bond dimension, and with an independent code on held-out couplings chosen by the benchmark keepers after the solver is frozen. Reference hardware is one 16-core CPU node. The harness reports the energy error, the entanglement error and the run time.
 

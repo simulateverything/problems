@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - reproducibility
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could compare interactions on the same footing in minutes, rather than by hunting for files from old papers.
@@ -35,9 +34,7 @@ Many nuclear force models have been published, and each comes with a few files, 
 
 Theorists and experimentalists who compare predictions would use the database to choose a set of interactions for a study. On day one, a user selects three published models, downloads them with their bands, and compares their predictions for one observable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are the scattering χ² and observable values published with each interaction. The benchmark fixes the list of entries before the freeze. A held-out set of entries, contributed by volunteers after the freeze, is used to test whether new entries can be rerun. The harness reruns each entry's scattering test on one 64-core CPU node, compares the results with the published values, and checks the metadata.
 

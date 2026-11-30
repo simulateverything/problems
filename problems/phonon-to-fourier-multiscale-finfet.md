@@ -10,7 +10,6 @@ tags:
 - heat flow
 - coupling
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could trust a whole-chip thermal map near the fins, which coarse models cannot give with confidence.
@@ -42,9 +41,7 @@ The task is to build an open coupled solver. It takes a detailed phonon region, 
 
 Thermal and device engineers at foundries and chip designers would use it to check fin heating and die temperature together. On day one they could find the layouts where local fin heating changes the die-level hot spot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Full phonon solutions for a single fin serve as the local reference. Whole-die references come from a fine-mesh continuum solve on a smaller test die, with the full phonon model applied throughout. A held-out layout set, fixed before the code is frozen, tests generalisation. Timing is on one H100 GPU for one die. Each result reports the coupling settings and the mesh.
 

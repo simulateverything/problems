@@ -10,7 +10,6 @@ tags:
 - clustering
 - real time
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hardware triggers could use calorimeter clusters, not only coarse energy sums, to select electrons, photons and jets with fewer false positives.
@@ -42,9 +41,7 @@ The task is to write a cluster finder for an FPGA that follows the offline clust
 
 Trigger engineers use this to decide which events are kept. On day one, a trigger group could run the cluster finder on simulated events and compare its efficiency for electrons and jets with its current selection.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the offline calorimeter clustering, run on simulated electron, photon and jet events generated after the code is frozen. The harness compares the trigger clusters with the offline ones, and measures the latency from the firmware simulation on one Xilinx Alveo U250 FPGA.
 

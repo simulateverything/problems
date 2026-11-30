@@ -54,8 +54,8 @@ body:
   - type: textarea
     id: benchmark
     attributes:
-      label: The benchmark
-      description: Where the reference data comes from, how some is kept hidden, and what hardware it's measured on.
+      label: How to check it
+      description: Where trustworthy reference values come from, how a checker could test it on inputs the author didn't tune on, and what hardware speed is measured on.
     validations:
       required: true
   - type: textarea

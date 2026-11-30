@@ -10,7 +10,6 @@ tags:
 - scattering
 - hypernuclei
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hypernuclei, which contain strange particles, could be modeled from the forces rather than from fitted phenomenological models.
@@ -35,9 +34,7 @@ Lambda particles are heavier cousins of the nucleon that contain a strange quark
 
 Nuclear and astrophysics groups who need the strange-baryon interaction would use it to model hypernuclei and dense matter. On day one, a user computes the lambda binding in a light hypernucleus and compares it with a measured value.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the published lambda-proton scattering measurements and the measured binding energies of light hypernuclei. The benchmark fixes the data subset and the energy range before the freeze. A held-out set of hypernuclei and scattering points, chosen by the benchmark keepers after the freeze, is used for the final check. The harness reports the scattering agreement, the hypernuclear binding errors, and the run time on one 64-core CPU node.
 

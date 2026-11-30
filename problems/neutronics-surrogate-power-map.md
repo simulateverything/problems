@@ -10,7 +10,6 @@ tags:
 - power-distribution
 - neutronics
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design teams could screen thousands of core layouts for power peaks in a short session, and send only the promising ones to full neutronics runs.
@@ -37,9 +36,7 @@ A neutronics solve gives the power in each assembly of a core, but a single solv
 
 Core designers screen many layouts for power peaks before a full analysis. On day one, a designer runs the surrogate on a list of candidate layouts and sends the few with the highest predicted peaks to a full neutronics run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from full neutronics solves of core layouts, generated with a reference code. Five hundred layouts form a blind set kept by benchmark keepers, and the author never sees their reference powers. The harness compares assembly powers and peaks on that set, checks interval coverage, and times 10⁴ evaluations on an 8-core laptop CPU.
 

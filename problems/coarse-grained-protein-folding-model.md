@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - free energy
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Slow processes such as folding or large domain motions could be simulated for much longer, which would open studies that are out of reach now.
@@ -47,9 +46,7 @@ The task is to build an open coarse-grained protein model that matches all-atom 
 
 Biophysicists and drug designers who need the timescale of folding or large domain motion, and who can accept a simpler model for those questions. They use it on day one to screen many sequences or conditions for folding behaviour before running detailed simulations on the few that matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use all-atom reference simulations of small proteins, with the same conditions, and hold out a set of proteins that was not used in fitting. Compare the folding free energies and rates with the references or with experiment. Time one all-atom run and the coarse-grained run for the same protein on one H100.
 

@@ -10,7 +10,6 @@ tags:
 - linear-growth
 - equation-of-state
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecasts and sampling chains that need the growth rate many times could drop their cost to almost nothing for dark energy models.
@@ -42,9 +41,7 @@ The problem asks for an emulator that returns the growth factor and growth rate 
 
 Survey analysts and forecasters use the growth rate in almost every calculation. A fast, accurate emulator lets them include dark energy model variations without slowing down their codes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a high-precision ODE solution of the growth equation for each model, on a training grid drawn before freezing. The held-out set is a further grid from the same prior, plus a set drawn by the benchmark keepers after freezing, reaching 20% beyond the prior edges. The harness compares the growth factor and growth rate over z = 10 to 0. Evaluation time is measured on one laptop CPU core.
 

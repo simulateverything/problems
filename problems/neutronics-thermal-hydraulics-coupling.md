@@ -10,7 +10,6 @@ tags:
 - coupling
 - reactor-core
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Core designers could evaluate power and temperature feedback for every design iteration, instead of one slow coupled run per week.
@@ -37,9 +36,7 @@ In a reactor, the neutron population sets the heat, and the heat sets the temper
 
 Reactor safety analysts need the power and temperature of each fuel pin under feedback. On day one, an analyst runs a coupled solve for a core design and reads off the hottest fuel temperature against the limit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from fully converged coupled solutions for ten core models, produced with a reference neutronics code and a reference thermal-hydraulic code. Benchmark keepers hold back ten fresh core models as a blind set, and the author does not see their reference solutions. The harness compares power and fuel temperature, counts neutronics solves, and times one coupled case on the reference hardware.
 

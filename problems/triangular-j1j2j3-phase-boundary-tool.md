@@ -10,7 +10,6 @@ tags:
 - exchange-couplings
 - automation
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could place a measured magnet on the phase diagram of its exchange couplings, instead of relying on one hand-picked model point.
@@ -41,9 +40,7 @@ The task is to build a tool that scans a grid of couplings for a triangular J1-J
 
 Materials researchers fitting exchange couplings to a triangular magnet would use it on day one to see which phase their material is closest to, and how sensitive that answer is to the fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference phase map comes from an independent code on a set of lattice sizes, extrapolated to the infinite-size limit. The benchmark keepers choose 30 held-out coupling points and two boundary segments after the tool is frozen. Reference hardware is one 32-core CPU node. The harness reports the boundary error, the label accuracy and the run time.
 

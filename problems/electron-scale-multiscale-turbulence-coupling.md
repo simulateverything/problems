@@ -10,7 +10,6 @@ tags:
 - tokamak
 - heat flux
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electron heat loss could be predicted from first principles in a reactor design, not inferred from fitted coefficients.
@@ -45,9 +44,7 @@ The problem asks for a method or code that runs both scales together, with the e
 
 Reactor design groups need electron heat loss to set the central temperature, and the electron channel is the one most often estimated with fitted rules. On day one, a designer could test whether those rules hold for a candidate shape.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged separate-scale calculation for a standard tokamak test case, with ion-scale and electron-scale runs combined by an agreed procedure. A second case, generated after the code is frozen, is held out. The harness compares the electron and ion heat fluxes on both cases and reports the time window used for averaging.
 

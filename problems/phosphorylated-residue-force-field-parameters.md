@@ -10,7 +10,6 @@ tags:
 - parameters
 - quantum chemistry
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Signalling proteins could be simulated in their switched-on states, which many current models cannot represent correctly.
@@ -45,9 +44,7 @@ The task is to produce an open, documented parameter set for the common modifica
 
 Structural biologists and drug designers who simulate kinases, histone proteins and other signalling proteins that carry these marks. They use it on day one to set up a run with the modified residue in place, rather than replacing it with an unmodified one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use small model compounds for the quantum reference, with conformers generated before the parameters are fitted, and hold out a set of conformers for the test. Compare the parameter energies with the reference energies after the same geometry relaxation. Check backbone angle distributions against reference simulations on a held-out set of peptides, and report results per residue type.
 

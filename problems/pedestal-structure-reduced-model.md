@@ -10,7 +10,6 @@ tags:
 - reduced model
 - tokamak
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Confinement predictions for a new machine could use a pedestal that follows from its shape and power, not a fixed guess.
@@ -39,9 +38,7 @@ The problem asks for a reduced pedestal model that is fast, and that predicts th
 
 Reactor and tokamak design teams need the pedestal to estimate fusion output. On day one, a team could estimate the core performance of a candidate design, with an edge that follows from its shape and heating power.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of pedestal values from a published pedestal stability and transport calculation, plus measured profiles from public discharges. The held-out discharges are chosen and frozen before the model is built, and a further set is generated after the model is frozen. The harness reports the pressure and width errors and times one equilibrium and power point on one 64-core CPU node.
 

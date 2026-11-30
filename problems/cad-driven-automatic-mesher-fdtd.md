@@ -10,7 +10,6 @@ tags:
 - nanostructures
 - stability
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Students and engineers could go from a CAD drawing to a checked simulation in one step, instead of spending days on the grid.
@@ -47,9 +46,7 @@ The task is a tool that does this for nanostructures. It must produce grids whos
 
 Photonics engineers and teaching labs would use this on day one to set up a simulation from a CAD file, without first learning the grid rules. Fewer setup errors means more of their time goes to the design question itself.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference resonances come from grids tuned by an experienced user. The benchmark keeper generates them for 50 nanostructures drawn after the tool is frozen, including curved and rotated shapes. The harness compares resonance, grid size and build time on the laptop CPU. Each grid is also run for 10⁵ time steps to check stability.
 

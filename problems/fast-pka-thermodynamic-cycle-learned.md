@@ -10,7 +10,6 @@ tags:
 - drug-design
 - acidity
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Medicinal chemists could check the charge state of every candidate in a large library before ordering or testing any of them.
@@ -39,9 +38,7 @@ The task is to build a fast pKa method that uses a quantum cycle plus a learned 
 
 Medicinal chemists use pKa to design molecules that stay in the right charge state. On day one they would run the method over a virtual library and drop candidates whose charge state is wrong for their target.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured pKa values for drug-like molecules from published compilations and public chemistry databases. The benchmark keepers hold out a set of molecules with functional groups not in training. The harness reports pKa error on held-out molecules and run time on the stated CPU node.
 

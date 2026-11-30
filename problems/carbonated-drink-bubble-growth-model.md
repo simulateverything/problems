@@ -10,7 +10,6 @@ tags:
 - diffusion
 - beverages
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drink makers could predict how a bottle will fizz and foam at the pour, and test a change to the recipe or the glass without a tasting panel.
@@ -39,9 +38,7 @@ The ask is a fast solver for the whole population that tracks bubble count, size
 
 Beverage scientists and packaging teams would use it on day one to compare recipes for gushing and foam, and to check how a change to a glass surface or a pour habit affects the head of foam.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full diffusion solver for the coupled bubble growth problem, run on a fine radial grid. Test cases are 100 random sets of nucleation sites, generated after the solver is frozen, with varied site density, initial supersaturation and surface tension. The harness compares bubble radius histories and the final dissolved-gas inventory, and reports wall time on the reference laptop. Each case is checked against the reference, not against any tuned parameter.
 

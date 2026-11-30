@@ -10,7 +10,6 @@ tags:
 - band-structure
 - automation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone who studies a new channel material could get a reliable transport-ready model without a specialist spending weeks choosing projections by hand.
@@ -47,9 +46,7 @@ The physics is well known. The difficulty is in robust, unattended choices acros
 
 Materials and device teams use these models to feed transport and band-structure codes. A reliable automatic builder lets a group screen many candidate channel materials, rather than tuning each one by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are band structures from a standard DFT code on 100 crystals taken from public materials databases, with a hand-tuned Wannier model for each as the baseline. The set is split: 60 crystals are visible during development, and 40 are chosen after the code is frozen, from a database snapshot taken later.
 

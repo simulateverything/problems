@@ -10,7 +10,6 @@ tags:
 - mixing
 - closure
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mixing and spray designers could screen nozzles and vents quickly, knowing that the jet width and centreline speed come out right without tuning each case by hand.
@@ -42,9 +41,7 @@ The task is to build a closure that predicts the spreading and centreline decay 
 
 Ventilation and HVAC designers, combustion engineers and chemical mixer designers would use it on day one to choose nozzle sizes and spacing. A model that gets jet width right cheaply saves them full simulations for each candidate design.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published direct numerical simulations of round and plane free jets at several Reynolds numbers. A subset of Reynolds numbers is held out. The benchmark keeps those cases blind and runs them only after the model is frozen. The harness reports centreline decay, spreading rate and profile error. Speed is measured on one 8-core CPU node.
 

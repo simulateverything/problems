@@ -10,7 +10,6 @@ tags:
 - kinetics
 - automation
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rate constants for many reactions could be computed with variational accuracy in one automated run, which is currently a specialist task for each reaction.
@@ -42,9 +41,7 @@ An automatic method would bring variational accuracy to the many reactions that 
 
 Kinetics groups building mechanisms for fuels and atmospheres need rate constants for many reactions with loose transition states. On day one, a group could compute rate constants for a set of reactions of a new species with variational accuracy and compare them with the estimates they currently use.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rate constants come from experimental measurements and from converged dynamical calculations on published reactions, collected before the method is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of tuning. The harness reports the rate errors over the temperature range, checks the bottleneck placement against expert choices on that set, and times one calculation on one 16-core node.
 

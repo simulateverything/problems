@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - correction
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could estimate how readily a candidate molecule dissolves in water within minutes, during early design, without running a slow simulation for each one.
@@ -40,9 +39,7 @@ The task is to build a learned correction that takes a standard continuum solven
 
 Medicinal and process chemists use hydration free energies to rank candidates by solubility and permeability. On day one they would use the correction to screen a list of structures before choosing which to synthesise and test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are experimental hydration free energies from a public database of small organic molecules. The benchmark keepers hold out a set of molecules with functional groups not present in the training set. The harness reports the mean absolute error on held-out molecules and the run time on the stated laptop CPU.
 

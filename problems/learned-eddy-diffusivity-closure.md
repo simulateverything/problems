@@ -10,7 +10,6 @@ tags:
 - machine learning
 - large-eddy simulation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could mix heat and moisture near the ground as detailed simulations do, which sets the surface temperatures and the start of clouds.
@@ -39,9 +38,7 @@ This problem asks for a learned closure that predicts the eddy diffusivity from 
 
 Weather forecasters and climate modellers would use it on day one to get midday temperatures and the depth of the mixed layer right. Errors here show up as wrong surface heat and cloud base height in their forecasts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of the daytime boundary layer over a range of surface heating, wind and moisture. The benchmark keepers hold back a hidden set of days, generated after the closure is frozen. The harness reports the profile errors and the mixed layer depth error on the hidden days, and the cost on one 64-core CPU node.
 

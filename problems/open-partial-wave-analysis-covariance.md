@@ -10,7 +10,6 @@ tags:
 - nucleon-nucleon
 - data-analysis
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Phase-shift analyses could be reproduced and updated by anyone with new data, and their uncertainties could go straight into interaction fits.
@@ -35,9 +34,7 @@ Nucleon-nucleon scattering data are the main test of nuclear forces. To use them
 
 Interaction builders use phase shifts as targets for their fits, and need their uncertainties to avoid overfitting. On day one, a user runs the code on a new data set and gets phase shifts with covariance for their fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results are the published phase shifts and χ² values from an established analysis, on the public data set they used. The benchmark fixes the data subset and energy range before the freeze. A held-out set of data, chosen by the benchmark keepers after the freeze, is used to test the covariance. The harness reports agreement with the published values, the χ² per point, and the run time on one laptop CPU.
 

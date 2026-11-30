@@ -10,7 +10,6 @@ tags:
 - fusion
 - materials
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fusion and fission plant designers could check activation and decay heat for each material choice in minutes, rather than running a slow chain calculation each time.
@@ -37,9 +36,7 @@ When structural materials are exposed to neutrons, some of their atoms become ra
 
 Plant designers and waste managers need activity and decay heat for each material. On day one, a designer changes a wall material, reruns the calculation, and reads off the decay heat for the first year after shutdown.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from an established activation code run on thirty fresh irradiation histories, with reference data from public evaluations. Benchmark keepers hold back these histories as a blind set, and the author does not see their reference activities. The harness compares nuclide activities and decay heat at fixed cooling times, and times one history on an 8-core laptop CPU.
 

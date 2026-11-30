@@ -10,7 +10,6 @@ tags:
 - dark-matter
 - catalogs
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Halo catalogs for large simulation outputs could be made in minutes, so each saved snapshot becomes easy to analyse.
@@ -42,9 +41,7 @@ The ask: a GPU friends-of-friends finder that assigns particles to the same halo
 
 Simulation groups analyse many snapshots, and halo finding is often the slowest step in the pipeline. On day one, a team would run the finder over a full set of outputs and build the halo catalogs for a mass function study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated friends-of-friends code run on the same snapshot on a CPU node. Test snapshots come from simulations with seeds held out and chosen after the finder is frozen. The harness reports the particle assignment agreement, the time for a 2048³-particle snapshot on one H100 GPU, and the halo mass function difference above 10¹² solar masses.
 

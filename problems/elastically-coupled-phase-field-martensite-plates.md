@@ -10,7 +10,6 @@ tags:
 - phase-transformation
 - steel
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heat-treatment and component designers could predict the shape and size of the martensite plates in a quenched part, and the distortion that comes with them.
@@ -42,9 +41,7 @@ The ask is a GPU phase-field model with full elastic coupling for martensite pla
 
 Heat-treatment engineers and designers of quenched components would use it on day one. They would enter a steel and a cooling profile, see the plate pattern and the expected distortion, and decide whether the part needs a change in shape or process.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the analytic elastic solution for a single transformed inclusion, and measured plate geometries from published studies of one steel. The benchmark keepers hold back a held-out set of cooling conditions that is not released. The harness reports the plate geometry error on held-out conditions, the strain energy error, and the wall time on one H100 GPU.
 

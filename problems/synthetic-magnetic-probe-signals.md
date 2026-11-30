@@ -10,7 +10,6 @@ tags:
 - tokamak
 - validation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Equilibrium and instability models could be checked against the raw coil signals, rather than against a reconstruction built from them.
@@ -39,9 +38,7 @@ This problem asks for an open code that predicts the magnetic probe signals from
 
 Equilibrium and control teams compare their models with the magnetic signals that the machine uses. On day one, a team would run the code on a simulated discharge and check whether the probe signals match the recorded ones after the vessel contribution is removed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are probe signals from a full electromagnetic calculation on public machine geometries, with vessel and coil descriptions and the equilibria used. A held-out set of equilibria and transients is generated with a fixed seed after the code is frozen, and each one is checked against the full calculation on the same inputs.
 

@@ -10,7 +10,6 @@ tags:
 - low-temperature
 - orbitals
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could study the lowest-temperature behaviour of correlated materials, such as heavy-fermion and multi-orbital metals, inside DMFT with much better reliability.
@@ -44,9 +43,7 @@ The task is to write a multi-orbital NRG solver that stays accurate at low energ
 
 Theorists studying heavy-fermion metals and multi-orbital compounds would use it on day one to get low-temperature answers that DMFT codes using other solvers cannot reliably reach.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from a trusted quantum Monte Carlo or density-matrix renormalization group calculation on the same impurity model at accessible temperatures, and from the exact Bethe-ansatz solution for single-orbital limits. The benchmark keepers choose the held-out parameter sets after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports spectral errors, run time and the susceptibility checks.
 

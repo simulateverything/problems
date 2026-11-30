@@ -10,7 +10,6 @@ tags:
 - basis set limit
 - electron correlation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Accurate energies for radicals and reactive intermediates could be reached with smaller basis sets, cutting the cost of studying reaction mechanisms with unpaired electrons.
@@ -45,9 +44,7 @@ With such a method, a chemist could reach a given accuracy with a much smaller b
 
 Physical organic chemists and combustion modellers need accurate energies for radicals to decide which reaction paths matter. On day one, a modeller could check an ionization energy or a radical reaction energy without running a very large basis set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from published complete-basis-set CCSD(T) extrapolations for small radicals, generated before the new method is tested. A set of radical molecules is held out and chosen once by the benchmark keepers. The harness reports the mean error on that set and the basis size needed to hit the target error. Timings are measured on one 32-core CPU node.
 

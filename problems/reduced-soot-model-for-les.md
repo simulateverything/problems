@@ -10,7 +10,6 @@ tags:
 - emissions
 - reduced-models
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could check soot emissions from a new engine or burner in the design simulation, rather than after building hardware.
@@ -37,9 +36,7 @@ The problem asks for a reduced soot model with only a few transported quantities
 
 Emissions and combustion engineers, and designers of aviation and diesel engines. On day one they would compare burner or combustor designs by soot output and check them against emissions limits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from detailed sectional soot model runs on laminar flames, and from measured soot volume fractions in published laminar flame studies. Held-out part: fuels, pressures and flame conditions not used for fitting, chosen and frozen before testing. The LES cost overhead is measured on a 256-core CPU cluster. The harness reports mean soot volume fraction error against both references and the extra run time.
 

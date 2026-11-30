@@ -9,7 +9,6 @@ tags:
 - ion binding
 - structure
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Structural modellers could place ions correctly from the start, instead of adding them by hand and guessing.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes an RNA structure and returns the most lik
 
 Structural modellers and RNA drug teams need ions in place before they relax a model or test a ligand. On day one, a team would add predicted ions to a model before a short simulation, and check that the RNA holds its shape.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference ion positions come from experimental RNA structures in the Protein Data Bank that include observed magnesium ions. RNAs are held out by family, and a blind set of recent RNA structures held back by the benchmark keepers gives the final score. The harness reports the fraction of observed sites recovered within 2 Å, the number of extra predicted sites, and runtime on one 8-core CPU node.
 

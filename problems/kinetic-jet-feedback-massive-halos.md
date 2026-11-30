@@ -10,7 +10,6 @@ tags:
 - galaxy-clusters
 - subgrid
 difficulty: 56
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hot gas profiles in clusters could be predicted from a physical jet model, which would connect black hole feedback to X-ray surveys.
@@ -39,9 +38,7 @@ The ask: a jet feedback model that matches a high-resolution jet, and reproduces
 
 Cluster groups use hot gas profiles to test feedback and to set up X-ray analyses. On day one, a team would run a set of massive halos with this model and compare their profiles with public X-ray data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution jet simulation of an isolated halo, and the X-ray profiles come from public cluster measurements. Test boxes use seeds chosen after the model is frozen. The harness reports the hot gas profile error between 0.1 and 1 times the virial radius, the jet power error against the reference, and the wall time for a 200 Mpc box on one 64-core CPU node.
 

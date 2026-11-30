@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - x-ray-scattering
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass researchers could move from a scattering pattern to a set of atomic models with honest error bars, and see which features of the structure the data really support.
@@ -39,9 +38,7 @@ The ask is a fitting tool that takes measured X-ray and neutron data for a glass
 
 Experimental groups that study glasses for optics, electronics and energy storage would use it on day one. They would load their scattering data, fit the model, and check which structural features are robust enough to explain their measured properties.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured X-ray and neutron pair distribution functions from published studies of glass compositions, and coordination numbers from long reference molecular dynamics runs of the same glass. The benchmark keepers hold back a held-out sample and its data, which are not released. The harness reports the fit residual, the coordination error on the held-out sample, and the time for one fit on one 16-core CPU node.
 

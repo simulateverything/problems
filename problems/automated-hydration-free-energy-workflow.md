@@ -10,7 +10,6 @@ tags:
 - explicit-solvent
 - workflow
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Medicinal chemistry teams could compute accurate hydration free energies for every candidate in a design cycle, not only for a few chosen ones.
@@ -42,9 +41,7 @@ The task is to build a workflow that takes a molecule and returns its hydration 
 
 Medicinal chemists comparing candidates by solubility and permeability would use it on day one. It replaces guesses with a calculated value for each candidate, and its results feed directly into later design choices.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured hydration free energies from the public experimental collection for drug-like molecules. The benchmark keepers hold out a set of molecules not used in tuning the workflow. The harness runs each molecule from its SMILES string and reports the error and the run time on one H100 GPU.
 

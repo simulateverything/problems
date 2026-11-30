@@ -9,7 +9,6 @@ tags:
 - viral rna
 - secondary structure
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Virologists could map the folded structure of a whole viral genome in an hour, and look for conserved structures to target.
@@ -44,9 +43,7 @@ The problem asks for a folding method that takes a long RNA sequence, such as a 
 
 Virology and antiviral drug groups look for conserved structures in viral genomes, since those are often the parts that cannot mutate away. On day one, a team would fold a new viral genome and list the structured regions that are conserved across strains.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures come from curated pseudoknot and non-pseudoknot families in Rfam and from published structure databases, with base pairs taken from the reference structure. Families are held out so that no close relative is in training. A blind set of recently solved RNAs, held by the benchmark keepers, gives the final score. The harness reports base-pair F1 on each class of RNA, and runtime on a 16-core CPU node.
 

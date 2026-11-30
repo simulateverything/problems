@@ -10,7 +10,6 @@ tags:
 - galaxy-surveys
 - simulation
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey teams could estimate their measurement errors from thousands of realistic mocks, instead of a few dozen expensive ones, which makes the error bars more trustworthy.
@@ -42,9 +41,7 @@ The problem asks for a method that makes thousands of independent light-cone moc
 
 Survey cosmology teams would use it on day one to estimate their error bars. Each survey analysis depends on a covariance matrix, and the mock ensemble sets how precise that matrix can be.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference statistics come from an ensemble of full N-body simulations with light-cone output, with the galaxy assignment fixed before freezing. A held-out set of cosmologies is chosen by the benchmark keepers after freezing. The harness compares the mean correlation function and the covariance at the survey scales. Throughput is measured on one 64-core CPU node, and the reference covariance uses 10³ full runs.
 

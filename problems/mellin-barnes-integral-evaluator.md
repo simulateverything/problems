@@ -10,7 +10,6 @@ tags:
 - contour-deformation
 - loop-amplitudes
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Integrals that are awkward for other methods could be evaluated routinely, which speeds up checks of new amplitude codes.
@@ -42,9 +41,7 @@ The ask is an evaluator that chooses the contour automatically, verifies the res
 
 Mellin-Barnes integrals arise in many amplitude calculations and in checks of other methods. A reliable evaluator makes these checks routine and helps catch errors in larger calculations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of one-loop and two-loop integrals with known analytic results from the literature. The held-out part is a second set of integrals generated after the evaluator is frozen, with parameters chosen to include close poles. The harness compares results with the analytic values, counts the cases where manual input is needed, and times evaluation on a laptop CPU.
 

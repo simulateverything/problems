@@ -10,7 +10,6 @@ tags:
 - gpu
 - merger rates
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Merger-rate predictions could be recomputed each time the binary physics changes, so that a whole range of assumptions can be tested against detector rates within a day.
@@ -42,9 +41,7 @@ The problem asks for a population synthesis code that runs on graphics cards and
 
 Gravitational-wave astronomers use these predictions to interpret merger rates and mass distributions. Stellar physicists use them to test whether their binary rules explain what is observed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from a public population synthesis code run on the same sampled initial population. The benchmark keepers hold back a set of initial conditions and a set of physics variants, chosen after the code is frozen, for the accuracy check. The harness compares merger rates and final mass distributions on that set, and times one large run on the stated GPU.
 

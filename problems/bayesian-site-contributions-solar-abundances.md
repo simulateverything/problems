@@ -10,7 +10,6 @@ tags:
 - element origin
 - statistics
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Astronomers and nuclear physicists could see, element by element, which sites are needed to explain the solar system, and could test whether a proposed site model fits within its uncertainties.
@@ -42,9 +41,7 @@ The problem asks for a tool that infers the fraction of each element contributed
 
 Galactic chemists use these fractions to judge which sites matter for each element. Nuclear physicists use them to see which reaction rates would change the mixture. Astronomers use them to compare models of the sites with the solar system.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Observed solar-system abundances come from published compilations. A set of elements is withheld from fitting and used as the test set. Synthetic tests build mixtures from published site yield sets with known fractions, and the tool must recover them. The harness reports interval coverage on the withheld elements, the recovery error on the synthetic cases, and the time for a full run on the stated CPU node.
 

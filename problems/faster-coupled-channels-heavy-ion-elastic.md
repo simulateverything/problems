@@ -10,7 +10,6 @@ tags:
 - solver
 - reaction-theory
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coupled-channels fits of heavy-ion data could be redone in minutes rather than days, which makes it practical to test models on whole data sets.
@@ -35,9 +34,7 @@ When two heavy nuclei collide, they can excite each other's shapes and internal 
 
 Experimental groups and theorists who analyse heavy-ion data use coupled-channels results to extract nuclear shapes and potentials. On day one, a user runs a set of models for one reaction and compares the predicted angular distributions with a measured data set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a converged coupled-channels code on a set of heavy-ion reactions with fixed potentials and channel sets. The benchmark fixes the cases before the freeze. A held-out set of reactions and energies, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the cross-section differences, the run time on one 64-core CPU node, and the agreement on the shared inputs.
 

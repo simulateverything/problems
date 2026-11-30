@@ -10,7 +10,6 @@ tags:
 - innovation statistics
 - uncertainty
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Assimilation systems could adjust to a new instrument or a model change within days, without a long manual retune.
@@ -42,9 +41,7 @@ This problem asks for a method that estimates observation errors from the innova
 
 Errors in observation weights affect every forecast. Centres and research groups adjust them often. An automatic method would keep the weights right, and show when an instrument has changed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference estimate of each observation error comes from a long, carefully checked tuning run. Observation types and months are held out by the benchmark keepers, and not used in estimation. The method is run on the same observations as the baseline with fixed errors, and the analyses are scored against held-out radiosondes.
 

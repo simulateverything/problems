@@ -10,7 +10,6 @@ tags:
 - generative-models
 - spin
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Magnet developers could look for compounds that stay magnetic at a set temperature, which is the first gate for permanent magnets and spin devices.
@@ -39,9 +38,7 @@ The ask is a generative model that proposes magnetic compounds with a chosen Cur
 
 Designers of permanent magnets and spintronic devices would use it on day one. They would set a target temperature, generate candidates, and pick the few that are stable enough to test in the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured Curie temperatures from published studies of magnetic compounds, and stability energies from a trusted electronic structure reference method. The benchmark keepers hold back a held-out set of compounds that is not released, so that models cannot be trained on it. The harness reports the Curie temperature error and the stable fraction on this set, and times one estimate on one H100 GPU.
 

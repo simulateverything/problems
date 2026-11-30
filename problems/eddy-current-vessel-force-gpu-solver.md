@@ -10,7 +10,6 @@ tags:
 - disruption
 - electromagnetic
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wall currents and forces could be computed for each design variant in an afternoon, so the vessel can be designed against them.
@@ -39,9 +38,7 @@ The problem asks for a GPU eddy current solver for the full vessel, which matche
 
 Vessel and coil designers need the wall currents and forces to size supports and to plan control. On day one, a team could test a vessel change against the forces it would see, in one day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of eddy current solutions from an established code for several vessel geometries, plus measured wall currents from public disruption data. The held-out geometries are generated after the solver is frozen. The harness compares the net force on each geometry with the reference, compares wall currents with measurements, and times one full solve on one H100.
 

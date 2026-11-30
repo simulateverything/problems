@@ -10,7 +10,6 @@ tags:
 - spherical-harmonics
 - regularisation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Geophysicists could produce a new field model for any past interval with honest error bars, and test core models against it within days.
@@ -42,9 +41,7 @@ The ask is an inversion tool that takes a paleomagnetic dataset with ages and er
 
 Geophysicists studying the long-term behaviour of the core use these models, and so do archaeologists who date objects by their magnetic signature. On day one they would compare a new dataset with an existing field model, to see whether the dipole moment changed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic datasets are built by sampling known field models the way a real archive would be, with realistic age errors and site distributions. A hidden set of these is kept by the benchmark keepers. The harness runs the inversion and reports the error in dipole moment and axis, and the coverage of the 90 % intervals at held-out sites. Speed is measured on one 8-core laptop CPU.
 

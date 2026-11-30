@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - multiscale
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Polymer chemists could test chain lengths, salt loadings and additives for solid polymer batteries in hours, rather than in months.
@@ -45,9 +44,7 @@ The task is to build a coarse-grained model, where groups of atoms are represent
 
 Teams developing solid polymer batteries use these models to choose chain length, salt concentration and additives. A fast model turns a few trial mixtures into a broad survey.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an all-atom molecular dynamics simulation of each system with a stated force field, run by the benchmark keepers. Fifteen polymer and salt combinations are held out and were not used to fit the model. Glass transition temperatures are compared with measured values from published work for the same polymers. The harness reports conductivity and glass transition error, and times the production run on the stated node.
 

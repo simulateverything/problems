@@ -10,7 +10,6 @@ tags:
 - diagnostics
 - many-body
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could tell real long-lived states from artefacts of short simulations, and know how long a run must be.
@@ -42,9 +41,7 @@ The detector must be checked on runs where the exact answer is known, and must s
 
 Those who run long quench simulations need to know whether a plateau is real before they report it. A detector would give a consistent standard, and would flag runs that are too short to support a claim.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact time evolution of 20-site clusters, which show prethermal or thermal behaviour, with labels fixed by long exact runs. The benchmark uses quench settings chosen after the detector is frozen, and a separate set of clusters kept back for the final check. The harness reports the classification agreement, the plateau-time error, and the run time for 100 trajectories.
 

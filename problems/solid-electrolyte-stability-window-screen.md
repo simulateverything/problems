@@ -10,7 +10,6 @@ tags:
 - high-throughput
 - dft
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Battery developers could drop unstable electrolytes from a candidate list before spending time on synthesis.
@@ -45,9 +44,7 @@ The task is to build a screen that predicts the lower and upper stability limits
 
 Materials scientists use stability windows to decide whether a solid electrolyte can survive against a lithium metal anode or a high-voltage cathode. A quick screen removes poor candidates early.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a grand-potential phase-diagram calculation with a fixed set of decomposition products and a stated energy functional. Compositions are chosen by the benchmark keepers and held out from the method's development. Their reference energies are computed after the method is frozen, so the reference cannot be tuned. Scoring compares the lower and upper limits and the stable-or-unstable label. The harness times each composition on a 32-core CPU node.
 

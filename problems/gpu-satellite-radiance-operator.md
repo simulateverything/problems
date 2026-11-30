@@ -10,7 +10,6 @@ tags:
 - gpu
 - data assimilation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecast centres could assimilate far more satellite channels per cycle, because the forward calculation no longer limits the run.
@@ -39,9 +38,7 @@ This problem asks for a GPU version of a satellite radiance forward operator tha
 
 Assimilation teams want to use more satellite data, since it is a large part of what constrains the atmosphere. A faster operator makes it practical to add channels, and to test new instruments before they go into operations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a line-by-line radiative transfer calculation, run on the same atmospheric profiles and surface properties. The test set is a set of profiles drawn from a public reanalysis, with a held-out part kept back by the benchmark keepers, including cold, dry and cloudy cases. Clear-sky cases are scored separately.
 

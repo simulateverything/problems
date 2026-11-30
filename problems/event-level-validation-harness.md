@@ -10,7 +10,6 @@ tags:
 - rivet
 - benchmarking
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each new release of a generator could be checked the same way, so that changes in physics output are caught before they reach analyses.
@@ -45,9 +44,7 @@ The ask is a harness that runs standard processes, compares the output with meas
 
 Collaborations and generator authors use release checks to decide which versions to use for analyses. A shared harness makes these checks consistent and lets smaller groups test their own changes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses a fixed set of standard processes and a published comparison of a reference generator with measured histograms from a public analysis library. The held-out part is a second generator version and a set of processes not included in development, chosen after the harness is frozen. The harness counts regressions against the previous release and checks that it reproduces the published χ² values. Reference hardware is one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - tokamak
 - heat loss
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Disruption loads for a design could be estimated in seconds, so the wall and vessel checks run for every candidate scenario.
@@ -39,9 +38,7 @@ The problem asks for a reduced model that predicts the duration and the wall loa
 
 Design teams need the wall loads from disruptions to set limits on the vessel and plasma-facing parts. On day one, a team could screen a set of scenarios and see which ones give a dangerous thermal quench.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured thermal quench durations from public discharges, and wall heat fluxes from a set of MHD simulations for a few shapes. The held-out discharges and simulations are chosen before the model is built, and a further set is generated after the model is frozen. The harness reports the duration and peak-load errors and times one estimate on one laptop CPU.
 

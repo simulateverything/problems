@@ -9,7 +9,6 @@ tags:
 - link atoms
 - enzymes
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme models could place the quantum region where the chemistry happens, without the cut distorting bonds next to the reaction.
@@ -44,9 +43,7 @@ The problem asks for a boundary treatment that gives energies and gradients clos
 
 Enzyme modellers and drug design teams depend on the reaction energies near the cut being right. On day one, a team would move the cut to a new position and check that the barrier does not change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and gradients come from full quantum calculations of cut-bond test systems, generated with an open code such as PySCF or an equivalent quantum code, with the same level of theory on both sides of the comparison. Test systems are held out by bond type and chemical setting, and a blind set of cut systems generated after the method is frozen gives the final score. The harness reports energy and gradient errors, and the overhead on one H100 GPU.
 

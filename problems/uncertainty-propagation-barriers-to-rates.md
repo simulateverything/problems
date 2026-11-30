@@ -10,7 +10,6 @@ tags:
 - kinetics
 - error propagation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Kinetic models could report honest error bars on every rate constant, showing which uncertain steps matter for the final prediction.
@@ -42,9 +41,7 @@ A calibrated range would show modellers which uncertain steps are worth measurin
 
 Kinetic modellers and experimental groups use rate constants to decide which steps need better data. On day one, a modeller could find that one barrier dominates the uncertainty of a flame prediction and ask a colleague to compute that barrier more carefully.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are experimental rate constants for reactions with calculated barriers, collected before the method is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of the calibration. The harness reports coverage and sharpness of the stated ranges on that set, and times one ensemble on one 8-core node.
 

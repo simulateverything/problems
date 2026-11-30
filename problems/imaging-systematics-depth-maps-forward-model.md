@@ -10,7 +10,6 @@ tags:
 - forward-model
 - galaxy-surveys
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey teams could measure how much their clustering results depend on imaging systematics, using mocks with realistic depth and contamination patterns.
@@ -42,9 +41,7 @@ The problem asks for a forward model that imprints depth and contamination patte
 
 Survey teams testing their clustering pipelines would use it on day one. They can then check that their template-correction step recovers the true clustering, and find out which scales are affected.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference density trends come from the observed depth dependence in a public survey release, over 10 depth bins fixed before freezing. A held-out set of depth and contamination maps is chosen by the benchmark keepers after freezing. The harness compares the density trend with depth, and checks the recovered clustering against the unsystematic mock. Timing is measured on one 64-core CPU node at nside = 4096.
 

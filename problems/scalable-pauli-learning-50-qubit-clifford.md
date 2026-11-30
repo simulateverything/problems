@@ -10,7 +10,6 @@ tags:
 - scalable-methods
 - benchmarking
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could predict the failure rate of a large circuit before running it, and see which parts of the circuit to change.
@@ -42,9 +41,7 @@ The task is to learn a Pauli noise model for large Clifford circuits that predic
 
 Teams that run large circuits, such as error-correction tests, need to know how much noise to expect and where it comes from. A predictive model lets them compare circuit designs on a computer and run only the most promising versions on hardware.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set has 50-qubit Clifford circuits with depth up to 20, each with a noise model drawn from a random seed held back by the benchmark keepers until the code is frozen. Exact noisy fidelities are computed with a stabilizer simulator. The harness compares each predicted fidelity with the exact value and counts the circuit executions used. Timing is measured on one 64-core CPU node.
 

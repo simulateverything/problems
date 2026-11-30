@@ -10,7 +10,6 @@ tags:
 - nuclear-matter
 - bayesian
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Nuclear physicists and neutron star modellers could share one symmetry energy constraint, with the nuclear data and the stellar data consistent with each other.
@@ -37,9 +36,7 @@ The neutron skin of a heavy nucleus is the extra thickness of its neutron layer 
 
 Nuclear physicists and neutron star modellers use the symmetry energy as a key input. On day one, a user feeds new skin or polarizability data into the method and gets an updated constraint on the symmetry energy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are published measured neutron skins and dipole polarizabilities for heavy nuclei from public experiments. Six nuclei form a blind, held-out set kept by benchmark keepers, and the author does not see their values. The harness compares predicted skins and polarizabilities on those nuclei, checks interval coverage, and times one inference on an 8-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - supercells
 - ordering
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Short-range order, the local preference of atoms for each other, could be mapped in realistic alloy cells, which is hard with small quantum cells alone.
@@ -45,9 +44,7 @@ The difficulty is that a model trained on small cells can fail on larger ones, w
 
 Alloy researchers studying how a solid solution orders need energies for large cells to predict the local pattern. On day one they would generate many large cells and compare their predicted short-range order with an experimental pattern.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training uses DFT on small ordered cells with fixed settings. A blind set of 300 supercells of 100 to 500 atoms is generated after the code is frozen and labelled by the benchmark keepers. The short-range order check uses measured diffuse scattering data for one fcc alloy from the literature. Reference hardware is one H100 GPU for evaluation and a CPU cluster for DFT.
 

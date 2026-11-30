@@ -10,7 +10,6 @@ tags:
 - dense-grid
 - speedup
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Superconductivity calculations could move from a few materials per month to a few per day, since the dense-grid step would no longer dominate the cost.
@@ -44,9 +43,7 @@ The task is to write an interpolation method that gives the electron-phonon coup
 
 Groups screening many conventional superconductors would use it on day one to get reliable coupling constants for each candidate without running the most expensive step on every compound.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Converged dense-grid calculations on 20 test materials give the reference coupling constants and frequencies. The benchmark keepers choose a held-out set of materials after the method is frozen, and the reference values come from the dense-grid runs with the same settings. Reference hardware is one 32-core CPU node. The harness reports the coupling and frequency errors and the run time.
 

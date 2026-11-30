@@ -10,7 +10,6 @@ tags:
 - gpu
 - spectral-methods
 difficulty: 92
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Planetary scientists could test why Earth, Mercury and Ganymede have fields of different strength and behaviour, using many runs instead of one.
@@ -45,9 +44,7 @@ The ask is a solver that runs the dynamo equations in a spherical shell at much 
 
 Planetary scientists who read magnetometer data from spacecraft compare those measurements with dynamo models. On day one they would run a sweep of core parameters to see which settings produce a field like the one measured. Geophysicists studying the field's history would use the same sweep to test ideas about reversals.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from published community benchmark cases for spherical dynamos. These list growth rates, critical parameters and energy values computed by several independent codes. The harness runs the candidate on these cases and reports relative error for each listed quantity. A second check compares energies and field structure against a trusted reference code at Ekman number 10⁻⁴, on parameter choices fixed only after the code is frozen. Speed is measured on one H100 GPU.
 

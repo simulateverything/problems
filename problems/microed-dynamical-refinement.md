@@ -9,7 +9,6 @@ tags:
 - refinement
 - dynamical scattering
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could solve structures from crystals too small for X-ray work, using a few minutes of data collection, and trust the result.
@@ -44,9 +43,7 @@ The problem asks for a refinement method that takes electron diffraction data fr
 
 Structural chemists and drug discovery groups working with small or hard-to-crystallise molecules need reliable structures from micro-crystals. On day one, a team would refine a dataset from a few minutes of microscope time and check whether the bonds and conformation are plausible.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures are X-ray structures of the same molecules, deposited in the Protein Data Bank or the Cambridge structure archive, and electron diffraction datasets are public where available. Molecules are held out, and a blind set of recent datasets, kept back by the benchmark keepers, gives the final score. The harness reports the R-factor, coordinate error against the X-ray reference, and wall time on one H100 GPU.
 

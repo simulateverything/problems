@@ -10,7 +10,6 @@ tags:
 - numerical methods
 - vectorised code
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models and forecast tools could evaluate convective energy at every grid point in every time step without slowing down.
@@ -39,9 +38,7 @@ This problem asks for a routine that gives the same answer as a high-accuracy in
 
 Forecast offices and model developers would use it on day one to compute convective indices at every grid point. A fast, reliable routine would remove a common source of crashes and slow runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-accuracy numerical integration on a large set of atmospheric profiles from soundings and from model output. Some profiles are held back: the benchmark keepers generate a hidden set of extreme profiles after the routine is frozen. The harness reports the relative error on each quantity, counts failures on the hidden set and times 10⁶ profiles on one 64-core CPU node.
 

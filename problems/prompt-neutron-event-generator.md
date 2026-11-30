@@ -10,7 +10,6 @@ tags:
 - event-generator
 - transport
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shielding and criticality studies could use physically consistent fission neutron sources, with the right links between neutron number and fragment properties, without slow hand-made tables.
@@ -37,9 +36,7 @@ When a nucleus splits, the two fragments fly apart hot and shed neutrons. Transp
 
 Criticality and shielding analysts run transport codes with millions of fission events. On day one, they pass the generator to their transport code and get a neutron source for a reactor or detector study, with the right correlations between neutrons and fragments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured prompt neutron multiplicities, spectra and fragment-dependent averages from public evaluations and the EXFOR database, for thermal and fast neutron-induced fission. Benchmark keepers hold back fifteen systems and their spectra, which the author does not see. The harness compares sampled averages and distributions with those held-out values. It times a fixed event batch on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - inverse-design
 - crystals
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Solar and electronics researchers could ask for a crystal with a given band gap and get candidate structures to check, instead of screening lists by hand.
@@ -42,9 +41,7 @@ The ask is a conditional generative model that takes a target band gap and retur
 
 Solar cell, LED and transistor researchers would use it on day one. They would enter the gap they need, sample candidate structures, and send the stable, new ones to a band calculation and then to synthesis planning.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are band gaps and stability energies from a published crystal database, computed with an established reference method, and the structures in the training set. The benchmark keepers hold back a held-out set of target gaps and their reference structures, which are not released. The harness reports the gap accuracy, the stability fraction and the novelty fraction on the held-out targets, and times sampling on one H100 GPU.
 

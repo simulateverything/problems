@@ -10,7 +10,6 @@ tags:
 - tokamak
 - reduced model
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rotation profiles could be predicted in design studies that need them, rather than assumed or fitted to past machines.
@@ -45,9 +44,7 @@ The problem asks for a fast model of the toroidal momentum flux that matches non
 
 Tokamak and stellarator design studies need rotation profiles to predict stability and confinement. On day one, a team could estimate the rotation profile for a candidate design and see whether it is strong enough to matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of nonlinear GENE momentum flux results for tokamak cases across a range of gradients, shear and collisionality. A held-out set of cases is generated after the model is frozen, and only those cases are used for the final score. The harness reports the relative error and the sign agreement on the held-out set, and times one radial point on one 64-core CPU node.
 

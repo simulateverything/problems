@@ -10,7 +10,6 @@ tags:
 - stochastic
 - impacts
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hydrology and crop studies could run long daily rainfall series for many scenarios, with realistic wet and dry spells.
@@ -42,9 +41,7 @@ This problem asks for a learned daily rainfall emulator that reproduces the dail
 
 Farm planners, water managers and hydrologists use daily rainfall series in models of crops, reservoirs and floods. An emulator that generates many years quickly, with the right persistence, would let them test long-run risks.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is daily precipitation from full climate models in the public archive, for held-out members and held-out warming levels. The benchmark keepers withhold a set of members from training, and add a further warming level after the code is frozen. Spell statistics and daily distributions are compared with the full models' output for the same region.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - fokker-planck
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Current drive profiles could be planned for each scenario, with the electron distribution updated in the loop.
@@ -39,9 +38,7 @@ The problem asks for a GPU quasilinear solver that gives the current drive profi
 
 Current drive planners need the driven current profile for each scenario, and the profile sets where the current is and how stable the plasma is. On day one, a team could plan a current drive scenario in minutes, rather than running a long code overnight.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is driven current profiles from an established quasilinear Fokker-Planck code on a set of benchmark plasmas and wave spectra. The held-out plasma is generated after the solver is frozen. The harness compares the current density profile and the total current on that plasma, and times one calculation on one H100.
 

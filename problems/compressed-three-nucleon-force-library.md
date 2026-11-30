@@ -10,7 +10,6 @@ tags:
 - ab-initio
 - nuclear-structure
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Calculations for heavier nuclei could run on one node instead of a cluster, which makes scans across the chart practical.
@@ -35,9 +34,7 @@ Modern ab initio calculations need the forces among three nucleons, and these fo
 
 Groups that run ab initio codes on shared clusters would use it to fit larger model spaces and to run more interactions per project. On day one, a user loads an existing interaction file, compresses it, and reruns a calculation that used to exceed the memory of the node.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are the uncompressed three-nucleon matrix elements, produced by an established code for the same interaction and model space. The harness compares every retained entry, then reruns a set of test nuclei with and without compression. Some test model spaces are fixed in advance. A held-out set of interactions and model-space sizes is chosen by the benchmark keepers after the library is frozen. The harness records peak memory and wall time on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - periodic-table
 - transferability
 difficulty: 90
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new material could be simulated on the first day it is proposed, using one model that is reliable across most elements, instead of waiting months for a custom potential.
@@ -47,9 +46,7 @@ The difficulty is balancing these sources so that improving one family does not 
 
 Labs that screen many compounds, from battery cathodes to alloy families, need one model whose assumptions do not change from element to element. On day one they would use it to pre-screen structures and choose which ones to study with DFT.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels come from DFT with one common functional, taken from public databases such as the Materials Project, plus a subset recomputed with a more accurate method for a few hundred compounds. The blind set of 10,000 crystals and surfaces is generated after the code is frozen and labelled by the benchmark keepers. Measured lattice constants for 100 common crystals are a second check. Reference hardware is one H100 GPU for the model, and a multi-GPU node for training.
 

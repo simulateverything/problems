@@ -10,7 +10,6 @@ tags:
 - fluid
 - electrons
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large plasma simulations could include kinetic wave damping at fluid cost, so the damping is not lost in the model.
@@ -39,9 +38,7 @@ The problem asks for a reduced electron closure that reproduces the kinetic damp
 
 Large plasma simulations, such as those of turbulence and of heating, use fluid electrons for speed. On day one, a team could add the kinetic damping to its fluid run and see whether its waves decay at the right rate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full kinetic dispersion relation for a range of wave numbers, and full Vlasov runs for saturation on benchmark cases. Held-out wave numbers and initial distributions are generated after the closure is frozen. The harness compares damping rates and saturation levels on that set, and times the cost per step against the full run on one H100.
 

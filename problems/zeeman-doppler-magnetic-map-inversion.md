@@ -10,7 +10,6 @@ tags:
 - inversion
 - magnetic-maps
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surface magnetic maps of many stars could be made routinely, which would show how fields differ between stars of different ages and masses.
@@ -35,9 +34,7 @@ A magnetic field changes the polarisation of starlight in ways that depend on wh
 
 Magnetic maps show how a star's field is organised, which matters for angular momentum loss and planetary space weather. A fast, tested code makes these maps available for a sample of stars instead of a few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are the known input maps used to generate the synthetic Stokes profiles, with a published radiative transfer code for polarised spectra. Synthetic Stokes profiles are generated from known surface field maps with a radiative transfer code for polarised spectra, over a full stellar rotation. The held-out maps are generated after the inversion code is frozen and differ in complexity from the training set. The harness reports the correlation between recovered and injected maps, the field strength bias, and the run time on a 16-core node.
 

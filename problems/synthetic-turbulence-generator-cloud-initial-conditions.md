@@ -10,7 +10,6 @@ tags:
 - spectra
 - simulation setup
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cloud simulations could start from a turbulent state that matches a chosen observed cloud, so that differences in outcome come from the physics under test.
@@ -39,9 +38,7 @@ The problem asks for a tool that generates turbulent velocity fields matched to 
 
 Cloud modellers use the generator to set up their simulations. Matching observed spectra makes it possible to compare simulated and observed clouds on the same footing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra are target spectra from published measurements of molecular clouds, and the analytic spectrum of an ideal random field. The benchmark keepers keep a held-out set of target spectra, chosen after the generator is frozen, that the generator is not tuned on. The harness reports the spectral error on the analytic test and on the held-out set, and times generation on the stated GPU.
 

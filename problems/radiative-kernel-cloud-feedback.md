@@ -10,7 +10,6 @@ tags:
 - energy budget
 - diagnostics
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Modellers could see which cloud changes drive warming in each model, and compare models on the same terms.
@@ -42,9 +41,7 @@ This problem asks for a tool that computes cloud feedback in parts, adds up to t
 
 Climate scientists and model developers would use it on day one to find which cloud changes drive each model's warming. It would show what to fix to reduce the spread in climate sensitivity.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full change in radiative balance from a set of double-run experiments with several climate models, and the full cloud feedback in each. The benchmark keepers hold back a hidden set of models, whose experiments are run after the tool is frozen. The harness reports the closure error of the kernel sum, the cloud feedback error across models and the diagnostic run time on one 64-core CPU node.
 

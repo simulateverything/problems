@@ -10,7 +10,6 @@ tags:
 - testing
 - simulation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could show that their results do not depend on resolution before they publish, which would make comparisons between codes fair.
@@ -39,9 +38,7 @@ The ask: a standard suite of runs and analysis scripts that checks the main gas 
 
 Simulation teams need to prove that their results are not an artifact of resolution. On day one, a team would run the suite on a new gas model and attach the convergence report to any paper that uses it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the highest-resolution run in the suite, using the same initial conditions and seeds. The suite is tested on a set of boxes with seeds chosen after the suite is frozen. The harness reports the stellar mass and gas fraction changes between resolutions, and the total run time for four resolutions on one 64-core CPU node.
 

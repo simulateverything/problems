@@ -10,7 +10,6 @@ tags:
 - parameterization
 - humidity
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could show a more realistic cloud cover in each grid box, which changes the sunlight they absorb and reflect.
@@ -39,9 +38,7 @@ This problem asks for a cloud fraction scheme that uses the spread of humidity i
 
 Climate modellers would use it on day one to get the low cloud amount and its response to warming. Satellite and cloud scientists would use it to compare models with observed cloud cover.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is satellite-derived low cloud fractions for several regions and large-eddy simulations of humidity fields within grid boxes. Regions are split by ocean basin: some are used for fitting, and a hidden set of regions is kept back by the benchmark keepers. The harness reports the cloud fraction error, the liquid water error and the cost on one 64-core CPU node.
 

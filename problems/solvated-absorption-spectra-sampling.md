@@ -10,7 +10,6 @@ tags:
 - sampling
 - absorption
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could choose a solvent for a photochemical reaction or a dye, knowing in advance how far the colour will shift.
@@ -42,9 +41,7 @@ The task is to build a workflow that samples snapshots, computes excitations on 
 
 Photochemists and dye designers choose solvents and molecules together. On day one they would use it to predict how a dye's colour changes between a lab solvent and a process solvent, and to avoid a costly surprise in a device or assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured absorption maxima in several solvents for dyes from the published photophysics literature and public spectral databases. Training and held-out dyes are kept apart, and the benchmark keepers hold out some solvent pairs. The harness reports the error on absolute maxima and the accuracy of solvent shifts on the stated hardware.
 

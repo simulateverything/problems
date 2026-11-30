@@ -10,7 +10,6 @@ tags:
 - angular momentum
 - stellar models
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Predictions of merging binaries and of their spins could include rotation consistently, so that the spins of merged black holes and neutron stars would follow from the same physics as their masses.
@@ -42,9 +41,7 @@ The problem asks for a binary evolution model that tracks rotation and tides tog
 
 Gravitational-wave teams use predicted spins of merged black holes to interpret the spins they measure. Stellar astrophysicists use the rotation model to explain the spins of stars in close pairs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rotation rates come from published surveys of stellar rotation. Final spins come from detailed binary runs with a public stellar code at starting conditions held back by the benchmark keepers, chosen after the model is frozen. The harness reports the rotation and spin errors on the held-out sets and times one binary on the stated CPU core.
 

@@ -10,7 +10,6 @@ tags:
 - stellar-abundances
 - galaxies
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulated galaxies could be compared with the chemistry of real stars, which would test star formation and gas flow at the same time.
@@ -42,9 +41,7 @@ The ask: an enrichment model that matches observed abundance ratios and the gas 
 
 Galaxy chemistry tests how star formation and gas flow work together. On day one, a team would run a set of galaxies with this model and compare their element ratios with public stellar abundance data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The targets are published, measured values from public stellar abundance measurements and a public compilation of galaxy gas metallicities. Test runs use seeds chosen after the model is frozen. The harness reports the abundance ratio offsets, the metallicity relation offset, and the enrichment step cost relative to hydrodynamics on one 64-core CPU node.
 

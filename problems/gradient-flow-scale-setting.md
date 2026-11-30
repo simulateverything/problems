@@ -10,7 +10,6 @@ tags:
 - lattice-spacing
 - analysis
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every ensemble would carry a lattice spacing that others can reproduce, so results from different groups could be combined directly.
@@ -42,9 +41,7 @@ The ask is a tool that takes gauge configurations and returns the flow scales wi
 
 Lattice spacings set the scale for every lattice result. Groups use the flow scale to convert their numbers and to extrapolate to the continuum limit. A shared procedure makes those conversions checkable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an independent implementation of the flow scale, run on a set of public gauge configurations with known spacing. The held-out part is a set of fresh configurations generated after the tool is frozen, with different lattice spacings and volumes. The harness compares t₀ and w₀ with the reference, and checks reproducibility. Reference hardware is one 64-core CPU node.
 

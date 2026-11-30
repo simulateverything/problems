@@ -10,7 +10,6 @@ tags:
 - bicrystal
 - full-field
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Metal designers could predict which boundary types strengthen a material and which ones let it fail early, and use that to choose grain structures.
@@ -42,9 +41,7 @@ The task is a boundary rule for full-field crystal plasticity, fitted to atomist
 
 Metallurgists who design fine-grained alloys use grain-size strengthening to choose heat treatments. A boundary rule tied to real bicrystal behavior would let them test grain structures before making them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are atomistic or published bicrystal transmission ratios for 20 boundary types, of which 20 are held out. A separate polycrystal test uses measured compression data for one grain size, held out from calibration.
 

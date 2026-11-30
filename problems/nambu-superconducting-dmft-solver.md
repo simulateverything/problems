@@ -10,7 +10,6 @@ tags:
 - impurity-solver
 - pairing
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test whether strong correlation changes the pairing strength in a metal, instead of assuming a fixed pairing picture.
@@ -44,9 +43,7 @@ The task is to build an impurity solver with pairing, in a Nambu basis, that plu
 
 Theorists studying superconductivity in correlated metals would use it on day one to check whether local correlation changes the pairing strength, rather than relying on a mean-field pairing guess.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The 8-site exact-diagonalization gap is the reference for the gap test. The transition temperature reference is a trusted quantum Monte Carlo result for a held-out attractive Hubbard model with parameters chosen by the benchmark keepers after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports the gap error, the transition temperature error and the run time.
 

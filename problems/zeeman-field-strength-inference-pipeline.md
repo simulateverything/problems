@@ -10,7 +10,6 @@ tags:
 - inference
 - molecular clouds
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys of star-forming clouds could map magnetic field strength across many regions with one method, so that field strength can be compared with what simulations predict.
@@ -39,9 +38,7 @@ The problem asks for an inference pipeline that reads observed spectra, models t
 
 Star-formation astronomers use field strengths to judge whether magnetic fields can slow the collapse of clouds. Simulation groups use the measured values to check their field models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic spectra are built with a public line-radiative-transfer approach using known fields and turbulence. A set of synthetic spectra is held back by the benchmark keepers, generated after the pipeline is frozen. The harness reports the field recovery error and the coverage on that set, and times one fit on the stated CPU.
 

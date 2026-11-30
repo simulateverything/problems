@@ -9,7 +9,6 @@ tags:
 - system setup
 - automation
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists who are not specialists could build enzyme reaction models in an afternoon, and spend their time on the chemistry instead of the input files.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a raw enzyme structure and a ligand descr
 
 Enzymology and drug design groups use QM/MM to ask how a candidate inhibitor or a mutant changes the chemistry of a target enzyme. On day one, a team could set up a series of mutants in one batch and compare the reactive cores, rather than building each by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference setups are expert-prepared QM/MM inputs for enzymes from published studies, with the core atoms, charges and protonation states recorded. Enzymes are held out by family, and a blind set of recently solved enzymes, held back by the benchmark keepers, gives the final score. The harness compares core selection, total charge and protonation states with the expert setups, and times the run on one 8-core CPU node.
 

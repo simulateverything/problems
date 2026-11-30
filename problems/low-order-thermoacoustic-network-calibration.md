@@ -10,7 +10,6 @@ tags:
 - reduced-order
 - acoustics
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could screen many combustor layouts for instability in minutes, and run expensive simulations only on the few designs that pass.
@@ -37,9 +36,7 @@ Network models treat the combustor as a set of connected acoustic elements with 
 
 Gas turbine combustor designers and the teams that run engine test rigs. On day one they would screen burner and liner layouts for instability, then choose which designs to test on the rig.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from measured pressure oscillation frequencies on published combustor test rigs, and from a detailed LES of one geometry. Held-out part: combustor designs and operating points not used for calibration, chosen and frozen before tuning. Reference hardware is a laptop CPU for the network runs. The harness reports the frequency error for the unstable mode and the fraction of designs where the stable or unstable call is correct.
 

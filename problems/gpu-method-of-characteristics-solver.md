@@ -10,7 +10,6 @@ tags:
 - gpu
 - transport
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Core designers could run detailed three-dimensional transport sweeps quickly, with no statistical noise, for fast checks during design.
@@ -40,9 +39,7 @@ Reactor cores can be simulated with deterministic transport, where the neutron f
 
 Core designers use fast deterministic solves for layout studies and for checking Monte Carlo runs. On day one, a designer runs the solver on a core model and compares the pin powers with the design limits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from reference Monte Carlo runs on fifteen assembly and core models, generated after the solver is frozen. Benchmark keepers hold back a blind set of these models, and the author does not see their reference results. The harness compares the multiplication factor and pin-wise fission rates, and times one full-core solve on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - parton-distributions
 - collider-physics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: High-energy predictions for processes that involve photons inside protons would have a measured input and a stated uncertainty.
@@ -42,9 +41,7 @@ The ask is a fit of the photon distribution that uses lepton-pair production dat
 
 High-mass searches at the LHC and studies of photon-initiated processes use the photon distribution. A measured input removes a model assumption and lowers the uncertainty on these predictions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses published lepton-pair production cross sections at colliders, with a fixed split between fit and test sets. The held-out part is a set of measurements released after the fit method is frozen. The harness compares the photon distribution with a reference set and computes χ² on the withheld data. Reference hardware is one 64-core CPU node.
 

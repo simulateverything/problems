@@ -10,7 +10,6 @@ tags:
 - gpu
 - nanoribbon
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Device teams could sweep channel width, edge roughness and gate length in an afternoon, instead of waiting days for a closed commercial run.
@@ -44,9 +43,7 @@ The hard part is speed without loss of accuracy. The recursive Green's function 
 
 Device researchers use this to test channel width, edge roughness and gate length before a fabrication run. A fast open solver lets a university group compare designs on day one, without a commercial licence.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference currents come from an established open NEGF code run on the same tight-binding models, on a 64-core CPU node. The test set holds 30 ribbons of different widths, edge types and gate lengths, and the solver never sees the reference outputs during development. Two of the test devices are generated after the code is frozen, to avoid tuning to a known set.
 

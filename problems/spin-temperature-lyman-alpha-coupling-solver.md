@@ -10,7 +10,6 @@ tags:
 - hydrogen
 - reionization
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fast 21-cm predictions could include the coupling physics in every model, instead of assuming it, which removes a major source of uncertainty in the signal.
@@ -42,9 +41,7 @@ The problem asks for a fast spin temperature solver that includes the Lyman-alph
 
 Teams predicting the global 21-cm signal and its absorption trough would use it on day one. Coupling is one of the largest uncertainties in these predictions, and a fast solver lets them explore it across source models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spin temperatures come from a full radiative transfer treatment of the Lyman-alpha coupling for 10 source models, with the models fixed before freezing. A held-out set of source models is chosen by the benchmark keepers after freezing, with source spectra and efficiencies outside the training set. The harness compares the spin temperature at 20 redshifts and the global signal at the trough. Timing is measured on one laptop CPU core.
 

@@ -10,7 +10,6 @@ tags:
 - drug binding
 - structure
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug targets that look undruggable from one structure could be checked for hidden pockets that open when the protein moves.
@@ -47,9 +46,7 @@ The task is to build an open method that predicts cryptic pockets from a single 
 
 Structure-based drug teams looking for new binding sites on difficult targets. They use it on day one to decide which proteins merit a screen for a hidden pocket, and where the screen should look.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use apo and holo structure pairs in which a pocket opens on ligand binding, and hold out pairs that were not used to tune the method. A pocket counts as found when its centre is within 4 Å of the experimentally opened pocket. Report detection rate and precision on the held-out pairs, and time one protein on one H100 without the sampling time.
 

@@ -10,7 +10,6 @@ tags:
 - resonators
 - domain-decomposition
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could model a resonator with fine detail inside a large photonic layout, without meshing the whole layout finely.
@@ -47,9 +46,7 @@ The task is a hybrid solver that joins the two methods cleanly. It must keep the
 
 Integrated photonics teams would use this on day one to check resonator-based filters and sensors, with detailed resonator geometry and a realistic waveguide layout in one simulation, rather than two separate studies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from full FEM and fine FDTD runs of 12 coupled-resonator layouts. The benchmark keeper generates these after the code is frozen, varying the gap and ring radius, and keeps the layouts held out from the author. The harness compares resonance, quality factor and transmission, and times the chip-scale case on the stated node.
 

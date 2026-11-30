@@ -10,7 +10,6 @@ tags:
 - reduced model
 - capsule
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Capsule designers could predict mix for each shell design in seconds, and drop designs whose fusion burn is quenched by mix.
@@ -39,9 +38,7 @@ This problem asks for a reduced model of hot-spot mix that predicts the mixed ma
 
 Capsule design teams use mix predictions to choose shell thickness and surface quality. On day one, a team would run the model on a list of shell designs and send only the ones with low predicted mix to the three-dimensional runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are three-dimensional multi-material hydrodynamics results on a public set of capsule designs with seeded surface perturbations. A held-out set of designs is generated with a fixed seed after the model is frozen, and each is checked against a full three-dimensional run. Published experimental yields are used only for a final sanity check.
 

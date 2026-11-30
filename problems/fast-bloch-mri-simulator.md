@@ -10,7 +10,6 @@ tags:
 - imaging
 - signal
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Imaging scientists could test new fast-scan designs and reconstruction methods on simulated data with known answers, before any volunteer is scanned.
@@ -39,9 +38,7 @@ The problem is to build a simulator that matches exact integration within a smal
 
 Imaging scientists designing faster MRI scans would use the simulator to test sequences and reconstruction algorithms on data with a known correct answer. This happens before any scan on a volunteer, which saves time and scanner access.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are exact Bloch solutions, computed by matrix exponentials for each piecewise-constant pulse interval, on random sequences and random tissue relaxation parameters inside published ranges. Benchmark keepers hold out a set of sequences and parameter ranges, generated after the code is frozen, and score them once. The harness reports signal magnitude and phase errors against the reference, and times one 3D sequence on the stated GPU.
 

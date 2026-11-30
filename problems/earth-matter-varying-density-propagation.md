@@ -10,7 +10,6 @@ tags:
 - density profile
 - oscillation
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Atmospheric and long-baseline analyses could use exact propagation through the Earth's density profile, which removes an approximation that limits the mass ordering measurement.
@@ -39,9 +38,7 @@ The task is to build a fast propagation method through the Earth's density profi
 
 Atmospheric and long-baseline analysts use this propagation for every event. On day one, a group could replace its approximation with the new propagation and compare the predicted event rates with the reference.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-precision layered propagation through the same density profile, run on fresh energy, zenith and mixing-parameter points drawn after the method is frozen. The harness reports the largest difference in the transition probability against the reference, and times the propagation on one 64-core CPU node and one H100 GPU.
 

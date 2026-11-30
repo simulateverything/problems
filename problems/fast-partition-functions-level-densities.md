@@ -10,7 +10,6 @@ tags:
 - stellar plasma
 - tables
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction-rate codes and networks could use one accurate, shared set of state counts at any temperature, instead of each code making its own approximations.
@@ -42,9 +41,7 @@ The problem asks for a shared, accurate way to compute partition functions and l
 
 Nuclear astrophysicists use these quantities in every rate calculation that depends on thermal excitation. Reaction-rate and network developers need them as an input to their codes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured level schemes for nuclei with well-known low-lying states, taken from public nuclear data sources. The benchmark keepers keep a held-out set of nuclei and temperatures that the method is never tuned on. At high excitation energy, the level densities are compared with a microscopic reference model on a grid of nuclei. The harness reports the errors and the evaluation time on the stated CPU core.
 

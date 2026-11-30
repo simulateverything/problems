@@ -10,7 +10,6 @@ tags:
 - stellar-population
 - nonadiabatic
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population synthesis and survey planning could predict which stars will pulsate without running a full oscillation calculation for each one.
@@ -38,9 +37,7 @@ Some stars pulsate and others do not, and the difference depends on how gas abso
 
 Asteroseismology surveys, stellar population synthesis and planning of photometric campaigns all need to know which stars are pulsating variables. A fast map lets them choose targets and predict the numbers of variables in a region of sky.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full nonadiabatic calculation of the lowest modes for a grid of stellar models with known parameters. The test set is a separate grid, generated after the classifier is frozen, covering masses and compositions not used in training. The harness reports the boundary temperature error against the reference, the classification accuracy, and the time to classify a million models on one CPU node.
 

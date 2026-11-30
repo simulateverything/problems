@@ -10,7 +10,6 @@ tags:
 - design
 - flux-tube
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Plasma shapes could be optimized for low turbulent heat loss by gradient descent instead of hand-tuned scans.
@@ -45,9 +44,7 @@ The problem asks for a solver whose gradients match finite-difference estimates 
 
 Stellarator and tokamak designers optimize shapes against many objectives. On day one, a team could run a gradient-based search over shape parameters and see the heat flux respond directly, not through a coarse grid of runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the Cyclone base case and a set of shaped geometries, with forward heat fluxes from GENE and finite-difference gradients computed by running GENE at small offsets. The harness checks forward agreement and gradient agreement on a held-out set of shapes generated after the solver is frozen. The timing test runs one gradient evaluation of a nonlinear case on one H100.
 

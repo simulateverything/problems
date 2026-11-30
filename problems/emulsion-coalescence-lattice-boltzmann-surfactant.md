@@ -10,7 +10,6 @@ tags:
 - surfactant
 - droplets
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Emulsion designers could test how a surfactant change affects whether drops merge, the step that sets how long a mayonnaise, cream or paint stays stable.
@@ -42,9 +41,7 @@ The ask is a GPU lattice Boltzmann model with surfactant transport that predicts
 
 Formulators of foods, paints and cosmetics would use it on day one to test whether a surfactant change will stop drops merging. The output would show which of several candidate chemistries gives the most stable emulsion for a given mixing process.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a trusted phase-field or volume-of-fluid solver run on the same two-drop geometry, with the same surfactant law. The fresh test set has 30 cases with varied drop size, viscosity ratio and surfactant strength, generated after the code is frozen. The boundary-integral reference is used for the drop shape at contact. The harness reports drainage time, film thickness and shape errors, and the wall time on one H100 GPU.
 

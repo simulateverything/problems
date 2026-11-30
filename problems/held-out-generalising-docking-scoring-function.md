@@ -10,7 +10,6 @@ tags:
 - generalisation
 - machine learning
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Docking results could be trusted to rank ligands for a new target, instead of working only on the families the scoring function was built on.
@@ -47,9 +46,7 @@ The task is to build an open scoring function for docked poses that correlates w
 
 Drug discovery teams who use docking to pick compounds for a new target. They use it on day one to order the docked poses of a library and to choose which ligands to make, relying on the score's ranking.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a public affinity set of protein-ligand complexes, split by protein family so that the test families have no close relatives in training. Report correlation with measured affinities on the held-out families, and ranking within each target on the same split. Time the scoring of 1,000 poses on one H100, and report the median.
 

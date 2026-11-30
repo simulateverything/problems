@@ -10,7 +10,6 @@ tags:
 - black holes
 - waveforms
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Detector analyses could generate a full waveform in milliseconds instead of seconds, so that parameter searches over many events become routine.
@@ -42,9 +41,7 @@ The problem asks for a surrogate model that reproduces the numerical relativity 
 
 Gravitational-wave analysts use waveform models to estimate the masses and spins of every detected merger. A faster accurate model makes each analysis cheaper and lets them test more of the parameter space.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference waveforms come from numerical relativity runs in the public SXS catalogue. The benchmark keepers hold back a set of runs, chosen after the surrogate is frozen, that were not used to build it. Mismatch is computed against those runs over the detector band, with the standard noise curve. The harness also times one evaluation on the stated CPU node.
 

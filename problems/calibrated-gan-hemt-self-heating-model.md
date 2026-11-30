@@ -10,7 +10,6 @@ tags:
 - thermal model
 - calibration
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Power electronics teams could set safe operating limits for GaN devices at the design stage, rather than measuring each batch.
@@ -42,9 +41,7 @@ The task is an open self-heating model, calibrated on public measured maps and t
 
 Power device engineers would use it to set safe operating points and to choose layouts that meet thermal limits in converters and chargers. On day one a design team could compare several finger and substrate layouts before fabrication.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Calibration uses published infrared or thermoreflectance measurements of GaN transistors, taken from the literature and listed with their sources. Held-out devices, with geometries not used in calibration, test the model. The reference for transient response is measured pulsed data on the same devices. Speed is timed on one 16-core CPU node. Each result lists the device geometry and the calibration set used.
 

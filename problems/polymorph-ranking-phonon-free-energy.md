@@ -10,7 +10,6 @@ tags:
 - crystal-structure-prediction
 - finite-temperature
 difficulty: 64
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A search's shortlist of similar crystal forms could be ordered by the form that is most stable at the temperature of use, not only at absolute zero.
@@ -45,9 +44,7 @@ The difficulty is cost and accuracy. Phonons need many displaced-atom calculatio
 
 Materials chemists and pharmaceutical-style crystal screening teams need to know which form will persist at storage or operating temperature. On day one they would use the ranking to pick the forms to study further from a set of candidates found by a search.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Known polymorph pairs with measured transition temperatures or established stability orders, from the scientific literature and public databases, are used as external checks. Free-energy differences are compared with high-accuracy reference values for a small set of cases where those are available. The held-out set of 20 pairs is kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one 64-core CPU node with DFT calculations.
 

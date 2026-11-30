@@ -10,7 +10,6 @@ tags:
 - determinant-qmc
 - sign-free
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could predict whether a given interaction strength opens a gap in graphene-like materials, a question that matters for designing electronic devices from layered carbon.
@@ -41,9 +40,7 @@ The task is to write a Monte Carlo code for the honeycomb Hubbard model that giv
 
 Physicists designing graphene-based devices and studying interaction effects in Dirac materials would use it on day one to find the interaction strength at which the gap opens, and to compare with transport or spectroscopy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged determinant QMC result from an independent code on the same lattices and temperatures, with a finite-size extrapolation. The benchmark keepers choose held-out lattice sizes and temperatures after the code is frozen. Reference hardware is one H100 GPU. The harness reports the critical coupling error, the gap error and the run time.
 

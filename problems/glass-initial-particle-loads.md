@@ -10,7 +10,6 @@ tags:
 - n-body
 - cosmology
 difficulty: 21
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Small boxes would give cleaner clustering measurements, so fewer runs are needed to reach the same error bar.
@@ -39,9 +38,7 @@ The ask: a method to build starting particles from a glass, with noise measured 
 
 Teams that run many small boxes to estimate covariances need low noise per box. On day one, a group would generate a suite of starting states using this method and check their noise against the random ones.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of boxes with random starting particles, built with fixed seeds on the same CPU node. Test boxes use seeds chosen after the method is frozen. The harness measures the shot noise excess above the Poisson level, the time to build 1024³ initial conditions, and the density growth at z = 0 against the reference.
 

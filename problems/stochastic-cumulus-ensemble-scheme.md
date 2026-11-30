@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - convection
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could show the natural spread of storm behaviour in a grid box, and so the uncertainty that a single average hides.
@@ -39,9 +38,7 @@ This problem asks for a stochastic cumulus scheme that keeps the mean right, giv
 
 Climate modellers and forecast centres would use it on day one to add realistic spread to ensemble runs. It would help in judging how much of a forecast's uncertainty comes from small-scale convection.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is storm-resolving simulations over a set of large-scale states, run to produce the typical spread of convective heating in a grid box. The benchmark keepers hold back a hidden set of large-scale states, generated after the scheme is frozen. The harness reports the spread ratio, the mean-profile error and the cost of one ensemble member on one 64-core CPU node.
 

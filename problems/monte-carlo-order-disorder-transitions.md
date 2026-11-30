@@ -10,7 +10,6 @@ tags:
 - phase-transitions
 - lattice-models
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Transition temperatures for ordering in alloys could be estimated for many compositions in a day, instead of one slow expert study at a time.
@@ -45,9 +44,7 @@ The difficulty is making the sampling converge near the transition, where the si
 
 Metallurgists designing heat treatments need to know whether an alloy will order during cooling, because ordering changes its strength and ductility. On day one they would scan transition temperatures across a composition range for a candidate alloy and choose a cooling route.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured order-disorder transition temperatures for 10 binary alloys from the scientific literature are used as the reference, and the energy model is fixed in advance. Finite-size error is checked by comparing lattices of two sizes. A held-out set of 10 alloys is kept by the benchmark keepers, and the composition scan is revealed after the method is frozen. Reference hardware is one 64-core CPU node.
 

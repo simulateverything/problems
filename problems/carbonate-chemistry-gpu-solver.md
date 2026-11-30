@@ -10,7 +10,6 @@ tags:
 - biogeochemistry
 - ph
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models and data analysis could check pH and surface CO₂ at every grid cell and every time step, at almost no extra cost.
@@ -42,9 +41,7 @@ This problem asks for a GPU-portable solver that matches the standard reference 
 
 Ocean carbon modellers use this calculation every day, and so do people who build pH and CO₂ products from ship and float data. A faster solver lets a model output these fields at every step instead of once a month. Studies of ocean acidification and air-sea CO₂ exchange then use the same chemistry as the reference code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is CO2SYS, a widely used and peer-reviewed program for the seawater carbonate system. The test set is a few million input states drawn from public ocean survey data. It covers temperatures from near freezing to 35 °C, salinities from fresh to 40, and the range of alkalinity and dissolved inorganic carbon found in the ocean.
 

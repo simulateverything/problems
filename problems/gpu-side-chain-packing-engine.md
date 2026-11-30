@@ -10,7 +10,6 @@ tags:
 - protein design
 - energy minimisation
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design loops that test thousands of sequence variants per minute, because the side chains can be re-placed on a graphics card in the time it takes to read the output.
@@ -47,9 +46,7 @@ The task is to write a GPU version of a well-known packing method. It should rep
 
 Protein designers and computational biologists who rebuild side chains after changing a backbone or a sequence. They use it on day one to score many design variants in a single session, which speeds up the loop of design, check and redesign.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Take a set of experimental protein backbones and fix a rotamer library and score function shared with the reference packer. The 500 test backbones are chosen after the GPU code is frozen, so no tuning touched them. Compare chosen χ1 angles and total packing energy against the reference answers on the same inputs. Time the GPU run on one H100 and report the median over all test backbones.
 

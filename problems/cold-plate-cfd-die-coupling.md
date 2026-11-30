@@ -10,7 +10,6 @@ tags:
 - conjugate heat transfer
 - chip
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Accelerator and server designers could compare cold-plate channel designs for a given chip before building test rigs.
@@ -42,9 +41,7 @@ The task is an open conjugate heat transfer tool that couples flow and die heati
 
 Accelerator and server cooling engineers would use it to compare channel designs and pick flow rates. On day one they could shortlist designs and keep the full runs for the final few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 References are resolved conjugate CFD solutions of the same cold-plate designs, run with a well-tested open solver on a fine mesh. Held-out channel designs, fixed before the tool is frozen, test generalisation. Pressure drops are compared with the same reference. Timing is on one 32-core CPU node for a steady run. Report the mesh and the turbulence model.
 

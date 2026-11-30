@@ -10,7 +10,6 @@ tags:
 - liquid-core
 - planetary-interiors
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mission teams could read a planet's core state from its tiny wobble, and predict how the wobble changes with each new measurement.
@@ -39,9 +38,7 @@ The ask is a tool that integrates the rotation of a layered planet with a fluid 
 
 Planetary geodesists and mission teams use the model to turn measured spin and axis data into a core size and a coupling strength. On day one they would check whether a planned measurement can detect the core's wobble, and fit the model to the latest data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Analytic two-layer results give exact periods to check the solver. For multi-layer planets, a reference numerical integration with fine time steps, using the same equations, gives the target wobble amplitudes. The harness runs planet models with core sizes and coupling laws in a hidden set kept by the benchmark keepers, and reports the nutation period and wobble amplitude. Speed is measured on one laptop CPU core.
 

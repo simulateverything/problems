@@ -10,7 +10,6 @@ tags:
 - machine learning
 - polycrystal
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Grain-scale solvers could handle polycrystals with far more grains, so that texture and strength predictions cover a whole sheet.
@@ -42,9 +41,7 @@ The task is a surrogate that predicts slip activity for grains in a polycrystal,
 
 Engineers who predict sheet forming and texture need many grain-scale runs. A faster slip model lets them use grain-level detail in forming studies that now rely on simple averaged models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training and reference data come from a full-field solver on random polycrystals under several loading paths. Hold out 50 grain-orientation sets and 10 polycrystals as a blind set, with their solver outputs fixed before the surrogate is trained.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - mode-competition
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Laser designers could predict beam shape, pulse timing and instability for a new cavity in a day, instead of building a prototype to find out.
@@ -39,9 +38,7 @@ The ask is a GPU solver that tracks the transverse field, the gain and the pulse
 
 Laser designers and photonics engineers would use it on day one. They would enter a cavity layout and a gain profile, run a sweep, and see which designs give a stable beam and a clean pulse train. This narrows the list before a costly build in the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference runs come from a trusted time-domain code applied to a set of standard cavities, solved to convergence on the same grid. A held-out set of cavities, including a few with gain shapes not used in development, is kept as a hidden set by the benchmark keepers and not released to developers. Where published measurements of beam profile and output power exist for test lasers, they add a second check.
 

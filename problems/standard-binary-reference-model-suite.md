@@ -10,7 +10,6 @@ tags:
 - stellar codes
 - test suite
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could check a new binary code against the field's agreed reference cases in an afternoon, and differences between codes would become easy to explain.
@@ -42,9 +41,7 @@ The problem asks for a standard suite of binary reference models, with defined i
 
 Stellar modellers can use the suite to check codes before publishing results. Population modellers can use it to see how a code's choices change the outputs they depend on.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outputs come from published binary evolution results whose inputs are fully stated. The benchmark keepers keep a held-out set of cases, not in the public suite, that test a code's behaviour on unusual inputs. The harness reports the agreement on the public cases, the agreement on the held-out cases, and the suite run time on the stated CPU node.
 

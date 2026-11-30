@@ -10,7 +10,6 @@ tags:
 - open-source
 - cross-sections
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could process a new library release with an open code that they can inspect and check, instead of relying on one closed pipeline.
@@ -35,9 +34,7 @@ Evaluated nuclear data are stored in a standard text-based format that is hard t
 
 Reactor and shielding groups would use the code to produce their own nuclear data tables for simulations. On day one, a user processes one library file at a chosen temperature, and runs a transport calculation with the output.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are the processed cross sections from an established processing code for the same library file and temperatures. The benchmark fixes the library files and the temperatures before the freeze. A held-out set of library files, chosen by the benchmark keepers after the freeze, is used for the final check. The harness compares the processed values with the reference, times the processing on one laptop CPU, and tests that two transport codes read the output.
 

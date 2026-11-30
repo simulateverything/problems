@@ -10,7 +10,6 @@ tags:
 - variational
 - continuum
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A reliable neural method for the electron gas would give benchmark energies for the many-electron methods used in materials theory.
@@ -42,9 +41,7 @@ The task is a neural wavefunction for the two-dimensional electron gas, with ene
 
 Developers of density functionals and of many-electron methods use the electron gas energies as calibration. A neural benchmark would give a second, independent reference for those checks.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from converged diffusion Monte Carlo energies for the two-dimensional electron gas at published densities, with their reported uncertainties. The benchmark uses densities chosen after the method is frozen, including one held out from training. The harness reports the energy per electron error at each density, and the wall time for one density point on one reference GPU.
 

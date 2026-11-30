@@ -10,7 +10,6 @@ tags:
 - neural networks
 - black holes
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spin estimates could be produced for every observation in an archive in minutes, with uncertainties that reflect the model and the data quality.
@@ -39,9 +38,7 @@ The problem asks for a learned inference tool that returns honest posterior dist
 
 X-ray astronomers would use these posteriors to compare the spins of many black holes with a single, consistent method. Theorists would use the spin distribution to test models of how black holes grow.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training uses simulated spectra from a public thin-disk model, with instrument responses applied. A set of simulated spectra is held back by the benchmark keepers, generated after the tool is frozen, and used to check coverage and error. Known spectra from a published fitting campaign provide a second check. The harness reports coverage, error and the time per observation on the stated CPU.
 

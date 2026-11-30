@@ -10,7 +10,6 @@ tags:
 - star formation
 - calibration
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy simulations could include outflow feedback from young stars with a calibrated rule, so that their star formation rates and gas content follow from the local physics.
@@ -39,9 +38,7 @@ The problem asks for a subgrid outflow rule that is calibrated against detailed 
 
 Galaxy modellers need outflow feedback from young stars to reproduce how star formation is regulated. Star-formation theorists use the same rule to test the physics of launching and its effect on cloud collapse.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outflow momenta come from detailed protostellar outflow simulations and from published observations of outflows. A set of regions is held back by the benchmark keepers, chosen after the rule is frozen, and is not used for calibration. The galaxy-scale test compares the star formation rate with a detailed feedback simulation. The harness reports errors on each set and the overhead on the stated CPU node.
 

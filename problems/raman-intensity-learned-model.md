@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - vibrational
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials and pharmaceutical teams could predict a Raman fingerprint for a candidate molecule before synthesis, and check it against measured spectra of their product.
@@ -42,9 +41,7 @@ The task is to build a learned model that predicts both peak positions and relat
 
 Pharmaceutical and materials chemists would use it on day one to match measured Raman spectra of a new product with predicted structures. Forensic and quality-control laboratories would use it to flag unexpected compounds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured Raman spectra for organic molecules from published and public databases, with peaks extracted by a fixed procedure. Polarizability training data come from a quantum reference code. The benchmark keepers hold out molecules that share no close analogues with the training set. The harness reports peak and intensity errors on the stated hardware.
 

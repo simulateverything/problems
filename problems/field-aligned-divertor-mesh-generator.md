@@ -10,7 +10,6 @@ tags:
 - magnetic field
 - geometry
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Edge grids for a new divertor design could be made in hours, not weeks, so more shapes get tested.
@@ -39,9 +38,7 @@ The problem asks for an automatic tool that builds a field-aligned divertor grid
 
 Edge modelers build a new grid for each divertor design. On day one, a designer could give the tool a new layout and get a usable grid for an edge run in the same day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set is a few published divertor geometries with known good grids, used during development, plus a set of new layouts generated after the tool is frozen and held out. The harness measures the fraction of poor cells, the alignment error against the field lines, and the meshing time on one 16-core node.
 

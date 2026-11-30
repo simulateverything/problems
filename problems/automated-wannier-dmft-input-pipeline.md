@@ -10,7 +10,6 @@ tags:
 - automation
 - materials-workflow
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: DMFT studies could be run across many materials, not only the few where a specialist built the orbital model by hand.
@@ -44,9 +43,7 @@ The task is to write a pipeline that takes a crystal structure, builds maximally
 
 Researchers running DMFT on many materials would use it on day one to build their input models quickly and in a consistent way, so that results can be compared across compounds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Band energies from the full density functional calculation are the reference, and they are generated fresh for each test material with the same settings. The benchmark keepers choose 20 test materials after the pipeline is frozen, with a mix of metals and insulators. Reference hardware is one 16-core CPU node. The harness reports the band error, the success rate and the time per material.
 

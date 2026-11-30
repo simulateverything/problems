@@ -10,7 +10,6 @@ tags:
 - therapy response
 - imaging
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Oncology teams could compare treatment schedules for a patient using early scans, instead of waiting weeks to see whether a treatment works.
@@ -44,9 +43,7 @@ The problem is to forecast a tumour's size at a later scan from early scans and 
 
 Oncology researchers running trial simulations, and clinical teams comparing treatment schedules, would use the forecast to check which option is likely to work. It supports decisions and does not replace clinical judgement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are serial imaging and treatment records from public cancer imaging collections, such as The Cancer Imaging Archive, using tumour measurements from expert contours. Only collections whose terms allow this use are included. Benchmark keepers hold out a set of patients from a separate collection, unseen during training, and score the forecast once. The harness reports size error, response classification and calibration, and times one forecast on the stated GPU.
 

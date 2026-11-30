@@ -10,7 +10,6 @@ tags:
 - first-principles
 - transport
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Multicomponent diffusion, which controls segregation and long-term stability of complex alloys, could be predicted for a new composition before any long diffusion anneal is run.
@@ -45,9 +44,7 @@ The difficulty is that the matrix depends on many barriers and on their correlat
 
 Metallurgists designing multicomponent alloys need to know how fast the elements segregate and whether a coating will stay uniform over years of use. On day one they would compute the matrix for a candidate alloy and check the predicted segregation tendency.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Interdiffusion coefficients come from published diffusion-couple measurements for one ternary fcc alloy, and the diffusion-matrix signs from two further alloys. Barriers use DFT with fixed settings. The held-out alloys and their measurements are kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one 64-core CPU node for the kinetic model.
 

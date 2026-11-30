@@ -10,7 +10,6 @@ tags:
 - radicals
 - electron correlation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists studying radicals and reaction intermediates could trust coupled cluster energies without checking for spin errors by hand.
@@ -45,9 +44,7 @@ A clean method would give chemists a radical energy they can trust without an ex
 
 Chemists who model radical chain reactions, polymerisation or enzyme radicals need energies they can rank. On day one, a team comparing two radical pathways could use the method and know that a spin error is not the reason their ranking changed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The harness uses a set of radicals and radical reactions with reference energies from published high-level calculations, generated before the method is frozen. A held-out set of molecules is chosen once by the benchmark keepers. It reports the expectation value of S-squared for each radical, the reaction energy error on the held-out set, and wall time on one 32-core CPU node.
 

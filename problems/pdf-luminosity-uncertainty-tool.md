@@ -10,7 +10,6 @@ tags:
 - cross-sections
 - tools
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone estimating a cross section at a new collider energy could get the parton luminosity and its uncertainty in one step, with the correct treatment of correlated replicas.
@@ -42,9 +41,7 @@ The ask is a small tool that computes parton luminosities and their replica unce
 
 Theorists and experimentalists use luminosities to scale cross sections between collider energies, and to decide whether a search is worth running. Correct uncertainties prevent over-confident estimates in these early studies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published luminosity calculation at standard collider energies, using a public PDF set with replicas. The held-out part is a second PDF set and an energy not used in the validation, chosen after the tool is frozen. The harness compares the luminosities and their uncertainties with the reference, and times the calculation on a laptop CPU.
 

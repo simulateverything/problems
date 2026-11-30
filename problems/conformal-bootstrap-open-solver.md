@@ -10,7 +10,6 @@ tags:
 - criticality
 - universality
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Critical exponents could be bounded from first principles for many universality classes, giving an independent check on numerical and experimental values.
@@ -42,9 +41,7 @@ The task is an open, tested solver that takes a symmetry class and returns bound
 
 Theorists who study critical points use bootstrap bounds as an independent check on Monte Carlo and experimental exponents. An open solver would let more groups run the cases and reproduce the bounds, instead of depending on a few codes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published bootstrap bounds for standard universality classes, which the benchmark reproduces at the same truncation. The benchmark uses symmetry classes and truncation orders fixed after the solver is frozen, and a second set of cases held back for the final check. The harness reports the width of the bounds against the published width, the agreement with the reference tables, and the run time on one reference node.
 

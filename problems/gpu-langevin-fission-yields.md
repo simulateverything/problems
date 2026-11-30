@@ -10,7 +10,6 @@ tags:
 - yields
 - dynamics
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could fill in fission yields for thousands of nuclei that were never measured, and feed those tables to reactor and nucleosynthesis models.
@@ -37,9 +36,7 @@ When a heavy nucleus splits, it can divide in many ways. The mass and charge of 
 
 Reactor designers need fission product yields to predict fuel behaviour and waste. Nucleosynthesis modellers need yields for nuclei that cannot be made in a lab, where no data exist. On day one, a user loads a list of a few hundred nuclei, runs the batch on a GPU node, and gets yield tables to drop into a reactor or network code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured mass and charge yields and total kinetic energies from public evaluations and the EXFOR nuclear reaction database, for neutron-induced and spontaneous fission of actinides. Benchmark keepers hold back a blind set of nuclei and energies that the code author never sees. The harness scores peak position, peak width and total kinetic energy on that set. Wall time is measured for a fixed batch of 10⁴ trajectories per nucleus on one H100 GPU, using the same input files.
 

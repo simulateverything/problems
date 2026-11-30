@@ -10,7 +10,6 @@ tags:
 - free energy
 - molecular dynamics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug designers could see which waters to keep, displace or replace when they change a ligand, instead of guessing from a single crystal structure.
@@ -47,9 +46,7 @@ The task is to build an open tool that finds buried water sites in a pocket and 
 
 Medicinal chemists and computational chemists who optimise a ligand inside a pocket. They use it on day one to decide which water to target with a new group, and which waters to leave alone.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use pockets from experimental structures with resolved water molecules, and hold out a set of pockets that were not used to tune the method. Reference free energies come from thermodynamic integration on the same sites, and are run once on fixed settings. Measure the fraction of crystallographic waters recovered and the error against the reference, and time one pocket on one H100.
 

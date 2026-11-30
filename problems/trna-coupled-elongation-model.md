@@ -10,7 +10,6 @@ tags:
 - translation
 - ribosome
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein engineers could predict how a codon change alters output when tRNA supply shifts, for example during stress or in a different cell type.
@@ -39,9 +38,7 @@ The ask is a model that couples tRNA charging to ribosome elongation, predicts c
 
 Protein engineers optimising codons for expression under changing conditions would use it on day one. Stress biologists studying how cells reallocate translation during starvation would use it to test hypotheses about which proteins are favoured.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public ribosome profiling and tRNA sequencing of human or yeast cells under several stress conditions. Conditions are split so that the held-out set includes one starvation condition not used for fitting. A blind condition, measured in a later study after the model is frozen, is kept by the benchmark keepers. The harness reports codon-rate correlation, starvation error and wall time on one 64-core node.
 

@@ -10,7 +10,6 @@ tags:
 - hydrodynamics
 - cosmology
 difficulty: 23
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every simulation of gas in a large box could use a cooling model that is both fast and checked, which removes a common source of silent error.
@@ -42,9 +41,7 @@ The ask: a cooling lookup that is built from a careful reference, stays within a
 
 Simulation groups need cooling to be correct before they can trust gas and star formation results. On day one, a team would switch to this table in a set of test boxes and check that their gas temperatures do not move.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a line-by-line cooling calculation with published atomic data, run on a 64-core CPU node. Test gas states are drawn from a set of simulation outputs, with the test chosen after the table is frozen. The harness reports the largest log error over 10⁴ to 10⁸ K, the time for 10⁸ gas cells on one node, and whether two compilers agree.
 

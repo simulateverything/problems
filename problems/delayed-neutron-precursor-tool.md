@@ -10,7 +10,6 @@ tags:
 - reactor-kinetics
 - fission-products
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reactor groups could derive delayed neutron data for fuels and fission systems that have no standard evaluation, with uncertainty that follows from the yield model.
@@ -37,9 +36,7 @@ Most neutrons from fission come out at once, but a small fraction come from fiss
 
 Reactor kinetics and safety analysts rely on delayed neutron data to set control limits. On day one, a user builds precursor data for a fuel with no standard evaluation, and uses it in a reactor transient model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured delayed neutron group constants and total delayed neutron yields from public evaluations, for thermal and fast fission of uranium and plutonium isotopes. Eight systems form a blind, held-out set kept by benchmark keepers. The harness compares yields and group parameters on those systems. It also times the build of tables for 500 nuclei on a laptop CPU.
 

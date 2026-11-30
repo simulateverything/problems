@@ -10,7 +10,6 @@ tags:
 - interstellar-medium
 - surrogate-model
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population models of the interstellar medium could track millions of remnants at once, each with a radius and shock speed set by its surroundings.
@@ -35,9 +34,7 @@ A supernova drives a shock into the surrounding gas. Early on, the blast wave ex
 
 Models of how supernovae shape the interstellar medium, and of the feedback that heats gas and drives galactic winds, depend on remnant radii. An accurate emulator lets those models include the full population.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is one-dimensional hydrodynamic simulations of remnant evolution with radiative cooling, for a grid of explosion energies and gas densities. Held-out inputs are chosen after the emulator is frozen, and include values outside the training range. The harness reports radius and velocity errors against the reference, including at the transition between phases, and the time for one remnant on one laptop CPU.
 

@@ -9,7 +9,6 @@ tags:
 - network
 - language model
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Biologists could map likely interaction partners across a whole proteome in an afternoon, then test the best candidates in a lab.
@@ -44,9 +43,7 @@ The problem asks for a tool that scores every pair in a proteome from sequences 
 
 Systems biology groups and drug target teams use interaction maps to find protein complexes and possible off-target effects. On day one, a team would score its protein of interest against a proteome and pick the top candidates for a pull-down experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Positive labels come from curated experimental interaction databases. Splits are made by discovery date, so test pairs were reported after the training cut-off, and by species, so the held-out organism contributes no proteins to training. Negative pairs are sampled to match the degree distribution of positives. Scoring uses precision at fixed recall on the held-out sets. A blind set of recent pairs, held by the benchmark keepers, gives the final score. Runtime is measured on one H100 GPU.
 

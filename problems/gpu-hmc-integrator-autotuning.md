@@ -10,7 +10,6 @@ tags:
 - gpu
 - autotuning
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ensemble generation would need less GPU time per independent configuration, and production groups could reach finer lattices within the same allocation.
@@ -45,9 +44,7 @@ The ask is an integrator that chooses its step sizes during the run, using measu
 
 Ensemble generation is the largest single use of lattice computing time. Any reduction in the cost of an independent configuration translates directly into finer lattices and more statistics for the hadron calculations that depend on them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses 2+1-flavour Wilson-fermion ensembles at a stated lattice spacing, with the same action, quark masses and random seeds across runs. Held-out settings are a new quark mass and volume chosen after the integrator is frozen. The harness runs the standard tuned HMC as reference and compares autocorrelation times, acceptance and energy violation. Reference hardware is one 8-GPU node.
 

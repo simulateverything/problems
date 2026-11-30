@@ -10,7 +10,6 @@ tags:
 - gpu
 - star formation
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could run many collapse models with different rotation, field and cloud properties, and check the results against the infrared light of young stars.
@@ -39,9 +38,7 @@ The problem asks for a GPU code that solves the coupled radiation and gas equati
 
 Star-formation theorists use these simulations to explain the mass and spin of young stars and the size of their disks. Observers use the predicted luminosity to interpret the infrared light of protostars.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from standard collapse tests and from a high-resolution run of an established radiation-hydrodynamics code. The luminosity history and the energy budget are compared with the reference. A set of core models with rotation and field strengths the code was not tuned on is held back by the benchmark keepers, and their final disk sizes are compared with the reference. Timing is on the stated GPU.
 

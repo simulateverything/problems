@@ -10,7 +10,6 @@ tags:
 - lineshape
 - metals
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Core-level data could be used to read screening strength and correlation in metals, with the lineshape checked against a model.
@@ -42,9 +41,7 @@ The task is a simulator that takes a metal model with a core hole, computes the 
 
 Surface and materials scientists use core-level photoemission to measure the chemistry and screening of metals. A simulator would tell them which model reproduces their measured lineshape, and what it implies about the electrons.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a small cluster with a core hole, and from a converged reference for a metal model. The benchmark uses model parameters fixed after the simulator is frozen, and a second set held back for the final check. The harness reports the lineshape error on the cluster, the asymmetry parameter error, and the run time for one lineshape on one reference node.
 

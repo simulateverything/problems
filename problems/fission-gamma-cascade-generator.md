@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - detectors
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Detector and reactor groups could generate realistic prompt gamma sources for each fission event, rather than fitted average spectra.
@@ -37,9 +36,7 @@ When a fission fragment is born, it is hot and spinning. It cools by emitting a 
 
 Detector designers and reactor safety analysts need the gamma sources that fission produces. On day one, a detector team samples fission events from this generator and feeds the gamma rays into a detector model for a calibration or background study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured prompt gamma multiplicities, mean energies and total energies for thermal and fast fission, from public evaluations and open literature. Ten systems are held back by benchmark keepers, and the author does not see them. The harness compares mean multiplicity, mean energy and total energy on the held-out set. It times a fixed event batch on 64 CPU cores.
 

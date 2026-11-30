@@ -9,7 +9,6 @@ tags:
 - chemical shifts
 - ensembles
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Peptide drug teams could check the likely shapes of candidate peptides in an hour, before choosing which ones to make.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes a peptide sequence and returns a weighted
 
 Peptide chemists and drug discovery teams compare the shapes of candidate peptides before they synthesise them. On day one, a chemist would run the tool on a shortlist and check which candidates have the shape they need.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured backbone chemical shifts and couplings from the BMRB archive, for peptides not used in method development. Peptides are held out by sequence family, and the final score uses a blind set of recent measurements held by the benchmark keepers. The harness reports shift RMSD, coupling coverage and wall time. Speed is measured on one 8-core laptop-class CPU.
 

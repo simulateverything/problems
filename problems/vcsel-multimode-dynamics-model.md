@@ -10,7 +10,6 @@ tags:
 - laser-dynamics
 - thermal
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sensor and optical data-link makers could predict which beam patterns a VCSEL will emit and keep its output stable, before running a large set of device tests.
@@ -39,9 +38,7 @@ The ask is an open model that solves the mode fields, the carrier distribution a
 
 VCSEL designers and sensor makers would use it on day one. They would change the oxide aperture size or the mirror design, and see whether the laser stays in one stable mode over its working range. That decides which devices go to a test batch.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published light-current curves and near-field or spectral measurements for several VCSEL designs that report aperture size and mirror structure. A set of devices kept as a hidden set by the benchmark keepers, with structures not released to developers, tests whether the code generalizes. Full-wave reference mode data come from a trusted solver run on the same structure. The harness compares thresholds and mode sets with the data, and times one sweep on the reference GPU.
 

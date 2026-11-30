@@ -10,7 +10,6 @@ tags:
 - renormalization
 - many-body
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could map the competing instabilities of a lattice model in one run, instead of building a new flow equation each time.
@@ -42,9 +41,7 @@ The task is an open code that sets up the flow for a lattice fermion model, inte
 
 Theorists who map the phase diagram of lattice electron models use the leading instability to choose which phases to study further. An open code gives a common starting point, so that results can be compared across groups.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 16-site one-dimensional Hubbard chain, and from a converged reference method on a 2D lattice. The benchmark uses model parameters fixed after the code is frozen, and a second set of parameters held back for the final check. The harness reports the critical scale error on the cluster, the agreement of leading instabilities on the lattice, and the sweep time on one reference node.
 

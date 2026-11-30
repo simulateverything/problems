@@ -10,7 +10,6 @@ tags:
 - double-diffusion
 - fluid-dynamics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dynamo modellers could tell how much of a planet's magnetic field comes from light-element buoyancy rather than heat, and test that against measured fields.
@@ -39,9 +38,7 @@ The ask is a reduced model of core convection that includes compositional buoyan
 
 Geophysicists who model planetary dynamos use the reduced model to ask whether a given core can power a field over billions of years. On day one they would sweep the light-element content and see which settings change the predicted field.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of full three-dimensional spherical-shell runs with compositional buoyancy, computed with an open spectral code, at parameters chosen before the reduced model is frozen. The harness compares buoyancy flux and inner-core growth against these runs, and checks predictions at a fresh set of parameter values held back from the developer. Speed is measured on one 64-core CPU node.
 

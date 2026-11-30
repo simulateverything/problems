@@ -10,7 +10,6 @@ tags:
 - collective variables
 - plumed
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Metadynamics runs could be done on a single GPU at full speed, so that more collective variables and longer runs fit a normal budget.
@@ -47,9 +46,7 @@ The task is to write a GPU metadynamics bias for a standard set of collective va
 
 Groups that use enhanced sampling to map free energy surfaces of proteins and ligands. They use it on day one to run metadynamics on a single GPU for a system that would otherwise need a cluster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a set of systems with fixed collective variables and bias settings, and hold out ten systems not used in development. Run the reference and the GPU bias on the same starting structures and random seeds, and compare the free energy surfaces and bias forces. Time the overhead on one H100 for a 50,000-atom system.
 

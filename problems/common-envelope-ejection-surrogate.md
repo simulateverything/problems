@@ -10,7 +10,6 @@ tags:
 - hydrodynamics
 - population synthesis
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies could use a physically calibrated envelope-ejection rule in place of a free parameter, and the merger rates they predict would have a traceable physics basis.
@@ -39,9 +38,7 @@ The problem asks for a surrogate that predicts the ejected envelope mass and fin
 
 Stellar binary modellers need a physically grounded rule for this phase to predict merger rates. The rule also affects predictions for the mass and spin of merged black holes, which gravitational-wave teams compare with detections.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outcomes come from three-dimensional hydrodynamic simulations of common-envelope phases, some from published studies with openly available data. A set of stellar models is held back by the benchmark keepers, chosen after the surrogate is frozen. The harness reports the ejected-fraction error and the final-separation error on that set, and times evaluation on the stated CPU core.
 

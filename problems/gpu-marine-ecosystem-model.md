@@ -10,7 +10,6 @@ tags:
 - carbon cycle
 - performance
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean carbon and nutrient studies could run at full global resolution on one GPU node, instead of a large CPU cluster.
@@ -42,9 +41,7 @@ This problem asks for a GPU version of an open ocean ecosystem model that matche
 
 Groups studying ocean carbon uptake, oxygen loss and nutrient supply run these models for many simulated years. A GPU port lets them run more experiments in the same time, and makes sensitivity tests and ensembles practical for a small group.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the CPU version of the same code, in double precision, on a 1° global grid with a fixed set of physical forcings, such as sunlight, winds and river input. A held-out set of test cases uses forcing choices that were not part of the development set. The benchmark keepers generate these from the frozen CPU code, so the port cannot be tuned on them.
 

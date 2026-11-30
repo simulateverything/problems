@@ -10,7 +10,6 @@ tags:
 - surrogate
 - combustion
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engine designers could include realistic ignition chemistry in full three-dimensional engine simulations, instead of a simple ignition timing model.
@@ -42,9 +41,7 @@ The task is to build an emulator of ignition delay that is fast on a GPU, accura
 
 Engine developers would use it on day one in three-dimensional engine simulations to test how a new fuel or a combustion strategy changes knock and ignition timing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays from published shock-tube and rapid-compression experiments, and ignition delays from a detailed mechanism for conditions not measured. The benchmark keepers hold out fuels and conditions not used in training. The harness reports the log error on held-out conditions and the evaluation time on one H100 GPU.
 

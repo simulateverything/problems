@@ -10,7 +10,6 @@ tags:
 - saddle points
 - scaling
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Barriers for reactions in drug-sized molecules could be computed directly, not only for model fragments that leave out the surrounding structure.
@@ -45,9 +44,7 @@ A search at this size would show whether the surroundings of a reaction change i
 
 Medicinal chemists studying covalent inhibitors need to know how the rest of the molecule affects the reactive site. On day one, a team could compare the barrier of a covalent warhead in the full molecule with the barrier in a truncated model and see whether the model is adequate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 References come from converged calculations on the same molecules for a set of reactions, generated before the search is frozen. A held-out set of reactions in molecules of 100 to 250 atoms is chosen once by the benchmark keepers. The harness checks each transition state by path tracing, reports barrier errors, and times one barrier on one 32-core CPU node.
 

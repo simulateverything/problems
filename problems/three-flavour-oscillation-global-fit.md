@@ -10,7 +10,6 @@ tags:
 - likelihood
 - statistics
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could test a new idea about neutrino mixing against all the oscillation data within one afternoon, instead of rebuilding each experiment's likelihood.
@@ -39,9 +38,7 @@ The task is to build an open three-flavour global fit that reproduces the publis
 
 Theorists and experimental analysts use global fits to test new ideas about neutrino mixing. On day one, a group could compare a new model's predictions with the full data set and see the change in the fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published three-flavour global fit on the same combined data. Pseudo-data sets are generated after the code is frozen and used for the χ² comparison. The harness reports the best-fit parameters, their ranges and the χ² against the reference, and times one full fit on one 64-core CPU node.
 

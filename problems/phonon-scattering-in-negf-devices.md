@@ -10,7 +10,6 @@ tags:
 - quantum-transport
 - self-energy
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could predict how much heat and scattering reduce the current in a nanoscale channel, rather than assuming an ideal transistor.
@@ -45,9 +44,7 @@ The approach is known in principle and has been applied to small systems. The di
 
 Device physicists and heat-flow modellers use this to estimate how much current a real channel loses to scattering, and where the heat is produced. That result shapes channel design and thermal limits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference currents come from a Boltzmann transport calculation at matched scattering strength for 20 channels, and from a full-scale reference run on 5 held-out devices generated after the code is frozen. The reference hardware is one 64-core CPU node for the Boltzmann runs, and the timing target is one H100 GPU.
 

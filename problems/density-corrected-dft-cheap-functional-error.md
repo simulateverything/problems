@@ -10,7 +10,6 @@ tags:
 - benchmarking
 - reaction energies
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could get more accurate density functional energies for many reactions at almost no extra cost, using a simple correction step.
@@ -45,9 +44,7 @@ If such a rule works well, the most common calculations in chemistry would becom
 
 Medicinal and process chemists run thousands of density functional calculations to rank reactions and conformers. On day one, a team screening candidate reactions could apply the correction to their existing workflow and get a more reliable ranking.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from coupled cluster calculations extrapolated to the complete basis set limit, published before the correction is frozen. A held-out set of reactions is chosen once by the benchmark keepers and never used in the design of the rule. The harness reports the mean error of the corrected and uncorrected functional on that set, and times one correction step on one 16-core CPU node.
 

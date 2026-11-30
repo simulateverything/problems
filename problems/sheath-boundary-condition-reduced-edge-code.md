@@ -10,7 +10,6 @@ tags:
 - kinetic
 - fluid
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fast edge codes could give the same wall heat and particle fluxes as the detailed kinetic calculations, without the cost of resolving the sheath.
@@ -39,9 +38,7 @@ The problem asks for a sheath boundary condition that matches kinetic calculatio
 
 Divertor and wall modelers depend on the sheath to predict the heat each surface receives. On day one, a team could swap the condition into an edge code and see how the wall loads change across their design range.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of kinetic particle-in-cell sheath calculations for a range of wall angles and electron-to-ion temperature ratios, generated before the condition is built. A held-out set of angles and ratios is generated after the condition is frozen. The harness reports the heat transmission and particle flux errors, and times the added cost in a fluid run on one 64-core node.
 

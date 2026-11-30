@@ -10,7 +10,6 @@ tags:
 - precision-qcd
 - event-generation
 difficulty: 92
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drell-Yan samples used for W mass and parton distribution fits could be produced with second-order accuracy, which narrows a major theory uncertainty.
@@ -45,9 +44,7 @@ The ask is a matched Drell-Yan sample that reproduces the NNLO total rate in a s
 
 The W boson mass measurement and the fits of parton distributions both depend on Drell-Yan predictions at high precision. Second-order showered samples would reduce the theory uncertainty in these measurements and in the search for new heavy bosons.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published NNLO calculation for Drell-Yan in a fixed mass window, with its total rate and transverse momentum spectrum. Measured spectra from a public collider experiment at the same energy serve as the comparison data. The held-out part is a mass window not used in development, with the NNLO reference computed after the method is frozen. The harness compares the total rate, the spectrum and the wall time on a 1000-core CPU cluster.
 

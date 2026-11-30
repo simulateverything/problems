@@ -10,7 +10,6 @@ tags:
 - collider
 - 4d reconstruction
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pileup could be separated by time as well as space, which would keep jet and lepton measurements clean in future runs where the number of collisions per crossing is very high.
@@ -42,9 +41,7 @@ The task is to build a vertex assignment method that uses space and time togethe
 
 Experiments designing future detectors need to know whether timing layers are worth their cost. On day one, a design team could feed a timing model into the method and see how much pileup it removes compared with a layout that has no timing layer.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated events are generated with the same hard-scatter events at several pileup levels, with and without pileup, and the timing layer is modelled with a fixed resolution. The harness compares the assigned vertices with the true ones, and the jet energies with the no-pileup truth. The sample is generated after the code is frozen.
 

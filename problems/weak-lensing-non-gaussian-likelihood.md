@@ -10,7 +10,6 @@ tags:
 - cosmic-shear
 - statistics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shear surveys could report constraints that use the full non-Gaussian structure of the data, which matters for the tails and for the final error bars.
@@ -42,9 +41,7 @@ The problem asks for a likelihood for the shear statistics that accounts for the
 
 Teams analysing weak lensing surveys would use it on day one. Their constraints on the clustering amplitude would be checked against the full non-Gaussian answer, not against an assumption.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference constraints come from a simulation-based analysis of 1000 mock surveys built from N-body simulations, with the survey setup fixed before freezing. A held-out set of mock surveys with cosmologies not used for training is chosen by the benchmark keepers after freezing. The harness compares the posterior means and widths for S8 and Ω_m with the reference, and times one likelihood evaluation on one laptop CPU core.
 

@@ -10,7 +10,6 @@ tags:
 - vectorization
 - strong-force
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hadronization would stop being a bottleneck for events with many particles, and the hadron level of a sample could be produced at the rate of the rest of the chain.
@@ -42,9 +41,7 @@ The ask is a hadronization code that runs in vectorized form on a CPU, reproduce
 
 Every simulated collider event passes through hadronization before it reaches the detector simulation. Faster hadronization removes one of the costs that scale with the number of particles in high-multiplicity events.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the hadronization of an established generator at fixed parameters, on the same parton-level events. The held-out part is a set of parton configurations from processes not used in development, with events generated after the code is frozen. The harness compares charged-particle multiplicities and transverse momentum distributions, checks conservation, and times the hadronization of 10⁶ events on one 64-core CPU node.
 

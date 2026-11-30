@@ -9,7 +9,6 @@ tags:
 - linear motifs
 - prediction
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could find the short binding stretches in floppy proteins, which are often drug targets, and test them directly.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a protein sequence and returns which resi
 
 Cell signalling and drug discovery teams look for these motifs because they are often the surface that small molecules or peptides would target. On day one, a team would scan a list of disease-linked proteins and pick motifs for a binding assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels come from curated binding annotations for disordered regions in the DisProt database and from motif instances in ELM. Proteins are split by family, so training and test sets share no close relatives. A blind set of recent annotations, held by the benchmark keepers, gives the final score. The harness reports ROC area for binding residues, motif precision, and runtime on one 8-core CPU node.
 

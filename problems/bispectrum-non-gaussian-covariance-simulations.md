@@ -10,7 +10,6 @@ tags:
 - three-point
 - galaxy-surveys
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses that use the bispectrum, which carries information the power spectrum misses, could be run with trustworthy error bars.
@@ -42,9 +41,7 @@ The problem asks for a method that gives an accurate bispectrum covariance from 
 
 Survey teams that want to use the bispectrum in their analysis would use it on day one. Without a trustworthy covariance, the extra information cannot be used, and the error bars cannot be checked.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference covariances come from 10⁴ N-body simulations for each of 20 test cosmologies, with the set fixed before freezing. A held-out set of cosmologies and survey geometries is chosen by the benchmark keepers after freezing. The harness compares the diagonal of the bispectrum covariance, counts the simulations used, and times the build for one survey geometry on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - allostery
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sensors and switches built from single proteins that change shape when a target molecule binds, without a separate reporter.
@@ -47,9 +46,7 @@ The task is to build an open method that designs a sequence for two given shapes
 
 Synthetic biologists building biosensors and molecular switches, and structural biologists who want to test ideas about allosteric change. They use it on day one to shortlist sequences that could be tested for a two-state response in the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a set of natural two-state proteins with experimental structures for both states, and hold out pairs of shapes from the design method's training. Score each designed sequence with a fixed structure predictor for each state, and estimate the free energy difference with enhanced sampling. Compare the free energy estimates with a reference free energy method on a held-out subset of 20 designs, and time one design on one H100.
 

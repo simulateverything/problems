@@ -10,7 +10,6 @@ tags:
 - amplitudes
 - numerical-precision
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Amplitude codes running on GPUs could compute high-multiplicity one-loop processes at the rate that event generators need.
@@ -42,9 +41,7 @@ The ask is a GPU code for pentagon and hexagon scalar integrals that matches a h
 
 Event generators and amplitude codes call these integrals at every phase-space point. Faster integrals on GPUs make it possible to run high-multiplicity predictions on the same hardware as the rest of the simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-precision CPU evaluation of the same integrals, using an established library. The held-out part is a set of kinematic points for standard QCD processes, drawn with a seed chosen after the code is frozen, and including points close to vanishing Gram determinants. The harness compares accuracy and fall-back rate, and times batches of 10⁶ points on one H100 GPU and one 64-core CPU node.
 

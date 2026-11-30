@@ -10,7 +10,6 @@ tags:
 - kinetics
 - sensitivity
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Modellers could report a prediction with an honest error bar, and experimentalists could see which measurement would reduce the uncertainty most.
@@ -42,9 +41,7 @@ The task is to build an uncertainty analysis that gives ignition delay ranges fo
 
 Mechanism developers and engine modellers would use it on day one to report honest error bars and to rank which rates need better measurements. It also tells an experimentalist which ignition condition is most informative.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays from published shock-tube and rapid-compression experiments. The benchmark keepers hold out conditions not used when setting the rate uncertainties. The harness reports coverage of the predicted range and its width on the stated CPU node, and it checks that results are stable when the sample count is raised.
 

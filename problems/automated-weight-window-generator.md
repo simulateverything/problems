@@ -10,7 +10,6 @@ tags:
 - weight-windows
 - radiation
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shielding teams could get reliable doses behind thick shields without hand-tuning, which is now a slow and error-prone step in many projects.
@@ -37,9 +36,7 @@ Monte Carlo shielding runs fail in thick shields because almost no particles rea
 
 Shielding analysts need reliable dose estimates behind thick shields, where answers from a simple run are unusable. On day one, an analyst runs the method on a shield problem and gets a dose with a stated error for the deepest detector.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from long analog Monte Carlo runs on fresh shield problems, generated after the method is frozen. Benchmark keepers hold back fifteen detector points on a blind set of problems, and the author does not see the reference doses. The harness compares doses and figures of merit on that set, and times the full setup and run on one 64-core CPU node.
 

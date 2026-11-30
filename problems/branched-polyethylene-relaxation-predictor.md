@@ -10,7 +10,6 @@ tags:
 - architecture
 - polymer melt
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Producers could tune branch content to get a target flow and strength before running a plant trial.
@@ -44,9 +43,7 @@ The task is a predictor that takes the branch architecture of a polyethylene cha
 
 Polyethylene producers set branch content to balance flow and strength. On day one, a predictor lets them compare candidate architectures from a catalyst design before making any polymer.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published linear viscoelastic data for branched polyethylene grades, together with branch distributions measured by standard methods. The held-out part is a set of grades left out of training. The harness compares predicted spectra and viscosities with the measured values and reports the run time on one 64-core CPU node.
 

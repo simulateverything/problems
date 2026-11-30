@@ -29,6 +29,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import svlib  # noqa: E402
+
 MARK = "<!-- simulateverything:tally -->"
 LABELS = {"needs-verification": "fbca04", "reproduced": "1a7f37", "disputed": "d1242f"}
 
@@ -91,7 +94,7 @@ def main():
         head = pr["head"]
         c = gh_json(f"repos/{head['repo']['full_name']}/contents/{res[0]['filename']}?ref={head['sha']}")
         result = yaml.safe_load(base64.b64decode(c["content"]).decode())
-        image = result.get("image")
+        image = result.get("image") or (result.get("check") or {}).get("image")
         if not image:
             spec_path = ROOT / "benchmarks" / str(result.get("problem")) / "benchmark.yml"
             image = (yaml.safe_load(spec_path.read_text()) or {}).get("image") if spec_path.exists() else None
@@ -112,8 +115,8 @@ def main():
                 why = "different commit"
             elif image and rep.get("image") != image:
                 why = "different container image"
-            elif str(rep.get("benchmark_version")) != str(result.get("benchmark_version")):
-                why = "different benchmark version"
+            elif str(rep.get("benchmark_version")) != svlib.check_version(result):
+                why = "different check recipe"
             elif rep.get("problem") != result.get("problem"):
                 why = "different problem"
             else:

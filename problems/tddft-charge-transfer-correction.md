@@ -10,7 +10,6 @@ tags:
 - density-functional
 - correction
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could trust cheap calculations of light absorption for dyes, solar-cell materials and photoswitches, instead of checking each one with slower methods.
@@ -42,9 +41,7 @@ The task is to deliver a correction model, with its training data and code, that
 
 Photochemists, dye designers and materials scientists screen many candidate molecules every week. On day one they would run the corrected method on a library of candidates and keep only those whose colour matches the design brief. They would not pay for expensive reference calculations on each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from high-level multireference calculations on a set of charge-transfer molecules, plus measured absorption maxima from published spectra where they exist. Part of the set is held out. The benchmark keepers hold out molecules the model never sees during training. The harness reports error on that held-out set and run time on the reference hardware.
 

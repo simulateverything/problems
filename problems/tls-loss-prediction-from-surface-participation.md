@@ -11,7 +11,6 @@ tags:
 - materials
 - resonator
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials and process teams could compare surface treatments on a computer and see which ones change the coherence limit.
@@ -46,9 +45,7 @@ The open problem is a loss model that takes a resonator design and a described s
 
 Groups that fabricate superconducting resonators and qubits use this kind of model to choose cleaning recipes, film thicknesses and layout geometry. A model that predicts which change will raise the quality factor saves many fabrication cycles.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured single-photon quality factors come from published or shared resonator datasets, and each device is linked to its field simulation and layer description. The model is calibrated on a set of device batches and tested on batches from other fabrication runs that were not used for calibration. The harness reports the log-scale error, the fraction within a factor of two, and the evaluation time on an 8-core CPU node. The held-out part is a hidden set kept back by the benchmark keepers, and it is generated after the code is frozen.
 

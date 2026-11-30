@@ -10,7 +10,6 @@ tags:
 - high-entropy-alloys
 - calphad
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of high-entropy alloys could predict which phase forms at each composition before making samples, reducing the number of trial melts.
@@ -45,9 +44,7 @@ The difficulty is that a learned model can be accurate on average but wrong for 
 
 Groups designing high-entropy alloys for coatings or structural parts need to know which alloys will form a single solid solution. On day one they would use the phase map to choose a short list of compositions to make and test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Energies come from DFT with fixed settings on random and ordered multicomponent cells. The main phase is compared with 30 measured four-metal alloys from the literature, at a stated temperature. A blind set of 500 multicomponent structures is generated after the code is frozen and labelled by the benchmark keepers. Reference hardware is one H100 GPU for training and one 64-core CPU node for sampling.
 

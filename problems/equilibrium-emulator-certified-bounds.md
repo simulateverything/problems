@@ -10,7 +10,6 @@ tags:
 - error bounds
 - machine learning
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario and control studies could check thousands of equilibria per hour, with a stated error on each one.
@@ -39,9 +38,7 @@ This problem asks for an emulator of tokamak equilibrium that returns its own er
 
 Scenario and control teams need equilibria for many discharge designs and control gains. On day one, a team would run the emulator over a grid of planned shapes and flag the points where the stated bound is too large for a safe design.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are free-boundary equilibrium solutions on a public set of tokamak configurations and coil-current settings. A held-out set of configurations is generated with a fixed seed after the emulator is frozen, and each one is checked against a full free-boundary solve. The test includes shapes near the edge of the training range.
 

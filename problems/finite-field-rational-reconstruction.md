@@ -10,7 +10,6 @@ tags:
 - symbolic-numeric
 - perturbative-qcd
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analytic amplitudes for multi-scale processes could be obtained from modest compute, and checked in a way that finite numerical codes cannot match.
@@ -42,9 +41,7 @@ The ask is a tool that takes a numerical amplitude over a finite field, reconstr
 
 Exact analytic results are used to check numerical codes and to study the structure of amplitudes. They also make it possible to evaluate predictions fast and at arbitrary precision, which is needed in some precision analyses.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of benchmark amplitudes with known analytic expressions, such as a published one-loop result with several variables. The held-out part is an amplitude from a later calculation, chosen after the tool is frozen. The harness checks exact agreement on random points not used in the reconstruction, and counts the evaluations and wall time on one 64-core CPU node.
 

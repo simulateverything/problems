@@ -10,7 +10,6 @@ tags:
 - turbulence
 - filtering
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could run large-eddy simulations on the messy meshes that real parts need, trusting that cell shape alone does not change the turbulence answer.
@@ -42,9 +41,7 @@ The task is to define a filter and width for unstructured meshes that is consist
 
 Automotive, turbomachinery and building engineers run LES on real geometries, which need unstructured meshes. Consistent filtering lets them trust the turbulence statistics on those meshes and avoid redoing a study when the mesh is changed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published direct numerical simulations of isotropic turbulence and channel flow. A set of skewed meshes, and one friction Reynolds number, are held out. Those meshes are generated and run by the benchmark keepers after the code is frozen. The harness reports spectrum error, profile error and wall-shear error across the mesh set. Speed is measured on one 64-core CPU node.
 

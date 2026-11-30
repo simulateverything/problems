@@ -10,7 +10,6 @@ tags:
 - gpu
 - diagnostics
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every hourly output field of a long run could carry storm-risk indices, not only a few sampled days.
@@ -42,9 +41,7 @@ This problem asks for a vectorized calculator that matches the standard library 
 
 Forecasters and climate scientists use CAPE and shear to find where severe storms are likely. A fast whole-grid version lets a model output storm-risk fields at every hour, so that studies of severe storm climate do not rely on a few sampled days.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is MetPy's CAPE and CIN calculation, with the same parcel choice, run on the same profiles. The test set is a few million atmospheric profiles from a public reanalysis, held out by the benchmark keepers, and includes very dry, very moist, and shallow profiles.
 

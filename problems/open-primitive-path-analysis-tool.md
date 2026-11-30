@@ -10,7 +10,6 @@ tags:
 - topology
 - analysis
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Entanglement length could be measured routinely from every melt simulation, so chain structure and flow can be linked directly.
@@ -44,9 +43,7 @@ The task is an open, fast tool that reads a snapshot and reports the entanglemen
 
 Polymer physicists use entanglement length to link a melt's structure to its flow. On day one, a fast tool lets them measure entanglement for every simulated melt, and compare results across groups.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published primitive path analysis applied to shared snapshots of bead-spring and polyethylene-like melts, generated with a public code such as LAMMPS. The held-out part is a set of snapshots with chain lengths and densities that are not used during development. The harness compares entanglement lengths and per-chain counts with the reference analysis, and measures run time on one 64-core node.
 

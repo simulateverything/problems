@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - atmospheres
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of the coolest stars and brown dwarfs could predict their colours and spectra from first principles, where molecular bands dominate the light.
@@ -35,9 +34,7 @@ The coolest stars and brown dwarfs have atmospheres where molecules, such as wat
 
 Surveys of the faintest stars need models that predict their colours to find them and measure their masses. A molecular opacity library with checked bands gives survey teams models they can trust for the coolest objects.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published laboratory absorption spectra of water and titanium oxide at known temperatures, and measured photometric colours of nearby M dwarfs with known distances. The colour test uses stars not used to set the opacity, chosen after the library is frozen. The harness reports band-averaged opacity error against the laboratory data, the colour offsets, and the time to build the table on one CPU node.
 

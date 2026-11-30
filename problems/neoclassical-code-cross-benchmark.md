@@ -10,7 +10,6 @@ tags:
 - validation
 - open data
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Code developers and design teams could tell which transport codes to trust for which shapes, instead of guessing from papers.
@@ -39,9 +38,7 @@ This problem asks for that shared benchmark set. It must be specific enough that
 
 Code developers and stellarator design teams would use the benchmark to test new codes and to choose which code to trust for a given shape class. On day one, a team would run its own candidate shapes through the three best-agreeing codes and flag any shape where they disagree.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark is itself the reference: a set of published stellarator configurations with clear input files, plus agreed answers from at least three independent codes. A further set of configurations is generated with a fixed seed after the spec is frozen, and new codes are judged on it without seeing the answers.
 

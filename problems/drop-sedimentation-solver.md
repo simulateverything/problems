@@ -10,7 +10,6 @@ tags:
 - conservation
 - column model
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cloud and climate models could drop precipitation through their layers without spurious drying or wetting.
@@ -39,9 +38,7 @@ This problem asks for a sedimentation solver that conserves water, is accurate f
 
 Model developers would use it on day one in any column physics code that moves precipitation between layers. An exact, cheap solver would remove a source of error that is currently hidden in tuning.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fine-time-step solution of the same fall problem, computed once for each test profile with a range of fall speed profiles. Test profiles are generated after the solver is frozen, and the benchmark keepers hold back some of them. The harness reports the conservation error, the error in rain reaching the ground and the run time on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - transistor gate
 - multiscale
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could predict the peak temperature in a transistor gate for a new geometry, which current rules of thumb often miss.
@@ -42,9 +41,7 @@ The task is an open, fast ballistic-diffusive solver, tuned against full phonon 
 
 Transistor thermal engineers and device researchers use these estimates to set gate-level heat budgets and layout rules. On day one a team could test several gate and fin shapes in a morning and flag the geometries that need a full phonon solve.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full phonon Boltzmann solution for the same gate geometry and material inputs, computed with a published code. Measured temperature maps from published thermoreflectance experiments give a second test. A held-out set of geometries, fixed before the solver is frozen, measures generalisation. Speed is timed on one H100 GPU for 50 geometries. Each result lists the phonon input and the geometry definition.
 

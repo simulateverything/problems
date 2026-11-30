@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - nuclear-masses
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every functional could ship with a fitted set of constants and honest error bars, so predictions for unmeasured nuclei come with a spread.
@@ -35,9 +34,7 @@ A nuclear energy density functional is a formula with a few tens of constants th
 
 Groups that run global mean-field calculations would use the posterior to attach honest bands to their predictions for unmeasured nuclei. On day one, a user supplies a functional and a data set, and gets constants with a band for each mass or radius they need.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are public binding energies and charge radii from the standard mass and radius compilations. A reference run uses a slow sampler on a reduced data set to check the emulator-based posterior. The benchmark fixes the data subset and priors before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the coverage test. The harness reports coverage, run time on one 64-core CPU node, and agreement with the reference posterior.
 

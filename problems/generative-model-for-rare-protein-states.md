@@ -10,7 +10,6 @@ tags:
 - sampling
 - protein dynamics
 difficulty: 86
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hidden states of a protein, such as transient pockets or intermediate shapes, could be proposed and checked without waiting for a rare event to occur by chance.
@@ -47,9 +46,7 @@ The task is to build an open model that proposes rare protein states, and to sho
 
 Structural biologists and drug designers who want to know which hidden states a protein can adopt. They use it on day one to generate a set of candidate states to test with simulation or with experiment, rather than waiting for the states to appear by chance.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use long reference simulations of held-out proteins as the ground truth for which states are reachable, and hold out proteins not used in training. Check each proposed state with a short restrained simulation, and count the ones that the reference reaches. Compare the weighted coverage of the landscape with the reference, and time the proposals on one H100.
 

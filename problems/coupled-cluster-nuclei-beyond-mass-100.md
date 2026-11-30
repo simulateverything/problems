@@ -10,7 +10,6 @@ tags:
 - ab-initio
 - scaling
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heavy rare-earth and actinide nuclei could get energies from the forces, replacing phenomenological models in fission and decay studies.
@@ -35,9 +34,7 @@ Coupled-cluster theory is one of the few ab initio methods that reaches medium-m
 
 Groups that study heavy nuclei for fission, decay, and reaction inputs would use these energies where no measurements exist. On day one, a user runs the method on a heavy nucleus of interest and compares its energy with the nearest measured neighbours.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from converged coupled-cluster calculations for nuclei with mass numbers 60 to 100, using the same interaction. The benchmark fixes the nuclei and interaction files before the freeze. A held-out set of heavier nuclei is chosen after the freeze, with measured binding energies used as an extra check where available. The harness reports energy error against the references, the truncation shift at A = 60, and wall time on one 64-core CPU node with one H100 GPU.
 

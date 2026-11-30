@@ -10,7 +10,6 @@ tags:
 - tokamak
 - plasma density
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations could be compared with the density and current measurements on any machine, using the same signals the instruments see.
@@ -39,9 +38,7 @@ This problem asks for an open code that computes the synthetic phase shift and r
 
 Plasma modelling teams compare their simulations with interferometer data on every shot. On day one, a team would run the code on a simulated discharge and check whether its line densities match the measured ones on the same chords.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are phase shifts from analytic ray tracing on simple profiles, and rotation angles from a full polarization calculation on public profiles. A held-out set of profiles is generated with a fixed seed after the code is frozen, and each one is checked against the reference calculation. Chord geometry comes from public machine descriptions.
 

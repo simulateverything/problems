@@ -10,7 +10,6 @@ tags:
 - databases
 - materials-informatics
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone who proposes a new material could show, in seconds, whether it is new, which makes claims of novelty easy to check.
@@ -42,9 +41,7 @@ The ask is a checker that takes a crystal structure, compares it against a large
 
 Teams that propose new materials, and journal reviewers who check novelty claims, would use it on day one. They would run each proposed structure against the known database, and drop the copies before spending time on them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are pairs of structures known to be equivalent, built from published databases by applying random rotations, scaling and relabelling, and pairs known to be distinct, taken from the same databases. The benchmark keepers hold back a held-out set of pairs that is not released. The harness reports the detection rate and false duplicate rate on this set, and times one check against a database of 10⁵ structures on one 16-core CPU node.
 

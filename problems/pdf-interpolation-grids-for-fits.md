@@ -10,7 +10,6 @@ tags:
 - numerical-methods
 - collider-physics
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: PDF fits could include many more collider data sets and check every new parametrization against all of them in a single run.
@@ -42,9 +41,7 @@ The ask is a grid format and a builder that reproduce the full cross section for
 
 Global PDF fits compare their predictions with dozens of collider data sets. Fast grids turn these comparisons from a bottleneck into a routine step, which speeds up every fit that uses collider data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full cross section computed with an established calculation at the same order, for a set of standard collider data sets. The held-out part is a set of new PDF sets released after the grids are built, which the grids were not tuned on. The harness compares grid and full results, measures evaluation time and storage. Reference hardware is one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - satellites
 - catalogs
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Satellite galaxies would stay in catalogs for their full history, which would make the number of satellites in clusters right.
@@ -39,9 +38,7 @@ The ask: a subhalo finder that keeps stripped satellites in the catalog, recover
 
 Satellite galaxies in clusters depend on their infall history, and that history depends on how the subhalo finder tracks stripping. On day one, a team would run the finder on a cluster box and use the catalog for a satellite study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution simulation with the same initial conditions, where subhalos are resolved well. Test snapshots come from held-out simulations with seeds chosen after the finder is frozen. The harness reports the subhalo count difference above 10¹⁰ solar masses, the infall mass error for heavily stripped subhalos, and the finding time on one 64-core CPU node.
 

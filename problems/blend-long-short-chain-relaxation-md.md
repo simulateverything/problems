@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - entanglement
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Compounders could choose a short-chain fraction to get a target flow, and check it on a model before blending.
@@ -47,9 +46,7 @@ The task is a simulation method that handles blends of long and short chains and
 
 Compounders blend short and long chains to tune flow and strength. On day one, a blend simulation lets them test a candidate composition before ordering the material.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is long molecular dynamics runs of bidisperse bead-spring melts at several short-chain fractions, generated with a public code. The held-out part is a composition and chain-length pair the developers do not tune on. The harness compares long-chain relaxation time and blend viscosity against the reference, and measures wall time on one H100 GPU.
 

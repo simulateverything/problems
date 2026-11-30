@@ -10,7 +10,6 @@ tags:
 - 2d-materials
 - conductance
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Channel material candidates could be ranked by ballistic conductance within a day of their band structure being computed.
@@ -45,9 +44,7 @@ The method is classic and well understood. The difficulty is making it robust fo
 
 Materials researchers use a ballistic conductance spectrum to compare candidate channel materials and to judge how much a contact limits performance. A fast open code makes that comparison routine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from an established NEGF code applied to the same Wannier models, for 40 channels drawn from public two-dimensional and nanowire materials. Twenty channels are used during development, and twenty are generated after the code is frozen, with new widths and orientations.
 

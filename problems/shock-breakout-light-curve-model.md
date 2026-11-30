@@ -10,7 +10,6 @@ tags:
 - radiation-hydrodynamics
 - transients
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Early observations of supernovae could be used to measure the size and structure of the exploding star's outer layers, because the flash would be predicted accurately.
@@ -35,9 +34,7 @@ When a shock wave from an explosion reaches the surface of a star, it releases a
 
 Astronomers who catch supernovae within hours of explosion use the early light to measure the star's radius and outer layers. A tested model gives them fitting tools that do not rely on untested simplifications.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is full radiation-hydrodynamics calculations of breakout for red supergiant and stripped progenitors at several radii and explosion energies. Test progenitors are chosen after the model is frozen and include a case not used to set the simplifications. The harness reports the breakout duration and peak luminosity errors, the early light curve error, and the time for one light curve on a 32-core node.
 

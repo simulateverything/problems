@@ -10,7 +10,6 @@ tags:
 - spectrum
 - emulator
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cluster-based methods, which need many spectra, could skip repeated exact solves for each parameter set.
@@ -42,9 +41,7 @@ The task is a surrogate for the low-lying spectrum of an eight-site Hubbard clus
 
 Methods that use cluster spectra, such as cluster perturbation schemes and some embedding methods, would run faster with a reliable surrogate. Students could also use it to explore cluster physics.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of an eight-site Hubbard cluster at the parameter values used. The benchmark uses 1,000 held-out parameter sets, chosen after the surrogate is frozen, including points near level crossings. The harness reports the eigenvalue error, the spectral weight error, and the evaluation time on one reference GPU.
 

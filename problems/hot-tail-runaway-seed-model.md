@@ -10,7 +10,6 @@ tags:
 - disruption
 - kinetic
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The size of the beam seed could be set by a calculation for each scenario, which narrows the spread in predicted beam currents.
@@ -39,9 +38,7 @@ The problem asks for a model of the seed density that matches a kinetic referenc
 
 Mitigation planners need the seed to know whether a planned shutdown is likely to make a dangerous beam. On day one, a team could compare two shutdown plans and see which one makes fewer seeds.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of kinetic seed calculations for a range of cooling times, densities and currents, and measured beam currents from public disruption data. The held-out cases are chosen before the model is built, and a further set is generated after the model is frozen. The harness reports the seed error and the beam outcome error on that set, and times one scenario on one 64-core node.
 

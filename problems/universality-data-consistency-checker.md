@@ -10,7 +10,6 @@ tags:
 - data checking
 - statistics
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Papers and databases could flag exponent sets that break known scaling relations, before they are cited.
@@ -42,9 +41,7 @@ The checker is a simple tool, but its value comes from being consistent and from
 
 Those who compile exponent tables, and those who review them, can use the checker to catch inconsistent sets before they spread. It helps students learn how the relations link the exponents.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from the textbook scaling relations for five standard universality classes, and from synthetic sets with known errors, some of which break a relation. The benchmark uses sets fixed after the tool is frozen, and a second batch held back for the final check. The harness reports the recall of violations on synthetic sets, the agreement with the textbook relations, and the batch run time.
 

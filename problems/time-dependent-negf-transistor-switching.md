@@ -10,7 +10,6 @@ tags:
 - quantum-transport
 - dynamics
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could check whether a nanoscale switch is fast and clean, including the transient currents that static calculations miss.
@@ -42,9 +41,7 @@ The method is known in principle, and reference calculations exist for small sys
 
 Circuit and device designers use transient currents to decide whether a switch is fast enough, and whether it produces unwanted spikes. A tool that resolves these effects would reveal problems that a steady-state model hides.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference transients come from a real-time calculation on 5 small devices, run on a 64-core CPU node with a high-accuracy time integrator. The test set includes devices generated after the code is frozen, with different gate geometries.
 

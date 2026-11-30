@@ -10,7 +10,6 @@ tags:
 - heisenberg-model
 - variational
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could study two-dimensional lattice models in the thermodynamic limit, with a variational method that can be checked against trusted benchmarks.
@@ -44,9 +43,7 @@ The task is to build an iPEPS code that reaches a trusted ground-state energy an
 
 Theorists studying two-dimensional magnets and lattice electrons would use it on day one to get infinite-lattice ground states for new models, where finite clusters are too small to answer the question.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values come from converged quantum Monte Carlo results for the square-lattice Heisenberg model, which is sign-free and has been studied in detail. The benchmark keepers choose held-out couplings and a further frustration parameter after the code is frozen, and use an independent Monte Carlo code for those. Reference hardware is one H100 GPU. The harness reports the energy error, magnetisation error and time.
 

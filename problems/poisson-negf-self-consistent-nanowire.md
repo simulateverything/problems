@@ -10,7 +10,6 @@ tags:
 - nanowire
 - convergence
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Nanowire transistor studies could be run across a full gate-voltage range without manual rescue of the convergence loop.
@@ -45,9 +44,7 @@ The coupling is standard. The difficulty is in the nonlinear feedback at low den
 
 Nanowire transistor designers use the self-consistent charge and potential to set gate control and threshold voltage. A reliable solver lets them run large design sweeps without manual tuning.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from a fixed-point solver with fine mixing, run on 50 combinations of gate voltage and nanowire geometry on one 32-core CPU node. The test set includes 20 combinations generated after the code is frozen, at gate voltages near threshold.
 

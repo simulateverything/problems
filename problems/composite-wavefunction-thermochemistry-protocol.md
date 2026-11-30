@@ -10,7 +10,6 @@ tags:
 - reaction energies
 - basis sets
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction energies for medium organic molecules could be predicted at near gold-standard accuracy on a workstation, instead of only for small test molecules.
@@ -45,9 +44,7 @@ A good recipe would let a researcher screen many candidate reactions with a trus
 
 Process chemists and reaction-mechanism researchers use reaction energies to decide which route to try in the lab. On day one, a researcher could rank five candidate syntheses by predicted energy and send only the best one to the bench.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from published CCSD(T) calculations at the complete basis set limit for the same small molecules, plus a set of reactions whose molecules are held out and chosen once by the benchmark keepers. The harness reports the mean absolute error on that held-out set, and it times each run on one 32-core CPU node. The recipe is frozen before the held-out molecules are generated.
 

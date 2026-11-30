@@ -10,7 +10,6 @@ tags:
 - flux-power
 - quasars
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Constraints on the neutrino mass, dark matter and the thermal state of the gas could be fitted to Lyman-alpha data with a model that runs in seconds, not hours.
@@ -39,9 +38,7 @@ The problem asks for an emulator of the flux power spectrum that is accurate aga
 
 Cosmologists testing neutrino mass and warm dark matter with the forest would use it on day one. It lets them run the full set of thermal and cosmological parameters against quasar data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data are hydrodynamical simulations of the intergalactic gas, with parameter sets chosen before freezing. A held-out set is drawn from the prior, and a second set drawn after freezing by the benchmark keepers reaches beyond the training range. The harness compares the one-dimensional flux power over the stated k and redshift range, and tests parameter recovery on 50 mock datasets built from the simulations. Timing is measured on one laptop CPU core.
 

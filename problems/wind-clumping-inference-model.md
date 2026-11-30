@@ -10,7 +10,6 @@ tags:
 - spectral-inference
 - radiative-transfer
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mass-loss rates of hot stars could be inferred reliably from spectra, which removes a large systematic error from massive-star evolution models.
@@ -35,9 +34,7 @@ Winds of hot stars are not smooth. Dense clumps form in the outflow, and the emi
 
 Evolution models of massive stars need their mass-loss rates. Mass loss decides whether a star keeps enough mass to explode as a supernova or to leave a black hole. A clumping-corrected rate removes a source of bias from these models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are the input mass-loss rates and clumping settings used to generate the synthetic spectra, from a published clumped-wind radiative transfer code. Synthetic spectra are computed with a clumped-wind radiative transfer code for a set of mass-loss rates and clumping settings. The held-out set uses clumping settings not in the training range, set after the method is frozen. The harness reports the recovered mass-loss rate against the input, the clumping bias, and the time for one inference on a 16-core node.
 

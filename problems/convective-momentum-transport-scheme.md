@@ -10,7 +10,6 @@ tags:
 - parameterization
 - climate models
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could place the jet streams and tropical winds more correctly, since convection shapes them.
@@ -39,9 +38,7 @@ This problem asks for a convective momentum transport scheme that works with an 
 
 Climate modellers would use it on day one to improve tropical winds and the placement of the jet stream. Weather forecasters would use it to improve wind forecasts near storms.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of convective momentum fluxes across a range of wind shears, plus observed zonal wind profiles from reanalysis data. The benchmark keepers hold back a hidden set of regions and seasons, generated after the scheme is frozen. The harness reports the momentum flux error, the wind profile error and the cost on one 64-core CPU node.
 

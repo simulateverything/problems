@@ -10,7 +10,6 @@ tags:
 - constitutive model
 - polymer melt
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could predict how a melt with a broad spread of chain lengths relaxes, without a full simulation for each grade.
@@ -41,9 +40,7 @@ The task is a solver that handles a broad chain-length spread, returns the full 
 
 Process engineers use relaxation spectra to predict die swell and sag in extrusion. On day one, a fast solver gives them the spectrum for a candidate grade in a minute, without a lab measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published linear viscoelastic data for several polydisperse polyethylene grades, plus their molecular weight distributions from size-exclusion chromatography. The held-out part is a set of grades not used to set the model constants. The harness compares the computed moduli with the measured ones and reports the run time on one CPU core set.
 

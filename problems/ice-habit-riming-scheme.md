@@ -10,7 +10,6 @@ tags:
 - riming
 - ice microphysics
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could predict where snow falls and melts, which matters for water supply and for ice sheet surface mass balance.
@@ -39,9 +38,7 @@ This problem asks for a snow and graupel scheme that predicts fall speed and rim
 
 Hydrologists, polar scientists and climate modellers would use it on day one to estimate snowfall and its timing over mountains and ice sheets. A better scheme would reduce a large source of error in snow forecasts and projections.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is particle-resolved calculations of fall speed for snow and graupel of different shapes and densities, plus particle-resolved storm simulations. Storm cases are split into training and held-out sets, and the held-out set is generated after the scheme is frozen. The harness reports fall speed errors across sizes, surface snowfall error in held-out storms and the cost on one 64-core CPU node.
 

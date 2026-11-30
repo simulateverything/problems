@@ -10,7 +10,6 @@ tags:
 - numerical-integration
 - perturbative-qcd
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Amplitude calculations with massive particles could be completed numerically at high precision, without waiting for analytic results.
@@ -42,9 +41,7 @@ The ask is a code that evaluates a standard set of two-loop master integrals wit
 
 Two-loop amplitudes with massive particles, such as top quarks and W and Z bosons, set the theory precision of several cross section predictions. Fast, accurate master integrals make these amplitudes usable in event generators.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values come from analytic results for a standard set of two-loop masters, where closed forms or high-precision series are known. The held-out part is a set of kinematic points that are chosen after the code is frozen, including points near thresholds. The harness compares the results with the reference, checks stability with an independent contour, and times the evaluation on one 64-core CPU node.
 

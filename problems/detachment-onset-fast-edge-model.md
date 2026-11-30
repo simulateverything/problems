@@ -10,7 +10,6 @@ tags:
 - reduced model
 - radiation
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Operators and designers could find the seeding and fueling levels that keep the divertor detached, before testing them on the machine.
@@ -39,9 +38,7 @@ The problem asks for a fast model that predicts the detachment onset and the att
 
 Operators and divertor designers aim to keep the plate in the detached state while the core stays hot. On day one, a team could map the operating window for a new design and pick settings to test first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is SOLPS-ITER runs across fueling and seeding levels for a set of divertor geometries, with onset points and attached or detached labels. The held-out geometries are generated after the model is frozen. The harness reports the onset density error and the classification accuracy, and times one operating point on one 64-core CPU node.
 

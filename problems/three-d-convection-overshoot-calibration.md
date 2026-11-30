@@ -10,7 +10,6 @@ tags:
 - mixing-length
 - gpu
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: One-dimensional stellar models could be calibrated against convection that is actually simulated in 3D, replacing guesses for how far convective layers reach.
@@ -38,9 +37,7 @@ Convection carries heat in stars. Hot gas rises, cools and sinks, and it churns 
 
 Stellar modellers choose overshoot values by hand. Asteroseismology and eclipsing binaries show these choices matter for ages of stars and clusters. A calibrated 3D result lets them pick values from a physical argument rather than from a fit to a few stars.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference runs come from a higher-resolution simulation of the same stellar envelope, run with a different numerical scheme. The test set is a small grid of envelopes at parameters not used in calibration, fixed before the solver is written. The harness reports overshoot depth and entropy profile errors against the reference, plus wall time on one H100 GPU.
 

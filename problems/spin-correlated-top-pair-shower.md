@@ -10,7 +10,6 @@ tags:
 - event-generation
 - decays
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Studies of top quark spin and of new physics in top pairs could use showered events where the angular distributions are correct.
@@ -45,9 +44,7 @@ The ask is a shower that keeps the spin correlations of a top pair and its decay
 
 Measurements of the top quark spin correlation and searches for new physics in top pair events depend on the lepton angular distributions. Correct showered samples are needed to compare these measurements with simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fixed-order calculation with spin correlations for top pair production with decays, and the same cross section settings. The held-out part is a set of kinematic bins chosen after the shower is frozen, including bins with a different top mass. The harness compares the lepton azimuthal correlation with the fixed-order result, checks the jet multiplicity against the reference, and times 10⁶ events on one 64-core CPU node.
 

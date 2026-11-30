@@ -5,7 +5,6 @@ short: Excitation energies and spectra as reliable as high-level coupled cluster
 field: chemistry
 tags: [excited states, TDDFT, EOM-CC, photochemistry, spectroscopy]
 difficulty: 75
-benchmark: needed
 status: open
 unlocks: Screening dyes, photocatalysts, OLED materials and photosensitive drugs with numbers you can act on.
 target:
@@ -19,7 +18,7 @@ compute: A few hundred GPU-hours for method development. The reference values la
 starting_points:
   - name: QUEST database
     url: https://lcpq.github.io/QUESTDB_website/
-    note: Hundreds of highly accurate vertical excitation energies. The natural core of the benchmark.
+    note: Hundreds of highly accurate vertical excitation energies. The natural reference set for checking.
   - name: PySCF TDDFT and EOM-CC
     url: https://pyscf.org
     note: Open implementations of both ends of the cost spectrum.
@@ -33,11 +32,11 @@ Whenever light does something to a molecule, whether it is absorbed by a solar c
 
 The cheap method everyone uses is time-dependent DFT. It is often good, sometimes badly wrong, and which one you get depends on choices that are hard to make in advance. It is known to fail on certain kinds of states, such as those where an electron jumps from one end of the molecule to the other. Accurate methods exist, but they cost orders of magnitude more.
 
-This problem asks for a method with the reliability of the expensive ones and the cost of the cheap one. It can be new theory, a learned correction, or a clever approximation. The benchmark doesn't care how.
+This problem asks for a method with the reliability of the expensive ones and the cost of the cheap one. It can be new theory, a learned correction, or a clever approximation. The checks don't care how.
 
-## The benchmark
+## How it gets checked
 
-Status: **needed**. Most of the reference data already exists in public databases of theoretical best estimates. The benchmark needs a held-out portion, a fixed set of molecules for the cost test, and a harness that runs both the submission and a reference TDDFT calculation on the same hardware.
+Most of the reference data already exists in public databases of theoretical best estimates. Checking needs a held-out portion, a fixed set of molecules for the cost test, and a script that runs both the submission and a reference TDDFT calculation on the same hardware.
 
 ## Where to start
 

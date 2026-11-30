@@ -10,7 +10,6 @@ tags:
 - mean-field
 - pairing
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The yrast line of heavy nuclei, the lowest energy at each spin, could be predicted reliably, which tells us how far nuclei can spin before they change shape.
@@ -35,9 +34,7 @@ When a nucleus spins fast, the rotation changes its shape and weakens the pairin
 
 Nuclear structure groups studying high-spin states would use the yrast predictions to plan experiments and to interpret measured bands. On day one, a user computes the yrast line for one heavy nucleus and compares it with a measured band.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured high-spin levels in nuclei with mass numbers 150 to 180, and results from an established cranking code at fixed spins for three nuclei. The benchmark fixes the nuclei and the functional before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports level errors, the agreement with the reference at fixed spin, and the run time on one 64-core CPU node.
 

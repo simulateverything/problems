@@ -10,7 +10,6 @@ tags:
 - cavity
 - quantum-chemistry
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mechanistic chemists could compare charged intermediates in several solvents on the same footing, instead of guessing which route is favoured in solution.
@@ -42,9 +41,7 @@ The task is to build a continuum treatment for charged species with a stated cav
 
 Organic and organometallic chemists would use it on day one to judge which of several charged routes is plausible in a given solvent, before running more costly calculations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured solvation free energies of ions from published thermochemistry, and high-level reference solvation energies for charged intermediates from published studies. The benchmark keepers hold out species not used in tuning the cavity model. The harness reports errors on held-out species and run time on the stated CPU node.
 

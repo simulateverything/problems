@@ -10,7 +10,6 @@ tags:
 - hydrogen
 - diffusion
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Barriers for small interstitial atoms in many metals could be estimated in seconds, so the effect of composition on their diffusion could be scanned.
@@ -45,9 +44,7 @@ The difficulty is that barriers vary over a wide range, and the model must be ac
 
 Materials engineers assessing hydrogen embrittlement or storage need diffusion rates for small atoms in many metals. On day one they would screen a list of alloys by predicted hydrogen diffusion, and choose which to test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from DFT nudged-elastic-band calculations with fixed settings, for interstitial hops in bcc and fcc metals. A blind set of 500 hops generated after the code is frozen is labelled by the benchmark keepers. Measured hydrogen permeation or tracer diffusion for one bcc metal is the external check. Reference hardware is one H100 GPU for predictions.
 

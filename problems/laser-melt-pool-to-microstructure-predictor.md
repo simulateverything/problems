@@ -10,7 +10,6 @@ tags:
 - microstructure
 - multiscale
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Printing engineers could choose laser settings that give the grain structure they need, and predict where a part will be too weak, before the print starts.
@@ -39,9 +38,7 @@ The ask is a multiscale tool that takes laser and alloy settings, predicts the m
 
 Additive manufacturing engineers in aerospace and medical implants would use it on day one. They would set a scan strategy, read the predicted grain structure and the risk of weak zones, and change the settings before a costly build.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are melt pool dimensions and grain maps measured by electron backscatter diffraction on printed samples from published studies of one alloy. The benchmark keepers hold back a held-out set of scan settings, which is not released. The harness reports the melt pool error, the grain size error on the held-out set, and the wall time on one H100 GPU.
 

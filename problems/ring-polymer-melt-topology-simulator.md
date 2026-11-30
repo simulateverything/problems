@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - viscosity
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials scientists could predict flow in ring-polymer melts, such as those made by some cyclic-polymer routes, before synthesis.
@@ -47,9 +46,7 @@ The task is a simulator that equilibrates ring melts without breaking rings and 
 
 Researchers working on cyclic polymers want to know how flow changes when chain ends are removed. On day one, a validated simulator lets them test whether a ring design will flow better or worse than a linear analogue.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is long, carefully equilibrated runs of bead-spring ring melts, generated with a public code. The held-out part is a set of ring lengths that are not used while developing the method. The harness checks viscosity and ring-threading statistics against the reference, and measures time to equilibrium on one H100 GPU.
 

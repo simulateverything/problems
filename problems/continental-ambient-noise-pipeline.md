@@ -10,7 +10,6 @@ tags:
 - surface-waves
 - data-processing
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could update a continent-wide crustal map each time new station data arrives, and compare the crust under different regions with the same method.
@@ -42,9 +41,7 @@ The task is to build an open, reproducible pipeline that takes raw continuous da
 
 Crustal geophysicists, geothermal explorers and groups mapping faults use these maps to find hot or weak zones in the crust. On day one, a group could compare the crust under two regions processed with the same settings, without rebuilding the processing chain by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Continuous waveforms for a withheld set of 500 stations come from public archives such as the IRIS Data Management Center (https://www.iris.edu). Reference dispersion curves come from a trusted workflow run by the benchmark keepers on the same data, and the withheld pairs are chosen after the pipeline is frozen. The resolution test uses a synthetic checkerboard model with known anomalies. The harness reports agreement with the reference, wall time and checkerboard recovery on one 64-core CPU node.
 

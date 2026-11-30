@@ -10,7 +10,6 @@ tags:
 - disruption
 - kinetic
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Runaway beam growth could be checked for each mitigation plan in a design study, not only in a few expensive runs.
@@ -42,9 +41,7 @@ The problem asks for a GPU solver for the runaway electron distribution, which r
 
 Disruption researchers need the runaway beam size to plan mitigation and vessel protection. On day one, a team could compare several mitigation plans in a day and choose the one that keeps the beam small.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of benchmark disruption cases run in an established kinetic runaway code, with the growth of the runaway current and the final momentum distribution. A second case with different electric field and density is generated after the solver is frozen and held out. The harness compares growth rates and distributions on both cases, and times one full run on one H100.
 

@@ -10,7 +10,6 @@ tags:
 - model-grid
 - stellar-evolution
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Astronomers could fit star models to observations with gradient methods instead of brute-force grids, and test thousands of masses and compositions in an afternoon.
@@ -38,9 +37,7 @@ A star is a ball of gas that balances its own weight against the pressure inside
 
 Stellar population studies, exoplanet host characterisation and galactic archaeology all fit star models to data. A research group could run a full grid for a survey sample, then ask which inputs the fit is most sensitive to, on the same day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference tracks come from MESA runs with published physics settings, for masses from 0.8 to 20 M☉ at solar and low metallicity. Half of the mass and metallicity values are held back and generated after the solver is frozen, so the solver cannot be tuned on them. The harness reports radius and luminosity error at matched ages, wall time for a fixed grid on a 64-core CPU node, and derivative accuracy against central finite differences of the solver itself.
 

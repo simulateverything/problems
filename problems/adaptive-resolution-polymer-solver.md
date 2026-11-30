@@ -10,7 +10,6 @@ tags:
 - multiscale
 - molecular dynamics
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A researcher could watch a polymer in a solvent at atomic detail, while the rest of the box runs cheaply, with no artificial boundary.
@@ -47,9 +46,7 @@ The task is a solver that handles the two resolutions in one run and keeps the i
 
 Polymer scientists use these hybrid runs to study solute or chain behaviour near an interface, such as a solvent around a coated particle. On day one, they could run a realistic region and a large surrounding bath in one job.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full atomistic run of the same box, generated with a public force field in GROMACS. The held-out part is a set of box shapes and interface positions the developers do not see during tuning. The harness compares density and chain structure in the detailed region, checks particle flux across the interface, and measures wall time on one H100 GPU.
 

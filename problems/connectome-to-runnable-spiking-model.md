@@ -10,7 +10,6 @@ tags:
 - spiking model
 - model building
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new connectome could become a runnable model in days, so modellers could test what the wiring alone predicts before adding guesses.
@@ -45,9 +44,7 @@ The problem is to build a pipeline that takes a connectome with cell classes and
 
 Modellers of insect and mouse circuits use connectomes to ask what the wiring predicts. A group that has just received a new dataset would build a first model on day one and use it to test a circuit hypothesis before any recordings exist.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is public connectome releases with cell-type labels, and separately, recordings of spontaneous activity from the same region. The harness holds out a set of cells and cell pairs from the connectome and checks predicted connection probabilities against the measured ones. The activity target uses recordings the pipeline does not see until the model is frozen. The harness reports accuracy, error and build time on one 32-core CPU node.
 

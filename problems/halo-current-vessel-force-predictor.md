@@ -10,7 +10,6 @@ tags:
 - reduced model
 - tokamak
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Vessel support checks could run as part of every plasma scenario, not only for the worst-case design.
@@ -39,9 +38,7 @@ The problem asks for a quick predictor of the peak sideways force and the peakin
 
 Vessel designers use the peak force to set support and bolt limits. On day one, a team could check a planned scenario's expected force and decide whether it needs to be redesigned.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured peak forces and peaking factors from public disruption data across several devices. The held-out devices are chosen before the model is built, and the model is then tested on them. The harness reports the force and peaking factor errors on those devices and times one scenario on one laptop CPU.
 

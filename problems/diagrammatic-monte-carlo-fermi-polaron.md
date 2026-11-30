@@ -10,7 +10,6 @@ tags:
 - series
 - stochastic
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cold-atom and many-body theorists could predict polaron energies and quasiparticle weights to the precision that ultracold-gas experiments now reach.
@@ -41,9 +40,7 @@ The task is to build a diagrammatic Monte Carlo code for the Fermi polaron that 
 
 Cold-atom physicists comparing measured polaron spectra with theory would use it on day one to get a reference value for an impurity in a Fermi gas that they can compare with experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference for the polaron energy and quasiparticle weight comes from a published high-order calculation and an independent Monte Carlo method at the same couplings. The benchmark keepers choose held-out interaction strengths after the code is frozen, and a second group runs the same couplings with their own code. Reference hardware is one 64-core CPU node. The harness reports the energy error, the weight error and the run time.
 

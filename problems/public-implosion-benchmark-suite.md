@@ -10,7 +10,6 @@ tags:
 - open data
 - implosion
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Implosion codes could be ranked on the same public experiments, so a team knows which code to trust for which kind of capsule.
@@ -39,9 +38,7 @@ This problem asks for that suite. It must cover a range of capsule designs, give
 
 Capsule code developers and reviewers would use the suite to check codes before they are used for design. On day one, a team would run its code on the suite and see which campaigns it fails, and where to look first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the set of published campaigns, with measured yields and velocities taken from the original papers and their stated uncertainties. A further set of inputs is generated with a fixed seed after the suite is frozen, and codes are scored on it against a reference code run on the same inputs. Scoring rules are fixed in advance.
 

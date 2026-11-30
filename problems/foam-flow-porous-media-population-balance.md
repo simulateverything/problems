@@ -10,7 +10,6 @@ tags:
 - population-balance
 - two-phase-flow
 difficulty: 84
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reservoir engineers could test a foam injection plan on a computer before drilling or injecting, and choose a surfactant and injection rate with fewer field trials.
@@ -42,9 +41,7 @@ The ask is a reusable, validated model that takes rock and fluid properties and 
 
 Reservoir and enhanced-recovery engineers would use it on day one to compare injection plans, pick a surfactant and check the expected oil recovery before committing to a large field test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The core-flood check compares pressure drop and gas mobility with published measurements of foam flow in sandstone, using only cases with full public data. The front check uses 30 random pore networks, generated after the model is frozen, solved by a trusted pore-network code. The harness reports the pressure and front-position errors and the wall time on the reference 64-core node. Field data is not used, because it is usually restricted.
 

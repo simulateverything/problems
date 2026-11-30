@@ -10,7 +10,6 @@ tags:
 - abundances
 - one-dimensional-model
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of red giant surfaces and the chemistry of old stars could be trusted across a range of masses, instead of being tuned to one dataset.
@@ -38,9 +37,7 @@ When a warm, heavy layer sits above a lighter one, the star can mix. This is cal
 
 Chemical tagging of stars and galactic archaeology depend on knowing what the surface of a red giant looks like. Researchers use these surfaces to read the chemistry of a stellar population. A prescription that works across masses lets them correct that reading.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured surface carbon isotope ratios and lithium abundances of field red giants with known masses, and three-dimensional simulations of thermohaline mixing at the same stellar conditions. Calibration uses one subset of giants. The test subset is chosen after the prescription is frozen. The harness reports the surface ratios, the lithium abundance, and the timing of a standard 1 M☉ track.
 

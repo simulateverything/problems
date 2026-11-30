@@ -10,7 +10,6 @@ tags:
 - antenna-subtraction
 - perturbative-qcd
 difficulty: 90
-benchmark: needed
 status: open
 reviewed: false
 unlocks: NNLO predictions for new processes could be generated from one framework, with the subtraction done automatically and the cancellation checked.
@@ -42,9 +41,7 @@ The ask is an automated subtraction framework for two-to-two processes at NNLO, 
 
 NNLO predictions are needed for the most precise comparisons between data and theory, for example in the measurement of Higgs and top quark properties. Automated subtraction would let groups add processes without a multi-year calculation for each.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published NNLO calculation of a standard two-to-two process, with its total cross section and differential distributions. The held-out part is a process not used in the validation, with a reference calculation released after the framework is frozen. The harness checks pole cancellation and the total cross section, compares distributions bin by bin, and records the run time on a 1000-core CPU cluster.
 

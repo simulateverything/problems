@@ -10,7 +10,6 @@ tags:
 - radiative-equilibrium
 - stellar-atmospheres
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Atmosphere grids for metal-rich and hot stars could include the blanketing from all lines, so that the temperature structure matches the spectra that are fitted.
@@ -35,9 +34,7 @@ A star's outer layers are heated and cooled by light. Millions of weak spectral 
 
 Spectroscopic surveys of metal-rich and hot stars fit models whose temperature structure depends on the lines. A grid with correct blanketing gives the temperatures and gravities the survey needs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a line-by-line radiative equilibrium calculation for a set of stars at solar and enhanced metallicity, computed with the same atomic data. A test set of stellar parameters not used in building the sampling is chosen after the solver is frozen. The harness reports the temperature structure and emergent flux errors, and the wall time for one model on a 32-core node.
 

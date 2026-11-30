@@ -10,7 +10,6 @@ tags:
 - simulation
 - public-health
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Health agencies could test school closures, vaccine rollouts and testing plans across thousands of runs in the days before a decision.
@@ -39,9 +38,7 @@ The problem asks for a simulator that is as faithful as a reference agent-based 
 
 Public health modellers and emergency planners use these simulators to compare response options. On day one, a planner would run a grid of school closure and testing policies across many random seeds, then compare peak hospital load across the grid before a briefing. A faster simulator means more scenarios fit into the window before the decision.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established agent-based model run on synthetic cities built from census-style population tables, so no personal data is needed. The benchmark fixes about 20 city and intervention scenarios, using a held-out list of random seeds that the benchmark keepers keep until the code is frozen. Entrants must match the reference's daily case and hospital counts on those scenarios. The harness reports agreement, run time on one H100 GPU, and run time on a 64-core CPU node.
 

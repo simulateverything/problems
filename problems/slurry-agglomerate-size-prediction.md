@@ -10,7 +10,6 @@ tags:
 - battery electrodes
 - particles
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Makers could test mixer speeds, blade shapes and mixing times on a computer, and keep the conductive network intact without trial production runs.
@@ -42,9 +41,7 @@ A working tool would let a plant tune its mixing recipe on a computer before run
 
 Slurry formulators and process engineers choose mixing recipes for each new active material. On day one, a formulator would run a sweep over blade speeds and mixing times, pick the settings that keep the conductive network connected, and send only those to a pilot mixer.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from fully resolved discrete-element simulations of the same mixer, run with a fixed open code and documented contact parameters. Twenty mixing setups are held out, chosen once by the benchmark keepers and never used in model development. The harness compares agglomerate size percentiles and the connected carbon fraction on these setups, and measures run time on one H100 GPU.
 

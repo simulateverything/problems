@@ -10,7 +10,6 @@ tags:
 - hartree-fock
 - quantum chemistry
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Routine Hartree-Fock and density functional runs on medium molecules could finish in minutes on one graphics card, instead of hours on a server.
@@ -45,9 +44,7 @@ A reliable GPU kernel would give chemists a fast self-consistent field solver th
 
 Chemists running screening studies of many molecules need Hartree-Fock and density functional energies at scale. On day one, a group screening a library of two hundred candidate ligands could finish the set in an afternoon on one GPU.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference matrices come from the CPU density fitting code with the same basis and auxiliary sets, generated before the port is frozen. A held-out set of molecules is chosen once by the benchmark keepers and never used in development. The harness compares matrix elements against the reference, and times a 200-basis-function Hartree-Fock single point on one H100 GPU and the same calculation on one 32-core CPU node.
 

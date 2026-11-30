@@ -10,7 +10,6 @@ tags:
 - white-dwarfs
 - shock-capturing
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Explosion models could be run in two and three dimensions for many white dwarf masses and compositions, instead of a few showcase runs.
@@ -38,9 +37,7 @@ A white dwarf that explodes is a sphere of carbon and oxygen, a few thousand kil
 
 Teams that model Type Ia explosions for cosmology need many explosion models to span the white dwarf population. A faster code lets them run the full set and see how the brightness depends on the initial star.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published two-dimensional explosion calculation with the same setup, equation of state and burning model, run at matching resolution on a CPU cluster. The test set of white dwarf masses and compositions is chosen after the code is frozen, with some not used in the code tests. The harness reports the ejecta profile errors against the reference, the conservation drift over a run, and the wall time for one 2D explosion on one H100.
 

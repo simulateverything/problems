@@ -10,7 +10,6 @@ tags:
 - parameter estimation
 - flux towers
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Land carbon projections could rest on settings checked against thousands of flux towers, not on a few hand-tuned runs.
@@ -45,9 +44,7 @@ This problem asks for a calibration method that uses a fast emulator of the mode
 
 Modellers who project land carbon uptake need parameter values that hold across climates and vegetation types. A calibrated model with honest error bars can be used to test how land carbon responds to warming, and where the model cannot yet match what towers see.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Sites are split into training and held-out groups. Calibration uses only the training sites. Each held-out site has its measured monthly carbon and water fluxes, drawn from public flux tower records. The emulator is also tested on fresh parameter sets that were not used in training, against full model runs.
 

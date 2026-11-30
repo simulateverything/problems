@@ -10,7 +10,6 @@ tags:
 - particle packing
 - transport
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrode designers could screen particle size and porosity choices across thousands of virtual electrodes before running any slower model or cell test.
@@ -42,9 +41,7 @@ A working tool would let designers screen thousands of electrode options in a da
 
 Electrode engineers use screening models to choose particle sizes, binder content and coating thickness. On day one, a team would generate a few hundred candidate packings, rank them by predicted high-rate capacity, and send only the top ten to slower simulations or cell tests.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a continuum electrode model and from resolved particle-scale transport simulations, both run on the same generated packings using a fixed, documented open packing code. Ten packings are held out and never used to build the mapping. The harness reports capacity error at 1C and 5C and rate-capability error on this held-out set, and measures run time on one 16-core CPU node.
 

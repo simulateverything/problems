@@ -10,7 +10,6 @@ tags:
 - laser fusion
 - reduced model
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Laser energy coupling could be predicted for each shot, so designs stop depending on trial and error at high laser intensity.
@@ -39,9 +38,7 @@ This problem asks for a reduced model of stimulated scattering that predicts the
 
 Laser fusion teams use scattering predictions to choose laser intensity and wavelength for each campaign. On day one, a team would run the model on the planned target profiles and reject plans where the predicted scatter exceeds the energy budget.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured scattering fractions from published experiments, and growth rates from kinetic simulations on a public set of plasma profiles. A held-out set of profiles is generated with a fixed seed after the model is frozen, and each is checked against a kinetic reference. Measured data are used only as a final test, and never for fitting.
 

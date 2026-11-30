@@ -10,7 +10,6 @@ tags:
 - kinetic
 - fusion
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mirror-based fusion concepts could be screened by a common code, so promising ones get built and weak ones are dropped early.
@@ -39,9 +38,7 @@ This problem asks for an open code that computes the end-loss rate for a mirror 
 
 Teams working on mirror and other open-ended fusion concepts need to compare geometries quickly. On day one, a team would run the code on a set of end-plug designs and pick the two with the lowest loss for a detailed study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are loss rates from Monte Carlo runs on a public set of mirror geometries and plasma profiles. A held-out set of geometries is generated with a fixed seed after the code is frozen, and each is checked against a full Monte Carlo run with the same inputs. Simple cases with analytic loss rates anchor the checks.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - tracking
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Triggers could use full tracks, not only hits, at the luminosity of future runs, which would sharpen the selection of hard collisions and their decay products.
@@ -42,9 +41,7 @@ The task is to build a track finder that reaches high efficiency and a low fake 
 
 Tracking groups in future high-luminosity experiments need fast track finding for both the trigger and the offline reconstruction. On day one, a team could run the finder on simulated events at high pileup and compare its efficiency with its current tracking chain.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the generator truth, together with the offline Acts tracking chain run on the same events. Simulated events at 200 pileup vertices are generated with the full detector geometry, after the code is frozen. The harness matches the found tracks to the generator truth and reports the efficiency for tracks above 1 GeV, the fake rate, and the time per event on one NVIDIA H100 GPU.
 

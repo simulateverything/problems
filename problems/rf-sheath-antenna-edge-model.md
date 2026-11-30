@@ -10,7 +10,6 @@ tags:
 - heating
 - wall
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Antenna designs and power limits could be set by a model that predicts the edge voltage, not by a safety margin applied to the whole system.
@@ -39,9 +38,7 @@ The problem asks for a model that predicts the rectified sheath voltage and the 
 
 Heating and wall teams need the sheath voltage to set antenna power limits and to protect the wall. On day one, a team could check whether a planned antenna setting exceeds the voltage limit, and reduce its power before the shot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured rectified sheath voltages from public ICRF discharges, and wall heat fluxes from an edge code for a set of antenna geometries. The held-out discharges and geometries are chosen before the model is built, and a further set is generated after the model is frozen. The harness reports the voltage and heat flux errors on the held-out set, and times one case on one 64-core node.
 

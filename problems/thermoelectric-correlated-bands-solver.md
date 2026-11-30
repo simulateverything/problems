@@ -10,7 +10,6 @@ tags:
 - correlated bands
 - transport
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Thermoelectric and transport studies of correlated materials could be checked with one consistent set of numbers, not several rough ones.
@@ -42,9 +41,7 @@ The task is a solver for the Seebeck and Nernst response of a correlated lattice
 
 Thermoelectric researchers and quantum materials groups use these coefficients to rank materials and to test models. A consistent solver means a model that fits the Seebeck data can be checked against the resistivity from the same calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact Kubo responses on a 12-site Hubbard cluster, and from a converged reference on a 2D lattice. The benchmark uses model parameters fixed after the code is frozen, and a second lattice size held back for the final check. The harness reports the Seebeck error at the cluster and lattice level, and the wall time for a temperature scan on one reference node.
 

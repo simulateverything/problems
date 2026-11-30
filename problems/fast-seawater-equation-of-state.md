@@ -10,7 +10,6 @@ tags:
 - density
 - numerical methods
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could compute density and its derivatives at every grid point without slowing down, which keeps the physics of the water correct.
@@ -42,9 +41,7 @@ This problem asks for a fast routine that evaluates seawater density and its der
 
 Every ocean model uses this formula, so a faster or more consistent version would be used on day one in almost any ocean code. It removes a small source of error that spreads through mixing and circulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published seawater equation of state with its official coefficients, evaluated on a grid of temperatures, salinities and pressures. A hidden set of points, drawn from the full range and generated after the routine is frozen, is held back by the benchmark keepers. The harness reports the relative error on values and derivatives, the derivative check and the time for 10⁸ calls on one 64-core CPU node.
 

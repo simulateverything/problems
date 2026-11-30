@@ -10,7 +10,6 @@ tags:
 - gas optics
 - climate models
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could run radiation more often, which makes the sunlight and heat they see closer to the real atmosphere.
@@ -39,9 +38,7 @@ This problem asks for a GPU version of such a radiation code. It should match th
 
 Climate and weather model developers would use it on day one to run radiation at a higher frequency or on finer grids without a large increase in cost. Radiation is one of the costliest parts of the model when it runs on a GPU-based machine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the original CPU code run on a set of atmospheric profiles drawn from reanalysis and model output, with a range of gas amounts, cloud and surface conditions. Some profiles are held back: the benchmark keepers generate a hidden set after the port is frozen. The harness reports the flux errors on the hidden set, the CPU and GPU difference and the wall time for 10⁶ columns on one H100 GPU.
 

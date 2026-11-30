@@ -10,7 +10,6 @@ tags:
 - confidence score
 - machine learning
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A user could see which parts of a predicted model to trust, and which to ignore, without needing to know the internals of the predictor.
@@ -45,9 +44,7 @@ The task is to build a confidence layer that maps raw model outputs to a probabi
 
 Researchers who use predicted structures in drug design, mutation planning or teaching. They use it on day one to decide which parts of a model to show, to drop, or to re-check with another method, rather than trusting a single colour-coded map.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Build a calibration set from experimentally solved structures released after the predictor's training cutoff, and split it by fold family so that the test set shares no close relatives with the calibration set. Run the predictor once per target, then score each residue's true deviation after optimal superposition. Report calibration error and ranking quality on the held-out families, timing on one H100.
 

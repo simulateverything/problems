@@ -9,7 +9,6 @@ tags:
 - homologues
 - phasing
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Crystallographers could solve more structures from a distant relative, without the costly heavy-atom experiments needed for new phases.
@@ -44,9 +43,7 @@ The problem asks for a method that takes a crystal dataset and a target sequence
 
 Crystallography groups working on enzymes and proteins from newly sequenced organisms often have no close template. On day one, a team would run the method on a stalled dataset and see whether a solution emerges from its distant relative.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions are deposited crystal structures in the wwPDB archive, with their datasets where public. Datasets are held out by protein family, and a blind set of recent datasets with templates of 30 to 50 per cent identity, kept back by the benchmark keepers, gives the final score. The harness reports the success rate, final R-free against the deposited model, and runtime on one 16-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - automation
 - open source
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone could run fast density-fitted chemistry on a new element or ligand without waiting for a specialist to tune a basis set by hand.
@@ -45,9 +44,7 @@ A working tool would let every chemist run density-fitted calculations on unusua
 
 Computational chemists, drug designers and materials scientists use density fitting in almost every routine calculation. A chemist working on a new catalyst with an unusual metal would use the tool on day one to start a calculation without searching the literature for a suitable basis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from calculations with published, hand-tuned auxiliary basis sets for the elements that have them, using the same orbital basis. The harness measures the correlation energy error on a held-out set of molecules that the optimizer never sees, chosen once and kept by the benchmark keepers. Speed is measured on one 8-core CPU node.
 

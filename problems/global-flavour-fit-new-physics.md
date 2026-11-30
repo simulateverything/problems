@@ -10,7 +10,6 @@ tags:
 - effective couplings
 - b decays
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Flavour data could be used as one constraint on every new-physics model, with the correlations between measurements included, rather than as a check on one observable at a time.
@@ -39,9 +38,7 @@ The task is to build an open global flavour fit that includes the correlations a
 
 Model builders and flavour physicists use global fits to decide which new-physics models survive the flavour data. On day one, a group could enter its model's coefficients and see how well they fit the full data set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full global flavour fit by an established group, run on the same data. Pseudo-data sets are generated after the code is frozen. The harness compares the best-fit coefficients, their intervals and the χ² with the reference, and times one full fit on one 64-core CPU node.
 

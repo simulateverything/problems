@@ -10,7 +10,6 @@ tags:
 - orbital optimization
 - active space
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Multireference calculations on transition-metal complexes could use larger active spaces on a single GPU node, instead of being cut down to fit the CPU budget.
@@ -45,9 +44,7 @@ Faster CASSCF would let inorganic and organometallic chemists use larger active 
 
 Inorganic chemists who study spin states of metal complexes need active spaces large enough to capture the metal and its ligands. On day one, a team could run a CASSCF with a larger active space on a complex they would otherwise have trimmed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from the CPU CASSCF in a trusted code on the same active spaces and basis, generated before the port is frozen. A held-out set of transition-metal complexes is chosen once by the benchmark keepers. The harness compares converged energies and the state reached, and times a 16-orbital CASSCF on one H100 and the orbital optimization on one 32-core CPU node.
 

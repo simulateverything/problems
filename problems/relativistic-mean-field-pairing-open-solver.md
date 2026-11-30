@@ -10,7 +10,6 @@ tags:
 - open-source
 - nuclear-structure
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could compare relativistic and non-relativistic functionals on the same footing, using one tested solver.
@@ -35,9 +34,7 @@ Relativistic mean-field models describe nuclei with the same kind of forces as t
 
 Nuclear theorists who work in the relativistic framework would use it as a common base for functional tests. On day one, a user runs the solver for a chosen nucleus and compares the binding energy and radius with a reference.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are from an established relativistic code for the same functional and pairing treatment, on a fixed set of nuclei. The benchmark fixes the set before the freeze. A held-out set of nuclei, chosen by the benchmark keepers after the freeze, is used for the final check. The harness reports energy and radius differences, the run time on one laptop CPU, and the test-suite result.
 

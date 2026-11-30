@@ -10,7 +10,6 @@ tags:
 - statistics
 - floods
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Flood planners could get heavy-rain estimates for any location, with the warming signal and its uncertainty.
@@ -42,9 +41,7 @@ This problem asks for a statistical model that pools gauges sensibly, gives heav
 
 Flood planners, drainage engineers and insurers need estimates of hourly heavy rain at specific places. A pooled model that says how these estimates depend on temperature would help them plan for a warmer climate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured hourly rainfall from national gauge networks, held out by station and by year. A few hundred stations are held out by the benchmark keepers, and the years chosen for testing are kept back as well. The fit is frozen before testing. Compare the return levels and temperature scaling at held-out stations.
 

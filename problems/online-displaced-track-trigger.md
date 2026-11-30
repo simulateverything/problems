@@ -10,7 +10,6 @@ tags:
 - tracking
 - real time
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches for long-lived particles could record their events directly, instead of depending on rare triggers that miss most of them.
@@ -42,9 +41,7 @@ The task is to build a trigger-level tracking method that finds displaced tracks
 
 Search physicists who look for long-lived particles would use the trigger to keep these events. On day one, a trigger group could run the method on simulated displaced decays and compare its efficiency with the current trigger.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated events with displaced decays at several distances are generated with pileup, and the sample is generated after the code is frozen. The harness compares the trigger tracks with the offline tracks and the generator truth, and reports the efficiency, fake rate and latency.
 

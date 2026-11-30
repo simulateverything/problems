@@ -10,7 +10,6 @@ tags:
 - coarsening
 - solubility
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Emulsion makers could predict how the droplet size of a product will drift over its shelf life, and test a new ingredient mix before a long storage trial.
@@ -39,9 +38,7 @@ The ask is a reusable population balance solver that takes a solubility law and 
 
 Food and personal-care chemists would use it on day one to predict how the droplet size of a product will change during storage, and to test whether an added ingredient slows the change enough to meet a shelf-life target.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The late-time check compares the mean radius growth with the Lifshitz-Slyozov-Wagner scaling law, which is exact in the long-time limit. The fresh-start check uses 100 random initial size distributions, generated after the solver is frozen, solved by a trusted finite-volume code on a fine grid. The harness reports the mean radius error, the distribution error, and the wall time on the reference laptop.
 

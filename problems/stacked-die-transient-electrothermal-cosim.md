@@ -10,7 +10,6 @@ tags:
 - transient
 - chip thermal
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could find thermal throttling and failures in stacked-memory or stacked-logic designs before tape-out.
@@ -42,9 +41,7 @@ The task is an open simulator that runs electrical and thermal models together o
 
 Designers of 3D-stacked memory and logic would use it to check throttling and peak temperatures for each workload. On day one they could compare stack options and workloads, and choose which designs need a full coupled run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions are fully coupled runs of an electrical circuit model and a finite-element thermal model, with a time step small enough to converge. Five held-out stacks, defined after the code is frozen, test generalisation. Workload traces come from synthetic patterns recorded with the release. Timing is on one H100 GPU for a four-die stack over 10 ms. Report the time step and mesh.
 

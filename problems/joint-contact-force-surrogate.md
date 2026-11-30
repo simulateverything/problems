@@ -10,7 +10,6 @@ tags:
 - musculoskeletal
 - implants
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Implant designers and rehabilitation clinicians could screen device designs and walking plans for many people, in a single visit.
@@ -42,9 +41,7 @@ The problem is to build a surrogate that predicts hip and knee forces across a g
 
 Orthopaedic device engineers would use the surrogate to screen implant designs against many walking patterns. Rehabilitation clinicians could use it during a single clinic visit to compare walking plans for a patient.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are joint forces measured by instrumented implants in published studies, paired with motion capture and ground reaction forces from the same walking trials. Training uses whole subjects, and benchmark keepers hold out a separate set of subjects, unseen during training, and score them once. The harness predicts peak forces and full cycle curves for each held-out trial, compares them with the measured forces, and times one gait cycle on the stated CPU.
 

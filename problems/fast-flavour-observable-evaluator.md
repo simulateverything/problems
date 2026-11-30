@@ -10,7 +10,6 @@ tags:
 - branching ratio
 - fast evaluation
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Model builders could test a new flavour-violating model against the full set of B and K decay data in a single scan, instead of checking a handful of observables by hand.
@@ -39,9 +38,7 @@ The task is to build a fast evaluator for a standard set of B and K decay observ
 
 Flavour theorists and model builders use these observables to test new physics. On day one, a group could enter a model's parameters and check its predictions against all the observables in the set, with the reference evaluation for comparison.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the flavio evaluation of the 40 observables on the same input set. Fresh parameter points are drawn after the evaluator is frozen, so the evaluator cannot be tuned to them. The harness reports the largest relative difference from the reference for each observable.
 

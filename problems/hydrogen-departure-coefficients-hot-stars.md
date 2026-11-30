@@ -10,7 +10,6 @@ tags:
 - departure-coefficients
 - spectroscopy
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Temperatures and gravities of hot stars could be read from hydrogen lines with the departures from equilibrium included, not corrected by eye.
@@ -35,9 +34,7 @@ In hot stars, the hydrogen atoms are not in thermal balance with the radiation. 
 
 Analyses of hot stars, including those in clusters that date stellar populations, use the Balmer lines to set temperatures and gravities. A fast accurate solver removes a source of bias from these analyses.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full non-equilibrium calculation of hydrogen for model atmospheres spanning A and B star parameters. A test set of atmospheres, chosen after the solver is frozen, covers temperature and gravity values not used in calibration. The harness reports equivalent width and profile errors, the temperature bias from synthetic spectra, and solve time on one CPU core.
 

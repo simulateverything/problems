@@ -10,7 +10,6 @@ tags:
 - dispersive-materials
 - parameter-sweep
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could run a full sweep of metasurface shapes overnight on one GPU, not over weeks on a cluster.
@@ -47,9 +46,7 @@ The task is a GPU FDTD code for unit cells with dispersive materials. It must ma
 
 Metasurface designers in optics, sensing and displays would use this on day one to screen candidate shapes before they make a mask. A fast, checked sweep lets them pick a handful of designs to fabricate, saving days of cluster time and fewer weak designs reach the clean room.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data comes from MEEP, run on the same mesh with the same material models, for 50 unit cells that the author never sees. A benchmark keeper generates these cells after the code is frozen, so they cannot be tuned against. The harness compares transmitted amplitude and phase, and checks energy conservation on lossless cells. Speed is timed on one H100 GPU for a 1000-cell sweep at the stated mesh.
 

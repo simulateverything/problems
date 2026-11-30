@@ -10,7 +10,6 @@ tags:
 - atomistic
 - multiscale
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coarse runs could be used for slow chain dynamics, then zoomed back to atoms to study local chemistry, such as how a crack forms in a plastic.
@@ -47,9 +46,7 @@ The task is a backmapping tool that rebuilds atomic detail quickly and gives a m
 
 Materials scientists use backmapped melts to study how a plastic fails at the atom level, starting from a slow coarse run. On day one, a fast rebuild lets them check a coarse result at atomic detail in an afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of atomistic melts generated with a public force field, each paired with its coarse model. The held-out part is a set of chain lengths and densities the developers do not see during tuning. The harness measures density, torsion distributions, close contacts and energy after relaxation, and the rebuild time on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - perturbation-theory
 - large-scale-structure
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Thousands of approximate boxes could be made for one full-run budget, which would make covariance and emulator training far cheaper.
@@ -42,9 +41,7 @@ The ask: a COLA-type simulator that matches full N-body runs on large scales and
 
 Survey analysis needs many simulated universes to estimate errors. On day one, a team would make a large set of approximate boxes and check the scatter of their statistics before buying full runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full N-body run with the same initial conditions, from a validated code. Test boxes use seeds chosen after the simulator is frozen. The harness reports the power spectrum error below 0.2 h/Mpc, the halo mass function error above 10¹³ solar masses, and the wall time ratio, all on one 64-core CPU node.
 

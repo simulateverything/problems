@@ -10,7 +10,6 @@ tags:
 - two-dimensional
 - electrons
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Two-dimensional electron models could be solved variationally at finite doping, a regime where spin-only tensor networks do not apply.
@@ -44,9 +43,7 @@ The task is to build a fermionic PEPS library that handles spinful electrons on 
 
 Theorists studying doped two-dimensional electron models would use it on day one to get variational states for mobile electrons, a regime that spin-only tensor networks cannot describe.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 4×4 spinful Hubbard cluster gives an exact energy. The 6×6 particle-number and sign checks use a trusted quantum Monte Carlo result on the same parameters, and held-out models are chosen by the benchmark keepers after the library is frozen. Reference hardware is one H100 GPU. The harness reports the energy error, expectation values and time.
 

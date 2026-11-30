@@ -10,7 +10,6 @@ tags:
 - outliers
 - weather stations
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecast systems could use more station data without a team of analysts checking each report by hand.
@@ -39,9 +38,7 @@ This problem asks for an automatic quality control method that flags bad reading
 
 Forecast centres run quality control before every assimilation cycle. Fewer bad readings means fewer errors in the analysis, and a clear rule set helps station networks find faulty instruments sooner.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of readings labelled by trained analysts as good or bad, from a public archive of past station reports. Stations and months are split, and a held-out period is kept back by the benchmark keepers and added after the code is frozen. Scores are computed against the analyst labels.
 

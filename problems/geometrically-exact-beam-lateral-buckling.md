@@ -10,7 +10,6 @@ tags:
 - frames
 - steel
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could check the sideways buckling of many beams in a building model at once, instead of applying a simplified code formula to each one.
@@ -42,9 +41,7 @@ The ask is a beam element that captures lateral-torsional buckling and its post-
 
 Structural engineers checking steel frames would use it on day one. They would run the frame with the element, read off the buckling moment for each beam, and compare it with the code check for each member.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Closed-form elastic solutions for lateral-torsional buckling of I-beams under uniform moment provide the first reference. Fine-mesh shell models of the same beams provide the post-buckling reference, and they are generated for fresh section shapes after the code is frozen. The harness reports the buckling moment error, the post-buckling path error, and the frame run time on one reference laptop CPU.
 

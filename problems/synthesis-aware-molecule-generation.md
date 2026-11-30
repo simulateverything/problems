@@ -9,7 +9,6 @@ tags:
 - retrosynthesis
 - molecules
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could judge a generated molecule by its likely cost and steps, and stop ordering structures that no lab can make in a reasonable time.
@@ -44,9 +43,7 @@ The problem asks for a generator that proposes molecules together with a route t
 
 Medicinal chemists and process groups use synthesis-aware generation to focus their effort on molecules they can actually make. On day one, a team would generate candidates around a lead, drop the ones with no short route, and send the rest to a chemist for review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference routes come from published reaction datasets and from route lengths found by an open planner on a fixed stock list. Expert difficulty ratings for a held-out molecule set are the second reference. Molecules are held out by scaffold, and a blind set generated after the code is frozen gives the final score. The harness reports route success, rank agreement with the reference route length, and runtime on one H100 GPU and one 32-core CPU node.
 

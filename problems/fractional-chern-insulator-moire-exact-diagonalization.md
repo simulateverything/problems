@@ -10,7 +10,6 @@ tags:
 - flat-bands
 - topological-order
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could predict which moiré bands host fractional topological states, and what their gap and Hall response should be, before measuring them.
@@ -41,9 +40,7 @@ The task is to build an exact diagonalization tool for interacting electrons in 
 
 Materials researchers studying moiré bands would use it on day one to predict whether a given filling and interaction gives a fractional Chern insulator, which guides which devices to make.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference from an independent exact code on 6-electron clusters gives the energy and topology reference. The held-out clusters and interaction strengths are chosen by the benchmark keepers after the tool is frozen, and their reference values come from the independent code. Reference hardware is one 32-core CPU node with 256 GB memory. The harness reports the energy error, the topology agreement and the run time.
 

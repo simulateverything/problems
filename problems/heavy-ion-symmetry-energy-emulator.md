@@ -10,7 +10,6 @@ tags:
 - emulator
 - nuclear-matter
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heavy-ion experiments and neutron star modellers could share one symmetry energy constraint, computed from the same transport model and data.
@@ -37,9 +36,7 @@ Heavy-ion collisions in the laboratory heat and compress nuclear matter for a sh
 
 Heavy-ion and nuclear structure groups want a single constraint on the symmetry energy that they can share with neutron star modellers. On day one, a group feeds its flow data into the pipeline and gets a constraint on the slope of the symmetry energy with an uncertainty band.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from full transport runs on fresh parameter sets generated after the emulator is frozen. Published flow and yield measurements from heavy-ion experiments are split into training and held-out sets, and benchmark keepers hold back a blind set of observables that the author never sees. The harness scores emulator error and coverage, and times one inference on an 8-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - organic chemistry
 - automation
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could predict which pericyclic reactions proceed and under what conditions, without designing each transition state by hand.
@@ -45,9 +44,7 @@ A reliable search would give chemists a barrier for a new pericyclic reaction wi
 
 Synthetic chemists use pericyclic reactions to build rings with defined stereochemistry. On day one, a team designing a cycloaddition could compare the barriers for the candidate stereoisomers and pick the route that gives the product they want.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from published high-level calculations on pericyclic reactions, generated before the search is frozen. A held-out set of reactions is chosen once by the benchmark keepers, drawn from classes not used in design. The harness reports barrier errors, the fraction of correct transition states, and the number of calculations on that set, using one 32-core CPU node.
 

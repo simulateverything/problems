@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - dosing
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A small team could check a dosing idea for a group that is hard to study, such as children, in an afternoon.
@@ -41,9 +40,7 @@ The problem is to build an open, fast model that predicts concentration profiles
 
 Pharmacologists and dose-planning teams would use the model on day one to compare dosing schedules for groups that cannot be trialled easily. An open tool with checked uncertainty lets a small team run these checks without a commercial licence.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are drug concentration-time profiles and exposure measurements from published clinical studies, collected by the benchmark keepers into a curated set with each source recorded. Compounds are split by chemical family. Benchmark keepers keep a held-out final set of compounds, a blind set never added to the curated data, and score it once. The harness reports the fold errors, the share of profiles within a factor of 2, and the interval coverage, and times 1,000 virtual patients on the stated CPU.
 

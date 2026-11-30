@@ -10,7 +10,6 @@ tags:
 - power-spectrum
 - emulation
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysis of nonlinear clustering could use cheap boxes at many cosmologies, which would make the full survey pipeline feasible.
@@ -41,9 +40,7 @@ The ask: an approximate simulator on one GPU that matches full N-body power spec
 
 Survey teams need simulations that cover the nonlinear scales of their data at many cosmologies. On day one, a team would run this simulator across a grid of models and use it to compute covariance matrices for their analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full N-body run from a validated code with the same initial conditions. Test cosmologies are chosen after the simulator is frozen, and seeds are fresh. The harness reports the power spectrum error up to 1 h/Mpc, the halo mass function error above 10¹³ solar masses, the worst case across test cosmologies, and the wall time on one H100 GPU against a full run on the same card.
 

@@ -10,7 +10,6 @@ tags:
 - dynamical exponent
 - universality
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Thermodynamic and transport data near quantum critical points could be tested against one scaling law, with the temperature range set by the data.
@@ -42,9 +41,7 @@ The task is a tool that fits the finite-temperature scaling form to data, choose
 
 Experimentalists who measure specific heat or susceptibility near a quantum critical point use the scaling form to identify its universality class. A consistent tool would make those identifications comparable across materials.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic datasets built from a known scaling form, and from published finite-temperature data for three standard models with the reported exponents. The benchmark uses synthetic parameters fixed after the tool is frozen, and a second set of published datasets kept back for the final check. The harness reports the recovered exponents, the collapse residual against published scatter, and the fit time.
 

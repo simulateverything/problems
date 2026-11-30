@@ -10,7 +10,6 @@ tags:
 - event-generation
 - polarization
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses that use tau decay angles, such as tests of tau polarization, could use showered samples without losing the correlations.
@@ -42,9 +41,7 @@ The ask is a tool that keeps the tau polarization through the decays in a genera
 
 Tau decay angles are used to test the lepton couplings of the Z and W bosons and to separate signal from background in searches for new particles that decay to tau pairs. Correct decays are needed for these tests.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fixed-order calculation of Z to tau pair production with polarization-dependent decay distributions, and the measured tau branching fractions from a public compilation. The held-out part is a second production process, such as W to tau neutrino, not used in development. The harness compares polarization and angle distributions with the fixed-order result, checks the branching fractions, and times the decays on a laptop CPU.
 

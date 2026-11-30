@@ -10,7 +10,6 @@ tags:
 - critical-temperature
 - electronic-structure
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could screen iron-based compounds and doping levels for higher transition temperatures, guided by a pairing estimate rather than trial synthesis alone.
@@ -44,9 +43,7 @@ The task is to build an estimator that takes the electronic structure of an iron
 
 Groups trying to raise the transition temperature of iron-based superconductors would use it on day one to choose which compounds or doping levels to synthesise first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured transition temperature for held-out iron-based compounds, with the held-out set of 15 chosen by the benchmark keepers after the estimator is frozen. Eight of them are used for the temperature test. Reference hardware is one 64-core CPU node. The harness reports the rank correlation, the temperature error and the run time.
 

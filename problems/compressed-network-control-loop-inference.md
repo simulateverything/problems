@@ -10,7 +10,6 @@ tags:
 - plasma control
 - latency
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Learned controllers could run on ordinary control hardware, which makes them practical on real machines.
@@ -39,9 +38,7 @@ This problem asks for a compressed version of a plasma control network that runs
 
 Control teams want learned controllers that run on the hardware they already have. On day one, a team would compress its network and run it in the control software on a bench test, checking the latency and the outputs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the outputs of a full control network on a public set of operating points and closed-loop simulations. A held-out set of operating points is chosen with a fixed rule after the compressed model is frozen, and each output is compared with the full network on the same inputs. The test includes points at the edge of the operating range.
 

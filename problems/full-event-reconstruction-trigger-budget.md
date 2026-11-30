@@ -10,7 +10,6 @@ tags:
 - full detector
 - real time
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experiments could make their final physics decisions online, on the full reconstructed event, and so record far more of the data that matters.
@@ -42,9 +41,7 @@ The task is to build a full event reconstruction that runs within a fixed time p
 
 Trigger and computing teams would use a full online reconstruction to make decisions on complete events. On day one, a team could run the chain on simulated high-pileup events and compare its objects with the offline ones.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated events at 200 pileup vertices are generated with the full detector geometry, after the code is frozen. The harness compares tracks, vertices and jets with the offline reconstruction and the generator truth, and reports the efficiency, fake rate and jet energy resolution. Timing is measured per event on a farm of 100 GPUs of a current data-centre class.
 

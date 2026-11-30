@@ -11,7 +11,6 @@ tags:
 - coherence
 - electromagnetics
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A designer could go from a chip file to a full set of predicted device properties, and see where each number is least certain.
@@ -48,9 +47,7 @@ The open problem is that pipeline. It should be checked on real devices that wer
 
 Chip design groups need a fast, honest estimate of device properties before fabrication, and they need to know which numbers to trust. A tested pipeline turns a set of separate guesses into one design loop that can be repeated for each revision.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from measured devices of at least two fabrication runs, each linked to its chip file, with frequencies from spectroscopy and coherence from repeated T1 measurements. The pipeline is calibrated on the first run and tested on a second run that was fabricated after the code is frozen. The harness reports frequency error, the log-scale T1 error, the coverage of the uncertainty intervals, and the wall time for a 100-qubit chip on one H100 GPU.
 

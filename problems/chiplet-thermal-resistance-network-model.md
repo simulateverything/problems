@@ -10,7 +10,6 @@ tags:
 - early design
 - compact model
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Early-stage package planners could get a usable temperature estimate in seconds, before any detailed meshing.
@@ -42,9 +41,7 @@ The task is an open, documented resistance-network tool. It builds from a packag
 
 Package and system designers use early estimates to pick materials and cooling before detailed design. On day one a team could test dozens of stack-ups and drop the ones that cannot meet their temperature limit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference temperatures come from finite-element solutions of the same package stacks, using a well-tested open code. Fifty held-out package stacks, fixed before the tool is frozen, test generalisation. Timing is measured on one laptop CPU. Report how many stacks ran with no manual edits, and the error on each.
 

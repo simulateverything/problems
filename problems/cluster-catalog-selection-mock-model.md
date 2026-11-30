@@ -10,7 +10,6 @@ tags:
 - mocks
 - x-ray
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cluster-count cosmology could be tested with mocks that include the selection and scatter of real surveys, which matter for the interpretation of cluster counts.
@@ -39,9 +38,7 @@ The problem asks for a mock generator that applies the observable, its scatter a
 
 Cluster cosmology teams would use it on day one to predict the counts a survey should see for a given model. The scatter and selection must be modelled correctly, or the cosmology inferred from the counts is biased.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference catalogs come from hydrodynamical simulations with observable modelling, for 10 survey configurations fixed before freezing. A held-out set of configurations is chosen by the benchmark keepers after freezing, with selection thresholds outside the training set. The harness compares the counts in mass and redshift bins and the scatter of the mass-observable relation. Timing is measured on one 64-core CPU node for a halo catalog of 10⁷ halos.
 

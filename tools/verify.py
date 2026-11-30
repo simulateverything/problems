@@ -9,16 +9,18 @@
   python3 tools/verify.py run results/<id>/<f>.yaml --local   # authors: run your own result the same way
 
 What it does
-  1. Reads the result record (from a pull request, or a local file) and the problem's
-     benchmarks/<id>/benchmark.yml, and checks the benchmark version matches.
+  1. Reads the result record (from a pull request, or a local file) and its check: block, the
+     author's recipe for re-running it (or a shared check kit in benchmarks/<id>/, if one exists).
   2. Fetches the submitted code at the exact commit (and checks the SHA), downloads the
-     benchmark's data and checks every sha256, and pulls the container image by digest.
-  3. Runs the benchmark command in a locked-down container:
+     reference data and checks every sha256, and pulls the container image by digest.
+  3. Runs the check command in a locked-down container:
        no network, read-only filesystem, read-only code and data, non-root user,
        all Linux capabilities dropped, no new privileges, limits on memory, processes and time,
        only the CPU cores, memory and GPUs you choose, and none of your environment variables or files.
-  4. Compares every measurement with the author's claim (within the benchmark's tolerance)
+  4. Compares every measurement with the author's claim (within the stated tolerance)
      and with the target, and writes a report with hashes of everything that ran.
+  This reproduces the author's numbers. Checkers should also test the code on inputs of their
+  own choosing (see start.txt, CHECK A RESULT); that part is up to them and their agent.
 
 Privacy
   The report contains: what you allocated (cores, memory, GPUs), GPU model and memory, driver version,
@@ -93,11 +95,23 @@ def load_target(target: str, repo: str) -> dict:
     return {"result": yaml.safe_load(path.read_text()), "source": str(path), "pr": None, "author": None}
 
 
-def load_benchmark(pid: str) -> tuple[dict, Path]:
+def load_check(r: dict) -> tuple[dict, Path]:
+    """The recipe for re-running a result: its own `check:` block, or a shared check kit in benchmarks/<id>/."""
+    if isinstance(r.get("check"), dict):
+        spec = dict(r["check"])
+        spec.setdefault("status", "ready")
+        spec.setdefault("built_by", [r.get("handle", "author")])
+        spec["version"] = svlib.check_version(r)
+        errs = svlib.validate_benchmark(spec, "check")
+        if errs:
+            die("the result's check: block is invalid:\n  " + "\n  ".join(errs))
+        return spec, Path(tempfile.mkdtemp(prefix="sv-check-"))
+    pid = r["problem"]
     d = ROOT / "benchmarks" / pid
     spec_path = d / "benchmark.yml"
     if not spec_path.exists():
-        die(f"problem '{pid}' has no benchmark yet (benchmarks/{pid}/benchmark.yml). Nothing can be verified until it does.")
+        die(f"this result has no check: block saying how to re-run it, and problem '{pid}' has no shared check kit "
+            f"(benchmarks/{pid}/benchmark.yml). Ask the author to add a check: block (see results/_template.yaml).")
     spec = yaml.safe_load(spec_path.read_text())
     errs = svlib.validate_benchmark(spec, str(spec_path.relative_to(ROOT)))
     if errs:
@@ -106,9 +120,11 @@ def load_benchmark(pid: str) -> tuple[dict, Path]:
 
 
 def check_result_fields(r: dict):
-    for k in ("problem", "handle", "code", "commit", "benchmark_version", "metrics"):
+    for k in ("problem", "handle", "code", "commit", "metrics"):
         if k not in r:
             die(f"result is missing '{k}'")
+    if not isinstance(r.get("check"), dict) and "benchmark_version" not in r:
+        die("result needs a check: block (how to re-run it), or a benchmark_version for a shared check kit")
     if not re.fullmatch(r"[0-9a-f]{40}", str(r["commit"])):
         die("result commit must be a full 40-character SHA")
     if r.get("image") and not svlib.PINNED_IMAGE.match(str(r["image"])):
@@ -324,9 +340,9 @@ def run(args, plan_only=False):
     r = t["result"]
     check_result_fields(r)
     pid = r["problem"]
-    spec, bench_dir = load_benchmark(pid)
-    if str(spec["version"]) != str(r["benchmark_version"]):
-        die(f"result was measured with benchmark version {r['benchmark_version']}, current is {spec['version']}")
+    spec, bench_dir = load_check(r)
+    if str(spec["version"]) != svlib.check_version(r):
+        die(f"result was measured with check kit version {r.get('benchmark_version')}, current is {spec['version']}")
     image = r.get("image") or spec["image"]
     gpus = [g.strip() for g in args.gpus.split(",")] if args.gpus else []
     host_cores = os.cpu_count() or 1

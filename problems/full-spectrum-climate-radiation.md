@@ -10,7 +10,6 @@ tags:
 - forcing
 - spectroscopy
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate sensitivity studies could rest on a radiation code that is known to be as accurate as the spectroscopy allows.
@@ -42,9 +41,7 @@ This problem asks for a fast climate radiation code that matches line-by-line re
 
 Climate modellers would use it on day one to check that their models respond to carbon dioxide with the right strength. It would support sensitivity studies and forcing estimates used in assessments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is line-by-line calculations for a set of profiles spanning tropical, mid-latitude and polar conditions, with and without clouds. The benchmark keepers hold back a hidden set of profiles, generated after the code is frozen, and they run the line-by-line calculations themselves. The harness reports the forcing error, the flux errors and the wall time for 10⁶ columns on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - cfd
 - stenosis
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Clinics could test several stent sizes or vessel plans for a patient in seconds, before the procedure.
@@ -42,9 +41,7 @@ The problem is to build a surrogate that takes a vessel geometry and returns pre
 
 Cardiologists deciding whether to place a stent use pressure measures across a narrowing. A surrogate that returns these in seconds lets a clinic compare several what-if options for one vessel before the procedure.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are 3D CFD runs in OpenFOAM on a generated library of stenosed and aneurysmal vessel shapes, with steady and pulsatile inflow. The benchmark keepers generate a separate set of shapes after the code is frozen, so the surrogate cannot have been tuned to them. The harness compares pressure drop and pressure ratio with the 3D reference on these shapes, and times vessel trees on the stated CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - kinetic simulations
 - accretion
 difficulty: 92
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of the Milky Way's central black hole could predict its light from first principles, instead of adjusting the electron temperature by hand to match each image.
@@ -39,9 +38,7 @@ The problem asks for a heating prescription, calibrated against kinetic simulati
 
 Black hole imagers use these models to interpret horizon-scale images and to predict what the next observations will show. The same prescription is needed for any model of hot accretion flows.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are fully kinetic plasma simulations of turbulence and reconnection run with public codes, and observed spectra of the central source. Kinetic runs at conditions chosen after the prescription is frozen are held back by the benchmark keepers as a test set. The harness compares electron temperatures on that set and checks the predicted spectrum against observations that were not used in calibration.
 

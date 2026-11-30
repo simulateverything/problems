@@ -10,7 +10,6 @@ tags:
 - white-dwarfs
 - subgrid-model
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of Type Ia explosions could set the transition from flame to detonation without a tuned constant, so that the amount of iron-group material they predict is trustworthy.
@@ -35,9 +34,7 @@ A Type Ia supernova starts as a slow, turbulent burning flame inside a carbon-ox
 
 Type Ia supernovae are used to measure cosmic distances. Their brightness depends on how much iron-group material is made, which depends on the transition. A physically based rule removes a free choice from the models used to calibrate those distances.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is resolved three-dimensional flame simulations at several central densities, run with the same burning model and equation of state. Densities and turbulence levels not used in calibration are held back and computed after the transition model is frozen. The harness reports the transition density error, the kinetic energy error at one second, and the wall time for one run on one H100.
 

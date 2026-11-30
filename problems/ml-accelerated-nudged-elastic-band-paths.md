@@ -10,7 +10,6 @@ tags:
 - surrogate model
 - minimum energy path
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Minimum energy paths for reactions could be scanned across many variants in minutes, with quantum energies used only to confirm the final barrier.
@@ -45,9 +44,7 @@ If this works, a chemist could compare many variants of a reaction in the time i
 
 Teams exploring how substituents change a reaction barrier need many paths. On day one, a group could scan a series of substituted reactants, rank them by barrier, and send only the most promising few to full quantum treatment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference paths and barriers come from full nudged elastic band runs with quantum energies on a set of reactions, produced before the surrogate is frozen. A held-out set of reactions is chosen once by the benchmark keepers and not used in training. The harness compares surrogate-guided barriers with the full-quantum barriers, counts the quantum calls, and times a path search on one 8-core CPU node.
 

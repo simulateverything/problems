@@ -10,7 +10,6 @@ tags:
 - island
 - control
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Control of island instabilities could be planned in advance, with the beam aim and power set for each discharge.
@@ -39,9 +38,7 @@ The problem asks for a predictor of the island width after stabilization and of 
 
 Control teams use the beam to stop islands before they grow. On day one, a team could plan the beam aim and power for a discharge, and see how much aiming error the plan can tolerate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is nonlinear MHD island calculations with current drive for benchmark cases, and measured stabilization powers from public discharges. The held-out cases are chosen before the model is built, and a further set is generated after the model is frozen. The harness compares the island widths and the power thresholds on that set, and times one scenario on one 64-core node.
 

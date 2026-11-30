@@ -10,7 +10,6 @@ tags:
 - batching
 - simulation
 difficulty: 71
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A feedback sweep that now takes a cluster could run on one GPU node, which would let small groups explore feedback in detail.
@@ -39,9 +38,7 @@ The ask: a GPU code that runs at least 16 feedback variants of a 50 Mpc box in o
 
 Feedback studies need many variants to see how the outcome depends on each setting. On day one, a team would run a sweep of 16 settings in one batch and see which ones change the gas content of galaxies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated CPU code run on each variant alone, using the same initial conditions and seeds chosen after the code is frozen. The harness reports the gas fraction and stellar mass differences per variant, the wall time for 16 variants on one node with 8 H100 GPUs, and whether results are identical across batch sizes.
 

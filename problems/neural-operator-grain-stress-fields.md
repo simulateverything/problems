@@ -10,7 +10,6 @@ tags:
 - machine learning
 - surrogate
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process designers could check the stress pattern of a grain structure in seconds during early design, instead of waiting for a full solve.
@@ -42,9 +41,7 @@ The task is a learned operator that takes a grain map and predicts the stress fi
 
 Engineers designing forged or cast metal parts use grain-scale stress predictions to find risky spots. A fast operator lets them screen many grain structures on the same day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training and test pairs come from a full-field solver run on random polycrystals with several grain sizes and textures, so the reference numbers are the solver's own outputs. Keep 100 polycrystals as a blind set, generated after the operator is frozen, and do not use them for model selection.
 

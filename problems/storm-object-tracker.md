@@ -10,7 +10,6 @@ tags:
 - model output
 - algorithm
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could compare the life cycles of storms in models and in observations, and test convection schemes on individual storms.
@@ -42,9 +41,7 @@ This problem asks for an open, documented tracker that finds and follows storms 
 
 Scientists who study storm life cycles, and modellers who want to test convection schemes on individual storms, would use it on day one. It would let them compare storms across models and observations on equal terms.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of model output cases with storms labelled by hand, following a fixed labelling guide. The benchmark keepers hold back a hidden set of cases, which are labelled after the tracker is frozen. The harness reports the object agreement score, the track error and the run time on one 64-core CPU node.
 

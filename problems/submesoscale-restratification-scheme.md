@@ -10,7 +10,6 @@ tags:
 - eddies
 - ocean models
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could restore the upper-ocean layering after winter mixing, which sets how much heat and carbon the surface layer holds.
@@ -42,9 +41,7 @@ This problem asks for a restratification scheme that depends on the local front 
 
 Ocean modellers would use it on day one to get the depth and stratification of the upper ocean right. These set how fast the surface layer warms in spring and how much carbon is drawn down.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is submesoscale-resolving simulations of regional ocean fronts across several seasons and latitudes, plus a coarse global run with the same forcing. A hidden set of regions is kept back by the benchmark keepers, and the reference runs are generated after the scheme is frozen. The harness reports the restratification rate error on the hidden regions, the mixed layer error in the global run and the cost on one 64-core CPU node.
 

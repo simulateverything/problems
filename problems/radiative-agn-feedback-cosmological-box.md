@@ -10,7 +10,6 @@ tags:
 - cosmology
 - gas-physics
 difficulty: 84
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The heating and ionisation from black holes could be modelled in full cosmological volumes, which would link black hole growth to the state of the gas across the box.
@@ -39,9 +38,7 @@ The ask: a radiative feedback method for black holes in a 20 Mpc box that matche
 
 Groups modelling how black holes shape the gas in their galaxies need the light from them. On day one, a team would run a box with this method and check which halos are heated by their nearest black hole.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full radiative transfer calculation on the same snapshot, from a validated code, run on a larger allocation. Test snapshots come from runs with seeds chosen after the method is frozen. The harness reports the ionised fraction and temperature errors in the region near bright black holes, and the wall time to z = 2 for a 20 Mpc box on one node with 8 H100 GPUs.
 

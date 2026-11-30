@@ -10,7 +10,6 @@ tags:
 - information
 - statistics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation-based analyses of large datasets would need far fewer simulations, since the compressed summaries keep almost all the information.
@@ -42,9 +41,7 @@ The problem asks for a compression method that keeps almost all of the Fisher in
 
 Teams running simulation-based analyses of large surveys would use it on day one. The compressed summaries let them reuse their simulations across many analyses, which saves a large amount of compute.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference information comes from the full dataset analysis on 200 test simulations, with the simulator and parameter ranges fixed before freezing. A held-out set of mock datasets with parameters outside the training range is chosen by the benchmark keepers after freezing. The harness measures the Fisher information ratio and the posterior widths on 50 mock datasets, and counts the training simulations used.
 

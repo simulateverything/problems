@@ -9,7 +9,6 @@ tags:
 - small molecules
 - drug targets
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug teams could pick RNA targets on a computer, by listing the pockets that are most likely to hold a binder.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes an RNA structure, possibly predicted, and
 
 Teams working on RNA-targeting drugs need a short list of pockets before they run any screen. On day one, a team would run the tool on a disease-linked RNA and choose the top pockets for a binding assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference pockets come from experimental RNA structures with bound small molecules in the Protein Data Bank. Structures are split by RNA family, so test RNAs are unlike training RNAs. A blind set of recent RNA-ligand structures, held back by the benchmark keepers, gives the final score. The harness reports the top-three hit rate, the false pocket count per RNA, and runtime on one 8-core CPU node.
 

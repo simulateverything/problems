@@ -10,7 +10,6 @@ tags:
 - gradients
 - cosmology
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys could extract all the information in the galaxy map, which summary statistics leave out, and tighten constraints on the cosmological parameters without new data.
@@ -42,9 +41,7 @@ The problem asks for a field-level inference method that samples the posterior o
 
 Cosmologists fitting survey volumes would use it on day one. A method that uses all the information in the map would give tighter constraints from the same survey, which is worth a lot for the final analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference constraints come from a full analysis on 100 mock volumes with a known input cosmology, generated from N-body simulations before freezing. A held-out set of volumes with different cosmologies and galaxy bias is chosen by the benchmark keepers after freezing. The harness compares posterior means and widths for Ω_m and σ8, and measures the width ratio against a power-spectrum analysis of the same mocks. Timing is measured on one H100 GPU for a 256³ box.
 

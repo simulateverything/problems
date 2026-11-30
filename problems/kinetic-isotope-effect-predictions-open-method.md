@@ -10,7 +10,6 @@ tags:
 - tunnelling
 - kinetics
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could predict isotope effects before running an isotope-labelled experiment, so that labelling studies are targeted at the steps that matter.
@@ -42,9 +41,7 @@ A good prediction would let chemists plan labelling experiments around the steps
 
 Mechanistic chemists use isotope labelling to test which bond breaks in a reaction. On day one, a team could predict the isotope effect for two candidate rate-limiting steps and design a deuterium experiment that distinguishes them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference isotope effects come from published experimental measurements on a set of reactions, collected before the method is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of tuning. The harness reports the isotope effect errors and direction accuracy on that set, and times one prediction on one 8-core node.
 

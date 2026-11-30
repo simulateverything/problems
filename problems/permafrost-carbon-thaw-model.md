@@ -10,7 +10,6 @@ tags:
 - land model
 - high resolution
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Estimates of how much carbon permafrost will release this century, with local detail, instead of broad ranges.
@@ -42,9 +41,7 @@ This problem asks for a permafrost carbon model that carries local thaw into lar
 
 Projections of carbon feedback from the Arctic need an estimate that has local detail and a clear error range. A model at this scale could support regional land management and tell policy groups where thaw matters most.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured borehole records from public databases, covering active layer thickness and carbon incubation or eddy-covariance data, are split into training and held-out groups. Held-out records come from sites and years not used in tuning. Some sites are held out by the benchmark keepers and added after the code is frozen.
 

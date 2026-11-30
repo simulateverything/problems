@@ -10,7 +10,6 @@ tags:
 - numerical-tests
 - fifth-force
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation teams could tell which screening codes are trustworthy inside galaxies and clusters, where the fifth force is supposed to vanish.
@@ -39,9 +38,7 @@ The problem asks for a test suite that compares the solver against exact or high
 
 Teams running screened-gravity simulations would use the suite on day one to check their code before trusting its output. Survey teams would use the results to decide which predictions near galaxies can be trusted.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from the exact thin-shell solution of the chameleon equation, which is an analytic formula, and from a high-resolution run at 1024³ for cases where no exact solution exists. Test cases are fixed before freezing. A held-out set of masses and couplings is chosen by the benchmark keepers after freezing. The harness compares the fifth-force profile and the screening threshold, and checks convergence with grid size on one H100 GPU.
 

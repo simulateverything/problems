@@ -9,7 +9,6 @@ tags:
 - enzymes
 - transition states
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mechanistic enzymologists could test several proposed mechanisms per enzyme, and drug teams could see which steps an inhibitor would block.
@@ -44,9 +43,7 @@ The problem asks for a method that takes a reactant structure and a product stru
 
 Enzyme mechanism groups and drug design teams use these paths to test which step an inhibitor would block, and to rank mechanisms against experimental rate data. On day one, a team would run its proposed mechanism for a target enzyme and see whether the barrier fits the measured rate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from higher-level QM/MM or cluster calculations of enzyme steps that are published or generated with existing codes such as ORCA. Steps are held out by enzyme family. A blind set of steps, generated after the method is frozen, gives the final score. The harness compares barrier heights, the rate of success without guidance, and wall time for each step, on one H100 GPU and one 32-core CPU node.
 

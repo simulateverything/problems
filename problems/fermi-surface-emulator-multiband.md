@@ -10,7 +10,6 @@ tags:
 - band parameters
 - metals
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum oscillation and transport studies could check many parameter sets against a Fermi surface shape at almost no cost.
@@ -42,9 +41,7 @@ The task is an emulator for the Fermi surfaces of a two-band or three-band tight
 
 Those who fit quantum oscillation data, or who check transport models against measured Fermi surfaces, need the shape for many parameter sets. A fast emulator makes such fits practical.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from direct diagonalization of the tight-binding models on a dense momentum grid. The benchmark uses 500 held-out parameter sets chosen after the emulator is frozen, including sets near topology changes. The harness reports the radius and area errors on the held-out sets, and the prediction time for 100,000 sets on one reference CPU.
 

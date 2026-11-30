@@ -10,7 +10,6 @@ tags:
 - nuclear-forces
 - error-estimate
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ab initio calculations of heavier nuclei could use a three-nucleon force at the next order, with an error estimate that comes from the expansion itself.
@@ -35,9 +34,7 @@ Three-nucleon forces are needed to describe nuclei correctly, and they are the l
 
 Nuclear theorists who build ab initio models of heavier nuclei would use the force to test the size of three-nucleon effects. On day one, a user loads the force at the chosen order and computes the binding energy of a few-nucleon system.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from independent implementations of the same terms on fixed three-nucleon configurations, and from measured binding energies of the triton and helium-4. The benchmark fixes the configurations and the fitted constants before the freeze. A held-out set of configurations, chosen by the benchmark keepers after the freeze, is used for the final check. The harness reports relative errors per term, the binding energies, and the run time on one 64-core CPU node.
 

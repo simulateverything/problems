@@ -10,7 +10,6 @@ tags:
 - high-redshift
 - inference
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The reionization history could be constrained from all the data at once, instead of separate probes that may disagree, which would make 21-cm predictions more reliable.
@@ -42,9 +41,7 @@ The problem asks for a joint likelihood for the reionization history that uses t
 
 Reionization theorists and survey teams would use it on day one. They can test whether the probes agree, and feed a consistent reionization history into their 21-cm predictions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an independent analysis of 100 mock datasets, with reionization histories fixed before freezing. A held-out set of 200 mock datasets with known histories is drawn by the benchmark keepers after freezing, with a model family not used in tuning. The harness compares the posterior midpoint and duration, and counts the coverage of the 68% region. Timing is measured on one laptop CPU core for one likelihood evaluation.
 

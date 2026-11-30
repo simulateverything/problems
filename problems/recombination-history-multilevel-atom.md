@@ -10,7 +10,6 @@ tags:
 - radiative-transfer
 - cosmology
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: CMB codes would reach the accuracy that future experiments need without a slow atomic calculation in every run, and fits would be less biased by recombination errors.
@@ -42,9 +41,7 @@ The problem asks for a recombination module that is fast and matches a full mult
 
 CMB analysts and teams preparing for new CMB experiments would use it on day one. They need a recombination history that is accurate and quick to call inside a sampler, so that recombination uncertainty does not limit their constraints.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full multilevel-atom radiative transfer code of the HyRec or CosmoRec type, run on a grid of ΛCDM and variant models with varied baryon density and helium abundance. Training models are fixed before freezing. A held-out set is chosen by the benchmark keepers after freezing, with helium fractions and baryon densities outside the training set. The harness compares x_e(z) and the CMB spectra with the reference, and times one model on one laptop CPU core.
 

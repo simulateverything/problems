@@ -10,7 +10,6 @@ tags:
 - emission
 - spectra
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dye and sensor designers could compare a predicted glow spectrum with a lab measurement before they make a compound, including the shape of the peak.
@@ -42,9 +41,7 @@ The task is to build a fast, open code that predicts both the peak position and 
 
 Dye chemists and sensor developers would use it on day one to rank candidate molecules by the colour and width of their glow. A narrow, well-placed band is often what makes a material useful, and a shape prediction saves a synthesis round when it is wrong.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured fluorescence spectra and peak maxima from published work and public spectral databases, for dyes not used in tuning. The benchmark keepers hold out a set of dyes with different scaffolds. Speed is measured on the stated CPU node. Shapes are compared with measured band shapes after the same normalisation.
 

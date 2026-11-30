@@ -10,7 +10,6 @@ tags:
 - infrared
 - quantum-chemistry
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spectroscopists could assign measured bands to specific vibrations for medium-sized molecules, without waiting days for a full anharmonic calculation.
@@ -42,9 +41,7 @@ The task is to build a method that gives anharmonic fundamental frequencies for 
 
 Spectroscopists and reaction chemists use vibrational assignments to identify species and to check structures. On day one they would assign bands of a measured spectrum to vibrations they can then discuss.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured gas-phase fundamental frequencies from the literature and public spectral databases, for small molecules. The benchmark keepers hold out molecules not used in tuning. Full anharmonic reference calculations on a small subset provide an additional check. The harness reports frequency error and the run time on the stated CPU node.
 

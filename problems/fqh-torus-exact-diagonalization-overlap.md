@@ -10,7 +10,6 @@ tags:
 - laughlin-state
 - overlap
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could check whether a proposed fractional quantum Hall state is the true ground state of a realistic interaction, on a standard finite geometry.
@@ -41,9 +40,7 @@ The task is to write an exact diagonalization code for electrons on a torus in a
 
 Researchers testing whether a fractional quantum Hall state is realised for a given interaction would use it on day one to get the overlap with the trial state, which is the standard figure of merit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The Laughlin state energy for the model interaction is known analytically, which gives the 9-electron energy check. The overlap reference comes from an independent exact code on the same torus. Held-out interactions and electron numbers are chosen by the benchmark keepers after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports the energy error, overlap error and run time.
 

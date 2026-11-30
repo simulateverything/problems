@@ -10,7 +10,6 @@ tags:
 - ice growth
 - cloud microphysics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could say how long supercooled clouds last, which controls how much sunlight they reflect.
@@ -39,9 +38,7 @@ This problem asks for a mixed-phase scheme that treats liquid and ice together, 
 
 Climate modellers would use it on day one to test how much sunlight clouds reflect in cold regions. Atmospheric scientists would use it to explain why some clouds rain and others do not.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is laboratory and detailed-model glaciation rates for a set of temperatures and ice amounts, plus large-eddy simulations of mixed-phase cloud cases. Some cases are generated after the scheme is frozen, and the benchmark keepers hold them back. The harness reports the glaciation rate error, the liquid lifetime error and the cost per grid column on one 64-core CPU node.
 

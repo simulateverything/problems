@@ -10,7 +10,6 @@ tags:
 - equation-of-state
 - dense-matter
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Crust properties such as thermal conductivity and pulsar glitch models could be computed from the same dense-matter model that sets the star's mass and radius.
@@ -37,9 +36,7 @@ A neutron star has a thin solid crust over a liquid core. The transition between
 
 Neutron star cooling and glitch modellers need the crust thickness and transition density for each dense-matter model. On day one, they run the calculator on their model and use the crust properties in a cooling or glitch model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a published reference calculation of the transition for a set of dense-matter models, run on fresh models that benchmark keepers hold back as a blind set. The author does not see the reference values. The harness compares transition densities, crust thickness and stability on those models, and times the batch on an 8-core CPU node.
 

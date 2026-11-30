@@ -10,7 +10,6 @@ tags:
 - time-series
 - stellar-activity
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Activity cycles could be predicted for many stars at once, for planning observations and for studies of how activity changes with age.
@@ -35,9 +34,7 @@ Stars with convective envelopes and rotation have magnetic cycles, and the lengt
 
 Activity cycles drive the variability seen in stellar brightness, and they affect planet detection and space weather. A surrogate that predicts cycles for many stars lets observers plan programmes and let modellers test how activity changes with age.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are cycle periods and amplitudes from the full dynamo simulations, computed with the same stellar parameters. Training series come from full global dynamo simulations at a set of rotation rates and convective parameters. Held-out parameter sets, drawn after the surrogate is frozen, include values outside the training range. The harness reports the cycle period and amplitude errors against the full simulations, and the time for a 100-year series on one laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - tensor contraction
 - quantum chemistry
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coupled cluster energies with the triples correction could be obtained for medium molecules on one GPU, which is currently a multi-day CPU job.
@@ -45,9 +44,7 @@ A fast and checked (T) kernel would let chemists use the standard accurate energ
 
 Chemists building reference energies for other methods need coupled cluster with triples for medium molecules. On day one, a group could produce a set of reference energies for twenty molecules in a day, rather than a month.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from the CPU perturbative triples in a trusted code on the same orbitals and basis, generated before the kernel is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness compares the correction with the reference and times a 25-heavy-atom case on one H100 and the reference on one 32-core CPU node.
 

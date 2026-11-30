@@ -10,7 +10,6 @@ tags:
 - photoemission
 - workflow
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could screen oxides for electronic gaps before synthesis, with a method that accounts for strong correlation.
@@ -47,9 +46,7 @@ The task is to build an open GW+DMFT workflow that takes a crystal structure and
 
 Materials chemists and device researchers screening oxides would use it on day one to rank candidate insulators and semiconductors before spending time on synthesis or detailed experiments.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference data is the experimental gap from combined photoemission and inverse-photoemission measurements, taken from the published literature for a set of oxides. The benchmark keepers hold out 10 compounds that are not used during development. The reference hardware is one 64-core CPU node. The harness reports the mean and largest errors and the run time per compound.
 

@@ -10,7 +10,6 @@ tags:
 - plasma-wall
 - wall lifetime
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wall designers could predict where tiles erode and where the eroded material lands, before any campaign.
@@ -39,9 +38,7 @@ This problem asks for an open Monte Carlo erosion code. It must reproduce measur
 
 Fusion wall and divertor teams need erosion maps to plan tile replacement and fuel retention. On day one, a team would run the code on a new tile geometry and compare the predicted redeposition zones with the measured ones from its last campaign.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured erosion and deposition from published tokamak tile campaigns, and transport fractions from a reference code on public benchmark geometries. A held-out set of geometries is generated with a fixed seed after the code is frozen, and each is checked against the reference code on the same inputs. Measured tile data are used only as a final check.
 

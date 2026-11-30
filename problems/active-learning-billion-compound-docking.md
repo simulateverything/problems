@@ -10,7 +10,6 @@ tags:
 - large libraries
 - surrogate model
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ultra-large libraries could be searched on a normal cluster budget, so that more chemical space is covered before a project chooses what to make.
@@ -47,9 +46,7 @@ The task is to build an open active-learning docking pipeline that finds most of
 
 Drug discovery groups that search very large make-on-demand libraries for a new target. They use it on day one to choose which molecules to buy, make or assay, from a search that covers far more of the library than a plain docking run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a large library with docking scores from exhaustive docking on a 10-million-compound subset as the reference, and hold out the targets used for tuning. Run the active-learning search on the full library and count how many of the reference top 0.1% are found. Check the top hits against held-out experimental activity for one target, and time the full search on 1,000 H100 GPUs.
 

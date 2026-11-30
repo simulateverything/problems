@@ -10,7 +10,6 @@ tags:
 - chemical-shift
 - crystallography
 difficulty: 64
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pharmaceutical teams could check which crystal form a drug has from its solid-state NMR spectrum, using a predicted spectrum rather than a set of reference samples.
@@ -42,9 +41,7 @@ The task is to build a periodic method that predicts solid-state shifts for crys
 
 Pharmaceutical solid-form scientists would use it on day one to check which form a sample is in, and to decide which forms to study further. It is a route to fewer reference samples and quicker decisions about manufacturing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured solid-state carbon spectra of crystalline molecules from the published literature, and known polymorph pairs with their measured spectra. The benchmark keepers hold out molecules and polymorphs not used in tuning. The harness reports shift errors and the polymorph test on the stated CPU node.
 

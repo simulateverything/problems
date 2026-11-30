@@ -10,7 +10,6 @@ tags:
 - free boundary
 - time-dependent
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ramp-up and ramp-down plans could be checked for coil and wall limits before each shot.
@@ -39,9 +38,7 @@ The problem asks for a time-dependent free-boundary solver with eddy currents th
 
 Operations and design teams need to check the coil and wall limits for each planned discharge. On day one, a team could simulate a new ramp plan and find the step that breaks a limit before the shot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published benchmark discharge run in an established time-dependent equilibrium code, with its boundary history and wall currents. A second discharge with different ramps is generated after the solver is frozen and held out. The harness compares boundary and wall current histories on both, and times one full simulation on one 64-core CPU node.
 

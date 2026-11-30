@@ -10,7 +10,6 @@ tags:
 - spin-systems
 - library
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could run spin-chain and ladder studies with symmetry-built codes, instead of writing and checking their own sector bookkeeping each time.
@@ -44,9 +43,7 @@ The task is to build a library that treats spin rotation symmetry natively in th
 
 Condensed-matter groups studying spin chains and ladders would use it on day one to get the ground state in the right spin sector without writing their own symmetry bookkeeping.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A 4×4 Heisenberg cluster is solved by exact diagonalization, which is exact up to numerical precision. The 12×12 case is compared against an independent tensor network code run at the same bond dimension, on lattices and couplings chosen by the benchmark keepers after the library is frozen. Reference hardware is one H100 GPU. The harness reports the energy error, the spin error and the run time.
 

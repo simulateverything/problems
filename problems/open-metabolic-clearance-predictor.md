@@ -9,7 +9,6 @@ tags:
 - liver
 - admet
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could see which parts of a molecule the liver is likely to break down, and change those parts before the molecule goes into animals.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule and returns its cle
 
 Medicinal chemistry and pharmacokinetics teams use clearance predictions to choose which molecules to test in liver preparations or in animals. On day one, a team would rank its analogues by predicted clearance and pick the ones to test first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public clearance datasets with the liver preparation recorded, such as those in Therapeutics Data Commons. Scoring uses a blind set of liver test results released after the predictor was frozen, held back by the benchmark keepers. The harness reports clearance error, class accuracy, and runtime on one 8-core laptop CPU, split by liver preparation type.
 

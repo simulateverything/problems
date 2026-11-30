@@ -10,7 +10,6 @@ tags:
 - survey-tests
 - intergalactic-medium
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey teams could check their continuum fitting and parameter pipelines on thousands of realistic mock sightlines, rather than a few hand-made ones.
@@ -39,9 +38,7 @@ The problem asks for a mock generator that produces survey-like Lyman-alpha spec
 
 Survey teams and analysis developers would use it on day one. They can see whether their continuum fitting and power spectrum estimation return the input statistics, and fix problems before the real spectra are analysed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference sightlines come from full hydrodynamical simulations at a fixed set of redshifts and thermal parameters, fixed before freezing. A held-out set of sightline configurations and thermal histories is chosen by the benchmark keepers after freezing. The harness compares the flux power, the one-point flux distribution and the throughput on one 64-core CPU node, with the pixel size of a survey spectrograph.
 

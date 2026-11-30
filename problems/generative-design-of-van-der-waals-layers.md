@@ -10,7 +10,6 @@ tags:
 - layered-crystals
 - band-gap
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers making thin electronic layers could find new sheet materials for transistors or sensors, without trying each known layered family in turn.
@@ -42,9 +41,7 @@ The ask is a generative model for layered crystals, which proposes new structure
 
 Researchers who make thin electronic and sensing layers would use it on day one. They would generate candidate layered crystals, check the top ones for stability, and choose a few to grow or exfoliate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are binding energies and band gaps from a reference method with a van der Waals correction, and measured band gaps of layered compounds from published studies. The benchmark keepers hold back a held-out set of layered compounds that is not released. The harness reports the binding and stability agreement and the gap error on this set, and times generation and scoring on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - deformation
 - surrogate-model
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sweeps over functional parameters, which now need many full solutions, could run in a few minutes, and fits could include deformed nuclei at no extra cost.
@@ -35,9 +34,7 @@ Calibrating a functional, or studying how its predictions change, means solving 
 
 Teams that calibrate functionals or run uncertainty studies on deformed nuclei would use it to test many parameter sets quickly. On day one, a user trains it on a set of nuclei and runs a sweep over functional parameters.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are full mean-field solutions for the same nuclei and parameters, from the same code. The benchmark fixes the training strategy and budget before the freeze. A held-out set of parameter points, chosen by the benchmark keepers after the freeze, is used for the final test. The harness reports energy errors, error-bar coverage, and evaluation time on a laptop CPU.
 

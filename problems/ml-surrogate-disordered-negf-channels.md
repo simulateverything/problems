@@ -10,7 +10,6 @@ tags:
 - nanowire
 - negf
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Device teams could screen thousands of rough-edge or alloy channel layouts, and then run full quantum calculations only on the most promising ones.
@@ -44,9 +43,7 @@ The main difficulty is that errors in the rare worst cases matter most for devic
 
 Designers use these statistics to set process tolerances, such as how rough an edge may be before yield falls. A fast, calibrated surrogate turns a few weeks of compute into an interactive survey.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from full NEGF runs on tight-binding nanowires with edge roughness and alloy disorder, on a 16-core CPU node. The test set holds 200 geometries generated after the model is frozen, with a deliberately heavy tail of rough layouts. The reference is the full NEGF calculation on the same geometry.
 

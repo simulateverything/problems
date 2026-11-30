@@ -10,7 +10,6 @@ tags:
 - molecular dynamics
 - plasma-wall
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sputter yields for new wall alloys and ion mixes could be computed instead of measured one by one, speeding up wall choices.
@@ -45,9 +44,7 @@ This problem asks for a machine-learned potential for tungsten under plasma impa
 
 Fusion wall materials teams need sputter yields for candidate alloys and ion mixes. On day one, a team would run the potential on its shortlist of wall alloys and compare the yields to pick the next material to test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are ab initio energies and forces on a public set of tungsten configurations, including collision geometries, and measured sputter yields from published experiments. A held-out set of ion energies and angles is generated with a fixed seed after the potential is frozen, and each impact is checked against a reference calculation at that energy.
 

@@ -10,7 +10,6 @@ tags:
 - material-flow
 - nuclear-energy
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Planners could test transitions between fuel cycles across a whole fleet, and see the material needs and waste stocks for each scenario.
@@ -37,9 +36,7 @@ Nuclear fleets change fuel types over decades, for example when fast reactors or
 
 Energy planners and waste managers need the material needs of each transition. On day one, a planner runs three scenarios and compares fissile stocks and waste by decade.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a published fleet model for a set of transition scenarios. Eight fresh transition scenarios form a blind, held-out set kept by benchmark keepers, and the author does not see the reference output. The harness compares fissile inventories on that set, checks mass conservation, and times one scenario on an 8-core laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - two-moment
 - cloud microphysics
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Bulk cloud schemes could start rain as accurately as bin schemes do, at the cost of a bulk scheme.
@@ -41,9 +40,7 @@ This problem asks for a learned autoconversion rule, trained on bin-resolved sim
 
 Cloud modellers and climate teams would use it on day one to test how aerosol changes rain in their models. A better rule would make the rain and cloud response to pollution more reliable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is bin-resolved simulations of warm rain under a range of aerosol loads, droplet numbers and turbulence levels. The team splits these runs into training cases and held-out cases, and the held-out cases are generated after the rule is frozen. The harness checks the rain rate error on held-out cases, the bulk model rain total, the cost per call and the aerosol response on one 64-core CPU node.
 

@@ -11,7 +11,6 @@ tags:
 - frequency collision
 - process variation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fabrication teams could set junction tolerances and frequency plans by simulation, and see the yield impact before they make a wafer.
@@ -46,9 +45,7 @@ The open problem is a yield model that uses measured wafer statistics, including
 
 Fabrication and design teams use yield estimates to set junction tolerances, pick frequency plans and decide how many chips to make. A model that matches real wafer data lets them test those choices in simulation first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are frequency and junction measurements from several fabricated wafers, with the spatial layout of each junction recorded. The model is calibrated on some wafers and tested on wafers from later runs that were not used for calibration. The harness compares the predicted collision fraction and frequency spread against the measured values, and reports the runtime for 10⁵ sampled chips on a 64-core CPU node. The held-out part is a hidden set kept back by the benchmark keepers, and it is generated after the code is frozen.
 

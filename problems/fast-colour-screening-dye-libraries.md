@@ -10,7 +10,6 @@ tags:
 - absorption
 - high-throughput
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A dye designer could sort a library of tens of thousands of molecules by colour overnight, then check the top few hundred more carefully.
@@ -42,9 +41,7 @@ The task is to build a screening method whose errors are small enough that it gi
 
 A dye or pigment company would run the screen on day one to sort a virtual library by colour. The aim is to shrink the list that goes to synthesis or to slower calculations, which saves both time and material.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are TDDFT excitation energies for organic dyes, plus measured absorption maxima from public spectral databases. The benchmark holds out a set of dyes with scaffolds that do not appear in the training set. Ranking is checked against measured values. Speed is measured on the stated CPU node with a library of 10,000 molecules.
 

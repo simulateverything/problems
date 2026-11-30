@@ -10,7 +10,6 @@ tags:
 - organic reactions
 - initial guess
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Barrier heights for new organic reactions could be found after a few quantum calculations instead of dozens, speeding up mechanism studies.
@@ -45,9 +44,7 @@ A reliable guess generator would make barrier calculations for new organic react
 
 Mechanistic and process chemists compare candidate pathways before they run experiments. On day one, a team could compare two possible routes for a synthetic step and see which barrier is lower, without spending weeks on manual guesses.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference transition states and barriers come from high-level calculations on a set of organic reactions, generated before the model is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of training. The harness counts how many reactions converge to the correct transition state within the quantum calculation budget, and reports barrier errors on those reactions.
 

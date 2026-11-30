@@ -10,7 +10,6 @@ tags:
 - kinetic
 - maxwell
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Plasma instabilities and wave damping could be computed without the sampling noise that particle codes carry.
@@ -39,9 +38,7 @@ The problem asks for a high-order continuum Vlasov-Maxwell solver on the GPU tha
 
 Theorists studying wave damping and kinetic instabilities need noise-free solutions to check their theories. On day one, a group could run a damping benchmark with a known answer and then move to a harder case.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference includes the analytic Landau damping rate and a two-stream instability case checked against a particle-in-cell code. A held-out case with a different initial distribution is generated after the solver is frozen. The harness reports the damping error and the instability growth and saturation on that case, and times one 2D-2V run on one H100.
 

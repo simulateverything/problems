@@ -11,7 +11,6 @@ tags:
 - nonlinear circuit
 - readout
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could tune large travelling-wave amplifiers on a computer, and reach the desired gain and bandwidth with fewer fabrication runs.
@@ -46,9 +45,7 @@ The open problem is a harmonic balance solver that handles designs with thousand
 
 Amplifier designers use this simulation to choose junction numbers, pump power and line impedance before fabrication. A faster solver makes it practical to tune the whole device, not just a short section, and to explore designs that are hard to make by hand.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference gain curves come from measured travelling-wave amplifiers with known junction counts and pump settings, measured at a cryogenic stage. The held-out set contains devices fabricated after the solver is frozen, with different junction layouts and pump frequencies. The harness reports the mean gain error across the band and the bandwidth error, and the time for one 2000-junction design on a 16-core CPU node.
 

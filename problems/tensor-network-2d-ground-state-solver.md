@@ -10,7 +10,6 @@ tags:
 - dmrg
 - peps
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Condensed matter groups could compute ground states of realistic two-dimensional models accurately enough to tell competing phases apart.
@@ -44,9 +43,7 @@ The problem asks for a two-dimensional tensor network method that reaches high a
 
 Condensed matter physicists and quantum materials researchers compare candidate phases by their energies. On day one, a group would run the method on a model they care about, compare energies across a set of lattice sizes, and decide which candidate phase is worth further study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference uses exact diagonalisation on small lattices, quantum Monte Carlo on models without a sign problem, and high-bond-dimension runs of established codes on larger lattices. Model parameters and lattice sizes are fixed in advance. Held-out parameter points are chosen by the benchmark keepers and released only after the code is frozen. The harness reports relative energy error per site, and wall time on one H100 GPU for a 16 by 16 lattice to a set convergence level.
 

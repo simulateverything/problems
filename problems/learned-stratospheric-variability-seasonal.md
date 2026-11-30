@@ -10,7 +10,6 @@ tags:
 - machine learning
 - teleconnections
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Seasonal forecasts for the northern winter could carry a better signal of cold outbreaks weeks ahead, where the stratosphere is the source of the skill.
@@ -42,9 +41,7 @@ This problem asks for a learned model of stratospheric variability that improves
 
 Gas, power and public health planners depend on whether a cold spell is coming. A tested signal from the stratosphere, weeks ahead, would support decisions about supply and heating.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is ERA5 reanalysis for the stratospheric winds and the surface temperature, and archived physics-based seasonal forecasts for the same winters. The benchmark keepers hold out a set of winters, which are not used in training, and the most recent winters are added after the code is frozen. Scores use the held-out winters only.
 

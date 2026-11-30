@@ -10,7 +10,6 @@ tags:
 - numerical method
 - kinetic
 difficulty: 36
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Long kinetic runs could be trusted for energy balance, without a check on every step against a finer grid.
@@ -39,9 +38,7 @@ The problem asks for a discretization of the Fokker-Planck operator that conserv
 
 Kinetic code developers rely on energy balance to trust a long run. On day one, a group could run a relaxation problem on a coarse grid and trust its energy budget, instead of refining the grid until the drift is small.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged fine-grid solution of benchmark relaxation problems, with the relaxation rates. A second set of initial distributions and coarse grids is generated after the discretization is frozen and held out. The harness checks the energy error over long runs on that set and compares relaxation rates, and times one run on one 64-core node.
 

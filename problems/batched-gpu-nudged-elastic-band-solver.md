@@ -10,7 +10,6 @@ tags:
 - performance
 - diffusion
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Barrier tables for diffusion studies could be computed for every symmetry-distinct hop in a crystal in one run, which makes large kinetic models practical.
@@ -45,9 +44,7 @@ The difficulty is that the chains converge at different rates. A batched solver 
 
 Groups building kinetic models for battery or alloy diffusion need barrier tables with hundreds of entries. On day one they would compute a full table for a new crystal and feed it into a kinetic Monte Carlo study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a standard CPU nudged elastic band implementation with the same energy model, run on 200 hops in 20 crystals with fixed settings. DFT reference paths for 30 hops are taken from published calculations. A held-out set of crystals is kept by the benchmark keepers and revealed after the solver is frozen. Timing is measured on one H100 GPU.
 

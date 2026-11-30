@@ -10,7 +10,6 @@ tags:
 - integrator
 - stellar binaries
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies could include tidal circularisation and spin-orbit coupling for every binary, instead of skipping tides or using a single approximate formula.
@@ -39,9 +38,7 @@ The problem asks for an integrator that follows tidal evolution accurately for l
 
 Stellar population modellers need tidal evolution to predict which binaries merge and which circularise. The same integrator also helps in studies of close binaries that are observed to have circular orbits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference orbits come from a high-accuracy integrator run on a set of test binaries with known tidal parameters. The benchmark keepers hold back a set of test binaries, chosen after the integrator is frozen, that the method is not tuned on. The harness compares orbital elements at the end of each test and times the population run on the stated CPU node.
 

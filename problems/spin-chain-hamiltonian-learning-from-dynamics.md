@@ -10,7 +10,6 @@ tags:
 - many-body
 - couplings
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could check that a chain of coupled qubits has the interactions they designed, using only time-resolved measurements.
@@ -39,9 +38,7 @@ The task is to build a learning method that reads the nearest-neighbour coupling
 
 Groups that build analog quantum simulators use the learned couplings to check that a device matches its design. Materials physicists use the same method to test whether a model of a real chain is right before running larger calculations on it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data comes from exact time evolution of 20-site chains with known nearest-neighbour couplings, sampled with 10⁶ shots and 2 % readout error. The chains form a hidden set, drawn from a random seed that the benchmark keepers hold back until the code is frozen. The harness compares learned couplings with the true values and counts the time points each method needed. Timing is measured on one H100 GPU.
 

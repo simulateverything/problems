@@ -10,7 +10,6 @@ tags:
 - cylinders
 - gpu
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could compare the simplest realistic model of copper oxide layers with experiments on a scale that makes the results trustworthy in the two-dimensional limit.
@@ -44,9 +43,7 @@ The task is to write a DMRG code for the three-band model that runs on wide cyli
 
 Theorists studying copper oxide layers would use it on day one to test whether a proposed mechanism survives in a realistic three-orbital model, rather than only in a single-band one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from converged DMRG runs at higher bond dimension on the same cylinders, produced by the same code with a stricter truncation. The benchmark keepers choose the held-out cylinders and fillings after the code is frozen. Reference hardware is one H100 GPU. The harness reports the energy error, the hole density error and the run time.
 

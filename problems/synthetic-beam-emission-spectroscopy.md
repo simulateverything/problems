@@ -10,7 +10,6 @@ tags:
 - charge exchange
 - fast ions
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of ion temperature, rotation and fast ions could be checked against the same spectra the instruments record.
@@ -39,9 +38,7 @@ This problem asks for an open synthetic spectrum code for neutral-beam emission.
 
 Transport and profile teams compare their ion temperatures and rotation with beam spectroscopy every shot. On day one, a team would run the code on a simulated discharge and check the predicted spectrum against the measured one for the same view.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are line intensities and widths from a detailed collisional-radiative calculation on benchmark beam and plasma cases, and spectra from published discharges. A held-out set of beam and plasma cases is generated with a fixed seed after the code is frozen, and each one is checked against the detailed reference. Measured spectra are used only as a final check.
 

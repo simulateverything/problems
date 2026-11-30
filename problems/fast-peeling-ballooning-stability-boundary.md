@@ -10,7 +10,6 @@ tags:
 - stability
 - edge
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pedestal design limits could be mapped across a whole family of shapes in a short run, before choosing a point for detailed work.
@@ -39,9 +38,7 @@ The problem asks for a fast tool that finds the boundary for a given shape and m
 
 Pedestal designers and operators use the stability boundary to choose a safe edge target. On day one, a team could place the target pedestal for a candidate shape with a clear margin to the boundary.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the stability boundary from an established peeling-ballooning code for a set of benchmark shapes. The held-out shapes are generated after the tool is frozen. The harness compares the boundaries and the stable or unstable labels on that set, and times one boundary map on one 64-core node.
 

@@ -10,7 +10,6 @@ tags:
 - machine learning
 - black holes
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Observers could fit jet and disk models to radio and X-ray data directly, by asking the emulator for the predicted output at any spin and field strength.
@@ -39,9 +38,7 @@ The problem asks for an emulator that predicts jet power and disk luminosity fro
 
 High-energy astrophysicists use these predictions to fit models to observed jets and disks. Theorists use the emulator to find which settings produce a given outcome. Both groups need many predictions, which the full simulations cannot supply.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outputs come from full simulations run by the benchmark keepers with a public code, at settings chosen after the emulator is frozen. These blind settings are never used for training. The harness reports the log error in jet power and the relative error in disk luminosity on that set. It times prediction on the stated CPU.
 

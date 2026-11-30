@@ -10,7 +10,6 @@ tags:
 - tokamak
 - real-time
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Machines with few diagnostics could still run feedback on a full plasma state, which opens up control on smaller devices.
@@ -39,9 +38,7 @@ This problem asks for a state estimator that takes a few sensor readings and ret
 
 Control and diagnostic teams need the profiles between sensors to act on the plasma. On day one, a team would replay a set of past discharges through the estimator and compare its profiles with the offline ones, sensor by sensor.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are offline profile reconstructions for a public set of discharges with full diagnostic sets. A held-out set is chosen with a fixed rule after the estimator is frozen, and each estimate is compared with the offline profiles. The test includes discharges where one sensor is removed.
 

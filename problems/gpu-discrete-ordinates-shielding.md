@@ -10,7 +10,6 @@ tags:
 - gpu
 - radiation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shielding designers could compute dose maps for a whole facility in a day, with the noise-free results needed for regulatory checks.
@@ -37,9 +36,7 @@ A shield must reduce neutron and gamma radiation to safe levels at every point o
 
 Shielding designers for reactors, accelerators and fusion devices need dose maps for each design. On day one, a designer runs the solver on a shield layout and checks dose rates at the points that matter to staff.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from reference Monte Carlo runs on fresh shield models, generated after the solver is frozen. Benchmark keepers hold back twenty detector points on a blind set of models, and the author does not see the reference doses. The harness compares dose rates and deep-penetration fluxes at those points, and times one model on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - ionization-maps
 - cosmology
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reionization studies could scan many models over large volumes on a laptop-sized budget, which makes them a routine part of 21-cm analyses.
@@ -42,9 +41,7 @@ The problem asks for a semi-numerical method that makes maps of the ionized frac
 
 Researchers planning 21-cm experiments would use it on day one to predict the signal over many models. Its speed makes it possible to explore how the signal changes with the source properties.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference maps come from a full radiative transfer code run on boxes of several hundred Mpc for 10 model variants, fixed before freezing. A held-out set of model variants is chosen by the benchmark keepers after freezing, with source properties outside the training set. The harness compares the ionized fraction, the region-size distribution and the 21-cm power spectrum, and times one box on one 64-core CPU node.
 

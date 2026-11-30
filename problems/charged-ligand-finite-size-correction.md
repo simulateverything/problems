@@ -10,7 +10,6 @@ tags:
 - electrostatics
 - binding
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Charged drugs and fragments, which are common, could be included in free energy campaigns without the systematic errors that now make them hard to trust.
@@ -47,9 +46,7 @@ The task is to build an open correction that removes the finite-size bias for ch
 
 Drug design teams working on charged molecules, which include many approved drugs and most basic amines. They use it on day one to correct the relative free energies of a set of charged analogues before choosing which to make.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use pairs of charged ligands with experimental affinities, and hold out a set of pairs that were not used to fit the correction. Reference values come from calculations in larger boxes, with the same force field and sampling settings. Report the error against experiment with and without the correction, and time one perturbation on one H100.
 

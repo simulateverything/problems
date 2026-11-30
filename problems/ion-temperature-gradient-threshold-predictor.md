@@ -10,7 +10,6 @@ tags:
 - tokamak
 - stellarator
 difficulty: 34
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could check whether a candidate plasma sits above or below the turbulence threshold in seconds, before any full simulation.
@@ -42,9 +41,7 @@ The problem asks for a rule or small model that predicts the threshold across a 
 
 Fusion design groups use the threshold to choose temperature and shape targets early in a design study. On day one, a designer could sweep many candidate shapes and drop the ones that sit far above the threshold before running expensive codes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference points are nonlinear GENE runs at the temperature gradient where sustained heat flux first appears, for the Cyclone-type case and for a set of shaped geometries. The shaped geometries used for testing are generated after the rule is frozen, so the rule cannot be tuned on them.
 

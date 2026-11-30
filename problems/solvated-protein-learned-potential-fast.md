@@ -10,7 +10,6 @@ tags:
 - quantum accuracy
 - gpu
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein simulations could reflect chemistry that force fields cannot describe, such as reactions and charge transfer, at a cost that makes them routine.
@@ -50,9 +49,7 @@ The task is to build an open learned potential for a solvated protein, trained o
 
 Chemists and biologists who study reactions, charge transfer or metal chemistry in proteins, where force fields are known to fail. They use it on day one to run a long simulation of a protein with the chemistry handled by the learned potential.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a quantum reference method on held-out protein configurations in water, drawn from simulations not used in training. Report energy and force errors against the reference, then run 100 ns trajectories on held-out proteins and compare the folds with experiment. Measure speed on one H100 for a 25,000-atom system.
 

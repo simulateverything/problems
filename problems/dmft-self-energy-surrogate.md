@@ -10,7 +10,6 @@ tags:
 - emulator
 - correlated electrons
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Phase diagram scans of correlated models could use the surrogate for a first pass, and send only the interesting points to full DMFT.
@@ -42,9 +41,7 @@ The task is a surrogate for the self-energy of a single-band Hubbard model acros
 
 Groups who map phase diagrams of correlated models would use the surrogate to choose where to run full DMFT. A tested surrogate turns a slow scan into a fast first pass.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from full DMFT runs on a single-band Hubbard model, with the self-energy on the Matsubara axis. The benchmark uses 50 held-out parameter points chosen after the surrogate is frozen, with a number of them placed near the Mott transition. The harness reports the self-energy error at each point, the quasiparticle weight error, and the evaluation time on one reference GPU.
 

@@ -10,7 +10,6 @@ tags:
 - thermodynamics
 - ceramics
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could predict which oxide forms on a metal or ceramic in a given furnace or fuel cell atmosphere, before running long corrosion tests.
@@ -45,9 +44,7 @@ The difficulty is that small energy errors shift the boundaries a lot, and some 
 
 Materials engineers choosing coatings, fuel-cell materials or catalysts need to know which oxide forms in the working atmosphere. On day one they would map the stable oxides of a candidate metal in the expected temperature and oxygen range.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured oxide phase boundaries for 40 systems come from published thermochemical data, and are used as the external reference. Oxide formation energies are compared with high-accuracy reference values for 50 oxides. The held-out set of 40 boundaries is kept by the benchmark keepers and revealed after the tool is frozen. Reference hardware is one 16-core CPU node, with DFT done separately.
 

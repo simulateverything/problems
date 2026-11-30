@@ -10,7 +10,6 @@ tags:
 - z2-invariant
 - classification
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could classify interacting topological insulators and superconductors in models where band-theory invariants no longer apply.
@@ -41,9 +40,7 @@ The task is to build a tool that computes the Z2 invariant from the Green's func
 
 Theorists classifying interacting topological phases would use it on day one to label a numerical result correctly, which is needed before comparing it with a theory of the phase.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The Kane-Mele model with known Z2 labels gives the exact test points. The held-out interacting models are chosen by the benchmark keepers after the tool is frozen, and their reference labels come from a converged calculation with a second method on the same lattices. Reference hardware is one 16-core CPU node. The harness reports the label accuracy and the run time.
 

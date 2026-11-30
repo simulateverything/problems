@@ -10,7 +10,6 @@ tags:
 - medium-range-order
 - glass
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could check whether a new disordered material has the unusual large-scale order linked to some useful properties, using one agreed measure.
@@ -42,9 +41,7 @@ The ask is a tool that takes atomic positions in a box, computes the structure f
 
 Materials researchers who study disordered photonic and packing structures would use it on day one. They would load their simulated or measured structures, check the large-scale order, and compare it with published models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are test configurations with exactly known structure factors, built from known point patterns, and published models of disordered packings analysed with an independent code. The benchmark keepers hold back a held-out set of configurations that is not released. The harness reports the exact-value error, the agreement with the independent code on the held-out set, and the time on one 16-core CPU node.
 

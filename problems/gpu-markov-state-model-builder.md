@@ -10,7 +10,6 @@ tags:
 - kinetics
 - trajectory analysis
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of a protein's states could be built and rebuilt as new trajectories arrive, instead of once at the end of a project.
@@ -47,9 +46,7 @@ The task is to write a GPU builder for Markov state models that reproduces the r
 
 Groups that analyse many simulation trajectories, such as folding studies and drug binding kinetics. They use it on day one to build and refine a state model while simulations are still running.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use stored feature trajectories from published simulation sets, and hold out a set not used in development. Build a model with the reference and with the GPU builder on the same inputs, and compare implied timescales and state assignments. Time a 10⁷-frame model with 200 features on one H100, and report the median of three runs.
 

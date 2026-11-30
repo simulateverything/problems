@@ -10,7 +10,6 @@ tags:
 - monte-carlo-integration
 - event-generation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Leading-order samples with six or more jets could be generated in a fraction of the time, which lets analyses use them for background estimates.
@@ -42,9 +41,7 @@ The ask is a GPU code that integrates a 2 → 6 QCD process, generates unweighte
 
 Background samples for searches with many jets are generated with leading-order codes at high multiplicity. Cheaper samples let analysts add more events in the tails, where the statistics of searches are limited.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established leading-order generator run with the same process, scales and parton distribution set. The held-out part is a different 2 → 6 process, not used in development, with a reference cross section computed after the code is frozen. The harness compares total cross sections and distributions, measures the unweighting efficiency, and times event generation on one H100 GPU.
 

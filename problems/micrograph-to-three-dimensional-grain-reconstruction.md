@@ -10,7 +10,6 @@ tags:
 - grains
 - image-analysis
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials scientists could take a stack of slice images and get a full 3D grain model in an hour, so that grain shapes can feed directly into simulations.
@@ -39,9 +38,7 @@ The ask is a tool that reads a stack of slice images, reconstructs the grains in
 
 Metallurgists who study grain growth and mechanical behaviour would use it on day one. They would load a stack of images from their microscope, and use the grain shapes in a simulation or in a study of how the grains deform.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured three-dimensional grain statistics from a published serial sectioning dataset, which the benchmark keepers use as ground truth. A held-out stack of slices from a second published sample is kept back and not released. The harness reports the grain count, volume and boundary area errors on that held-out sample, and the time on one 16-core CPU node.
 

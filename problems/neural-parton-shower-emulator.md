@@ -10,7 +10,6 @@ tags:
 - event-generation
 - surrogate
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Showered samples could be produced at a speed that makes shower variations and large simulated datasets routine, without a shower in the loop.
@@ -42,9 +41,7 @@ The ask is an emulator that produces showered events from hard configurations, r
 
 Showering is a large part of the cost of simulating events, and the emulator would let groups produce larger samples and more variations of the shower settings for the same budget.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established shower on the same hard events, at fixed settings, for a set of processes such as Drell-Yan plus jets. The held-out part is a set of hard events from a process not used in training, generated after the emulator is frozen. The harness compares jet distributions, the average number of jets and the conservation of energy and momentum, and times generation on one H100 GPU against the reference on one 64-core CPU node.
 

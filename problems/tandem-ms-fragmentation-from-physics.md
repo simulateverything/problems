@@ -10,7 +10,6 @@ tags:
 - quantum-chemistry
 - identification
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mass spectrometrists could explain why a fragment appears, and predict spectra for molecules that have no measured library entry at all.
@@ -42,9 +41,7 @@ The task is to build a method that predicts major fragments and their relative i
 
 Metabolomics and drug-metabolism groups would use it on day one to explain unexpected peaks in tandem spectra and to predict fragments for molecules without library entries.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured tandem spectra from public libraries and the published literature, plus barrier heights from high-level reference calculations for a subset of pathways. The benchmark keepers hold out molecules not used in tuning. The harness reports fragment recall and intensity error on the stated CPU node.
 

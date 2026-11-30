@@ -10,7 +10,6 @@ tags:
 - automation
 - reaction discovery
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A full map of what a reacting mixture can form, with the barriers that control it, would show which intermediates matter before any experiment is run.
@@ -45,9 +44,7 @@ A reliable network map would tell chemists which intermediates to watch for and 
 
 Process and combustion chemists need to know which intermediates can form before they set up a reactor or a synthesis. On day one, a team could map a reaction mixture and see which intermediate carries most of the flow, then design an experiment to watch for it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference networks come from published studies of reacting mixtures, with intermediates and barriers from high-level calculations, collected before the method is frozen. A held-out set of networks is chosen once by the benchmark keepers and kept out of tuning. The harness reports intermediate recall and barrier errors on that set, counts the quantum evaluations, and times one network build on one 32-core node.
 

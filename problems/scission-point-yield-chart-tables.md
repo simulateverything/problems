@@ -10,7 +10,6 @@ tags:
 - statistical-model
 - tables
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone could get fission yield estimates for any heavy nucleus in minutes, filling the gaps in the yield tables that reactor and nucleosynthesis codes depend on.
@@ -37,9 +36,7 @@ A statistical scission-point model asks which way a stretched nucleus is most li
 
 Nuclear data groups and reactor analysts need yield tables for nuclei with no measurements. On day one, a user lists the nuclei of interest, runs the generator, and receives yield tables that go straight into a fuel-cycle or stellar network code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured independent and cumulative mass and charge yields for thermal and fast neutron-induced fission of actinides, from public evaluations and the EXFOR database. Thirty nuclei are held back by benchmark keepers and not shown to the author, while the rest may be used for tuning. The harness scores peak positions and charge distributions on the held-out set. It also times a 1000-nucleus run on a 64-core CPU node with the same inputs.
 

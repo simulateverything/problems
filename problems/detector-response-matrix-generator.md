@@ -10,7 +10,6 @@ tags:
 - simulation
 - unfolding
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spectroscopy groups could build the response for a new detector in days, and unfold measured spectra with the same response model they used for calibration.
@@ -37,9 +36,7 @@ A gamma spectrometer does not record each photon energy exactly. Photons can sca
 
 Nuclear safeguards, environmental and medical gamma groups use spectrometers to identify and quantify sources. On day one, a group builds the response for its detector, unfolds a measured spectrum, and reports activities for its samples.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured full-energy peak efficiencies and spectrum shapes for calibrated gamma sources in a range of detector geometries, from published calibration data. Twelve source and geometry combinations form a blind, held-out set kept by benchmark keepers, and the author does not see their measurements. The harness compares efficiencies and peak shapes on that set, and times the matrix on one 64-core CPU node.
 

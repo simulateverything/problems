@@ -10,7 +10,6 @@ tags:
 - bayesian
 - dense-matter
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutron star researchers could check any proposed dense-matter model against all current observations in minutes, and see at once which models survive.
@@ -37,9 +36,7 @@ The pressure of cold, dense matter sets how big a neutron star is for each mass.
 
 Neutron star theorists and observers need to test dense-matter models against each new measurement. On day one, a user loads a proposed model, runs the inference, and gets its posterior probability alongside the current observations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from the full dense-matter calculation on fresh parameter sets, generated after the emulator is frozen. A blind, held-out set of neutron star observations, including radius and tidal measurements from public catalogues and gravitational-wave data, is kept by benchmark keepers and not shown to the author. The harness scores emulator error and posterior coverage on that set, and times one inference on an 8-core CPU node.
 

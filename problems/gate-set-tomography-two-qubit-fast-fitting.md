@@ -10,7 +10,6 @@ tags:
 - maximum-likelihood
 - characterization
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Gate descriptions could be fitted in minutes rather than hours, so a device could be re-characterized several times a day.
@@ -42,9 +41,7 @@ The task is to build a fitting engine that finds the best description of a two-q
 
 Groups that build two-qubit gates use gate set tomography to find which errors dominate and whether a new pulse helped. A fast fit lets them compare pulse variants during a single session, rather than waiting until the next day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set has 200 random two-qubit gate sets with noise models drawn from a seed the benchmark keepers hold back until the code is frozen. Each instance is simulated with 10⁶ shots spread over the standard experiment list. The harness compares the fitted process matrices with the true ones and checks whether the fit reached the best likelihood found by a long reference run. Timing is measured on one 64-core CPU node.
 

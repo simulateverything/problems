@@ -10,7 +10,6 @@ tags:
 - air shower
 - monte carlo
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Atmospheric neutrino analyses could use a flux prediction that is consistent in direction and energy, which would improve the measurement of oscillation at high energy.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts the atmospheric neutrino flux in energ
 
 Atmospheric neutrino analyses use the flux prediction to model their event rates. On day one, a group could enter a new cosmic-ray model and see the change in the flux it predicts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published flux table from one reference model, and the measured muon-to-electron flavour ratio from a published analysis. The cosmic-ray inputs for the final test are chosen after the tool is frozen. The harness reports the flux against the reference table and the flavour ratio against the measured value.
 

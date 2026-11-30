@@ -10,7 +10,6 @@ tags:
 - electron-phonon
 - superconductivity
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: High-pressure groups could rank candidate hydrides by predicted transition temperature before attempting a synthesis under extreme pressure.
@@ -44,9 +43,7 @@ The task is to build an anisotropic Eliashberg solver that takes electron-phonon
 
 High-pressure experimentalists and theorists would use it on day one to pick which hydride compositions to test, saving the cost of attempts that the theory says will not superconduct well.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured critical temperature for hydrides at their reported pressures. The benchmark keepers choose 12 held-out hydrides after the solver is frozen, and the electron-phonon input for each is generated with a fixed workflow and settings. Reference hardware is one H100 GPU. The harness reports the mean and largest relative errors and the run time.
 

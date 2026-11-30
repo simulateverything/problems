@@ -10,7 +10,6 @@ tags:
 - subgrid
 - agn
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Black hole growth could be compared across simulation suites, because the seeds would no longer change with resolution.
@@ -42,9 +41,7 @@ The ask: a seeding rule whose black hole numbers and mass function stay within a
 
 Groups comparing black hole growth across simulation suites need seeds that do not depend on resolution. On day one, a team would run a suite at three resolutions with this rule and check that its black hole counts agree.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the highest-resolution run in the same suite, with the same initial conditions and seeds. Test boxes use seeds chosen after the rule is frozen. The harness reports the change in black hole counts per halo between resolutions, the mass function offset at z = 0, and the seeding overhead on one 64-core CPU node.
 

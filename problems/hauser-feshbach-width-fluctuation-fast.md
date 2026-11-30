@@ -10,7 +10,6 @@ tags:
 - statistical-model
 - cross-sections
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction cross sections across the chart could be computed with the width fluctuation correction included, which makes predictions reliable at lower energies.
@@ -35,9 +34,7 @@ At moderate energies, a nucleus formed in a reaction is a compound state with ma
 
 Nuclear data evaluators and reactor and astrophysics groups use these cross sections where measurements are missing. On day one, a user computes the neutron emission cross section for a target and compares it with a measured curve.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured neutron and proton emission cross sections for target nuclei with mass numbers 40 to 200, and the analytic limits of the width fluctuation factor. The benchmark fixes the target set and the energy range before the freeze. A held-out set of targets, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the cross-section agreement and run time on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - radiation-hydrodynamics
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations could follow neutrino-driven explosions in three dimensions for the full run, so that the explosion energy and the neutrino signal are predicted rather than assumed.
@@ -38,9 +37,7 @@ When a massive star's iron core collapses, most of the released energy leaves as
 
 Supernova modellers need the neutrino heating to predict explosion energies and the remnant mass. The neutrino signal is also what detectors on Earth would record. A faster solver lets these predictions be tested against observed explosions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full multi-group transport calculation of spherically symmetric collapse for a 15 M☉ progenitor, with published neutrino interaction rates. A second progenitor not used in tuning is held back and computed after the solver is frozen. The harness reports the luminosity, mean energy and shock radius errors against the reference, and the wall time for one second of 3D evolution on one H100.
 

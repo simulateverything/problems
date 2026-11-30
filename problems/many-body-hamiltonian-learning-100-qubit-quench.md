@@ -10,7 +10,6 @@ tags:
 - scalable-methods
 - couplings
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum simulators could be checked against their intended model at full size, not only in small test patches.
@@ -39,9 +38,7 @@ The task is to recover the interaction graph and the coupling strengths of a 100
 
 Teams that build large analog simulators need to confirm that the device realizes its design. Condensed-matter groups use such checks to decide whether a model of a material is worth studying at scale. A result of this kind would tell them which couplings to trust before they run their main experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses 100-qubit systems with sparse interaction graphs and known couplings, simulated with approximate methods whose accuracy is checked on smaller systems against exact evolution. The graphs and couplings form a hidden set, drawn from a seed the benchmark keepers hold back until the code is frozen. Readout error is set at 2 %. The harness compares the recovered graph and couplings with the true ones. Timing is measured on one H100 GPU.
 

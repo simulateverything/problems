@@ -10,7 +10,6 @@ tags:
 - crystals
 - electronic-structure
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could screen the electronic properties of many bulk crystals in a day on one GPU node, rather than queuing jobs on a cluster.
@@ -42,9 +41,7 @@ The ask is a GPU port of a standard plane-wave code, which reproduces the energi
 
 Materials screening groups and battery and semiconductor researchers would use it on day one. They would run their list of crystals, get the energies and band structures, and rank the candidates for the next step.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the energies, forces and stresses from a trusted CPU plane-wave code, run with the same pseudopotentials and cutoffs on the same crystals. The benchmark keepers hold back a held-out set of 20 crystals and their structures, which is not released. The harness compares the GPU and CPU results on the held-out set and times one 100-atom cell on one H100 GPU and one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - catalogs
 - io
 difficulty: 67
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Halo catalogs could be made for every step of a huge run without a full storage cost, which would open new time-resolved studies.
@@ -39,9 +38,7 @@ The ask: an in-situ halo finder that matches an offline reference, adds only a f
 
 Groups studying how halos change over time need catalogs at many steps. On day one, a team would run a large box with in-situ halo finding and get catalogs at every output they need, without storing the full particles.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an offline finder run on the same snapshots, on a separate CPU cluster. Test runs use seeds chosen after the finder is frozen. The harness reports the mass function difference above 10¹² solar masses, the run time added by the finder on 1024 GPUs, and the size of each catalog relative to the particle output.
 

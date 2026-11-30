@@ -10,7 +10,6 @@ tags:
 - r-process
 - nuclear structure
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction networks for the r-process could use physics-informed inputs for thousands of nuclei that have never been measured, and the predicted uncertainties would show where new experiments are most useful.
@@ -44,9 +43,7 @@ The problem asks for a model that predicts masses and half-lives for unmeasured 
 
 Nuclear theorists use these predictions to plan experiments at rare-isotope facilities. Nucleosynthesis modellers use them as inputs to r-process networks, so better predictions give more reliable element patterns.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured masses and half-lives from the evaluated tables. The benchmark keepers choose a blind set of nuclei, drawn from the recent measurements that were added after the model was frozen. Errors are reported on that set alone, along with a calibration check on the predicted intervals. The timing test runs on the stated CPU node.
 

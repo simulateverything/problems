@@ -10,7 +10,6 @@ tags:
 - hubbard-model
 - many-body
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Solver developers could compare their codes on equal terms, and users could choose a solver based on evidence rather than reputation.
@@ -44,9 +43,7 @@ The task is to build a shared benchmark. It needs a small set of impurity models
 
 Developers of DMFT codes would use this on day one to find bugs and to show that their solver is accurate. Materials researchers choosing a solver for a project would use the scores to decide which code to trust.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from exact diagonalization on small impurity models, where the result is exact up to numerical precision. Larger cases use a slower, trusted reference code run on parameter sets that are chosen by the benchmark keepers after the harness is frozen, so solver authors cannot tune to them. The reference hardware is one 32-core CPU node. The harness measures the largest error in the Green's function and the wall time for each case.
 

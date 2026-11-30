@@ -10,7 +10,6 @@ tags:
 - fft
 - reproducibility
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large sets of starting states could be built in minutes, so researchers could test many seeds and cosmologies quickly.
@@ -42,9 +41,7 @@ The ask: a GPU tool that builds Gaussian initial conditions fast, reproduces the
 
 Simulation groups building large suites of boxes need fast, repeatable starting states. On day one, a team would create a thousand seeds for a covariance study and be sure each one can be rebuilt later.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU build of the same field with the same seed, using a validated library. Test seeds are chosen after the tool is frozen. The harness measures the output power spectrum against the input, the build time for 4096³ grid points on one H100 GPU, and the match across two GPU models.
 

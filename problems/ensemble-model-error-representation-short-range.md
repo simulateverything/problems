@@ -10,7 +10,6 @@ tags:
 - spread
 - short-range forecast
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Short-range ensembles could give honest probabilities for rapid changes, such as the onset of heavy rain.
@@ -39,9 +38,7 @@ This problem asks for a stochastic model-error scheme that brings the ensemble s
 
 Short-range ensembles drive warnings for storms, fog, and wind gusts. A spread that is too small gives false confidence, and one that is too large makes warnings less useful. A well-tested scheme helps forecasters trust the probabilities they are given.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of ensemble forecasts over several seasons, verified against surface observations from public station networks. Held-out seasons and lead times are kept back by the benchmark keepers, and a season is generated after the code is frozen. The scheme is compared with an unperturbed-model ensemble on the same cases.
 

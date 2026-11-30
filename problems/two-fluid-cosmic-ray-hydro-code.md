@@ -10,7 +10,6 @@ tags:
 - gpu
 - galactic-winds
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of galaxies and remnants could include cosmic-ray pressure in every cell, which changes outflows, the structure of the gas, and star formation.
@@ -38,9 +37,7 @@ Cosmic rays are a relativistic gas that carries a sizeable share of the pressure
 
 Galaxy formation teams need cosmic-ray pressure to reproduce galactic winds and the gas in galaxy halos. A GPU code that handles it in full lets them run the models with the physics included instead of parametrised.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published two-fluid calculation of shock tubes and three-dimensional blast waves with cosmic-ray pressure, run on a matched grid. Test set-ups not used in building the code are chosen after the code is frozen. The harness reports the density and pressure errors, the energy drift in both fluids, and the wall time for the 3D blast wave on one H100.
 

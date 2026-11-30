@@ -10,7 +10,6 @@ tags:
 - heat-transfer
 - combustion
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fire engineers and land managers could test evacuation routes, sprinkler layouts and firebreak plans against spread predictions before a real fire happens.
@@ -40,9 +39,7 @@ The problem asks for an open solver that couples flame, heat transfer and pyroly
 
 Fire safety engineers, building designers and wildland fire managers. On day one they would test a building layout or a firebreak plan against likely spread and smoke, and pick the option that gives the most time for people to leave or for crews to act.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from cone calorimeter measurements of heat release on common building materials, and from published wildland fire spread experiments. Held-out part: materials and fuel beds not used for fitting, chosen and frozen before the harness runs. Reference hardware is one H100 GPU for the compartment case. The harness reports peak heat release error, rate of spread error on held-out fuel beds and wall time.
 

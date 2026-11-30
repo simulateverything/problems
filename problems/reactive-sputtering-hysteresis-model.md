@@ -10,7 +10,6 @@ tags:
 - process-control
 - thin-films
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could find the gas flow for a stoichiometric oxide or nitride from a model, instead of a long series of trial runs that drift as the target changes.
@@ -39,9 +38,7 @@ The ask is a model that takes a target material, a chamber and a gas, and return
 
 Thin film engineers who make oxide and nitride coatings would use it on day one. They would choose a gas flow that sits on the stable side of the loop, and set the process before a production run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured hysteresis loops and film compositions from published reactive sputtering studies on three target materials, with chamber details. The benchmark keepers hold back one held-out target material and one held-out chamber that are not released.
 

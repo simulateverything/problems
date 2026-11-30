@@ -10,7 +10,6 @@ tags:
 - parallel
 - gpu
 difficulty: 86
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cosmology surveys could use simulations matched to the full volume they observe, which would shrink the gap between theory and data.
@@ -41,9 +40,7 @@ The ask: an N-body code that scales to thousands of GPUs, keeps the work balance
 
 Survey teams need simulations at the full size of their data to test their analysis. On day one, a group would run one large box at the scale of a survey and use it to check a set of cosmological estimators.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated code run on a smaller box where its results can be checked. Scaling runs use a fixed clustered problem of 10¹¹ particles, with initial conditions generated from seeds chosen after the code is frozen. The harness reports strong-scaling efficiency from 64 to 4096 GPUs, the load imbalance at the end of the run, the halo mass function error, and a restart test that compares halo catalogs particle by particle.
 

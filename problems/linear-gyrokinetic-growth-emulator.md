@@ -10,7 +10,6 @@ tags:
 - tokamak
 - turbulence
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scans for turbulence onset across many tokamak profiles could run in minutes, so designers see where instabilities switch on.
@@ -42,9 +41,7 @@ This problem asks for an emulator that predicts the dominant growth rate and mod
 
 Turbulence and transport teams use linear growth rates to decide where to run expensive nonlinear simulations. On day one, a team would scan a set of profile candidates and pick the ones where the emulator predicts the strongest instability.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are dominant growth rates and frequencies from full linear gyrokinetic solves on a public set of tokamak profiles. A held-out set of profiles is generated with a fixed seed after the emulator is frozen, and each one is checked against a full linear solve. The set includes profiles near the boundaries between instability types.
 

@@ -10,7 +10,6 @@ tags:
 - simulation
 - generative-models
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surrogate samples could be used in measurements that need unbiased distributions, with the residual error set by the weights rather than by the surrogate.
@@ -42,9 +41,7 @@ The ask is a reweighting method that makes the averages of a surrogate sample ag
 
 Measurements that depend on fine distributions, such as the shape of a jet mass spectrum, need unbiased simulations. Reweighting lets a surrogate be used in such analyses with a stated residual bias.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is full simulation of a standard process at the same settings, with a held-out sample of 10⁶ events. The surrogate is trained on a separate sample, and the weights are fitted on a training sample of full simulation. The harness compares the corrected averages with the held-out full simulation, and reports the effective sample size. Reference hardware is one H100 GPU for the weight calculation.
 

@@ -10,7 +10,6 @@ tags:
 - cross section
 - monte carlo
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Liquid-argon experiments could use one generator with all interaction channels and final-state effects checked, instead of combining several models with uncertain overlaps.
@@ -42,9 +41,7 @@ The task is to build a complete event generator for liquid-argon detectors, with
 
 Liquid-argon experiments use the generator to design their analyses and to estimate the systematic uncertainties of their measurements. On day one, a group could run its event sample through the generator and compare the predicted distributions with its own data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published cross sections for the charged-current muon-neutrino channel, and measured neutrino-argon data where they are available. The final checks use events generated after the generator is frozen, and cross sections at energies chosen after the freeze. The harness reports the cross section against the reference, and the distributions against the measured data.
 

@@ -10,7 +10,6 @@ tags:
 - flavour physics
 - ratio
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tests of lepton universality could be compared with a prediction that includes the electromagnetic effects consistently, which removes a large source of disagreement between published values.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts these ratios with the electromagnetic 
 
 Flavour physicists use lepton universality ratios to test new physics in B decays. On day one, a group could compare the predicted ratios with its measurements, with the correction included.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a numerical calculation of the QED correction, run on fresh kinematic points drawn after the tool is frozen, and the published prediction for the reference inputs. The harness reports the ratio and the largest relative difference in the correction on the kinematic points.
 

@@ -10,7 +10,6 @@ tags:
 - nuclear response
 - effective operators
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could check a new dark matter model against all published direct-detection limits in minutes, without rerunning any experiment.
@@ -39,9 +38,7 @@ The task is to build a tool that takes a set of effective operators, computes th
 
 Dark matter theorists use these limits to test models. On day one, a group could enter a new operator and see which experiments exclude it, with the limit drawn against the published curves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published limit of each experiment for the standard operators, and reference rate calculations for the standard nuclear response. The harness uses fresh parameter points that were not used to build the tool. It reports the rate ratio and the difference from the published limits.
 

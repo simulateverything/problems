@@ -10,7 +10,6 @@ tags:
 - sheet metal
 - full-field simulation
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sheet makers could tune their rolling schedule on screen, cutting trial rolls and the scrap that comes with them.
@@ -42,9 +41,7 @@ The task is a full-field simulation of a complete rolling schedule. It must foll
 
 Sheet makers and forming engineers use texture to decide rolling schedules and to predict earing in deep-drawn parts. A reliable simulation would let them choose a schedule with fewer physical trials.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are electron backscatter diffraction textures and cup-earing profiles from a mill-scale rolled aluminium sheet, measured after each pass. Hold out one full schedule and one sheet from calibration, and fix the measurements before the simulation is compared with them.
 

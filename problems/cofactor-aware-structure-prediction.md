@@ -10,7 +10,6 @@ tags:
 - structure prediction
 - ligand placement
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Predicted models of metalloproteins and cofactor-binding enzymes could be trusted for function, not only for overall fold.
@@ -47,9 +46,7 @@ The task is to build an open predictor, or an add-on for an existing one, that p
 
 Enzymologists and drug designers who work on metalloenzymes and cofactor-dependent proteins. They use it on day one to see where a metal or cofactor sits in a model, and to decide which residues to mutate or which pockets to target.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Build a test set from experimentally solved complexes with metal ions and cofactors, released after the training cutoff of the base predictor, and split by protein family. Compare the placed ions and cofactors against experimental positions after superposition on the protein chain. Report site and cofactor accuracy and the chain TM-score against the base predictor on the same set, with timing on one H100.
 

@@ -10,7 +10,6 @@ tags:
 - convection
 - climate model output
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate and insurance studies could count hail-prone days in long runs, with a check against observed hail reports.
@@ -39,9 +38,7 @@ This problem asks for a fast hail-size diagnostic, checked against reports and r
 
 Insurers, agriculture groups and climate researchers want to know how often damaging hail will occur. A cheap diagnostic lets a long run give a hail climatology, not only a few case studies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are severe weather storm reports, and radar-derived hail products where they exist. Test seasons are held out by the benchmark keepers, and the diagnostic is frozen before they are run. The reports are used with their known biases, so the harness also checks results in the best-observed regions separately.
 

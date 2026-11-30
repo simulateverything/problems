@@ -10,7 +10,6 @@ tags:
 - jets
 - event-generation
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Precision predictions for W and Z plus jets would be available in the same showered events that detector studies use.
@@ -45,9 +44,7 @@ The ask is a matched sample for Z plus jets that agrees with the NLO calculation
 
 Z plus jets and W plus jets are the main backgrounds in many searches and the reference processes for precision measurements of the W mass. Better matched samples reduce the systematic uncertainties in these analyses.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fixed-order NLO calculation at the stated scales, and measured jet transverse momentum spectra from a public collider measurement at the same energy. The held-out part is a set of spectra measured after the matching is frozen, or a different jet multiplicity not used in tuning. The harness compares the matched spectra with the NLO calculation and the data, and records the wall time on a 64-core CPU node.
 

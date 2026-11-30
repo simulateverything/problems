@@ -9,7 +9,6 @@ tags:
 - sequence preference
 - nucleic acids
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Medicinal chemists could design DNA-binding molecules that target a chosen sequence, and avoid ones that bind many similar sites.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes a groove binder's structure and a set of 
 
 Drug discovery and chemical biology groups design these molecules to target specific DNA sites. On day one, a team would score its candidate binders against the sequence it wants to target, and drop any that also bind many off-target sites.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference preferences come from measured DNA selectivity data for groove binders in published studies, and from reference simulations of binder-DNA complexes. Binder families are held out, so the test binders are unlike training binders. A blind set of recent selectivity measurements, held by the benchmark keepers, gives the final score. The harness reports rank correlation, site-level accuracy, and runtime on one 8-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - metals
 - performance
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Studies of plastic flow, crack growth or grain growth in metals, with millions of atoms, could run on one graphics card instead of waiting in a cluster queue.
@@ -42,9 +41,7 @@ The main difficulty is memory layout and neighbour lists for systems with millio
 
 Materials groups that study plasticity, fracture or grain growth in metals need runs with a million atoms or more over long times. On day one they would use the engine to run many such cases in parallel on a single machine, instead of waiting for shared cluster time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is LAMMPS with its standard EAM implementation on a CPU node, using the same potential files for pure copper, nickel and aluminium and their binary alloys. Forces are compared on 10,000 random configurations, and energies on a 10⁵-step constant-energy run. The final score uses held-out potential files and alloy compositions chosen after the code is frozen. Speed is measured on one H100 GPU for a 10⁶-atom copper box.
 

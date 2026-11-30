@@ -10,7 +10,6 @@ tags:
 - gpu
 - polycrystal
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials researchers could run grain-scale simulations of a metal sample in an hour on one workstation graphics card, rather than on a cluster.
@@ -42,9 +41,7 @@ The task is to port a spectral crystal plasticity solver to graphics cards. It m
 
 Metallurgists and engineers who study grain-scale damage use these solvers to test how texture and grain shape affect strength. A fast port would let them run many volumes for each alloy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is DAMASK run on the same voxel volumes with the same constitutive settings. Keep 12 representative volumes and loading paths out of development, generated after the GPU code is frozen, and compare outputs at several strain levels.
 

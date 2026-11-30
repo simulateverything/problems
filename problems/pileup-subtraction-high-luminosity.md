@@ -10,7 +10,6 @@ tags:
 - collider
 - reconstruction
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experiments could keep high-quality jet measurements in future high-luminosity runs, when many more collisions will happen at once and existing methods degrade.
@@ -39,9 +38,7 @@ The task is to build a per-particle pileup removal method that keeps jet energy 
 
 Reconstruction teams at collider experiments run pileup removal on every event before jets are formed. On day one, a group could test a new method on its simulated high-pileup samples and compare the jet energy resolution against its current baseline.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of simulated events generated with and without pileup, using the same hard-scatter events. The harness compares corrected jet energies against the no-pileup truth, and counts how many pileup particles are correctly removed. The sample is generated after the code is frozen, so the method cannot be tuned to it.
 

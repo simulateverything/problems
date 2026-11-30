@@ -10,7 +10,6 @@ tags:
 - purification
 - lattice-electrons
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could compare thermodynamic data, such as specific heat and entropy, with a method that works down to low temperature on large clusters.
@@ -44,9 +43,7 @@ The task is to build a finite-temperature tensor network solver for a lattice el
 
 Experimental and theoretical groups studying thermodynamics of correlated materials would use it on day one to compare measured specific heat or entropy with a model, at temperatures where simpler methods fail.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 4×4 cluster gives exact thermal energies. The entropy reference on the 6×6 cluster is from a sign-free quantum Monte Carlo model, which is only valid at parameters where the sign problem is absent. The benchmark keepers choose held-out temperatures and clusters after the code is frozen. Reference hardware is one 32-core CPU node. The harness reports the energy error, the entropy error and the run time.
 

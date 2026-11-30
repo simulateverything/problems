@@ -10,7 +10,6 @@ tags:
 - gpu
 - inference
 difficulty: 49
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysis codes could fit cosmological parameters with gradient methods, which needs far fewer simulations than sampling blindly.
@@ -42,9 +41,7 @@ The ask: a differentiable particle-mesh simulator on GPUs that gives gradients o
 
 Analysis teams fitting cosmological models need many runs near the best fit. On day one, a team would use gradients from this simulator to find the best fit faster and check the answer with a few full runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Gradients are checked against finite differences from a validated code run on the same initial conditions, with seeds chosen after the simulator is frozen. The harness reports the gradient error at k below 0.3 h/Mpc, the cost ratio of the gradient to the forward run, and the power spectrum error against a full N-body reference, all on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - molecules
 - sampling
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A team could build an accurate learned potential for a new molecule family with a fraction of the reference calculations, so a small budget goes further.
@@ -45,9 +44,7 @@ A reliable sampler would make high-accuracy potentials affordable for new molecu
 
 Teams that want a learned potential for a new molecule, such as a reactive intermediate or an unusual ligand, rarely have the budget for thousands of reference calculations. On day one, a group could spend a fixed budget of two hundred reference points and still reach the accuracy target.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from coupled cluster calculations on a pool of candidate geometries generated before the method is frozen. A held-out set of geometries from long molecular dynamics runs is chosen once by the benchmark keepers and never used for selection. The harness counts the reference calculations needed to reach the target and reports errors on the held-out set, with selection timing on one 32-core CPU node.
 

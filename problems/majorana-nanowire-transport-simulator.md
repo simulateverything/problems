@@ -10,7 +10,6 @@ tags:
 - topological-superconductor
 - conductance
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimental groups could check whether a measured zero-bias peak matches a Majorana signature or a trivial explanation before writing a paper about it.
@@ -44,9 +43,7 @@ The task is to build a transport simulator for superconductor-semiconductor wire
 
 Experimental groups building Majorana devices would use it on day one to test whether a measured conductance pattern is consistent with a topological phase, or with a disorder explanation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The clean-wire plateau has an analytic value for a topological phase. Disordered wires are compared against a converged reference transport code on the same inputs, with the disorder realisations and parameters chosen by the benchmark keepers after the simulator is frozen. Reference hardware is one 16-core CPU node. The harness reports the plateau error, the conductance error against the reference and the run time.
 

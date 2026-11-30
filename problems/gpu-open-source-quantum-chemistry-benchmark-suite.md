@@ -10,7 +10,6 @@ tags:
 - quantum chemistry
 - validation
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every GPU quantum chemistry code could be checked against the same numbers, so speed claims and accuracy claims can be compared fairly.
@@ -45,9 +44,7 @@ A shared suite would let users and developers see at once whether a GPU code is 
 
 Developers of GPU codes and the groups that choose them need a fair way to compare. On day one, a lab choosing a code for its screening work could run the suite on two candidates and see both the speed and the errors.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The suite itself is the benchmark. Reference values come from two trusted CPU codes, and the suite checks agreement between them before publishing any number. A held-out set of molecules, chosen once by the benchmark keepers, is kept back from the public list, so that a code cannot be tuned to the published cases. The harness reports accuracy and timing on one H100 GPU.
 

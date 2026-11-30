@@ -10,7 +10,6 @@ tags:
 - marine clouds
 - closure
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could predict the amount of marine cloud, which is one of the largest sources of spread in how much sunlight the planet reflects.
@@ -39,9 +38,7 @@ This problem asks for an entrainment closure that matches large-eddy simulations
 
 Climate modellers would use it on day one to test how marine cloud responds to warming. The response of these clouds is one of the main reasons climate projections differ in their warming estimates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of marine stratocumulus over a range of inversion strengths, subsidence rates and sea surface temperatures. Some cases are generated after the closure is frozen, and the benchmark keepers hold them back. The harness reports the entrainment and liquid water path errors on the hidden cases, the cloud fraction error in a column model and the cost on one 64-core CPU node.
 

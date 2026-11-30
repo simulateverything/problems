@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - reaction-theory
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction calculations for nuclei far from stability could use optical potentials with honest error bars, which matters for reaction rates and for the design of experiments.
@@ -35,9 +34,7 @@ An optical potential replaces the many-body details of a nucleus with a simple p
 
 Groups that calculate reactions with rare isotopes would use the bands to judge whether a predicted cross section is reliable. On day one, a user chooses a target and projectile, gets the optical potential with its band, and computes the predicted angular distribution.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are public nucleon-nucleus elastic scattering measurements, with their published uncertainties. A reference run uses a slow sampler on a reduced data set to check the emulator-based posterior. The benchmark fixes the data subset and the priors before the freeze. A held-out set of targets and energies, chosen by the benchmark keepers after the freeze, is used for the coverage test. The harness reports coverage, run time on one 64-core CPU node, and agreement with the reference fit.
 

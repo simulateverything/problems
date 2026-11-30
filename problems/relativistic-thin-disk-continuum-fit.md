@@ -10,7 +10,6 @@ tags:
 - relativistic effects
 - spectral fitting
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spin estimates from X-ray spectra could be made for every black hole binary in an archive, with the same model and a stated error for each.
@@ -39,9 +38,7 @@ The problem asks for a fast model that matches a full ray-traced calculation to 
 
 X-ray astronomers use spin estimates to understand how black holes grew and whether their jets are powered by spin. A fast, well-tested model makes it possible to compare many binaries with one method.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from full ray-traced thin-disk calculations on a grid of spins, inclinations and luminosities, using a public ray tracer. A set of parameter values is held back by the benchmark keepers and checked after the model is frozen. Recovery tests use simulated spectra with known spin and report the mean error. The harness times the model on the stated CPU.
 

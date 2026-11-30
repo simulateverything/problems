@@ -10,7 +10,6 @@ tags:
 - superhydrides
 - dft
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Candidate high-pressure hydrogen compounds could be screened by computer before a costly diamond-anvil experiment, cutting the number of dead ends.
@@ -45,9 +44,7 @@ The difficulty is combining an efficient search with enough accuracy at high pre
 
 Researchers planning high-pressure experiments need a short list of likely crystal structures before they spend time in a diamond-anvil cell. On day one they would run the search at the pressure of a planned experiment and pass the top structures to a finer calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The 15 reference compounds use lowest-energy structures from published DFT searches, with one functional and settings fixed in advance. Experimental results are reported as context but are not used for scoring. The held-out set of compounds and pressures is kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one 64-core CPU node with DFT calculations.
 

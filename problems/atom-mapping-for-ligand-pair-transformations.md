@@ -10,7 +10,6 @@ tags:
 - cheminformatics
 - maximum common substructure
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pairs of ligands could be prepared for a free energy run in one step, with the mapping checked, rather than by hand for each pair.
@@ -47,9 +46,7 @@ The task is to build an open mapper that chooses the atom pairing for a ligand p
 
 Computational chemists who prepare relative free energy runs for many ligand pairs. They use it on day one to set up a batch of transformations, and to flag pairs where the mapping is uncertain before a costly run starts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use ligand pairs from published relative free energy sets, with expert-checked mappings, and hold out a set of pairs that were not used to tune the scoring. Compare each chosen mapping with the expert mapping on core atoms and on the number of changed atoms. Time the mapping of each pair on one CPU node, and report the median.
 

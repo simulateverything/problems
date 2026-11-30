@@ -10,7 +10,6 @@ tags:
 - stellar-surfaces
 - interferometry
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spectra of fast-spinning stars could be fitted with the shape and temperature variation built in, so that inferred masses and inclinations are not biased.
@@ -35,9 +34,7 @@ A star that spins fast is flattened. Its equator is cooler in gravity and its po
 
 Spectroscopists studying hot and fast-spinning stars need to know their inclination and mass. Interferometry and spectroscopy of these stars disagree when the model ignores rotation. A correct model lets the two methods be combined.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a brute-force integration over a fine surface grid, using a standard von Zeipel-type gravity darkening law and the same atmosphere models. Test cases at rotation rates and inclinations not used in building the method are chosen after it is frozen. The harness reports the flux error against the brute-force integral, the inclination bias from synthetic spectra, and the time for one spectrum on one CPU core.
 

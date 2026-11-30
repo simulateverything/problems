@@ -10,7 +10,6 @@ tags:
 - reaction pathways
 - transition metals
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spin-changing reactions of metal complexes could be mapped automatically, showing when a catalyst switches to a different spin state and how fast.
@@ -45,9 +44,7 @@ Such a search would let catalysis chemists check whether a spin change can happe
 
 Catalysis and bioinorganic chemists need to know whether a complex can switch spin during a reaction. On day one, a team studying an iron catalyst could check where the spin switch occurs along a proposed pathway and whether it lowers the barrier.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference crossing points come from multireference calculations on complexes, generated before the search is frozen. A held-out set of complexes with ligand types absent from tuning is chosen once by the benchmark keepers. The harness reports crossing-point energy errors, the fraction of confirmed crossings, and the number of calculations on that set, using one 32-core node.
 

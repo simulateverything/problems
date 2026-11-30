@@ -10,7 +10,6 @@ tags:
 - tokamak
 - edge
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ripple coil settings could be chosen by calculation to suppress edge bursts, rather than by trial on the machine.
@@ -39,9 +38,7 @@ The problem asks for a 3D equilibrium solver that includes the plasma response, 
 
 Edge and control groups use the perturbation coils on many tokamaks. On day one, a group could test coil phases and currents in a calculation before using them on the machine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of 3D equilibrium runs from an established code, with island widths and footprints for benchmark perturbations. Measured plasma responses come from public experiment data. A held-out set of perturbation settings is generated after the solver is frozen. The harness compares island widths and footprints against the reference on that set, compares the response with the measured values, and times one case on one 64-core node.
 

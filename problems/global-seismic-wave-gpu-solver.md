@@ -10,7 +10,6 @@ tags:
 - gpu
 - global-earth
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Seismologists could test a new Earth model against many recorded earthquakes in days instead of months, and see which features of the interior the waves really need.
@@ -45,9 +44,7 @@ The problem is to build a global wave solver that runs on one GPU, reproduces a 
 
 Seismic observatories, tsunami warning centres and groups that build Earth models use global wave predictions to judge what a station should record. On day one, a group could load a candidate mantle model, run a catalogue of past earthquakes overnight, and rank the models by how well they match the data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference seismograms come from SPECFEM3D_GLOBE run on identical meshes, sources and Earth models. Recorded waveforms for past large earthquakes can be pulled from the IRIS Data Management Center (https://www.iris.edu) as a secondary check. The held-out part is a set of source locations and depths chosen by the benchmark keepers after the code is frozen, so the solver cannot be tuned to them. The harness reports envelope misfit per station and component, wall time and peak memory, on one H100 GPU and one 64-core CPU node.
 

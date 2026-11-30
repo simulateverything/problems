@@ -10,7 +10,6 @@ tags:
 - transport
 - heating
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Whole-discharge simulations could include the fast-ion pressure at every step, not a fixed guess.
@@ -39,9 +38,7 @@ The problem asks for a reduced model of the fast-ion slowing down that gives the
 
 Transport and integrated modeling groups need the beam-ion pressure for every discharge simulation. On day one, a team could run a full discharge with beam-ion effects included at each step, for a scenario plan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the fast-ion pressure and stored energy from a full beam code for a set of discharges. The held-out discharges are chosen before the model is built, and a further set is generated after the model is frozen. The harness compares the stored energy and the pressure profile on that set, and times one time step on one laptop CPU.
 

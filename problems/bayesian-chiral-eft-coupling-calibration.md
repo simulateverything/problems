@@ -10,7 +10,6 @@ tags:
 - low-energy-constants
 - emulator
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every new interaction could ship with a fitted set of constants and an honest spread, so that predictions from different groups can be compared fairly.
@@ -35,9 +34,7 @@ Chiral effective field theory builds the forces between nucleons from a systemat
 
 Groups that build and use nuclear interactions would use the posterior to report predictions with honest bands. On day one, a user feeds in scattering data and gets a set of constants with a band for each prediction they care about.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are public nucleon-nucleon scattering measurements, with their published uncertainties. A reference run uses a slow Markov chain sampler on the full model, for a small fixed data subset, to check the emulator-based posterior. The benchmark fixes the data subset and priors before the freeze. A held-out set of energies and observables, chosen by the benchmark keepers after the freeze, is used for the coverage test. The harness reports coverage, run time on one 64-core CPU node, and the agreement with the reference posterior.
 

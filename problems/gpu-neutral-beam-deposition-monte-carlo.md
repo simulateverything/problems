@@ -10,7 +10,6 @@ tags:
 - heating
 - gpu
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Beam heating and current drive could be checked in every scenario plan, with the fast-ion population updated to match the profiles.
@@ -39,9 +38,7 @@ The problem asks for a GPU code that computes the deposition and slowing-down fo
 
 Heating and current drive teams plan beam scenarios before each discharge, and fast-ion physics is needed for the transport analysis. On day one, a team could run a full beam calculation within a scenario scan and see the current drive it gives.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a deposition and slowing-down result from an established beam code for a benchmark plasma and beam, with the power profile, fast-ion density and driven current. A second plasma and beam geometry is generated after the code is frozen and held out. The harness compares the power profile, fast-ion density and current on both, and times one calculation on one H100.
 

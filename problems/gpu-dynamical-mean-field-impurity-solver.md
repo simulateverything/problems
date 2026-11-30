@@ -10,7 +10,6 @@ tags:
 - quantum-impurity
 - solids
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Correlated materials researchers could run DMFT on many compounds and temperatures in a day, which now takes a cluster-week per compound.
@@ -42,9 +41,7 @@ The ask is a GPU impurity solver that reproduces reference results on held-out p
 
 Researchers who study correlated electrons in oxides and heavy-fermion metals would use it on day one. They would run DMFT on a compound, compare the spectrum with photoemission, and test which interaction strength fits the data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are exact diagonalisation and established quantum Monte Carlo results on impurity problems with known answers, and measured photoemission spectra for a set of correlated metals from published studies. The benchmark keepers hold back a set of impurity problems and metals that is not released. The harness reports the Green's function error on the held-out impurity set, the peak error on the held-out spectra, and the wall time on one H100 GPU.
 

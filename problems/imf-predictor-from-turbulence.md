@@ -10,7 +10,6 @@ tags:
 - statistics
 - clusters
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy and cluster models could predict the number of massive stars from the conditions of each star-forming region, and the origin of the stellar mass distribution could be tested rather than assumed.
@@ -39,9 +38,7 @@ The problem asks for a predictor that takes the turbulence and density of a clou
 
 Galaxy modellers need the mass function to predict the light and the metal production of star-forming regions. Cluster astronomers use a predictor to check whether an observed population is typical or unusual.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference mass functions come from counted stellar populations in published catalogues of nearby clusters. A set of clusters is held back by the benchmark keepers, chosen after the predictor is frozen, and is not used in calibration. The harness reports the slope and characteristic mass errors on that set and times one prediction on the stated CPU node.
 

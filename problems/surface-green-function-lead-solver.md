@@ -10,7 +10,6 @@ tags:
 - numerical-method
 - gpu
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every transport calculation could start from a fast and trusted lead description, instead of a slow or fragile one.
@@ -42,9 +41,7 @@ The method is classical, with an iterative decimation scheme at its core. The di
 
 Every device transport calculation depends on lead Green's functions. A trusted routine saves users from hunting for lead artefacts that look like physics.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from a dense, converged calculation on 200 tight-binding leads, including energies inside the bands, in the gaps and close to band edges. Half the leads are used during development, and the other half are generated after the code is frozen, with new hopping ranges.
 

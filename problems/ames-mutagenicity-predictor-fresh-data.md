@@ -9,7 +9,6 @@ tags:
 - admet
 - safety
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Safety teams could screen structures for DNA-damage alerts before synthesis, and focus the animal and bacterial tests on the ones that matter.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule and returns a proba
 
 Safety assessment and medicinal chemistry teams use these predictions to remove high-risk structures early. On day one, a team would screen a list of candidate structures and send the flagged ones to a closer review before any test is ordered.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public bacterial mutation datasets, with the labels and source recorded, such as those in Therapeutics Data Commons. Scoring uses a blind set of results released after the predictor was frozen, held back by the benchmark keepers. The harness reports balanced accuracy, sensitivity on the mutagenic class, and runtime on one 8-core laptop CPU, with a check on molecules far from the training set.
 

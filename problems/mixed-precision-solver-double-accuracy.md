@@ -10,7 +10,6 @@ tags:
 - gpu
 - accuracy
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Codes could run their heaviest linear algebra much faster on modern graphics cards without giving up the accuracy their results need.
@@ -44,9 +43,7 @@ The problem asks for a mixed-precision linear solver that returns double-precisi
 
 Scientists and engineers who solve dense or sparse systems inside their codes use these solvers hundreds or thousands of times per run. On day one, a group would switch their solver to the mixed-precision version, check that the answers still match their double-precision results to the tolerance they need, and time a full production run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full double-precision LU factorisation, computed with LAPACK routines on the same matrices. The benchmark uses 20 test matrices, dense and sparse, with condition numbers up to 10⁷, drawn from public sparse matrix collections and synthetic generators. Ten of them are held out: the benchmark keepers release them only after the code is frozen. The harness reports relative solution error, the time ratio against double precision on one H100 GPU, and whether the method reports failure when it cannot converge.
 

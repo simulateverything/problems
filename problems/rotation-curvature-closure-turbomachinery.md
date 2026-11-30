@@ -10,7 +10,6 @@ tags:
 - turbomachinery
 - turbulence
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Compressor and turbine teams could screen blade rows with a model that responds correctly to rotation and curvature, instead of relying on heavy calibration on their own test rigs.
@@ -42,9 +41,7 @@ The task is to build a RANS closure that responds correctly to rotation and curv
 
 Compressor and turbine designers use RANS to set blade shapes and predict efficiency. On day one, a model that handles rotation and curvature lets them screen designs before committing to a rig test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published DNS of rotating channel flows and from measured efficiency data for a single-stage compressor test case. One rotation number and the compressor test case are held out. The benchmark keepers run the held-out cases after the code is frozen. The harness reports profile error and efficiency error. Speed is measured on one 32-core CPU node.
 

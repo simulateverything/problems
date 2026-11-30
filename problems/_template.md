@@ -6,7 +6,6 @@ short: One sentence a curious non-specialist understands.
 field: chemistry               # an id from fields.yml
 tags: [keyword, keyword]
 difficulty: 60                 # 1 (a weekend) to 100 (a field has tried for decades). An estimate.
-benchmark: needed             # needed | draft | ready  (ready only once benchmarks/<id>/ is merged)
 status: open                   # open | solved
 unlocks: What a field could do on the day this exists.
 target:                        # every line must be measurable: a comparator and a number, or a pass/fail test
@@ -31,9 +30,9 @@ Three or four short paragraphs. What the problem is, why it's hard, and what is 
 
 Who would use this, and what would they do with it on day one.
 
-## The benchmark
+## How it gets checked
 
-Status: **needed**. How results will be checked: reference data and where it comes from, the blind set, reference hardware, what the harness measures.
+How someone else could check a result: where trustworthy reference values come from, how a checker could test it on inputs the author never tuned on, and the hardware speed is measured on.
 
 ## What exists today
 

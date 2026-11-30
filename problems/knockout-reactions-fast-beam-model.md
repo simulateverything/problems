@@ -10,7 +10,6 @@ tags:
 - reaction-theory
 - single-particle-structure
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Knockout experiments could be read to get single-particle structure of unstable nuclei, which is hard to measure any other way.
@@ -35,9 +34,7 @@ In a knockout reaction, a fast beam hits a target and one nucleon is removed. Th
 
 Experimental groups using fast rare-isotope beams would use the model to extract single-particle occupancies from their data. On day one, a user computes the momentum distribution for one knockout reaction and compares it with a measured distribution.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured single-nucleon knockout cross sections and fragment momentum widths for beams with mass numbers 10 to 60, from published experiments. The benchmark fixes the reactions before the freeze. A held-out set of reactions, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports cross-section agreement, momentum width agreement, and run time on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - materials-design
 - validation
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups building generative models could compare their results on one fair scale, and readers could tell real progress from a model that only copies its training set.
@@ -42,9 +41,7 @@ The ask is a harness that takes a generative model's output, runs the three chec
 
 Researchers who build generative models and teams who choose among them would use it on day one. They would run their model's output through the harness, and see whether it beats the published models on stability and novelty before they report results.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published results from earlier generative models, and reference energies from a trusted electronic structure method on the generated structures. A held-out test set of structures, with their reference energies, is kept by the benchmark keepers and is not released, so that models cannot be trained on it. The harness reports the stability agreement and the novelty measure on this set, and times the run on one H100 GPU and one 16-core CPU node.
 

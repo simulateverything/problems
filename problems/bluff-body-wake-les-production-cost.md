@@ -10,7 +10,6 @@ tags:
 - drag
 - aerodynamics
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Vehicle designers could test drag and wake changes on a body shape overnight, rather than booking large clusters for days of runs per design.
@@ -42,9 +41,7 @@ The task is to build a turbulence approach that captures the time-averaged drag 
 
 Vehicle aerodynamicists and freight-fleet engineers would use it to compare shapes early. On day one they could rank candidate designs by drag, saving full-cluster runs for the final few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published wind-tunnel measurements of a simplified bluff body. One body configuration and one Reynolds number are held out, and the benchmark keepers run them after the code is frozen. The harness reports drag and Strouhal error, and wake-deficit error at the two-width station. Speed is measured on one 128-core CPU node for a 10^8-cell transient run.
 

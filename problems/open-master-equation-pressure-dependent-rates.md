@@ -10,7 +10,6 @@ tags:
 - kinetics
 - open source
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pressure-dependent rate constants for unimolecular steps could be computed in minutes by any group, instead of relying on a few closed codes.
@@ -42,9 +41,7 @@ An open solver would let any kinetics group compute fall-off curves for its own 
 
 Combustion and atmospheric modellers need pressure-dependent rates for every unimolecular step in a mechanism. On day one, a modeller could compute the fall-off curve for a new fuel radical and feed it into a mechanism for ignition.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from converged master equation calculations on published unimolecular reactions, produced before the solver is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of development. The harness compares the rate constants over the pressure and temperature range, and times one solution with 500 energy grains on one 8-core CPU node.
 

@@ -9,7 +9,6 @@ tags:
 - enzymes
 - active sites
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme modellers would stop guessing protonation states by hand, which is a common cause of wrong reaction mechanisms.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes an enzyme structure and returns the pKa o
 
 Enzyme modellers and drug design teams need the right protonation state before they build a QM/MM model. On day one, a team would run the tool on an enzyme and check which residues need to be charged in its reaction model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are experimental pKa measurements for catalytic residues in enzymes, taken from published studies and from measured titration curves. Enzymes are held out by family. A blind set of enzymes with measured pKa values, held back by the benchmark keepers, gives the final score. The harness reports pKa error, correctness of the charge state at pH 7, and time per enzyme on one 8-core CPU node.
 

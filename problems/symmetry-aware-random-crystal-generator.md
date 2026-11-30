@@ -10,7 +10,6 @@ tags:
 - random-structures
 - search
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A search for a new compound could start from thousands of valid, varied crystal candidates in minutes, with no human choosing the first guess.
@@ -45,9 +44,7 @@ The difficulty is making the sampling broad enough to find rare, complex arrange
 
 Teams searching for new battery or alloy compounds need a large and varied pool of starting structures for each composition. On day one they would generate candidates for a list of compositions, then pass the best of them to a cheap energy model or to DFT.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The validity check is run on 20 compositions chosen by the benchmark keepers, with a fixed random seed set. Coverage is measured by how many of 100 held-out crystal prototypes from a public database the generator can rebuild within a fixed number of attempts. The reference symmetry finder is spglib. The benchmark set of compositions and prototypes is fixed after the code is frozen. Reference hardware is one 16-core CPU node.
 

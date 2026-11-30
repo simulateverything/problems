@@ -10,7 +10,6 @@ tags:
 - battery electrodes
 - thickness
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could set die gaps and flow rates in seconds, using a surrogate that stands in for a full free-surface simulation.
@@ -42,9 +41,7 @@ A working tool would let an engineer tune a coater on a laptop while the line is
 
 Coating engineers adjust die gap and flow settings during commissioning and for each new slurry. On day one, an engineer would scan a grid of settings in the surrogate and pick the setting with the most uniform film before opening the line.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference profiles come from a free-surface computational fluid dynamics model with fixed open numerical settings, run on 100 die and flow settings chosen and kept by the benchmark keepers. These 100 settings form a blind set, hidden by the benchmark keepers and never used to fit the surrogate. The harness reports the thickness error across the width on this set and measures prediction time on one laptop CPU.
 

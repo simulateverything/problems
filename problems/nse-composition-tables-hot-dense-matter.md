@@ -10,7 +10,6 @@ tags:
 - nucleosynthesis
 - hot dense matter
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of explosions and mergers could set the starting composition of every hot cell from a table, and skip expensive solves in the regime where matter is close to equilibrium.
@@ -42,9 +41,7 @@ The problem asks for a tool that builds an accurate, dense NSE table across the 
 
 Hydrodynamics groups use NSE tables as the first step of every hot-matter composition update. A reliable table lets them set initial abundances for network runs and decide where the network is needed. Astrophysicists also use the same table to check equation-of-state models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference compositions come from full reaction-network solves run at matched temperature, density and electron fraction, using public network codes. The grid of points used to fit or build the table is separate from a held-out set of points chosen by the benchmark keepers after the code is frozen. The harness compares species above 1 % mass fraction and reports the worst-case error. It also times table generation on the stated CPU node.
 

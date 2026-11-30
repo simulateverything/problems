@@ -9,7 +9,6 @@ tags:
 - mass spectrometry
 - cryo-em
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs studying large complexes, which are hard to crystallise, could get a model that fits both their map and their crosslinks, and see where the two disagree.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes crosslinking mass spectrometry data and a
 
 Structural biology labs studying machinery such as ribosomes or transport complexes use these models to plan experiments and to design interface mutants. On day one, a team would build a model from its crosslinks and map, and pick two residues to mutate and test in a binding assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference complexes come from published structures in the wwPDB archive, with the crosslinks and maps for the same complexes from public archives such as EMDB. Complexes are held out by family, and a blind set of recent complexes, held back by the benchmark keepers, gives the final score. The harness reports crosslink satisfaction, RMSD to the reference, and wall time on one 32-core CPU node.
 

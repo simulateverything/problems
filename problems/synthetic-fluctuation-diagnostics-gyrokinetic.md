@@ -10,7 +10,6 @@ tags:
 - fluctuations
 - validation
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Turbulence simulations could be tested against measured fluctuation spectra and correlations, not only against heat fluxes that are hard to measure.
@@ -42,9 +41,7 @@ This problem asks for an open code that converts gyrokinetic output into synthet
 
 Turbulence teams need to check their simulations against measured fluctuations, not only against inferred heat fluxes. On day one, a team would convert a finished run into synthetic signals and compare the spectrum with the measured one from the matching discharge.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are line-of-sight fluctuation spectra computed from the same simulations with a full line-of-sight calculation, and measured spectra from published discharges with their stated errors. A held-out set of simulations is generated with a fixed seed after the code is frozen, and each synthetic spectrum is checked against the full calculation. Measured spectra are used only as a final check.
 

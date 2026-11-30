@@ -10,7 +10,6 @@ tags:
 - nucleosynthesis
 - calibration
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galactic chemical models could use a physically grounded s-process yield set, and researchers could test how mixing inside giant stars changes the elements they make.
@@ -42,9 +41,7 @@ The problem asks for a fast s-process yield model that is calibrated against the
 
 Galactic chemists need s-process yields to model the build-up of barium and related elements over time. Stellar modellers use the same yields to test mixing prescriptions. A fast, calibrated model lets them run many stellar masses and metallicities.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference ratios come from published measurements of presolar grains. The benchmark keepers hold back a set of grains, chosen after the model is frozen, that the calibration never sees. Test cases are full stellar-model s-process runs at three conditions. The harness reports the log error on the held-out grains, the agreement on the test cases, and the time on the stated CPU node.
 

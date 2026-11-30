@@ -10,7 +10,6 @@ tags:
 - tables
 - thermonuclear
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Network users would get one rate library in which forward and reverse reactions are consistent at every temperature, so that equilibrium behaviour in their models is right.
@@ -37,9 +36,7 @@ Network calculations need a rate for every reaction and its reverse at every tem
 
 Stellar modellers and nuclear data groups use these tables in every network run. On day one, a user loads the table into a supernova or X-ray burst model and trusts that the forward and reverse rates agree.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are existing evaluated rate libraries and measured cross sections for the same reactions, used as a comparator. Fifty reactions form a blind, held-out set kept by benchmark keepers, and the author never sees their reference rates. The harness checks detailed balance on all reactions, compares the fresh rates to the reference, and times the full build on one 64-core CPU node.
 

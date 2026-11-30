@@ -10,7 +10,6 @@ tags:
 - dissociation
 - correction
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dissociation energies and energies of stretched bonds could be computed consistently for molecules of any size, which matters for reaction and materials studies.
@@ -45,9 +44,7 @@ A consistent correction would make dissociation and bond-breaking studies reliab
 
 Chemists modelling bond breaking, radical formation and catalyst surfaces need energies that behave correctly when molecules separate. On day one, a team could calculate the energy profile of a bond being pulled apart and trust that the curve ends at the right place.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference dissociation energies come from published coupled cluster and multireference calculations for diatomic and small polyatomic molecules, collected before the correction is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness reports the dissociation error and the size-consistency test on that set, and times one 60-atom single point on one 32-core CPU node.
 

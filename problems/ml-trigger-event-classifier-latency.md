@@ -10,7 +10,6 @@ tags:
 - latency
 - real time
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches could use a trained event selection in the trigger itself, which would keep events that simple cut-based triggers discard.
@@ -42,9 +41,7 @@ The task is to train an event classifier for a benchmark search, and to implemen
 
 Trigger teams and search groups use classifiers like this to choose the events they record. On day one, a team could run the classifier on its simulated events and compare the signal efficiency at the trigger rate with its current selection.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark is a set of simulated signal and background events for a fixed search, generated after the code is frozen. The harness reports the signal efficiency at the output rate of the benchmark cut-based trigger, the latency measured on one FPGA board, and the agreement between the software and firmware scores.
 

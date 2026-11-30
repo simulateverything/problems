@@ -10,7 +10,6 @@ tags:
 - flames
 - fuel-blends
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could test new fuel blends in full engine and combustor simulations, because a reduced model runs far faster than the detailed one it came from.
@@ -39,9 +38,7 @@ The difficulty is that a reduced model is only useful if its errors are known. F
 
 Combustion engineers and gas turbine designers. On day one they would run a reduced model for a new fuel blend in a full combustor or engine simulation, to see how it burns, instead of waiting weeks for a detailed run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from the detailed mechanism, computed with the same reference solver for flame speed and ignition delay. Held-out part: fuel blends and conditions chosen and frozen before the reducer is run, so it cannot be tuned to the test points. Reference hardware is one 32-core CPU node. The harness reports the worst case error on each held-out point, the species count and the generation time.
 

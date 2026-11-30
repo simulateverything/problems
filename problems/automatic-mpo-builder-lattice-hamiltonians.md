@@ -10,7 +10,6 @@ tags:
 - automation
 - dmrg
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone could set up a new lattice model in a tensor network code in minutes, so that model studies are limited by physics rather than by coding time.
@@ -44,9 +43,7 @@ The task is to write a tool that takes a lattice model written in a simple descr
 
 Physicists testing a new lattice model would use it on day one to get a working tensor network calculation in minutes, rather than spending days on operator bookkeeping.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Hand-written operators for a set of reference models are the reference. The energies from the automatic and hand-written operators are compared at the same bond dimension, on a 4-leg Hubbard cylinder. The benchmark keepers choose 30 held-out model definitions after the tool is frozen, and they check the builds without manual edits. Reference hardware is one 16-core CPU node. The harness reports the energy difference, build time and success rate.
 

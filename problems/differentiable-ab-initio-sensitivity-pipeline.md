@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - nuclear-forces
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could see at once which parameters control a prediction, and aim new measurements or fits at those parameters.
@@ -35,9 +34,7 @@ Ab initio predictions depend on many inputs, including the strength of each forc
 
 Groups that calibrate interactions would use the ranking to choose which data to fit and which measurements to make. On day one, a user runs the pipeline on one nucleus and gets a ranked list of the parameters that drive the prediction.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference derivatives come from finite-difference runs of the same solver with small steps, and from an independent code where one exists. The benchmark fixes a set of nuclei and parameters before the freeze. A held-out set of parameters and nuclei, chosen by the benchmark keepers after the freeze, is used for the final score. The harness checks the derivatives against the reference, times one gradient on a 64-core CPU node, and compares rankings between code versions.
 

@@ -10,7 +10,6 @@ tags:
 - emergent-photons
 - frustrated-magnets
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could compare measured specific heat of rare-earth pyrochlores with a quantum model that includes emergent gauge fields.
@@ -41,9 +40,7 @@ The task is to write a solver for quantum spin ice on the pyrochlore lattice tha
 
 Experimental groups measuring heat capacity of pyrochlore materials would use it on day one to test whether a quantum spin ice model fits their data at low temperature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 16-site pyrochlore cluster gives the reference specific heat. The 32-site residual entropy is compared with a converged result from an independent code on held-out exchange parameters chosen by the benchmark keepers after the solver is frozen. Reference hardware is one H100 GPU. The harness reports the specific heat error, the entropy error and the run time.
 

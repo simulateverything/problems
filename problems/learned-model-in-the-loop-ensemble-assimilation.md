@@ -10,7 +10,6 @@ tags:
 - forecast model
 - surrogate
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Assimilation could use hundreds of members on a single GPU, giving better uncertainty for every analysis.
@@ -42,9 +41,7 @@ This problem asks for an ensemble assimilation system that uses a trained foreca
 
 Large ensembles give better estimates of uncertainty, and better analyses for rare events. A cheap forecast model would let forecast centres and research groups use far more members than they can run with the physics model today.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the analysis and forecast from a physics-model ensemble of the same size, run on the same observations. Months held out from training are kept back by the benchmark keepers, and a further period is generated after the code is frozen. Analyses are scored against held-out radiosondes, and forecasts against reanalysis.
 

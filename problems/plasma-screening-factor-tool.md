@@ -10,7 +10,6 @@ tags:
 - dense-plasma
 - nucleosynthesis
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar and network modellers could apply consistent screening corrections across a full rate library, rather than one ad hoc formula per reaction.
@@ -37,9 +36,7 @@ In a dense plasma, the charged particles that would normally repel each other ar
 
 Nuclear network codes for explosions and dense stellar layers apply screening to every charged-particle reaction. On day one, a modeller adds the screening factors to a network and checks the reaction rates in the dense layers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from published plasma calculations for screening factors over a range of densities, temperatures and charges. Five hundred density and temperature points form a blind set held back by benchmark keepers, with reference values the author never sees. The harness compares enhancement factors at those points and times a grid of 10⁶ points on an 8-core laptop CPU.
 

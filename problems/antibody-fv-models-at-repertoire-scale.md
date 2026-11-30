@@ -9,7 +9,6 @@ tags:
 - homology modelling
 - pipeline
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Immunology labs could model every antibody in a sequencing run and look for shared shapes, without waiting weeks.
@@ -41,9 +40,7 @@ The problem asks for an open pipeline that takes a large set of antibody sequenc
 
 Immunology and vaccine groups use repertoire models to find antibodies with similar shapes across donors and time points. On day one, a team would model a sequencing run and cluster the results by predicted binding-site shape.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures are experimental Fv structures from the Protein Data Bank, split by deposition date. The pipeline is frozen before the held-out structures are added to the template library, and the final score uses a blind set held by the benchmark keepers. The harness measures framework RMSD, the fraction of models with large loop errors, and throughput on a 10-node cluster with 64 CPU cores per node. The throughput test uses a fixed sample of antibody sequences of the stated size.
 

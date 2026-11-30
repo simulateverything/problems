@@ -10,7 +10,6 @@ tags:
 - conductivity
 - correlated electrons
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theory could give conductivity curves that compare directly with measured resistivity of strange metals, not only rough estimates.
@@ -42,9 +41,7 @@ The task is a solver that gives the conductivity and resistivity of a strongly i
 
 Researchers who study strange metals need to know whether a proposed mechanism gives the observed resistivity. A solver that handles vertex corrections gives a direct comparison, and shows which approximations are safe.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 16-site Hubbard cluster, where the Kubo response is computed exactly, and from a converged reference method on a 2D lattice. The benchmark uses model parameters fixed after the code is frozen, plus a second lattice size held back for the final check. The harness reports the conductivity error on the cluster, the resistivity error across temperature, and the wall time on one reference GPU.
 

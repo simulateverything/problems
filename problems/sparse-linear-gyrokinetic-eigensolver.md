@@ -10,7 +10,6 @@ tags:
 - gpu
 - stability
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Linear stability could be mapped across a whole grid of plasma settings in an afternoon, to find the regions that need full simulation.
@@ -42,9 +41,7 @@ The problem asks for a solver that finds the most unstable mode accurately and f
 
 Scan groups use linear growth rates to decide where a full nonlinear run is worth doing. On day one, a group could screen thousands of plasma settings by linear stability and send only the risky ones to the nonlinear code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the linear eigenvalue from GS2 and GENE for a set of 20 standard and shaped cases, generated before the solver is frozen and then held out. Ten further cases are generated after the solver is frozen and are used only for the final score. The harness reports growth rate and frequency errors and the eigenpair residual.
 

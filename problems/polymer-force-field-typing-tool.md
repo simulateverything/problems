@@ -10,7 +10,6 @@ tags:
 - atomistic
 - chemistry
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could simulate a new polymer on the day it is drawn, instead of waiting months for a hand-built force field.
@@ -47,9 +46,7 @@ The task is a tool that takes a polymer's chemical structure and assigns a compl
 
 Polymer chemists and materials engineers use these runs to rank new chemistries before synthesis. On day one, a typing tool lets them run a melt simulation for a monomer they have only drawn.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured melt densities and glass transition temperatures for a set of common polymers, from public literature data. The held-out part is a set of polymers whose parameters were not used while the tool was built. The harness runs a melt and a cooling run for each held-out polymer and reports density and glass transition error, plus the assignment time on one 64-core CPU node.
 

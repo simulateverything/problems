@@ -10,7 +10,6 @@ tags:
 - stress concentration
 - polycrystal
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could predict which grain boundaries carry the highest stress in a metal part, and use that to judge cracking risk.
@@ -42,9 +41,7 @@ The task is a finite element crystal plasticity solver that predicts boundary st
 
 Materials engineers who study fatigue and cracking need the stress near grain boundaries to judge where damage starts. A faster solver would make boundary-level predictions practical for design studies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from high-resolution finite element runs on 15 bicrystal and tricrystal geometries with known orientations, which are not used in tuning. The reference is generated with a finer mesh than the solver uses, and it is fixed before the solver is run. The 15 geometries are kept as a blind set, generated after the solver is frozen.
 

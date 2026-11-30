@@ -10,7 +10,6 @@ tags:
 - simulation-output
 - forward-modelling
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Observers preparing for a nearby supernova could compare their detector data with a set of models within minutes of the event.
@@ -35,9 +34,7 @@ A supernova in our galaxy would send a burst of neutrinos through Earth, and a h
 
 Teams monitoring for a galactic supernova want to know quickly which explosion model fits the first events. A fast predictor lets them compare models in real time, which helps the community respond to the event.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full detector simulation, including detector response and background, applied to a set of supernova neutrino spectra from published simulations. Models not used in building the response functions are chosen after the predictor is frozen. The harness reports event count and mean energy errors per time bin against the full simulation, and the time for one model on one laptop CPU.
 

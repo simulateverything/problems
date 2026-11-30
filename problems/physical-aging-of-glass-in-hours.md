@@ -10,7 +10,6 @@ tags:
 - surrogate-model
 - relaxation
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass makers could predict whether a glass part will change shape or density over its service life, without waiting years for a test.
@@ -39,9 +38,7 @@ The ask is a method that predicts the density or enthalpy change of a glass over
 
 Makers of optical glass, sealed glass components and glass containers would use it on day one. They would set a cooling history and a service temperature, read the expected change over years, and check whether their tolerances still hold.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured aging curves of glasses from published long-term studies, and simulation data from accelerated runs on small systems, with the thermal history recorded. The benchmark keepers hold back a held-out glass and its aging data, which is not released, and test the extrapolation on that glass. The harness reports the error over the measured range and the extrapolation error, and times the simulation on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - ionizing-photons
 - simulation
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reionization simulations of volumes big enough to capture the largest ionized bubbles could be run routinely, which would test the faster methods that are used for surveys.
@@ -39,9 +38,7 @@ The problem asks for a GPU radiative transfer code that handles large volumes, c
 
 Reionization theorists and 21-cm survey teams would use it on day one to check the approximations they use in their predictions. Without a large accurate run, they cannot tell how far their semi-numerical maps can be trusted.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference results come from a CPU radiative transfer code on 256³ test boxes for five source models, fixed before freezing. A held-out set of source models is chosen by the benchmark keepers after freezing, with source counts and spectra not in the training set. The harness compares ionized fractions and bubble statistics, checks photon conservation, and times a 1024³ run on one H100 GPU.
 

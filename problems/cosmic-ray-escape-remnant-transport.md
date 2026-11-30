@@ -10,7 +10,6 @@ tags:
 - transport
 - galactic-medium
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of cosmic-ray spread through the Galaxy could start from realistic escape rates, which changes the cosmic-ray spectrum and composition observed at Earth.
@@ -35,9 +34,7 @@ Particles are accelerated at a remnant's shock, but they must also leave the rem
 
 Teams that model how cosmic rays fill the Galaxy need the spectrum each remnant injects and when it escapes. A model that tracks escape across a remnant's life sets those inputs without guessing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is kinetic transport calculations of particle escape from remnants at several ages and shock strengths, with published turbulence assumptions. Remnant conditions not used in calibration are chosen after the model is frozen. The harness reports the spectral errors at the edge, the escape time error for protons, and the time for one lifetime on a 32-core node.
 

@@ -10,7 +10,6 @@ tags:
 - hartree-fock
 - parallel computing
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum calculations on proteins fragments and nanoparticles with 500 atoms could be run in a day on a small GPU node, instead of waiting on a cluster queue.
@@ -45,9 +44,7 @@ Such a code would make Hartree-Fock on protein fragments and nanoparticles a rou
 
 Structural and biophysical chemists use these calculations to study how a binding site or a surface reacts with a small molecule. On day one, a group could compute the electronic structure of a 500-atom active site model overnight, rather than trimming the model down.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from single-GPU and CPU runs of the same molecules and basis, produced before the code is frozen. A held-out set of molecules from 100 to 500 atoms is chosen once by the benchmark keepers. The harness reports the energy difference from the reference, the wall time of a 500-atom single point on one four-GPU node, and the parallel efficiency from one to four cards.
 

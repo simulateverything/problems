@@ -10,7 +10,6 @@ tags:
 - bispectrum
 - cosmology
 difficulty: 59
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys could test early-universe models against simulations that carry the same features into the late universe.
@@ -39,9 +38,7 @@ The ask: an initial conditions method for a local non-Gaussian model that reprod
 
 Teams testing early-universe models need simulations that include their predicted features. On day one, a group would build starting states for a chosen model and compare the halo bias with a survey measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The analytic predictions come from the standard formulas for the model, and the reference runs use a validated code with the same seeds, chosen after the method is frozen. The harness measures the squeezed-limit bispectrum of the initial field, the halo bias shift at z = 0 against the reference, and the build time for 2048³ grid points on one H100 GPU.
 

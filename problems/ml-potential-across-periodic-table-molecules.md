@@ -10,7 +10,6 @@ tags:
 - molecules
 - universal potential
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A single model could give near-quantum energies for almost any molecule a chemist draws, which would change the default workflow for new chemistry.
@@ -45,9 +44,7 @@ A single model of this kind would make quantum-level energies available for a wi
 
 Chemists working across organic, inorganic and materials chemistry need one tool that covers their whole project. On day one, a team exploring a series of new metal complexes could get energies and forces for every candidate without building a new model for each metal.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from high-level calculations on held-out molecules, generated before the model is frozen. A held-out set containing elements absent from training is chosen once by the benchmark keepers and never used for tuning. The harness reports energy and force errors on the held-out set, including the element-transfer subset, and times one evaluation of a 50-atom molecule on one H100 GPU.
 

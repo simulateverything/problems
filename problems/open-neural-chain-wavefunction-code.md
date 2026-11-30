@@ -10,7 +10,6 @@ tags:
 - hubbard chain
 - reproducibility
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Students and method developers could start from a tested neural wavefunction for chains, instead of building one from scratch for each study.
@@ -45,9 +44,7 @@ The code is a careful engineering task. Its value is in being correct, documente
 
 Students and researchers building neural methods for lattice electrons need a trusted starting point. A tested open code saves them from repeating basic checks, and makes results easier to compare.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 12-site Hubbard chain, and from a converged DMRG reference on a 40-site chain. The benchmark uses parameter values fixed after the code is frozen, and a second set of chain lengths held back for the final check. The harness reports the energy error on both references, the test coverage, and the wall time for one ground state on one reference GPU.
 

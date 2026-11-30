@@ -10,7 +10,6 @@ tags:
 - composition
 - search
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A search across a whole chemical system, such as all the lithium-metal oxides, could reuse what it learned about one composition when it moves to the next.
@@ -47,9 +46,7 @@ The difficulty is avoiding negative transfer, where knowledge from one compositi
 
 Groups mapping a whole family of compounds for a battery or ceramic need to find the stable compositions and their structures quickly. On day one they would scan a chemical system, identify the stable compositions, and send the most promising to experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Chemical systems with known structures for many compositions are taken from a public database, and 40 compositions are held back by the benchmark keepers. The search is run with and without transfer, under the same budget and DFT settings, and the reference lowest-energy structures are used for scoring. The held-out compositions are revealed after the method is frozen. Reference hardware is one 64-core CPU node and one H100 GPU for learned models.
 

@@ -10,7 +10,6 @@ tags:
 - momentum resolved
 - band structure
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Screening of materials for superconductivity and transport could use the surrogate for the coupling, then check the best candidates with full calculations.
@@ -42,9 +41,7 @@ The task is a surrogate for the momentum-resolved electron-phonon coupling of me
 
 Researchers who search for new superconductors and thermal materials need coupling estimates for many compounds. A surrogate that is accurate on held-out structures makes that search practical.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from converged first-principles electron-phonon calculations for held-out structures, chosen after the surrogate is frozen and including some with unusual bonding. The benchmark compares the coupling constant and its momentum-resolved values with those references. The harness reports the errors on the held-out set and the prediction time for 1,000 structures on one reference GPU.
 

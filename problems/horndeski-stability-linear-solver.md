@@ -10,7 +10,6 @@ tags:
 - linear-perturbations
 - effective-field-theory
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A survey could check a whole family of gravity theories against data in one run, and the stability check would rule out models that look fine on paper but break down.
@@ -45,9 +44,7 @@ The problem asks for a general linear solver for this family, with spectra accur
 
 Theorists building gravity models and survey teams testing them against data would use it on day one. The stability check tells them which models are worth fitting at all.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from a high-precision solver for a set of Horndeski models chosen before freezing. A blind set of 500 models is drawn by the benchmark keepers after freezing, and each is labelled stable or unstable by an independent analysis of the no-ghost and no-gradient conditions. The harness compares spectra on the test set and counts disagreements in the stability flags. Timings are measured on one 64-core CPU node.
 

@@ -11,7 +11,6 @@ tags:
 - through-silicon via
 - s-parameters
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Module designers could place the vias and bumps for a stacked processor and know the crosstalk before the module is built.
@@ -46,9 +45,7 @@ The open problem is a model that captures the coupling through the module and ru
 
 Designers of stacked processors need to know how much signal leaks between layers and how far the frequencies move. A model that predicts this lets them choose via placement and bump spacing before a costly build.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference S-parameters come from measured flip-chip modules with known geometry, taken over the qubit band at cryogenic temperature. The model is calibrated on a set of modules and tested on modules with a different via and bump layout, fixed before the model is run. The harness compares the modelled and measured transmission and crosstalk in dB and the frequency shifts, and reports runtime on a 32-core CPU node. The held-out part is a hidden set kept back by the benchmark keepers, and it is generated after the code is frozen.
 

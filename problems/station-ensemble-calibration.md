@@ -10,7 +10,6 @@ tags:
 - probabilistic forecast
 - surface weather
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every station forecast could come with probabilities that are reliable, refreshed each cycle without manual tuning.
@@ -39,9 +38,7 @@ This problem asks for a fast, reliable post-processing method that calibrates st
 
 Energy traders, road authorities and farmers act on the chance of frost, wind or heavy rain at their site. A calibrated probability at each station gives them a number they can use, and it shows when the forecast is too confident.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the observed 2 m temperature and 10 m wind at a few thousand public surface stations, from past seasons. Stations and seasons are split so that the test set is never used to fit. A held-out season is kept back by the benchmark keepers and added after the code is frozen. The test compares the probabilistic forecasts against the observations.
 

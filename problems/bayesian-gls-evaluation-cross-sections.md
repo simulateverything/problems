@@ -10,7 +10,6 @@ tags:
 - nuclear-data
 - cross-sections
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Evaluated cross sections would combine model and data in a way that is consistent across energies, reactions and libraries, rather than being patched by hand.
@@ -35,9 +34,7 @@ An evaluated cross section is a best estimate that combines a reaction model wit
 
 Nuclear data evaluators would use the tool to produce evaluated files for libraries used in reactor and shielding design. On day one, a user evaluates one reaction channel for one target and compares the result with a held-out data set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured neutron cross sections for a set of target nuclei up to 20 MeV, split into a training part and a held-out part chosen by the benchmark keepers after the freeze. The reference covariance comes from an established sampling method on the same test case. The harness reports coverage of the held-out points, the covariance agreement, and the run time on one 64-core CPU node.
 

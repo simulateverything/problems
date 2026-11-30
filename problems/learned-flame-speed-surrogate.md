@@ -10,7 +10,6 @@ tags:
 - combustion
 - emulator
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Burner and engine designers could screen many fuel blends for flame speed in seconds, before running the full simulations on a short list.
@@ -42,9 +41,7 @@ The task is to build a learned surrogate that predicts laminar flame speed acros
 
 Combustion engineers would use it on day one to screen blends and operating points before the detailed simulations. Flame-speed data feed directly into burner and engine design choices.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured laminar flame speeds from published flame experiments, and flame simulations from a detailed mechanism for conditions that were not measured. The benchmark keepers hold out fuels and conditions not used in training. The harness reports the percentage error on held-out conditions and the timing on a laptop CPU.
 

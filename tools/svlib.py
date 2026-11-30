@@ -122,6 +122,17 @@ def validate_benchmark(spec: dict, where: str) -> list[str]:
     return errs
 
 
+def check_version(result: dict) -> str:
+    """Which recipe a result is re-run with. A result can carry its own `check:` block (the usual case),
+    or point at a shared check kit in benchmarks/<id>/ by `benchmark_version`."""
+    import hashlib
+    import json
+    if isinstance(result.get("check"), dict):
+        body = json.dumps(result["check"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return "inline-" + hashlib.sha256(body.encode()).hexdigest()[:12]
+    return str(result.get("benchmark_version", ""))
+
+
 # --------------------------------------------------------------------------- proposals
 PROPOSAL_FIELDS = {
     "title": "the tool, in a few words",
@@ -130,7 +141,7 @@ PROPOSAL_FIELDS = {
     "short": "the short version",
     "why": "why it matters",
     "target": "target",
-    "benchmark": "the benchmark",
+    "benchmark": "how to check it",
     "existing": "what exists today",
     "start": "where to start",
     "references": "references",
@@ -239,10 +250,10 @@ def check_proposal(p: dict, fields: dict, problems: list[dict], others: list[dic
     b = p.get("benchmark") or ""
     if b:
         if HELDOUT.search(b):
-            add("pass", "Held-out data", "The benchmark plan keeps data back")
+            add("pass", "Held-out data", "The checking plan keeps data back")
         else:
             add("warn", "Held-out data", "Say how test data is kept back (a hidden set, or data generated after code is frozen), "
-                "unless the benchmark checks against a reference code, where it matters less.")
+                "unless results are checked against a reference code on fresh inputs, where it matters less.")
         if REFERENCE.search(b):
             add("pass", "Reference data", "Named")
         else:
@@ -282,7 +293,9 @@ def summarize_checks(checks: list[dict]) -> dict:
 
 def proposal_from_issue(body: str) -> dict:
     form = parse_issue_form(body)
-    return {k: form.get(label, "") for k, label in PROPOSAL_FIELDS.items()}
+    out = {k: form.get(label, "") for k, label in PROPOSAL_FIELDS.items()}
+    out["benchmark"] = out["benchmark"] or form.get("the benchmark", "")  # older form label
+    return out
 
 
 def proposal_to_markdown(p: dict, fields: dict, author: str, issue: int, pid: str | None = None) -> tuple[str, str]:
@@ -299,7 +312,6 @@ def proposal_to_markdown(p: dict, fields: dict, author: str, issue: int, pid: st
         "field": names.get(f, "chemistry"),
         "tags": [],
         "difficulty": max(1, min(100, int(m.group(0)))) if m else 60,
-        "benchmark": "needed",
         "status": "open",
         "unlocks": (p.get("why") or "").strip().split("\n")[0][:300],
         "target": parse_targets(p["target"]),
@@ -310,7 +322,7 @@ def proposal_to_markdown(p: dict, fields: dict, author: str, issue: int, pid: st
         "added": dt.date.today().isoformat(),
     }
     sections = [("The short version", p.get("short")), ("Why it matters", p.get("why")),
-                ("The benchmark", "Status: **needed**.\n\n" + (p.get("benchmark") or "")),
+                ("How it gets checked", p.get("benchmark")),
                 ("What exists today", p.get("existing")), ("Where to start", p.get("start")),
                 ("What counts", "A reproduced result that meets every line of the target table.")]
     body = "\n\n".join(f"## {h}\n\n{(t or '').strip()}" for h, t in sections if (t or "").strip())

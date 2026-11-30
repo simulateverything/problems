@@ -10,7 +10,6 @@ tags:
 - radiation
 - climate models
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could get the sunlight reflected by cumulus fields right, where flat-layer radiation is known to be biased.
@@ -39,9 +38,7 @@ This problem asks for a fast correction to the flat-layer radiation that capture
 
 Climate modellers would use it on day one to reduce the bias in cumulus radiation. Shallow cumulus cover is one of the larger sources of spread in how clouds respond to warming.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is three-dimensional Monte Carlo radiative transfer on a set of broken cumulus fields from large-eddy simulations, with a range of sun angles and cloud sizes. The benchmark keepers hold back a hidden set of fields, generated after the correction is frozen. The harness reports the reflected sunlight error on the hidden fields, the climate run cloud radiative effect and the cost on one 64-core CPU node.
 

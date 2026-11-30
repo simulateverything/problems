@@ -10,7 +10,6 @@ tags:
 - gpu
 - bubbles
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Foam scientists could predict how a foam will coarsen over months, which sets its texture and shelf life, without waiting for a sample to age.
@@ -42,9 +41,7 @@ The ask is a GPU vertex model that tracks coarsening in 3D, reproduces the equil
 
 Food and cosmetics makers would use it to predict how a foam will change in a bottle or on a shelf. Materials researchers would use it to design foams with set bubble size, such as lightweight structures and insulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The equilibrium check uses 50 random starting foams, generated after the code is frozen, relaxed by the trusted Surface Evolver code to the same energy minimum. The coarsening check compares the mean-volume growth rate with the von Neumann law in 2D and with published 3D coarsening measurements. The harness reports the energy error, the coarsening rate error and the wall time on the reference H100 GPU. The held-out foams are never used to fit any constant.
 

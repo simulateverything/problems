@@ -10,7 +10,6 @@ tags:
 - impurity
 - correlated electrons
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: STM maps could be read against a lattice model, which would separate impurity states from intrinsic electronic structure.
@@ -42,9 +41,7 @@ The task is a simulator that takes a correlated lattice model with an impurity, 
 
 Experimentalists who study defects and local order in correlated materials need simulated spectra to read their maps. A simulator makes it possible to test whether an impurity signal fits a given model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 12-site cluster with an impurity, where the local spectra are known exactly. The benchmark uses impurity strengths and positions fixed after the simulator is frozen, and a second set held back for the final check, on a 64 by 64 lattice with a converged reference. The harness reports the local spectrum error, the impurity peak position error, and the map time on one reference node.
 

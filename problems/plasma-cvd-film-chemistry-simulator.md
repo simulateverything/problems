@@ -10,7 +10,6 @@ tags:
 - surface-chemistry
 - thin-films
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Device makers could predict the density and hydrogen content of a barrier or passivation film for a new plasma recipe, and cut the number of test wafers.
@@ -42,9 +41,7 @@ The ask is a simulator that grows an amorphous film from a set of plasma conditi
 
 Device and display engineers who make passivation and barrier layers would use it on day one. They would enter a plasma recipe, see the predicted density and hydrogen content, and decide which recipes to test in the chamber.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured hydrogen content and density of amorphous silicon films from published plasma deposition studies, with recipes listed. The benchmark keepers hold back a held-out set of recipes that is not released. Electronic-structure reference energies for surface reactions come from a high-accuracy method on fixed cluster models.
 

@@ -10,7 +10,6 @@ tags:
 - spectra
 - surrogate-model
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fitting and uncertainty studies that need thousands of ab initio runs could finish in an afternoon, with the full calculation spot-checked at a few points.
@@ -35,9 +34,7 @@ Some ab initio questions need the same nucleus solved for many versions of the f
 
 Groups that fit forces or study uncertainties would use it to run large parameter sweeps that are too costly with the full solver. On day one, a user trains it on one nucleus and runs a sweep over interaction parameters.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are full ab initio calculations for the same nucleus and interaction, run with an established code and the same basis. The benchmark fixes a set of training strategies and training budgets before the freeze. A held-out set of interaction parameter points, chosen by the benchmark keepers after the freeze, is used for the final test. The harness reports energy errors, error-bar coverage, and evaluation time on a laptop CPU.
 

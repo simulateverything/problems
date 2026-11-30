@@ -10,7 +10,6 @@ tags:
 - uncertainties
 - proton-structure
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Any group could regenerate the proton's parton distributions from the raw data and test a new idea against the same fit, rather than waiting for a new public release.
@@ -45,9 +44,7 @@ The ask is an open fit that takes the stated data sets and theory settings, retu
 
 Collider predictions at the LHC and future machines depend on PDFs at every step. Physicists use these sets for cross sections, for searches for new particles and for the uncertainty budget of nearly every measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark is a set of experimental data sets from deep inelastic scattering and collider measurements, with a fixed split between fit and test data. The held-out part is a set of recent measurements that the fit does not use, published after the code is frozen. The harness computes χ² on these data, compares the gluon momentum fraction with a reference fit, and records the wall time for a 500-replica fit on a 64-core CPU node.
 

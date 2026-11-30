@@ -10,7 +10,6 @@ tags:
 - time-dependent
 - light-matter
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theory could give a clear verdict on whether light can enhance pairing, and say which materials and drives are worth testing.
@@ -42,9 +41,7 @@ Because real-time two-dimensional calculations are hard to control, the tool mus
 
 Theorists who work on photoinduced phases and experimentalists who look for them need an honest answer for a standard model. A reliable simulator would say whether a pulse enhances pairing in that model, and under which drive, so that experiments can aim at the right regime.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a converged calculation on a 6 by 6 driven Hubbard lattice, run with a method whose error is bounded for that size. The benchmark uses pulse parameters fixed after the code is frozen, and a second set held back until the final check. The harness reports the pair correlation error over time, the long-time stability, and the wall time for one pulse on one reference GPU.
 

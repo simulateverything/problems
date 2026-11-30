@@ -10,7 +10,6 @@ tags:
 - lattice-models
 - estimation
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could decide which models are worth a long Monte Carlo run, and which need a different method, before spending any compute.
@@ -41,9 +40,7 @@ The task is to build a tool that takes a lattice model and returns a severity ra
 
 Physicists choosing a method for a new electron model would use it on day one to decide whether Monte Carlo is viable, so that they can pick another method early if it is not.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the average sign measured in short Monte Carlo or exact runs on 50 small held-out models, chosen by the benchmark keepers after the tool is frozen. Sign-free models are identified by an exact check of the sign structure. Reference hardware is one 8-core CPU node. The harness reports the rank correlation, the sign-free accuracy and the time per model.
 

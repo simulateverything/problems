@@ -10,7 +10,6 @@ tags:
 - tallies
 - gpu
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fuel managers could compute the isotopic makeup and power of every pin at the end of each cycle with a Monte Carlo reference, without relying on simplified models.
@@ -37,9 +36,7 @@ A Monte Carlo reactor calculation gives accurate answers without simplifying the
 
 Fuel and core managers need the power and isotopic makeup of each pin at the end of a cycle. On day one, a manager runs the coupled calculation for a cycle and uses the pin-level results to plan the next loading.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from reference burnup runs on four full-core models, and from measured end-of-cycle critical boron concentrations for past cycles of operating reactors, where the data are published. Six cycles form a blind, held-out set kept by benchmark keepers, and the author does not see their measurements. The harness compares assembly power and inventory on the reference models, and boron on the blind cycles, and times one run on one H100 GPU.
 

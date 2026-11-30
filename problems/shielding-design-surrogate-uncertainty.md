@@ -10,7 +10,6 @@ tags:
 - dose
 - design-optimisation
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shield designers could search through thousands of layouts for the cheapest one that meets the dose limit, and know how much margin the surrogate leaves.
@@ -37,9 +36,7 @@ Shield design is a search. A designer changes thickness, material and layout, an
 
 Shielding designers need a fast way to screen layouts before a full check. On day one, a designer scans a set of candidate shields, keeps the ones predicted to pass with margin, and confirms them with a full transport run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from full transport runs on one hundred blind shield designs, produced with a reference transport code. The designs are held back by benchmark keepers as a blind set, and the author never sees their doses. The harness compares dose predictions, checks pass or fail decisions at the dose limit, checks interval coverage, and times 10⁵ designs on an 8-core laptop CPU.
 

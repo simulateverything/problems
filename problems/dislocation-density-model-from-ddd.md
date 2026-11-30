@@ -10,7 +10,6 @@ tags:
 - dislocation density
 - reduced model
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could estimate how a metal part hardens during forming in seconds, without running a slow dislocation simulation for each new alloy or temperature.
@@ -42,9 +41,7 @@ The task is to build a reduced model. It should track an average measure of disl
 
 Metal forming engineers and designers of sheet metal parts use hardening curves to predict springback and cracking. They would feed a curve from such a model into a forming simulation on the same day.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from discrete dislocation dynamics runs of a single crystal or small polycrystal under a fixed set of loading conditions, with strain rate and temperature varied. Keep about 10 loading conditions out of the fit, and freeze the fitting procedure before the held-out runs are generated.
 

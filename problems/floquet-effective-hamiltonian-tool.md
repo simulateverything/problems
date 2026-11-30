@@ -10,7 +10,6 @@ tags:
 - light-matter
 - band structure
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could pick a laser pulse on a computer before they go to the lab, and see which band changes it will cause.
@@ -42,9 +41,7 @@ The tool must handle several lattice families, including models with spin-orbit 
 
 Experimental groups who drive materials with terahertz or infrared pulses use this kind of picture to choose a pulse and to name the band changes they expect. A reliable scanner would let them screen many pulse shapes and frequencies on a workstation, then bring only the best candidates to the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data comes from direct time evolution of the same tight-binding Hamiltonian under the same periodic drive, run with a trusted time-stepping code on small lattices. The benchmark adds fresh drive parameters, chosen after the tool is frozen, and compares band positions on a dense grid of momenta. A second set of models is held back and used only for the final check. The harness reports the worst band error and the fraction of settings where the tool flags a failure correctly.
 

@@ -10,7 +10,6 @@ tags:
 - constraints
 - numerical stability
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each simulation would reach a given time in fewer steps, which cuts the cost of every free energy and sampling study by a useful factor.
@@ -47,9 +46,7 @@ The task is to build an open integrator that reaches five femtoseconds per step 
 
 Anyone who runs long protein simulations, such as drug-binding studies or conformational studies. They use it on day one to shorten a run by a factor of two, with the same science and a clear check that the physics has not changed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a solvated protein system of about 50,000 atoms and a set of held-out proteins, all simulated with a 2 femtosecond reference integrator. Measure energy drift over 100 ns and the distribution of backbone torsions against the reference. Time the speed-up at 5 femtoseconds on one H100 and report the median.
 

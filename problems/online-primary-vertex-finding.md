@@ -10,7 +10,6 @@ tags:
 - tracking
 - real time
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Triggers could use the vertex of each collision to tell hard interactions from pileup, which would sharpen many selections at high luminosity.
@@ -42,9 +41,7 @@ The task is to build a vertex finder for the trigger that finds the hard-scatter
 
 Trigger teams use vertex information to select events and to reduce pileup before physics selections. On day one, a team could run the finder on simulated events and check how often the hard-scatter vertex is found.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated events with 200 pileup vertices are generated after the code is frozen, with the trigger-level tracks saved for each event. The harness matches the found vertices to the generator truth and reports the fraction of hard-scatter vertices found and the rate of spurious merges.
 

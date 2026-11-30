@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - surface-patterning
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: LED makers could screen many surface patterns in seconds and send only the best few to full-wave runs.
@@ -42,9 +41,7 @@ The ask is an open surrogate, with its training data and error bars published, t
 
 LED chip designers and display makers would use it on day one. They would enter a pattern size, depth and spacing, and get a ranked list of candidates in minutes. They would send the best few to a full-wave run before making a mask.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from full-wave simulations of periodic surface patterns, generated with an open time-domain code and spot-checked against a second solver. The benchmark keepers hold back patterns drawn from a shape family that is not used in training, and compute full-wave reference results for them after the model is frozen. Published extraction measurements for a few LED chips give a second check.
 

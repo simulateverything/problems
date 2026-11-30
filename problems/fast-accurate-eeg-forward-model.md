@@ -10,7 +10,6 @@ tags:
 - boundary element
 - source localisation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Source analysis of EEG could run on every participant's own head model within minutes, rather than over hours.
@@ -47,9 +46,7 @@ A good result is a validated code that anyone can build from source, with a stat
 
 EEG researchers and clinical groups run source analysis on each participant. A researcher preparing a study would use the tool on day one to build the forward model for every participant's head, and check it against the reference on a few cases.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged finite element solution on a set of realistic head meshes, with conductivity values taken from the literature. The held-out part is head meshes and conductivity settings not in the development set, plus dipole sources at positions the developer does not see until the code is frozen. The harness computes relative scalp error per dipole and the wall time on the stated hardware.
 

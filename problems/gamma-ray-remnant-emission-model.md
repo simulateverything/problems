@@ -10,7 +10,6 @@ tags:
 - emission-model
 - fermi
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Gamma-ray observations could be used to decide whether remnants accelerate protons, which is the main question about the origin of cosmic rays.
@@ -35,9 +34,7 @@ Accelerated particles make gamma rays when they collide with gas or scatter off 
 
 Gamma-ray astronomers fit remnant spectra to decide whether they produce cosmic rays. A model that separates the two routes, with its uncertainty, sets how much a remnant's spectrum can tell them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published gamma-ray spectra of a set of well-observed remnants, with their inputs, and reference calculations for the same inputs. Mock observations with known inputs test the separation, and they are generated after the model is frozen. The harness reports the spectral error against the reference, the bias in the hadronic fraction on mock data, and the time for one remnant on one laptop CPU.
 

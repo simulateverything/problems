@@ -10,7 +10,6 @@ tags:
 - galaxy-clusters
 - gas-stripping
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cluster galaxy counts and their star formation could be predicted from simulations, which would tie the gas models to cluster surveys.
@@ -39,9 +38,7 @@ The ask: a stripping model that matches a high-resolution reference on the same 
 
 Cluster surveys measure how many galaxies have stopped forming stars. On day one, a team would run a set of cluster boxes with this model and compare the quenched fraction with survey data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution hydrodynamic run of the same satellite on the same orbit, using seeds chosen after the model is frozen for the test orbits. The observed quenched fraction comes from a published cluster compilation. The harness reports the gas mass difference against the reference, the quenched fraction offset in massive halos, and the step overhead on one 64-core CPU node.
 

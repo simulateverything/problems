@@ -10,7 +10,6 @@ tags:
 - gpu
 - magnetized plasma
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fully kinetic calculations of a fusion plasma without reduced geometry, for checking every reduced model against the full physics.
@@ -39,9 +38,7 @@ The problem asks for a six-dimensional Vlasov solver on GPUs that resolves the l
 
 Theorists need a full kinetic reference against which to test the reduced models used in turbulence and heating codes. On day one, a group could check a reduced model on a case where the full kinetic answer is known.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the analytic or full-kinetic dispersion relation for a set of three-dimensional magnetized wave benchmarks. A held-out wave case with a different field direction is generated after the solver is frozen. The harness reports the frequency and damping errors and the conservation over the run, and times one benchmark run on one 8-GPU node.
 

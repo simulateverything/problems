@@ -10,7 +10,6 @@ tags:
 - finite-volume
 - fitting
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lattice results from many ensembles could be combined on one footing, so new results could be compared with experiment without manual tuning of each fit.
@@ -42,9 +41,7 @@ The ask is a tool that takes masses from many ensembles, selects the fit model b
 
 Physical-point hadron masses and decay constants are the inputs to comparisons with experiment, to Standard Model tests and to input values used in flavor and neutrino analyses. A transparent, reproducible extrapolation would let other groups check or update these inputs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Synthetic data sets are generated from chiral and finite-volume formulas with known parameters, then perturbed with noise that matches typical lattice errors. The held-out part is a set of parameter values and ensemble layouts generated after the tool is frozen. The harness reports the recovered physical values and the interval coverage over 500 data sets. Published lattice masses from public ensembles are added as a secondary check.
 

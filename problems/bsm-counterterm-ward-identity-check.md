@@ -10,7 +10,6 @@ tags:
 - beyond-standard-model
 - loop-calculations
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new model's one-loop calculations could be trusted sooner, because the renormalization and the gauge checks come from a tested generator.
@@ -42,9 +41,7 @@ The ask is a generator that builds the counterterms for a new model from its Lag
 
 Theorists who build new models need renormalized one-loop results to make predictions for colliders and for precision observables. Automated counterterms and checks make these predictions faster to produce and less prone to hidden errors.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published Standard Model renormalization set, with one-loop self-energies and vertices at fixed kinematics. The held-out part is a beyond-Standard-Model model with a different field content, chosen after the generator is frozen, with its Ward identities checked numerically. The harness compares the Standard Model results with the reference and measures the Ward identity violations on the held-out model.
 

@@ -10,7 +10,6 @@ tags:
 - reaction-network
 - molecular-dynamics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cell designers could test electrolyte additives and electrode coatings by simulating the layer they produce, instead of by trial and error.
@@ -47,9 +46,7 @@ The task is to build a reactive model of the electrolyte and electrode that capt
 
 Cell designers want to know which additives and coatings give a thin, stable film. A model that predicts the film from first principles would let them test many options before building any cells.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are DFT barriers and reaction energies for a list of reactions chosen by the benchmark keepers, computed with a stated functional. Composition of a standard-electrolyte film is taken from published spectroscopy measurements. A second set of reactions and a second electrolyte are held out, and their reference energies are computed after the model is frozen. The harness grows a film on a fixed 2,000-atom model and reports thickness and composition after the stated time.
 

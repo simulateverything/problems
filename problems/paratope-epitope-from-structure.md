@@ -9,7 +9,6 @@ tags:
 - antibody
 - interface
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lab teams could plan mutagenesis and epitope mapping on a computer first, saving months of trial and error.
@@ -41,9 +40,7 @@ The problem asks for a tool that takes an antibody structure and an antigen stru
 
 Antibody engineers and vaccine teams use epitope maps to pick target regions and to decide which mutations to test. On day one, a team would run the tool on its candidate antibodies and rank the predicted epitopes for a planned binding assay.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels come from experimental antibody-antigen complexes in the Protein Data Bank. Residues are labelled as contact or non-contact using a fixed distance cut-off. The model is trained on structures deposited before a set date and scored on those deposited after, so the test set is blind. The final score uses a blind set held by the benchmark keepers. Metrics are ROC area for each side. Speed is measured on one 8-core CPU node, and the harness reruns the tool on predicted antigen structures to check robustness.
 

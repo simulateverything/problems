@@ -10,7 +10,6 @@ tags:
 - ocean circulation
 - port
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Eddy-resolving ocean studies could run for decades at a time, which is now a multi-month job for most groups.
@@ -45,9 +44,7 @@ This problem asks for a faithful GPU port of an eddy-resolving ocean model. It s
 
 Physical oceanographers and regional ocean forecasters would use it on day one to run long eddy-resolving experiments. They could test how eddies change the ocean's heat and carbon transport over decades.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the original CPU ocean model run on a regional test domain with fixed forcing and open boundaries. A hidden 5-year case, generated after the port is frozen, is held back by the benchmark keepers. The harness compares sea surface height and temperature with the reference, checks heat and salt conservation and times the 5-year case on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - radar
 - convection
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Nowcasting and flood forecasts could start from an analysis that resolves individual storms, updated every hour.
@@ -42,9 +41,7 @@ This problem asks for a hybrid assimilation system at 1 km over a continent, wit
 
 Nowcasting, flood and wind forecasts for a region depend on the initial state at small scales. A regional hybrid system that updates each hour would let warnings respond to the storms that are actually in the radar.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the analysis from an operational regional system, run on the same observations. Radar and station observations for a held-out period are withheld by the benchmark keepers, and a further period is generated after the code is frozen. Analyses are scored against held-out stations and radar, and forecasts are compared with radar rainfall.
 

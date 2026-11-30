@@ -10,7 +10,6 @@ tags:
 - gravity
 - load-balance
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dense regions of a box could be simulated accurately without slowing the whole run, which would make zoomed-in studies much cheaper.
@@ -42,9 +41,7 @@ The ask: an individual time-step scheme that runs efficiently on a GPU, keeps ha
 
 Simulation groups that study small halos and their surroundings need high resolution in dense regions. On day one, a researcher would rerun a clustered box with this scheme and compare its halo catalog with a reference.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a block-step CPU code run on the same initial conditions with fixed seeds. The test set uses clustered boxes with seeds chosen after the code is frozen. The harness reports wall time on one H100 GPU, the halo mass function error above 10¹² solar masses, and the idle fraction of the GPU measured over the run.
 

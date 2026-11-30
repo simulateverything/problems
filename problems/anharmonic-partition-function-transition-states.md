@@ -10,7 +10,6 @@ tags:
 - rate constants
 - thermochemistry
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rate constants at high temperature, where anharmonic effects matter most, could be computed without the harmonic approximation that most codes use.
@@ -42,9 +41,7 @@ Such a correction would make high-temperature rates much more reliable for combu
 
 Combustion modellers rely on high-temperature rate constants for ignition and flame speed. On day one, a modeller could correct the rates for a few key steps in a flame mechanism and see whether the predicted flame speed moves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference vibrational partition functions come from converged calculations on small molecules and transition states, and reference rates come from experimental high-temperature measurements, both collected before the correction is frozen. A held-out set of species and reactions is chosen once by the benchmark keepers and kept out of tuning. The harness reports partition function and rate errors, and times one correction on one 8-core node.
 

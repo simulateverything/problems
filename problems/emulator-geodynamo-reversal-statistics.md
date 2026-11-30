@@ -10,7 +10,6 @@ tags:
 - emulator
 - uncertainty
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test many core-physics assumptions against the paleomagnetic record in an afternoon instead of years of supercomputer time.
@@ -42,9 +41,7 @@ The ask is an emulator, with trained weights and code, that predicts reversal st
 
 Geodynamo modellers and paleomagnetists use an emulator to compare core models with the record of past field reversals in rocks. On day one they would scan a parameter range and see which core assumptions can produce the reversal rate in the record, and where the answer is uncertain.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a held-out set of full dynamo simulations that were not used in training, generated with the same code family after the emulator is frozen. Each run gives a time series of dipole moment. The harness compares reversal statistics and mean dipole moment with the emulator's predictions, and checks whether the reported uncertainties cover the true values about as often as they should. Speed is measured on a 64-core CPU node.
 

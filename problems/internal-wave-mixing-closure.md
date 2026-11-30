@@ -10,7 +10,6 @@ tags:
 - parameterization
 - ocean circulation
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could place the deep mixing that sets the overturning circulation, which controls how long heat and carbon stay in the deep sea.
@@ -42,9 +41,7 @@ This problem asks for a closure for internal wave mixing that depends on the loc
 
 Ocean and climate modellers would use it on day one to set the deep mixing in their models. It controls how much heat the deep ocean takes up and how long it holds carbon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is published microstructure measurements of mixing across several ocean regions, and a reference coarse global run with its overturning. Some transects are held back: the benchmark keepers keep a hidden set of regions and generate the reference run after the closure is frozen. The harness reports the regional mixing error on the hidden transects, the overturning difference and the cost on one 64-core CPU node.
 

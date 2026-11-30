@@ -10,7 +10,6 @@ tags:
 - transport
 - mixing
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar evolution codes could predict how fast cores spin in giants and massive stars, which sets how stars explode, how black hole spins form, and how elements are mixed.
@@ -38,9 +37,7 @@ A star's core and envelope do not always spin at the same rate. Stars born spinn
 
 Teams that model stellar populations, supernova progenitors and neutron star spins need realistic rotation in their stellar models. A spin-down prescription that passes both tests lets them run a population of rotating stars and trust the spin values it outputs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published asteroseismic core-rotation measurements of red giants and from gyrochronology spin-down samples of open clusters. The rotating-star model is calibrated on a training subset of stars, and the test subset is chosen after the prescription is frozen. The harness reports core and surface rotation errors on the held-out stars, plus the change in surface abundances, which must stay within published limits.
 

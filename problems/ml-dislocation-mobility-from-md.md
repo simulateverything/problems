@@ -10,7 +10,6 @@ tags:
 - thermal activation
 - plasticity
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mesoscale plasticity codes could use a mobility law that reflects the real atomic behavior of new alloys, without a hand-made rule for each one.
@@ -42,9 +41,7 @@ The task is to learn a mobility law from atomistic data. It should take stress, 
 
 Mesoscale plasticity modelers use mobility laws to predict strength and hardening. A learned law for a new alloy would let them include its atomic-scale behavior the same day they receive its interatomic potential.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from molecular dynamics runs of a screw dislocation in a bcc metal under fixed shear stress, at several temperatures. Hold out 30 stress-temperature points and one full alloy that was not used for training. Freeze the model before the held-out runs are made.
 

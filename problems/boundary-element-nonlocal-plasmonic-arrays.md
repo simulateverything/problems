@@ -10,7 +10,6 @@ tags:
 - fast-multipole
 - nanoparticles
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Sensor and metasurface designers could simulate whole arrays with realistic metal response, not single particles with idealised response.
@@ -44,9 +43,7 @@ The task is a boundary-element solver for large arrays with a nonlocal metal res
 
 Groups designing plasmonic sensors, metasurfaces and surface-enhanced spectroscopy would use this on day one to check whether a planned array's collective resonance shifts when particle gaps shrink to a few nanometres.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a converged volume solver with a nonlocal dielectric model, run on 10 × 10 arrays and gap dimers. The benchmark keeper generates these cases after the code is frozen. Larger arrays are checked against the solver's own refinement and against a fresh set of unseen arrays compared with the reference code. The harness reports peak shift, gap enhancement error and runtime on the stated 64-core node.
 

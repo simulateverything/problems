@@ -10,7 +10,6 @@ tags:
 - time-resolved spectroscopy
 - linear response
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimental teams could compare a model directly with pump-probe reflectivity data, and test which interaction picture explains the signal.
@@ -42,9 +41,7 @@ The task is a tool that does this for lattice models of correlated electrons. It
 
 Groups who run pump-probe experiments on correlated materials want to know which model explains their traces. A simulator that gives a full delay scan on a laptop-scale budget lets them test models quickly and decide which measurement to run next.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are exact time-dependent results for a 12-site driven Hubbard cluster, computed by exact diagonalization. The benchmark uses pulse shapes and cluster parameters that are fixed after the tool is frozen. A second set of pulse shapes, held back until the final run, is checked against a published model calculation. The harness reports the relative error of the optical response over the delay scan and the wall time for a full scan on one reference node.
 

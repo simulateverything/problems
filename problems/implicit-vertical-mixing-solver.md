@@ -10,7 +10,6 @@ tags:
 - numerical methods
 - ocean models
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could take longer time steps near the surface, which cuts the cost of long climate runs.
@@ -39,9 +38,7 @@ This problem asks for a vertical mixing solver that is stable and conservative f
 
 Ocean model developers would use it on day one in any column physics code. A stable solver that accepts longer time steps would lower the cost of every long climate run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fine-time-step solution of the same mixing problem on a set of test profiles with strong and weak mixing. A hidden set of profiles, generated after the solver is frozen, is kept back by the benchmark keepers. The harness reports the profile error, the stability and conservation checks on the hidden set, and the time for 10⁶ columns on one 64-core CPU node.
 

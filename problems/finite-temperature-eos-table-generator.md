@@ -10,7 +10,6 @@ tags:
 - tables
 - thermodynamics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Supernova and merger codes could use a documented table whose thermodynamic derivatives are smooth and consistent, and users could rebuild it when the nuclear model changes.
@@ -37,9 +36,7 @@ Supernova and merger simulations need pressure, energy and composition for hot, 
 
 Supernova and merger modellers depend on these tables for every time step of a simulation. On day one, a modeller rebuilds the table with a new nuclear model and runs the test case to see how the result changes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from the cold neutron star limit and from a zero-temperature calculation, and from a supernova test run with a published table. Fresh grid points and five fresh progenitor models are held back by benchmark keepers as a blind set, and the author never sees them. The harness checks consistency and the cold limit, and it times the table build on one 64-core CPU node.
 

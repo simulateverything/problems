@@ -5,7 +5,6 @@ short: Predict how tightly a drug candidate binds its protein, to 1 kcal/mol, fu
 field: biology
 tags: [free energy, FEP, drug discovery, molecular dynamics]
 difficulty: 75
-benchmark: draft
 status: open
 unlocks: Physics-based potency prediction for every lab and every target, not just companies that can afford experts and clusters.
 target:
@@ -40,9 +39,9 @@ Physics can predict this before anyone makes the molecule. The method, free ener
 
 This problem asks for the same accuracy with no expert in the loop and a fraction of the compute.
 
-## The benchmark
+## How it gets checked
 
-Status: **draft**. Experimental affinities for many protein–ligand series are public. The benchmark holds out a set of targets and series, runs the submission on them on reference hardware with a fixed GPU-hour budget, and compares to experiment. No hand edits are allowed after the inputs are handed over.
+Experimental affinities for many protein–ligand series are public. Checkers pick targets and series the author didn’t use, run the submission on them with a fixed GPU-hour budget on stated hardware, and compare to experiment. No hand edits are allowed after the inputs are handed over.
 
 ## Where to start
 

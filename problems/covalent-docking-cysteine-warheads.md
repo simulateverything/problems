@@ -10,7 +10,6 @@ tags:
 - docking
 - reactive ligands
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Covalent inhibitors could be screened as readily as ordinary drugs, which would widen the set of targets that can be drugged.
@@ -47,9 +46,7 @@ The task is to build an open covalent docking tool that handles common warheads 
 
 Medicinal chemists designing covalent inhibitors for kinases and other cysteine-containing targets. They use it on day one to see whether a new warhead can reach the target residue, and in what pose, before they make the compound.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use experimental covalent complexes from the structure database, and hold out a set that was not used to tune the warhead rules. Count a pose as correct when its heavy atoms are within 2 Å of the experimental pose after the bond is formed. Report the success rate and the reacting-residue accuracy, and time one ligand on one H100.
 

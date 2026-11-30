@@ -10,7 +10,6 @@ tags:
 - nanoantennas
 - substrates
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of antennas on real chip and sensor stacks could model the whole device, substrate included, without a large volume mesh.
@@ -44,9 +43,7 @@ The task is a surface-integral solver that uses a general multilayer Green's fun
 
 Teams building antennas, sensors and emitters on chip stacks would use this on day one to predict how the substrate shifts resonances. That tells them whether a film thickness needs to change before they fabricate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The bare substrate stack is checked against an analytic transfer-matrix calculation. Antenna-on-substrate cases are compared against a volume finite element reference. The benchmark keeper generates 20 geometries after the code is frozen, including one lossy film. The harness reports cross-section error and runtime on the 64-core node.
 

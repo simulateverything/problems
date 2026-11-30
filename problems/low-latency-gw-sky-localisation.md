@@ -10,7 +10,6 @@ tags:
 - alerts
 - machine learning
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Telescopes could point at the likely region of a merger within a minute of the alert, when the electromagnetic signal is still bright.
@@ -39,9 +38,7 @@ The problem asks for a low-latency method that produces a sky map from the first
 
 Astronomers searching for the light from a merger need the sky region within minutes. A map that is too small can miss the host, and one that is too large wastes telescope time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference localisations come from a full Bayesian sky-map calculation with a public library on simulated events. A set of simulated events, generated after the method is frozen, is held back by the benchmark keepers. The harness reports the area ratio and the coverage on that set, and times the pipeline on the stated CPU node.
 

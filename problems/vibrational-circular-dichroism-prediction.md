@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - stereochemistry
 difficulty: 56
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Natural-product and drug chemists could assign the absolute configuration of a new chiral molecule from its spectrum, without growing a crystal.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts VCD spectra for chiral molecules, with
 
 Natural-product chemists and pharmaceutical teams would use it on day one to assign absolute configuration. It is an alternative to crystallography for molecules that do not crystallise, and a check on the shape of a new candidate drug.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured VCD spectra for chiral molecules from published work, with the solvent and concentration recorded. The benchmark keepers hold out molecules not used in tuning, and include flexible molecules with several conformers. The harness reports band sign agreement and position error on the stated CPU node.
 

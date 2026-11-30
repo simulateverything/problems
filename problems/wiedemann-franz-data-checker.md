@@ -10,7 +10,6 @@ tags:
 - analysis
 - thermal conductivity
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test the law across many published datasets in one step, and spot where the electrons and the heat carriers are no longer the same.
@@ -42,9 +41,7 @@ The task is a checker that takes electrical and thermal data from a metal, compu
 
 Experimentalists who measure transport in quantum materials use the law as a test of their model. A consistent checker lets them report whether a violation is real or within their errors.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic datasets with known Lorenz numbers and known noise, and from a set of published datasets with the authors' own conclusions. The benchmark uses synthetic settings fixed after the tool is frozen, and a second set of public datasets held back for the final check. The harness reports the recovered Lorenz number error, the agreement on flagged cases, and the batch run time.
 

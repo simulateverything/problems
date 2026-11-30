@@ -10,7 +10,6 @@ tags:
 - collision operator
 - kinetic
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Collisional plasma studies could run particle-based collisions at scale, with a check against the exact theory at every step.
@@ -39,9 +38,7 @@ The problem asks for a GPU binary collision code whose relaxation rates match th
 
 Kinetic code developers and collisional plasma researchers use particle collision codes as a check on continuum operators. On day one, a group could test its operator against this code on a standard case and see whether the rates agree.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the exact Landau operator relaxation rate on benchmark speed distributions, computed on a CPU. A second set of distributions is generated after the code is frozen and held out. The harness compares relaxation rates and checks energy and momentum conservation on that set, and times 10⁸ collision pairs on one H100.
 

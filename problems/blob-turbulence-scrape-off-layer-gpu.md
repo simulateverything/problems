@@ -10,7 +10,6 @@ tags:
 - gpu
 - edge plasma
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wall loads from blob bursts could be predicted for a design, not inferred from a few experiments on other machines.
@@ -42,9 +41,7 @@ The problem asks for a GPU code for scrape-off layer turbulence that reproduces 
 
 Wall and divertor designers need the blob flux to the walls to plan material loads. On day one, a group could compare the predicted wall loads of several design options and see which ones the blobs threaten most.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a steady-state BOUT++ run on a published scrape-off layer case, with its time-averaged profiles and blob statistics. A second case with different parameters is generated after the code is frozen and held out. The harness compares profiles and blob statistics on both cases, and times one steady-state run on one H100 GPU.
 

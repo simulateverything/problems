@@ -10,7 +10,6 @@ tags:
 - radiative-transfer
 - surrogate-model
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cosmology and survey teams could fit Type Ia light curves to explosion models in seconds, which makes model choices testable against large samples.
@@ -35,9 +34,7 @@ A Type Ia supernova is seen through the light from its expanding debris, which h
 
 Measurements of cosmic expansion rely on the brightness of Type Ia supernovae. A fast light curve model lets cosmology teams test explosion physics against survey data without changing their distance pipeline each time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values are full radiative transfer light curves for each training model, computed with the same ejecta. Training light curves come from full radiative transfer calculations for a set of explosion models with varied ejecta mass, composition and velocity. Held-out models, chosen after the emulator is frozen, include some outside the training range. The harness reports peak magnitude error, light curve shape error over 60 days, and the time for one light curve on one laptop CPU.
 

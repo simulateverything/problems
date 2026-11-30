@@ -10,7 +10,6 @@ tags:
 - surrogate
 - design ranking
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellarator designs could be compared on turbulent heat loss across thousands of candidate shapes, not just the handful that full simulations can cover.
@@ -42,9 +41,7 @@ This problem asks for a proxy for turbulent heat loss in a stellarator. It must 
 
 Stellarator design teams need a turbulence estimate inside the design loop, not after it. On day one, a team would score a few thousand candidate shapes with the proxy, and send the top fifty to full simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are nonlinear gyrokinetic heat fluxes on a public set of stellarator configurations. A held-out set of designs is generated with a fixed seed after the proxy is frozen, and each is checked against a full nonlinear run with the same inputs. The test set includes designs far from the training range.
 

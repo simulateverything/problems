@@ -10,7 +10,6 @@ tags:
 - catalogs
 - satellites
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Satellite populations in mock catalogs would no longer lose their galaxies too early, which matters for cluster galaxy counts.
@@ -39,9 +38,7 @@ The ask: an orphan rule that keeps satellite counts in clusters and their cluste
 
 Mock catalogs for cluster surveys depend on the satellite population. On day one, a team would build a catalog with orphan tracking and compare the cluster galaxy counts with published measurements.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The targets come from published cluster galaxy counts and from a published survey clustering measurement. Test catalogs come from simulations with seeds held out and chosen after the rule is frozen. The harness reports the satellite count difference in halos above 10¹⁴ solar masses, the satellite clustering difference below 1 Mpc, and the tracking time on one 64-core CPU node.
 

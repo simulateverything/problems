@@ -10,7 +10,6 @@ tags:
 - nonequilibrium
 - two-temperature
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could predict how long a metal stays hot after a pulse, and design films for fast detectors or switches.
@@ -42,9 +41,7 @@ The task is a simulator that follows the electron and phonon distributions throu
 
 Engineers and physicists who design ultrafast switches and detectors need to know how quickly a film returns to equilibrium. A fast, accurate simulator lets them compare candidate metals and film thicknesses before any device is made.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from converged Boltzmann-type runs for the same electron-phonon coupling, on a fixed momentum grid. The benchmark uses materials and pulse settings fixed after the code is frozen, and a second material model held back for the final check. The harness compares the electron and phonon temperatures over time, and reports the relaxation time and the wall time for one run.
 

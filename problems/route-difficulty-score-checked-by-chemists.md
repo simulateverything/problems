@@ -9,7 +9,6 @@ tags:
 - chemistry
 - scoring
 difficulty: 34
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design teams could use one agreed difficulty score in their meetings, so that the same molecule gets the same rating in every project.
@@ -44,9 +43,7 @@ The problem asks for an open difficulty score that is calibrated against expert 
 
 Medicinal chemistry and process teams use difficulty scores to compare design options and to prioritise synthesis. On day one, a team would score a set of candidate molecules and rank them, with the score as a first input to the decision.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are difficulty ratings from a panel of expert chemists on a held-out set of molecules, and route lengths from an open planner with a fixed stock list. Molecules are held out by scaffold, and a blind set rated after the score is frozen gives the final score. The harness reports rank agreement with each reference, and runtime on one 8-core laptop CPU.
 

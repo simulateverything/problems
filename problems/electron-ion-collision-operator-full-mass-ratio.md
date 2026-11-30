@@ -10,7 +10,6 @@ tags:
 - fokker-planck
 - kinetic
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electron heat exchange and fast electron slowing could be computed with fewer approximations, in fusion and runaway studies.
@@ -39,9 +38,7 @@ The problem asks for an electron-ion collision operator that keeps the full mass
 
 Transport and kinetic groups use the exchange rate in every model of the electron heat balance. On day one, a team could replace a simple formula with this operator and see how the electron temperature shifts in a burning-plasma case.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged calculation of the electron-ion operator on a fine grid, for temperatures from 1 to 50 keV and for a set of fast-electron speeds. A second set of temperatures and speeds is generated after the operator is frozen and held out. The harness compares the exchange and slowing rates on that set, and times one evaluation on one 64-core node.
 

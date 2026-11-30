@@ -10,7 +10,6 @@ tags:
 - matrix elements
 - correlated bands
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could simulate their own ARPES maps from a band model before measurement, and see which features are visible.
@@ -42,9 +41,7 @@ The task is a simulator that takes a band model or a spectral function, adds the
 
 Teams that run ARPES experiments need to know which features will show up, and which are artefacts of the geometry. A simulator lets them check a band interpretation before and after a measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a reference calculation of the same spectral function and matrix element model, computed with a converged method. The benchmark uses band models and beamline settings fixed after the simulator is frozen, and a second set of settings held back for the final check. The harness reports the intensity error, the band position error after broadening, and the run time for a map on one reference laptop.
 

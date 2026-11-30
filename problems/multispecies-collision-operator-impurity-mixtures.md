@@ -10,7 +10,6 @@ tags:
 - mixtures
 - kinetic
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Impurity mixing and heating in kinetic codes could be computed with the correct collision coupling, not with a single-ion approximation.
@@ -39,9 +38,7 @@ The problem asks for a multispecies collision operator that gives the relaxation
 
 Kinetic code developers need the mixture coupling for impurity and fuel studies. On day one, a group could check the impurity heating and momentum exchange in a mixed plasma against the operator, rather than assuming them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged multispecies operator on benchmark mixtures, with relaxation rates and conservation checks. A second mixture with different species and temperatures is generated after the operator is frozen and held out. The harness compares rates and conservation on that mixture, and times one evaluation on one H100.
 

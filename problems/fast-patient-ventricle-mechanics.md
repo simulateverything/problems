@@ -10,7 +10,6 @@ tags:
 - calibration
 - imaging
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cardiologists could see how a patient's heart pump will respond to a valve repair or a device setting before the procedure.
@@ -44,9 +43,7 @@ The problem is to build a model that is fast enough to calibrate from images in 
 
 Cardiologists choosing between valve repair and replacement, and teams setting heart-failure device timing, would use the model to predict how a patient's pump will respond. They need the answer before the procedure, not after days of computing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are left-ventricular volumes and ejection fractions measured on clinical cardiac MRI, taken from public research datasets whose terms allow this use. Benchmark keepers hold back a set of patients that the calibration code never sees during development. The harness calibrates each held-out patient from images alone, then compares predicted ejection fraction and end-diastolic volume with the scan measurements, and times each calibration on the stated GPU.
 

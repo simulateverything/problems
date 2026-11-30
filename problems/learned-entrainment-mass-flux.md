@@ -10,7 +10,6 @@ tags:
 - machine learning
 - convection
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coarse climate models could size their convective clouds from detailed storm data instead of a single fixed mixing rate.
@@ -42,9 +41,7 @@ This problem asks for a learned entrainment rule that depends on the local humid
 
 Climate and weather modellers would use it on day one to test how convection changes heat and moisture transport in their models. A physical entrainment rule would make these changes easier to trust when the climate warms.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of cumulus convection over a range of surface heating, humidity and wind shear. The team holds back a hidden set of simulations, generated after the scheme is frozen, and the benchmark keepers run them. The harness reports the mass flux and cloud-top error, the heating and moistening error in a single-column model, and the cost on one 64-core CPU node.
 

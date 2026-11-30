@@ -10,7 +10,6 @@ tags:
 - probability
 - calibration
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Warning and research teams could see how tornado risk shifts across seasons and warming levels, with honest probabilities.
@@ -42,9 +41,7 @@ This problem asks for a tornado occurrence model, trained on convection-resolvin
 
 Forecasters, emergency managers and researchers studying severe storm climate need tornado probabilities. A calibrated model based on physical signals would help them judge how risk changes with season and warming, and where the risk is poorly known.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is tornado reports from the US Storm Prediction Center's public archive, held out by year. The training runs come from a convection-resolving model. The benchmark keepers hold back the most recent seasons, and these are added after the code is frozen. Scores are computed against a climatology baseline.
 

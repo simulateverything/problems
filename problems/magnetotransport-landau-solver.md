@@ -10,7 +10,6 @@ tags:
 - quantum oscillations
 - transport
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum oscillation and magnetoresistance data could be fitted with a model that treats the magnetic field and the interactions together.
@@ -42,9 +41,7 @@ The task is a solver that computes the magnetoresistance and quantum oscillation
 
 Experimental teams studying quantum oscillations need model curves to fit their data. A solver that includes interactions lets them test whether a measured shift in oscillation frequency comes from the Fermi surface or from electron scattering.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from an exact Landau-level calculation for a tight-binding model without interactions, and from a converged reference with a simple interaction. The benchmark uses fields and parameters fixed after the code is frozen, plus a second set of models held back for the final check. The harness reports the magnetoresistance error, the peak position shift, and the scan time on one reference GPU.
 

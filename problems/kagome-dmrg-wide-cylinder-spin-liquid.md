@@ -10,7 +10,6 @@ tags:
 - spin-liquid
 - tensor-network
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could check whether a spin liquid gap survives on wider lattices, a question that small clusters cannot settle.
@@ -44,9 +43,7 @@ The task is to build a DMRG workflow for the kagome Heisenberg model on cylinder
 
 Theorists proposing kagome spin liquid states would use it on day one to test whether a predicted gap survives on wider lattices, which decides whether the candidate is still viable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on the 4-leg cylinder gives the exact energy. The 6-leg spin gap is compared with a converged reference from the same code at higher bond dimension and with an independent code, on held-out couplings chosen by the benchmark keepers after the workflow is frozen. Reference hardware is one 32-core CPU node with 256 GB memory. The harness reports the energy error, the gap error and the run time.
 

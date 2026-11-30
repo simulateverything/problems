@@ -10,7 +10,6 @@ tags:
 - microwave
 - tokamak
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of electron temperature and density could be checked against the microwave signals the machine records every shot.
@@ -39,9 +38,7 @@ This problem asks for an open synthetic diagnostic code for ECE and reflectometr
 
 Transport and profile teams compare their electron temperature and density with the microwave data on each shot. On day one, a team would run the code on a simulated discharge and check whether the predicted emission layer sits where the measured one does.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are emission temperatures and reflection positions from a full radiative-transfer calculation on public profiles and machine geometries. A held-out set of profiles is generated with a fixed seed after the code is frozen, and each one is checked against the reference on the same inputs. Measured signals from published discharges are used only as a final check.
 

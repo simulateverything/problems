@@ -10,7 +10,6 @@ tags:
 - gpu
 - spectra
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Light curves and spectra of supernovae could be computed for many ejecta models in one day, which makes the model comparisons with surveys practical.
@@ -35,9 +34,7 @@ Light from a supernova is made in a hot, expanding cloud of debris, and it trave
 
 Supernova modellers compare their explosion models with observed light curves and spectra, and every comparison needs many model calculations. A fast transfer code lets them scan the parameter space instead of testing a few choices.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established radiative transfer code run on the same ejecta models, with the same atomic data and opacities. Ejecta models not used in tuning are generated after the code is frozen. The harness reports the magnitude and spectral errors against the reference, the statistical noise of the packets, and the time for one light curve on one H100.
 

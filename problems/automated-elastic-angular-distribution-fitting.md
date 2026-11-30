@@ -10,7 +10,6 @@ tags:
 - angular-distribution
 - data-analysis
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Routine analysis of elastic scattering data would take minutes, with consistent fit settings, which lets groups process more of their data.
@@ -35,9 +34,7 @@ Elastic scattering angular distributions are measured for many nuclei and energi
 
 Experimental groups that measure elastic scattering would use the tool to turn their data into potentials, and to check the fit before publishing. On day one, a user loads a measured distribution, runs the fit, and gets a set of parameters with a report.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are published optical-model parameters and χ² values for a set of elastic scattering data sets. The benchmark fixes the reference data sets before the freeze. A held-out set of data sets, chosen by the benchmark keepers after the freeze, is used for the final check. The harness compares the fitted parameters and χ² with the published values and records the run time on one laptop CPU.
 

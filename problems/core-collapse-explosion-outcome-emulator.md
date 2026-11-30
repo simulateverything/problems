@@ -10,7 +10,6 @@ tags:
 - progenitors
 - machine-learning
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies could predict which massive stars explode and which collapse to black holes, without running a full explosion simulation for each star.
@@ -35,9 +34,7 @@ Whether a massive star explodes after its core collapses depends on the structur
 
 Population synthesis of neutron stars and black holes needs to know which stars explode and how much energy they release. An emulator gives these teams a physically trained prediction in place of a hand-set criterion.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training outcomes come from two-dimensional explosion simulations of many progenitors, with published pre-collapse structures from stellar evolution models. Held-out progenitors are chosen after the emulator is frozen and include some from a different mass range. The harness reports the classification accuracy, the energy error against the simulations, and the time for one prediction on one CPU core.
 

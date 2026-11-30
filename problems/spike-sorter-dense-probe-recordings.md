@@ -10,7 +10,6 @@ tags:
 - neural recording
 - ground truth
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could sort a full recording session of hundreds of neurons overnight, and trust which units are single cells.
@@ -47,9 +46,7 @@ The problem is to build a sorter that is accurate on dense recordings, flags the
 
 Systems neuroscience labs record from dense probes in animals, and their decoding studies depend on the units they sort. A lab running a session would use the sorter on day one to get single-neuron units overnight, and send only the flagged units to a person for review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is recordings with ground-truth spike times, from paired intracellular recordings or from simulated probes with known spike trains produced by open simulators. The held-out part is recordings and simulated sessions not used for tuning, with drift and noise settings the developer does not see until the code is frozen. The harness reports F1 against ground truth, unit purity, the flagged fraction and wall time on one H100.
 

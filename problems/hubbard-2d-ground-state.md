@@ -5,11 +5,10 @@ short: Settle what the simplest model of high-temperature superconductors does a
 field: quantum-matter
 tags: [Hubbard model, neural quantum states, DMRG, AFQMC, superconductivity]
 difficulty: 90
-benchmark: draft
 status: open
 unlocks: An answer to whether the Hubbard model alone explains cuprate superconductivity, and a proving ground for every many-body method.
 target:
-  - metric: Variational energy per site, U/t = 8, 1/8 hole doping, t′ = 0 and t′ = −0.2t, benchmark lattices
+  - metric: Variational energy per site, U/t = 8, 1/8 hole doping, t′ = 0 and t′ = −0.2t, reference lattices
     goal: Lower than every published variational result
   - metric: Extrapolated energy vs a second, independent method
     goal: Agreement within 0.002t per site
@@ -38,9 +37,9 @@ Nobody can solve it exactly for big enough grids. The best methods, from tensor 
 
 This problem asks for energies low and precise enough to settle it.
 
-## The benchmark
+## How it gets checked
 
-Status: **draft**. This one has an unusually clean benchmark, because nature supplies one. For a variational method, a lower energy is a better wavefunction, always. The benchmark evaluates a submitted wavefunction's energy by its own Monte Carlo sampling with error bars, on fixed lattices and parameters, and compares to a maintained table of the best published values. The final check adds a few lattice sizes kept hidden until a submission is frozen. The order verdict needs two independent methods to agree.
+This one is unusually clean to check, because nature supplies the test. For a variational method, a lower energy is a better wavefunction, always. Checkers evaluate a submitted wavefunction's energy by its own Monte Carlo sampling with error bars, on fixed lattices and parameters, and compares to a maintained table of the best published values. Checkers then add lattice sizes of their own choosing. The order verdict needs two independent methods to agree.
 
 ## Where to start
 
@@ -50,4 +49,4 @@ Status: **draft**. This one has an unusually clean benchmark, because nature sup
 
 ## What counts
 
-Lower variational energies than any published, verified by the benchmark, earn points straight away. Settling the order with two independent methods meets the target.
+Lower variational energies than any published, verified by independent checks, earn points straight away. Settling the order with two independent methods meets the target.

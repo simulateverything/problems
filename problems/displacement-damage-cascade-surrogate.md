@@ -10,7 +10,6 @@ tags:
 - neutron-irradiation
 - radiation-damage
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials teams could estimate radiation damage for many alloys and neutron spectra at once, and screen materials before costly irradiation tests.
@@ -37,9 +36,7 @@ When a fast neutron hits a metal atom, the atom can knock others out of place, a
 
 Materials engineers use dpa to rank steels and alloys for reactor service. On day one, an engineer computes dpa for a candidate alloy in a given neutron spectrum and compares it with a planned irradiation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from full molecular dynamics cascade simulations for a set of metals and neutron energy spectra. Three hundred material and spectrum combinations form a blind, held-out set kept by benchmark keepers, and the author does not see their cascade results. The harness compares dpa and surviving defect counts on that set, checks interval coverage, and times 10⁴ evaluations on an 8-core laptop CPU.
 

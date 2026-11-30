@@ -10,7 +10,6 @@ tags:
 - full waveforms
 - gravitational waves
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each data release could be analysed consistently with the best waveform models in a day, so that results from different events can be compared directly.
@@ -45,9 +44,7 @@ The problem asks for an end-to-end pipeline that analyses a catalogue of events 
 
 Catalogue teams need consistent results across all events in a release. Theorists use the same results to test population models and general relativity, so the pipeline must be trusted as well as fast.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference posteriors come from slow, established analyses with a public library on a set of blind injected events. The benchmark keepers hold back the events, injected with parameters chosen after the pipeline is frozen. The harness compares posterior medians with the reference in units of the posterior width, reports coverage, and times the run on the stated GPU node.
 

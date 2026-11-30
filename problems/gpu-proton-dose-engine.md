@@ -10,7 +10,6 @@ tags:
 - gpu
 - radiation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Planners could check several beam options per patient in one sitting, with a dose calculation close to the most accurate reference.
@@ -40,9 +39,7 @@ Proton therapy aims a beam at a tumour and stops it there, which spares tissue b
 
 Clinical physicists and planners compare beam options for each patient. On day one, a planner runs the engine on a new plan and reads the dose to the target and to the organs at risk.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured depth doses and detector arrays from proton beams, from published commissioning data. Ten fresh patient plans, computed with Geant4 after the engine is frozen, form a blind, held-out set kept by benchmark keepers, and the author does not see the reference plans. The harness compares the depth doses and the gamma pass rate on the plans, and times one plan on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - mesoscale
 - magnesium
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of lightweight magnesium parts could predict when twinning rather than slip controls the shape of a formed part, reducing trial-and-error forming work.
@@ -39,9 +38,7 @@ The task is a mesoscale model that treats slip and twinning in one framework. It
 
 Forming engineers who shape magnesium sheet use these models to predict cracking and the tension-compression asymmetry seen in parts. A model that handles twinning would let them test a new shape before a physical trial.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured stress-strain curves and electron backscatter diffraction twin fractions for a magnesium-like alloy, in several loading directions. Hold out one loading direction and one texture from calibration, and freeze the calibration before the held-out data are compared.
 

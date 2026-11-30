@@ -10,7 +10,6 @@ tags:
 - multicore
 - steel
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A structural engineer could check a whole tower for instability under many load cases in an afternoon, instead of picking a few cases to model by hand.
@@ -42,9 +41,7 @@ The ask is a multi-core solver for second-order and inelastic analysis of steel 
 
 Structural engineers designing tall or irregular steel buildings would use it on day one. They would run the full set of load cases, find which combinations govern, and check the stability margin before finalizing the frame.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published tests of steel frames and sub-frames, which report measured peak loads and load-deflection curves. The harness compares the predicted peak load and curve against these records. Fresh frame models are generated after the code is frozen and solved by a trusted reference code, and the load-displacement paths are compared at fixed load steps. Timing is measured on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - interacting-electrons
 - quantum-hall
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theorists could identify the topological phase of an interacting model directly, instead of inferring it from edge states or single-particle band calculations alone.
@@ -41,9 +40,7 @@ The task is to build a tool that computes the Chern number of an interacting lat
 
 Theorists studying interacting topological insulators would use it on day one to find which phase an interacting model is in, which is the first question before any transport or edge calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The Haldane model has a known Chern number in each phase, so the tool is checked against those integers. Held-out interacting models are chosen by the benchmark keepers after the tool is frozen, and their reference Chern numbers come from a converged calculation with a second method. Reference hardware is one 16-core CPU node. The harness reports the integer agreement and the run time.
 

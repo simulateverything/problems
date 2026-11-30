@@ -10,7 +10,6 @@ tags:
 - gauge-fields
 - spin-liquid
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could compare the spectrum of Kitaev-type materials with a solved model, including the gauge sector that a simple spin-wave picture misses.
@@ -41,9 +40,7 @@ The task is to write a solver for the Kitaev honeycomb model that finds the lowe
 
 Theorists and experimentalists studying Kitaev-type magnets would use it on day one to get the reference spectrum and flux sector, to test whether a material's data is consistent with the model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The exact energy of the isotropic model on a 24-site cluster in the flux-free sector is the reference for the energy test. The Majorana spectrum is compared with a converged reference code on held-out parameter sets, including added terms, chosen by the benchmark keepers after the solver is frozen. Reference hardware is one 16-core CPU node. The harness reports the energy error, the spectrum error and the run time.
 

@@ -10,7 +10,6 @@ tags:
 - boltzmann
 - spectra
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fits to high-resolution CMB data, which need many spectra, would run faster, and small-scale CMB and lensing analyses could test more models per day.
@@ -45,9 +44,7 @@ The problem asks for a line-of-sight method that needs fewer samples, for exampl
 
 Teams fitting high-resolution CMB data and cosmologists doing lensing studies would use it on day one. Each analysis runs many spectra, and a faster high-ℓ route cuts the cost of every step while keeping the published answers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full line-of-sight calculation from CLASS or CAMB at tight sampling, on ΛCDM models and a few standard extensions drawn before freezing. The held-out set is drawn after freezing by the benchmark keepers and includes parameter values not seen during tuning. The harness compares C_ℓ^TT, C_ℓ^EE and the lensing spectrum over 500 ≤ ℓ ≤ 5000, and the peak positions. Timings are measured on one 64-core CPU node.
 

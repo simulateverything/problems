@@ -10,7 +10,6 @@ tags:
 - parameterization
 - climate models
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could represent how pollution changes clouds with far less guesswork about aerosol size and chemistry.
@@ -42,9 +41,7 @@ This problem asks for a closed-form or nearly closed-form scheme that matches a 
 
 Climate scientists use activation schemes to estimate how much aerosol pollution changes clouds and their cooling effect. Teams running regional and global models would use an accurate, fast scheme on day one, in place of a crude one that they currently tune by eye.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a detailed parcel model run on a set of aerosol populations, with several size distributions, chemical mixtures and updraft speeds. A part of these populations is held out: the team generates them after the scheme is frozen. The harness reports droplet number errors on the training set and on the held-out set. It also times 10⁶ calls on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - branching
 - dynamics
 difficulty: 84
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Photochemists could predict which product a light-driven reaction favours, and how efficient it is, before running the reaction in the lab.
@@ -39,9 +38,7 @@ The task is to build a dynamics workflow that predicts yields and product ratios
 
 Photochemists and teams using light to drive synthesis would use it on day one to compare routes and pick conditions. A yield estimate also tells them early whether a reaction is worth developing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured quantum yields and product ratios from published photochemistry, for reactions not used in tuning. The benchmark keepers hold out a set of reactions. The harness reports yield and product errors on the stated node, and checks that results do not change much when the trajectory count is doubled.
 

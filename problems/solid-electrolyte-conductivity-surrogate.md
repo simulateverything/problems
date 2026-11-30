@@ -10,7 +10,6 @@ tags:
 - crystal-structure
 - screening
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials teams could rank thousands of candidate crystals for solid-state batteries in an afternoon, and send only a short list to slow simulations.
@@ -47,9 +46,7 @@ The task is to build a surrogate, a fast learned model, that takes a crystal str
 
 Battery researchers use conductivity estimates to choose which solid electrolytes to synthesize. A reliable screen cuts the list from thousands of structures to a few dozen before any lab work starts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from published measurements of lithium-ion conductivity in crystalline solids, paired with the crystal structures they were measured on. A blind set of crystal families is held out by the benchmark keepers, and its measurements stay private until scoring. Predictions are compared on a log scale. The harness also times scoring on a fixed 16-core CPU node and checks that no test compound appears in the training data by composition and structure.
 

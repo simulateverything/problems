@@ -10,7 +10,6 @@ tags:
 - excitations
 - transmission microscopy
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Nanoscale excitation maps taken in an electron microscope could be interpreted with the same model that explains bulk spectra.
@@ -42,9 +41,7 @@ The task is a simulator that takes a correlated lattice model and a momentum tra
 
 Electron microscopists who study oxides use energy loss spectra to map excitations at the nanoscale. A simulator tells them what a model predicts for the same spectrum, so that they can test it against their own data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a six-site cluster at a fixed momentum transfer, and from a converged reference for a metal model. The benchmark uses parameters fixed after the simulator is frozen, and a second set held back for the final check. The harness reports the loss function error on the cluster, the plasmon energy error, and the run time for one spectrum on one reference node.
 

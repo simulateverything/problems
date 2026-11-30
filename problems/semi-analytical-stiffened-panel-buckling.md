@@ -10,7 +10,6 @@ tags:
 - stiffened-panels
 - aircraft
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Aircraft structure designers could size hundreds of panel layouts in a single day, and send only the best few to a full finite element check.
@@ -39,9 +38,7 @@ The ask is a semi-analytical buckling tool for stiffened panels. It should match
 
 Aircraft structure engineers would use it on day one. They would scan a grid of stiffener spacings and skin thicknesses, find the cheapest layout that meets the buckling margin, and then send only a few candidates to a full model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference buckling loads and modes come from fine-mesh finite element eigen-analyses of the same panels in a trusted reference code. The held-out set of 500 panel layouts is generated after the code is frozen. The harness reports the load error against the finite element results, the fraction of panels where the lowest mode is correctly identified, and the run time on one reference laptop CPU.
 

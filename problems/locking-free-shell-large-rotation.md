@@ -10,7 +10,6 @@ tags:
 - finite-elements
 - verification
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could model thin roofs, pressure vessels and car body panels through large deformations without hand-tuning the mesh to avoid false stiffness.
@@ -42,9 +41,7 @@ The ask is a shell element that avoids locking, handles large rotations, passes 
 
 Mechanical analysts who design pressure equipment, thin roofs and vehicle panels would use it on day one. They would build a coarse model, trust its displacements, and reduce the number of elements they need for a design check.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from the published solutions of the Scordelis-Lo roof and the pinched cylinder problem, which are standard in shell verification. The harness runs each benchmark on a set of meshes, and reports the error at the reference point. Fresh shell problems with large rotations are generated after the code is frozen and compared with a trusted reference code. Timing is measured on one 16-core CPU node.
 

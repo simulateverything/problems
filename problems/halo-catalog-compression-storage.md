@@ -10,7 +10,6 @@ tags:
 - data-reduction
 - simulation-output
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large simulation suites could keep many more catalogs on disk, which would make reanalysis practical for more groups.
@@ -39,9 +38,7 @@ The ask: a catalog format that cuts storage to a quarter of the original, keeps 
 
 Teams that run large suites need to revisit their catalogs years later. On day one, a group would re-measure the mass function and clustering from a compressed suite and find the statistics they need still hold.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full, uncompressed catalog from the same simulation. Test catalogs come from simulations with seeds held out and chosen after the format is frozen. The harness reports the mass function difference, the clustering difference at separations above 5 Mpc, and the storage size for 10⁸ halos, all on one 64-core CPU node.
 

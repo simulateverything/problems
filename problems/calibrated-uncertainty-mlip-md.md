@@ -10,7 +10,6 @@ tags:
 - calibration
 - reliability
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Long simulations could stop or retrain themselves when they meet unfamiliar atomic environments, so a wrong energy no longer slips silently into a published result.
@@ -47,9 +46,7 @@ The difficulty is that the estimate must work for configurations far from the tr
 
 Teams running long simulations of alloys or ceramics with machine-learned potentials need to know when a result can be trusted. On day one they would switch the flag on for production runs, and use it to choose which configurations to send back to DFT for retraining.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference forces come from DFT with the same settings as the training data, on configurations sampled from molecular dynamics at several temperatures, including high-temperature runs outside the training set. The main score uses 10⁴ blind configurations generated after the code is frozen and labelled by the benchmark keepers. The harness reports recall, false-alarm rate, overhead on one H100 GPU for a 10⁶-atom system, and the outcome of known blow-up runs.
 

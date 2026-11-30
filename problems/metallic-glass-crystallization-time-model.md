@@ -10,7 +10,6 @@ tags:
 - heat-treatment
 - alloys
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could set the time and temperature for forming a metallic glass part, knowing how much margin there is before it crystallises.
@@ -39,9 +38,7 @@ The ask is a crystallisation model for metallic glasses, which takes an alloy an
 
 Designers of metallic glass parts and welding and forming engineers would use it on day one. They would set a time and temperature, read the margin before crystallisation, and decide whether the process is safe.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured onset times and temperatures from published calorimetry studies of metallic glasses, with heating rates recorded. The benchmark keepers hold back a held-out set of alloys that is not released. The harness reports the timing error and the onset temperature error on the held-out set, and times one curve on a laptop CPU.
 

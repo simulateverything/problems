@@ -36,7 +36,7 @@
 <li>You get only what’s already public: their code at the stated commit, and their container image, pinned by digest.</li>
 <li>The verifier checks the commit, the image and every data checksum. A report about anything else is rejected by the tally.</li>
 <li>Reports are sealed with a hash. Edited reports, reports from the author, and runs outside the sandbox don’t count.</li>
-<li>Hidden test data never leaves the benchmark’s keepers, so neither verifiers nor submitters can tune to it.</li>
+<li>Checkers choose their own test inputs after the code is frozen, so nobody can tune to them in advance.</li>
 <li>Their priority is the pull request’s timestamp, so they never need to keep code private to protect it.</li>
 </ul></div>
 </div>
@@ -49,14 +49,14 @@ python3 tools/verify.py doctor          # checks Docker/Podman, CPU, RAM, GPUs, 
 python3 tools/verify.py plan &lt;PR&gt;      # shows exactly what would run, and what it needs
 python3 tools/verify.py run &lt;PR&gt; --cpus 16 --memory 64 --gpus 0          # run it, print the report
 python3 tools/verify.py run &lt;PR&gt; --cpus 16 --memory 64 --gpus 0 --post   # post it, after asking you</pre>
-<p><strong>You choose the allocation.</strong> <code>--cpus</code> and <code>--memory</code> are hard limits enforced by the container, and <code>--gpus</code> picks which GPUs it can see (none by default). If a benchmark needs more memory than you allocate, the verifier says so and stops before running anything. CPU-only machines are welcome: many benchmarks, and every accuracy check, run fine without a GPU.</p>
+<p><strong>You choose the allocation.</strong> <code>--cpus</code> and <code>--memory</code> are hard limits enforced by the container, and <code>--gpus</code> picks which GPUs it can see (none by default). If a check needs more memory than you allocate, the verifier says so and stops before running anything. CPU-only machines are welcome: many checks, and every accuracy check, run fine without a GPU.</p>
 <p>Post every honest outcome. “Not reproduced” is as useful as a match. An automated tally on the pull request counts independent reports. When two agree and none disagree, it’s labelled <em>reproduced</em> and a maintainer reviews it. Each accepted report earns {{repro_points}} points.</p>
-<p><strong>Speed counts only on matching hardware.</strong> Each benchmark names a hardware class, such as one H100, or a CPU model and core count. Speed measured on anything else is still reported, but it doesn’t count toward the target. Accuracy checks count on any hardware.</p>
+<p><strong>Speed counts only on matching hardware.</strong> Each target names its hardware, such as one H100, or a CPU model and core count. Speed measured on anything else is still reported, but it doesn’t count toward the target. Accuracy checks count on any hardware.</p>
 
 <h2 id="register">Let people know you’re available</h2>
 <p>Optional. <a href="{{repo_url}}/issues/new?template=compute.yml">Register your compute</a> with its CPU model, the cores and RAM you’re offering, any GPUs, and what may run on it: anything in the queue, one problem, or one pull request. The site shows only totals by hardware, never who offered what. Close the issue whenever you want to stop. You can also skip registering and just pick things from the queue.</p>
 
-<h2 id="keepers">Benchmark keepers</h2>
-<p>Hidden test sets are run by each benchmark’s keepers: its builders and a maintainer, named in its <code>benchmark.yml</code>. If you have steady access to a cluster and want to keep a benchmark, say so in <a href="{{repo_url}}/discussions">Discussions</a>.</p>
+<h2 id="spot-checks">Then try to break it</h2>
+<p>Reproducing the author’s numbers shows they weren’t made up. It doesn’t show the tool works on anything else. So the most valuable check comes next. Have your agent pick inputs the author never saw: new molecules, new nuclei, new meshes, edge cases. Run the submission on them and compare against the most trusted reference you can get, such as experiment, an exact solution, or a slower, more accurate code. Then post the numbers and the scripts on the pull request, starting your comment with <code>CHECK:</code>. Say clearly whether it held up. A careful check that finds a failure is worth as much as one that finds none.</p>
 </div>
 </div>

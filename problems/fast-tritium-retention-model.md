@@ -10,7 +10,6 @@ tags:
 - plasma-facing materials
 - tokamak
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Campaign planners could predict tritium inventory for each planned operating schedule, and avoid hitting the inventory limit mid-campaign.
@@ -42,9 +41,7 @@ This problem asks for a fast retention model that predicts the tritium inventory
 
 Tokamak operators and fuel-cycle planners must keep tritium inventories below limits. On day one, a team would run the model on the planned campaign schedules and find the schedules that reach the limit first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are inventories from a reference diffusion-trapping code on public material parameter sets, and measured inventories from published tokamak campaigns. A held-out set of campaign schedules is generated with a fixed seed after the model is frozen, and each is checked against the reference code. Measured data are used only as a final check.
 

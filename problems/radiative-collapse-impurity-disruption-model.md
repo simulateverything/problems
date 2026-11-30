@@ -10,7 +10,6 @@ tags:
 - radiative collapse
 - tokamak
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Impurity mitigation plans could be designed against the cooling time they actually produce, not a generic rule.
@@ -39,9 +38,7 @@ The problem asks for a model of the radiative collapse that predicts the cooling
 
 Disruption mitigation planners use impurity injection to control the cooling and the wall load. On day one, a team could compare impurity choices and amounts, and see which one cools the plasma in time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured cooling times from public discharges, and radiated fractions from a detailed radiation and impurity transport code for a set of impurity amounts and temperatures. Held-out cases are chosen before the model is built, and a further set is generated after the model is frozen. The harness compares cooling times and radiated fractions on the held-out cases, and times one scenario on one 64-core node.
 

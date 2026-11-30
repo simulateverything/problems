@@ -10,7 +10,6 @@ tags:
 - gpu
 - likelihood
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The CKM fit could be rerun for each new measurement or theory input, so that its consequences for new-physics searches are always current.
@@ -39,9 +38,7 @@ The task is to build a GPU likelihood for the CKM fit that matches the reference
 
 Flavour physicists use the CKM fit as a starting point for every test of new physics in quark mixing. On day one, a group could update one input and see how the fitted matrix and its consistency change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published CKM global fit and its list of inputs. Fresh sets of inputs are drawn after the code is frozen, so the code cannot be tuned to them. The harness compares the χ² and the fitted Wolfenstein parameters with the reference, and times one full fit on one NVIDIA H100 GPU.
 

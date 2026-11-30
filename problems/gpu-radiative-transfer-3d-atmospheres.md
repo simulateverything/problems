@@ -10,7 +10,6 @@ tags:
 - stellar-surfaces
 - convection
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Abundances and temperatures could be read from 3D surface models directly, because the light from a full 3D surface could be computed for every simulation snapshot.
@@ -35,9 +34,7 @@ Three-dimensional simulations of a star's surface show granules, rising and fall
 
 Abundance studies of the Sun and of other stars use 3D surface models to correct the lines. A fast transfer code lets those corrections be applied to whole series of spectra, and not only to a few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a established three-dimensional transfer code run on the same snapshots with the same opacities, at higher angular resolution. Held-out snapshots from a simulation run after the solver is frozen form the test set. The harness reports the intensity error, the abundance bias for a set of solar lines, and wall time for one snapshot on an H100.
 

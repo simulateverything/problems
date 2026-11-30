@@ -10,7 +10,6 @@ tags:
 - backbone generation
 - diffusion
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could design multi-protein cages and rings that self-assemble from one gene, for uses such as vaccine displays and molecular containers.
@@ -47,9 +46,7 @@ The task is to build an open backbone generator that produces exactly symmetric 
 
 Protein designers who want self-assembling nanostructures, and vaccine teams who need repeated antigen displays. They use it on day one to generate a set of candidate cages, then pick a few to take to sequence design and a structure check.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Train on public structures of symmetric assemblies from the Protein Data Bank database (experimental structures), and hold out assemblies released after the training cutoff. For each generated backbone, measure symmetry error directly on the coordinates, then design a sequence with a fixed inverse-folding model and predict the structure of the assembly with a fixed predictor. Report symmetry error, recovery rate and wall time on one H100.
 

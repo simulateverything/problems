@@ -10,7 +10,6 @@ tags:
 - implicit-solvent
 - quantum-chemistry
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process chemists could predict reaction energies and equilibria in the mixed solvents they actually use, without measuring each blend first.
@@ -42,9 +41,7 @@ The task is to extend a standard continuum model to binary and co-solvent mixtur
 
 Process and reaction chemists would use it on day one to predict how the outcome of a reaction shifts with solvent composition. It replaces a long series of trial runs in each blend.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured solvation free energies and equilibrium constants in binary solvent mixtures, from the published physical chemistry literature. The benchmark keepers hold out mixtures and solutes not used in fitting. The harness reports the errors on the stated CPU node.
 

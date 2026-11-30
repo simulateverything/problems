@@ -10,7 +10,6 @@ tags:
 - cubic-lattice
 - spin-models
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could study three-dimensional magnets and lattice models with a variational method, where quantum Monte Carlo is limited by the sign problem.
@@ -44,9 +43,7 @@ The task is to build a three-dimensional tensor network solver for spin-1/2 mode
 
 Condensed-matter theorists studying three-dimensional magnets would use it on day one to get a ground state for models that Monte Carlo cannot treat, and to check the sign-free cases against Monte Carlo.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on a 4×4×4 cluster gives an exact energy. The infinite-lattice Heisenberg energy is compared with a converged quantum Monte Carlo reference. The benchmark keepers choose held-out couplings and a frustration parameter after the solver is frozen, and compare those against an independent Monte Carlo code. Reference hardware is one H100 GPU. The harness reports the energy errors and run time.
 

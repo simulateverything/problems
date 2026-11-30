@@ -10,7 +10,6 @@ tags:
 - parameter estimation
 - electrophysiology
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each recorded cell type could get a validated model in hours, and papers could state which model features the data really constrain.
@@ -47,9 +46,7 @@ The problem is to fit models automatically and return a spread of plausible sett
 
 Modellers who build cell-type libraries and labs that build network models use fitted cells as building blocks. A modeller would run the tool on day one on a set of recorded cells to get validated models and a list of the parameters the recordings leave open.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data are whole-cell current-clamp recordings from public archives such as the Allen Cell Types Database, plus synthetic cells generated from known parameters with a reference simulator. The held-out part is recordings from cells not used in fitting, and synthetic cells whose parameters stay hidden until the code is frozen. The harness scores spike timing, feature match and interval coverage, and reports wall time on one 32-core CPU node.
 

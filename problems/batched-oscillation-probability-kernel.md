@@ -10,7 +10,6 @@ tags:
 - probability
 - batched
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Oscillation fits could evaluate the full event rate in a detector for every parameter point in a scan, instead of using coarse binned approximations.
@@ -39,9 +38,7 @@ The task is to write a GPU code that evaluates the three-flavour oscillation pro
 
 Oscillation physicists in accelerator and reactor experiments use these probabilities in every fit. On day one, a group could replace its probability code with the GPU version and compare the predicted event rates bin by bin.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an exact diagonalisation of the three-flavour Hamiltonian in constant matter, as implemented in a public flavour-evolution code. A fresh set of energy, baseline and density points is generated after the code is frozen. The harness reports the largest absolute difference from the reference probabilities.
 

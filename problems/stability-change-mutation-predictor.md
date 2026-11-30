@@ -10,7 +10,6 @@ tags:
 - protein engineering
 - machine learning
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein engineers could rank candidate mutations before making them, and only test the ones that are likely to keep the protein folded.
@@ -47,9 +46,7 @@ The task is to build an open tool that predicts the change in folding stability 
 
 Protein engineers making enzymes, antibodies or biosensors, and formulation scientists who need a stable protein. They use it on day one to shortlist mutations for a test panel, dropping changes that the model flags as likely to unfold the protein.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use curated experimental stability datasets, and split them by protein family so the test proteins share no close relatives with the training set. Report error, rank correlation and interval coverage on the held-out families. Timing is measured on one H100 for a fixed set of 200 positions with all 19 substitutions each.
 

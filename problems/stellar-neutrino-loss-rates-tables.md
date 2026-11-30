@@ -10,7 +10,6 @@ tags:
 - rate-tables
 - stellar-evolution
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar models could include neutrino cooling in every zone without a slow inner integration, improving predictions for late-stage evolution and white dwarf cooling.
@@ -38,9 +37,7 @@ In hot, dense stars, neutrinos can escape directly from the plasma and carry ene
 
 Stellar evolution modellers need neutrino cooling to set the timing of helium burning and the cooling curves of white dwarfs. Researchers who date stellar clusters rely on these timings, so an error in the cooling rate changes the age they report.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of published, widely used emission rates evaluated on a dense density–temperature grid, including the regime boundaries. Test points are drawn after the library is frozen, and some use plasma compositions not in the calibration. The harness reports rate errors against the reference, the evaluation time for a million points on one CPU core, and the composition sensitivity against a full calculation.
 

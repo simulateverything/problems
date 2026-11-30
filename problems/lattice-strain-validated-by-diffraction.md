@@ -10,7 +10,6 @@ tags:
 - in situ testing
 - validation
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could read the grain-level stresses from an in situ test and compare them directly with a model, instead of relying on averaged data.
@@ -42,9 +41,7 @@ The task is a full-field model that reproduces grain-averaged lattice strains an
 
 Experimentalists and model developers use grain-level strain data to judge which hardening laws are right. A validated model lets them trust grain-scale predictions for alloys that are costly to test in situ.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are high-energy X-ray diffraction lattice strains for about 200 grains of a polycrystalline metal under a fixed load path, with a held-out sample measured after the model is frozen. Macroscopic curves come from the same test.
 

@@ -10,7 +10,6 @@ tags:
 - automation
 - boundary
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme chemists could set up a reaction model for a new enzyme in a day, rather than spending weeks on the boundary choices by hand.
@@ -42,9 +41,7 @@ The task is to build a tool that sets up the quantum and classical regions and t
 
 Computational enzymologists and drug-discovery teams studying enzyme mechanisms would use it on day one. A standard setup makes results comparable between groups, and it lets a student start a new enzyme without weeks of set-up.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are reaction energies from published high-level QM/MM or cluster calculations on enzyme models, and measured barriers where they exist. The benchmark keepers hold out enzymes not used in tuning the rules. The harness reports reaction energy errors and the fraction of automatic setups on the stated CPU node.
 

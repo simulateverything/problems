@@ -9,7 +9,6 @@ tags:
 - ionisation
 - lipophilicity
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could predict a molecule's charge and fat-water balance together, which decides much of its absorption and spread through the body.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule, samples its shapes
 
 Med chem teams use logD and pKa to decide how a molecule will be absorbed and how far it will spread. On day one, a team would score a candidate series and pick the members that sit in the target logD range for oral absorption.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public pKa and lipophilicity datasets, with measurement methods recorded, such as those in Therapeutics Data Commons. Scoring uses a blind set of measurements released after the predictor was frozen, held back by the benchmark keepers. The harness reports logD and pKa errors, and the time per molecule on one 8-core CPU node, with a check on flexible molecules.
 

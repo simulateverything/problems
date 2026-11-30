@@ -10,7 +10,6 @@ tags:
 - flavour physics
 - fast evaluation
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Constraints on new particles from kaon mixing could be recomputed for every model point in a scan, not only at one set of inputs.
@@ -39,9 +38,7 @@ The task is to build a fast evaluator for epsilon-K and its uncertainty, which m
 
 Flavour theorists use epsilon-K to test models that change kaon mixing. On day one, a group could feed in the inputs of its model and compare the prediction with the measured value.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full evaluation of the Standard Model expression with the published input values and their uncertainties. Fresh input sets are drawn after the evaluator is frozen. The harness compares the central value and the uncertainty with the reference, and checks the published value for the reference inputs.
 

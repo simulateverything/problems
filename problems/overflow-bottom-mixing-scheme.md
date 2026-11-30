@@ -10,7 +10,6 @@ tags:
 - mixing
 - ocean models
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Ocean models could get the properties of deep water formed at high latitudes right, which sets the deep ocean's temperature and salt.
@@ -39,9 +38,7 @@ This problem asks for a scheme that represents the dilution of overflows in coar
 
 Ocean and climate modellers would use it on day one to set the deep water in their models. The deep water sets how the ocean holds heat and carbon over centuries.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is high-resolution simulations of overflow plumes over several slope shapes and rotation rates, plus observed deep water temperature and salinity. A hidden set of slopes is kept back by the benchmark keepers, and the reference runs are generated after the scheme is frozen. The harness reports the transport error on the hidden slopes, the deep water error in a global run and the cost on one 64-core CPU node.
 

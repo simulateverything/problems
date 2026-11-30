@@ -10,7 +10,6 @@ tags:
 - free energy
 - molecular dynamics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Potency could be estimated for a new chemical series before any ligand in it has been made, using only the structure of the protein.
@@ -47,9 +46,7 @@ The task is to build an open absolute binding free energy workflow that gives a 
 
 Drug discovery teams starting a new target, where no ligand pair exists yet to compare. They use it on day one to estimate the potency of a candidate scaffold from its structure, before any analogues are made.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use complexes with experimental binding constants, and hold out a set that was not used to tune the protocol. Run each complex five times with different seeds and report the spread. Compare with experiment for accuracy, and time one complex on one H100 GPU.
 

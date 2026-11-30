@@ -10,7 +10,6 @@ tags:
 - tracking
 - detector
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Track fits could be run for every candidate in an event on a GPU, which would make the full tracking chain fast enough for real-time use.
@@ -42,9 +41,7 @@ The task is to write a batched GPU Kalman fit that matches the reference on fres
 
 Tracking groups in every major experiment use track fits as a core step. On day one, a team could test the batched fit on its simulated candidates and check the momentum resolution against its current fitter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a standard CPU Kalman fitter with the same detector geometry and material model. The test set is generated after the code is frozen, and includes low-momentum and high-scattering tracks. The harness compares the fitted momentum and impact parameter with the reference, and reports the largest relative difference.
 

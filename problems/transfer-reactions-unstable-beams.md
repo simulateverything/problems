@@ -10,7 +10,6 @@ tags:
 - reaction-theory
 - spectroscopic-factors
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Transfer experiments with rare isotopes could be read with a model that accounts for the reaction itself, which turns them into a way to measure single-particle structure.
@@ -35,9 +34,7 @@ In a transfer reaction, one nucleon is added to or removed from the target or th
 
 Experimental groups using rare-isotope beams would use the model to plan measurements and to extract structure from them. On day one, a user analyses a measured angular distribution and gets the spectroscopic factor with an error bar.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured (d,p) and (p,d) angular distributions on stable targets, with published spectroscopic factors for a set of reference reactions. The benchmark fixes the reactions and the optical potentials before the freeze. A held-out set of reactions, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the fit quality, the extracted factors, and the run time on one 64-core CPU node.
 

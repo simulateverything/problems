@@ -10,7 +10,6 @@ tags:
 - magnetometry
 - forward-model
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Magnetometer teams could read the depth and salinity of an ocean from a flyby's data in a few hours of computing.
@@ -39,9 +38,7 @@ The ask is a fast and accurate forward model for the induced magnetic field of a
 
 Magnetometer teams and planetary geophysicists use the model to test whether a moon's induced signal matches an ocean, and at what depth. On day one they would fit it to a flyby's data and see whether the ocean depth is well determined.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Analytic solutions for layered spheres and thin shells check the basic physics. For 3D cases, a fine-grid reference solver computes the induced field for a hidden set of ocean geometries and conductivity profiles kept by the benchmark keepers. The harness compares the induced field at a set of spacecraft positions and reports the relative error. Speed is measured on one 32-core CPU node.
 

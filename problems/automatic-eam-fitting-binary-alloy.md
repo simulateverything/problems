@@ -10,7 +10,6 @@ tags:
 - automation
 - metals
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A materials group could get a usable first potential for a new two-metal alloy in a day, and then decide whether a costly machine-learned model is worth building.
@@ -47,9 +46,7 @@ The hard part is not the optimiser. It is choosing functional forms and weights 
 
 Groups studying a new alloy, such as a structural steel model or a solder, need a first potential to look at mixing and to decide whether a costlier model is worth building. With this tool they could run a first set of simulations on day one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are DFT lattice constants, cohesive energies and mixing energies for pure metals and simple ordered binary structures, taken from public databases such as the Materials Project. The fit uses one set of structures. A hidden set of 20 alloy structures, generated after the code is frozen and kept by the benchmark keepers, scores the potential. Experimental elastic constants for pure metals give an independent check. Reference hardware is one 64-core CPU node.
 

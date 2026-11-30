@@ -10,7 +10,6 @@ tags:
 - population synthesis
 - interpolation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies could use detailed binary physics for every system in a population, instead of simplified rules, with the emulator's errors stated.
@@ -42,9 +41,7 @@ The problem asks for an emulator trained on detailed binary runs. It must predic
 
 Population modellers use an emulator to bring detailed binary physics into large studies. Gravitational-wave and X-ray binary teams use the predicted outcomes to compare with observed systems.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outcomes come from detailed binary runs with a public stellar code at starting conditions chosen by the benchmark keepers after the emulator is frozen. These conditions are never used for training. The harness reports the log error in each output and the fraction of runs with large errors on that set, and times evaluation on the stated CPU core.
 

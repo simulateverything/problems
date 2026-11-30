@@ -11,7 +11,6 @@ tags:
 - wire bonds
 - finite element
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Packaging engineers could find box modes and bond-wire resonances that hit qubit frequencies, before the chip is cooled and measured.
@@ -46,9 +45,7 @@ The open problem is a simulator that handles the whole package, including bonds 
 
 Teams that build superconducting processors need to know which modes sit near the qubits. A package that is designed with these modes in mind avoids a common and hard-to-diagnose failure. The results guide where bonds go, how the box is shaped and where absorbing material is placed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference frequencies and quality factors come from spectroscopy of packaged test chips with known geometry, at cryogenic temperature. The held-out set consists of packages with bond layouts and box sizes not used in calibration, and the geometry files are fixed before the solver is run. The harness compares every mode in the qubit band with a measured peak, and reports the relative error in frequency and the log-scale error in quality factor on one H100 GPU.
 

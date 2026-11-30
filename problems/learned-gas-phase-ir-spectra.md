@@ -10,7 +10,6 @@ tags:
 - vibrational
 - surrogate
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could check a proposed structure against an unknown sample's infrared spectrum on a laptop, before ordering new measurements.
@@ -42,9 +41,7 @@ The task is to build a learned model that takes a molecular structure and return
 
 Analytical chemists and reaction chemists would use it on day one to rank candidate structures against a measured spectrum from their own sample. Teams that run quality control on chemical stock would use it to flag unexpected products.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured gas-phase infrared spectra from a public database, with band positions and intensities extracted by a fixed procedure. The benchmark keepers hold out a set of molecules, including molecules from families absent in training. The harness reports band-position error and spectral similarity on held-out molecules, and timing on one laptop CPU.
 

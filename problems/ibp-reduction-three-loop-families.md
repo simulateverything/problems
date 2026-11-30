@@ -10,7 +10,6 @@ tags:
 - three-loop
 - finite-fields
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Three-loop calculations for collider processes could be set up without the reduction step becoming the bottleneck.
@@ -42,9 +41,7 @@ The ask is a reduction code for a standard three-loop family with five or more s
 
 Three-loop reductions set the precision of the most demanding theory predictions at colliders. A faster and more reliable reduction lets groups add new processes and masses without redoing the whole linear algebra.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established reduction code and a published list of master integrals for a standard three-loop family with several scales. The held-out part is a set of kinematic points and a family not used in the validation, chosen after the code is frozen. The harness compares the master integral count, checks the reduced results at random rational points, and times the reduction on one 64-core CPU node with a stated memory limit.
 

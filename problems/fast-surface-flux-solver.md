@@ -10,7 +10,6 @@ tags:
 - monin-obukhov
 - vectorised code
 difficulty: 14
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could compute surface exchange at every point in every time step, with no failures on odd cases such as night-time frost.
@@ -39,9 +38,7 @@ This problem asks for a surface flux routine that matches a high-accuracy soluti
 
 Weather and climate model developers would use it on day one in every model time step. A reliable routine removes a common cause of crashes and slow runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-accuracy iterative solution on a large set of surface conditions, drawn from observations and model output. A hidden set of extreme conditions is generated after the routine is frozen and kept back by the benchmark keepers. The harness reports the relative errors in each flux, counts failures on the hidden set and times 10⁶ calls on one 64-core CPU node.
 

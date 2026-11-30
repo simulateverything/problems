@@ -10,7 +10,6 @@ tags:
 - extremes
 - machine learning
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Heat risk studies could run many more heatwave scenarios per region, with the spread of a large ensemble, at a small cost.
@@ -42,9 +41,7 @@ This problem asks for a learned emulator that reproduces the spread of heatwave 
 
 Public health and energy planners need the odds of extreme heat, not only its average. An emulator that reproduces the ensemble spread would let them test how the risk changes, and quantify the uncertainty in each estimate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a large archived climate ensemble, with held-out members and a held-out warming level kept back by the benchmark keepers. Heat extremes are computed from daily temperature for each member. The emulator is trained on the other members, and the spread and the rare-event levels are compared with the held-out ensemble.
 

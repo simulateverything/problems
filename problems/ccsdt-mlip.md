@@ -5,7 +5,6 @@ short: A machine-learned interatomic potential as accurate as CCSD(T) for organi
 field: chemistry
 tags: [MLIP, CCSD(T), molecular dynamics, GPU kernels]
 difficulty: 80
-benchmark: draft
 status: open
 unlocks: Drug design, electrolytes, polymers, and any simulation of organic matter that today trusts a force field because it has to.
 target:
@@ -47,14 +46,12 @@ This problem asks for both at once: gold-standard accuracy at force-field speed.
 
 Molecular dynamics is one of the most used tools in science, and most of it runs on classical force fields because nothing better is affordable. A potential that is coupled-cluster accurate and force-field fast would quietly upgrade a large share of computational chemistry and biology overnight.
 
-## The benchmark
+## How it gets checked
 
-The benchmark has two parts.
+Checking has two parts.
 
 1. **Accuracy.** A public development set and a blind set of CCSD(T)/CBS energies and forces for molecules made of H, C, N, O, F, P, S and Cl, neutral and charged, closed shell. The blind set is computed after a submission's code and weights are frozen, from molecules no one has seen.
 2. **Speed and stability.** A fixed set of OpenMM-style simulations, run on reference hardware: throughput on a 100,000-atom solvated system, and 10 ns runs that must not blow up, fold into nonsense, or drift in energy.
-
-Status: **draft**. The protocol is written below; the reference data and harness still need to be built. Building them is a contribution in its own right.
 
 ## What exists today
 

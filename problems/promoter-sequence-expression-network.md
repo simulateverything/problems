@@ -10,7 +10,6 @@ tags:
 - gene-expression
 - dna-sequence
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of gene therapies and synthetic circuits could screen thousands of promoter variants on a computer and send only the best candidates to the lab.
@@ -39,9 +38,7 @@ The ask is a sequence model that predicts expression on held-out promoters with 
 
 Gene therapy groups and synthetic biology labs would use it on day one. They could screen promoter variants for a target expression level in a chosen cell type, and rank candidates before any cloning or reporter work starts.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public massively parallel reporter assays in human cell lines, with each sequence measured in several replicates. Sequences are split by genomic region so that near-identical neighbours cannot appear in both training and test sets. A held-out set of new library designs, released after the model is frozen, is kept by the benchmark keepers. The harness reports correlation and error on that set, and wall time on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - binding calculations
 - preparation
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Binding calculations would start from the correct chemistry without a manual step, which removes one of the most common sources of silent error.
@@ -47,9 +46,7 @@ The task is to build an open preparation step that assigns charge states and tau
 
 Computational chemists who prepare ligands and proteins before every binding calculation. They use it on day one to set up a batch of ligands and to flag the ones whose charge state is uncertain.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a curated set of ligands whose protonation and tautomer states were checked by experts, and hold out a set of proteins with experimental pKa values. Compare the assigned states with the expert answers and the pKa values with experiment. Time the preparation of each ligand on one CPU node.
 

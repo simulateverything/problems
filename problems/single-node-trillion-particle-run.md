@@ -10,7 +10,6 @@ tags:
 - memory
 - gravity
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cosmologists could run the largest boxes on a single machine, which would let small groups compete with national facilities.
@@ -42,9 +41,7 @@ The ask: a gravity code that holds 10¹² particles on one eight-GPU node, keeps
 
 Large survey teams need the largest boxes to cover the volume of their data. On day one, a small group would use this code to run a single very large box and publish its halo catalog for others to use.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated large-scale run with the same initial conditions, at a smaller box size where the reference code can run. Initial conditions use seeds chosen after the code is frozen. The harness reports the number of particles held on one node, the halo mass function error above 10¹³ solar masses, and the wall time to z = 0.
 

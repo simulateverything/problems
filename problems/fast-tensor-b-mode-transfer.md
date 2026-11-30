@@ -10,7 +10,6 @@ tags:
 - gravitational-waves
 - boltzmann
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecasts for future CMB polarization experiments could scan many signal strengths and survey designs in the time a single run takes now.
@@ -45,9 +44,7 @@ The problem asks for a method that computes the primordial tensor transfer funct
 
 Teams designing future CMB polarization experiments would use it on day one to compute forecasts for many values of r and many instrument designs. Analysts checking data for primordial B-modes need the same predictions for each fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from a full tensor Boltzmann calculation in CLASS or CAMB, for ΛCDM with tensor amplitudes from r = 0 to 0.1, with models drawn before freezing. The held-out set is chosen by the benchmark keepers after freezing, with reionization optical depths and tensor tilts outside the training set. The harness compares the primordial B-mode spectrum and the reionization bump with the reference, and times the grid on one 64-core CPU node.
 

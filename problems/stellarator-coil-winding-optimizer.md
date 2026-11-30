@@ -10,7 +10,6 @@ tags:
 - magnets
 - fusion
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new stellarator shape could go from paper to a buildable magnet set in days instead of months of hand repair.
@@ -42,9 +41,7 @@ This problem asks for a coil-design tool that treats the engineering limits as p
 
 Stellarator design teams run a coil optimizer on every candidate shape. On day one, a team would feed in a new plasma shape, get a buildable coil set back, and compare the cost and field quality of two shapes in one afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published target fields and the coil sets built from them, plus a written list of engineering limits for spacing, curvature and length. Part of the test is held out: the benchmark keepers generate fresh target shapes with a fixed random generator after the code is frozen, and check the final field with a high-accuracy field calculation.
 

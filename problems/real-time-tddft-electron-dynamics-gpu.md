@@ -10,7 +10,6 @@ tags:
 - gpu
 - electron-dynamics
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could model how a pulse of light drives electrons in a molecule, and test ideas for steering a reaction with light before running an experiment.
@@ -42,9 +41,7 @@ The task is to write a real-time TDDFT code that runs well on one GPU, reproduce
 
 Laser and attosecond researchers, and groups designing light-driven molecular switches, would use it on day one to test pulse shapes and predict the induced response before running an experiment. It is also a check on models used in the field.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from frequency-domain TDDFT and from published real-time runs on molecules the code was not tuned on. The benchmark keepers hold out some molecules and pulse shapes. Dipole responses are compared against a trusted real-time code run on the same inputs. Speed is measured on one H100 GPU, and energy drift is checked on long runs.
 

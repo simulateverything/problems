@@ -10,7 +10,6 @@ tags:
 - interacting-electrons
 - topological-phases
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could predict edge transport and tunnelling in fractional Hall devices from a solved edge model, not only from a free-electron picture.
@@ -44,9 +43,7 @@ The task is to build a DMRG simulator for the edge of a Laughlin state, with the
 
 Experimentalists studying fractional edge transport would use it on day one to get the edge spectrum and velocity for a given interaction, to compare with tunnelling and conductance data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The quantised edge conductance of the Laughlin state is known exactly and is the reference for the conductance test. The velocity and spectrum are compared with a converged reference from the same code at higher bond dimension and an independent code, on held-out interactions chosen by the benchmark keepers after the simulator is frozen. Reference hardware is one 32-core CPU node. The harness reports the conductance error, the velocity error and the run time.
 

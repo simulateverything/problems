@@ -10,7 +10,6 @@ tags:
 - gravitational waves
 - numerical relativity
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analyses of neutron-star mergers could measure how easily neutron stars deform, and so constrain the equation of state of dense matter, from the inspiral alone.
@@ -39,9 +38,7 @@ The problem asks for a waveform model that includes tides accurately across the 
 
 Nuclear physicists use the recovered tidal deformability to rule out equations of state for dense matter. Gravitational-wave analysts need the model for every neutron-star merger search and parameter estimate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference waveforms come from numerical relativity runs of binary neutron stars, some from public catalogues. The benchmark keepers hold back a set of runs, chosen after the model is frozen, for the mismatch test. Injection tests add simulated signals with known deformability to detector noise, and the recovered value is compared with the injected one. The harness reports the mismatch, the bias, and the timing on the stated CPU node.
 

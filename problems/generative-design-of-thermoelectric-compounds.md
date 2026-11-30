@@ -10,7 +10,6 @@ tags:
 - generative-models
 - energy-materials
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Energy researchers could search for thermoelectric materials among new compounds, not only the ones already known, and rank them before any synthesis.
@@ -39,9 +38,7 @@ The ask is a generative model that proposes new compounds for thermoelectric use
 
 Researchers developing waste-heat recovery and cooling devices would use it on day one. They would generate proposals, rank them by the estimate, and choose a short list for synthesis and measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured thermoelectric figures of merit from published studies of known compounds, and stability energies from a trusted electronic structure reference method. The benchmark keepers hold back a held-out set of compounds with their measured values, which is not released. The harness reports the ranking accuracy and the stable fraction on this set, and times one transport estimate on one H100 GPU.
 

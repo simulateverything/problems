@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - batteries
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Candidate solid electrolytes could be screened by ionic conductivity before a sample is made, shortening the search for batteries that do not use liquid electrolytes.
@@ -45,9 +44,7 @@ The difficulty is the time scale. Room-temperature conduction is slow, so the si
 
 Battery researchers screening solid electrolytes need to rank candidates by conductivity before making samples. On day one they would simulate the conductivity of a new composition and decide whether to synthesise it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured ionic conductivities and activation energies for five known solid electrolytes from the literature are the external reference, with the same analysis protocol for all. A held-out set of two materials is kept by the benchmark keepers and revealed after the method is frozen. Potentials are trained on DFT with fixed settings. Reference hardware is one H100 GPU.
 

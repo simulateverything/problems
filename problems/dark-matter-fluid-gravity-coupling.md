@@ -10,7 +10,6 @@ tags:
 - hybrid
 - neutrinos
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of neutrino-like components could run alongside dark matter at the right cost, making mass-sum studies more realistic.
@@ -39,9 +38,7 @@ The ask: a gravity solver that couples particles and a fluid on the same grid, k
 
 Teams fitting models with massive neutrinos need a clear picture of how the fluid part affects clustering. On day one, a group would run a set of boxes with different neutrino masses and compare their total matter spectra.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a code that runs the same two-component model on the same initial conditions on a CPU cluster. Test runs use seeds chosen after the solver is frozen. The harness measures the total matter power spectrum error below 1 h/Mpc, the momentum conservation over a 500-step run, and the wall time on one H100 GPU for the stated grid.
 

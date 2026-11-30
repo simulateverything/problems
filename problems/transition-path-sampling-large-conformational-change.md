@@ -10,7 +10,6 @@ tags:
 - gpu
 - molecular dynamics
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shape changes of proteins that drive function could be mapped as routes with their barriers, which tells a designer where to intervene.
@@ -47,9 +46,7 @@ The task is to build an open GPU path sampler that collects many transition path
 
 Biophysicists and drug designers who want the route of a shape change, such as a transporter switching between inward and outward states. They use it on day one to find the bottleneck state where a drug might act.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use proteins with two experimental end states and a reference free energy profile from a slow method, and hold out ten proteins not used in development. Count the trial paths that connect the end states, and compare the barrier from the paths with the reference. Time 1,000 paths on 64 H100 GPUs, and report the GPU-days per protein.
 

@@ -10,7 +10,6 @@ tags:
 - surrogate
 - spectra
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Parameter scans and sampling chains would take a small fraction of the time, so analyses could explore more extensions and priors on the same budget.
@@ -42,9 +41,7 @@ The problem asks for an emulator of this kind that reaches the accuracy surveys 
 
 Analysts running sampling chains on CMB data, and forecasters scanning many models, would use it on day one. Each chain step then costs a fraction of a millisecond instead of a solver run, so a full chain can run on one laptop in an afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data come from CLASS at full precision on ΛCDM parameter sets drawn from the prior before the code is frozen. The held-out set is a further 10⁴ parameter sets from the same prior, plus a second set drawn after freezing by the benchmark keepers, reaching 20% beyond the prior edges. The harness compares spectra with CLASS at the same settings and reports the maximum error over ℓ ≤ 2500. Evaluation time is measured on one laptop CPU core.
 

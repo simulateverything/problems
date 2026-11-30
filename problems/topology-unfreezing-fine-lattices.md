@@ -10,7 +10,6 @@ tags:
 - continuum-limit
 - monte-carlo
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Results at the finest lattice spacings would no longer be biased by a frozen topological charge, which is a known problem for some quantities near the continuum limit.
@@ -42,9 +41,7 @@ The ask is a method that gives fast sector mixing at the finest spacing, with bo
 
 The topological susceptibility sets the size of the eta-prime mass and of some axion-related inputs. Groups that need precise values at fine spacings rely on these simulations, and frozen topology adds an uncontrolled error.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of long open-boundary runs at a stated fine spacing, with the boundary corrections published with the ensemble. The held-out part is a fresh set of simulations at a spacing chosen after the method is frozen. The harness measures autocorrelation times, the topological susceptibility against the reference, and whether all sectors up to ±3 are sampled. Reference hardware is one 8-GPU node.
 

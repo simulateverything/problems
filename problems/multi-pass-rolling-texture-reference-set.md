@@ -10,7 +10,6 @@ tags:
 - grain growth
 - full-field
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Process engineers could predict the final texture of a rolled and annealed sheet, including the effect of changing the annealing temperature.
@@ -39,9 +38,7 @@ The task is a full-field model that links deformation texture, nucleation and gr
 
 Sheet and wire producers use annealing schedules to set formability and strength. A linked model would let them change the schedule on screen and keep the texture within specification.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured recrystallised fractions from electron backscatter diffraction and final textures for several annealing schedules. Hold out 12 schedules and one alloy from calibration, and freeze the measurements before the model is compared with them.
 

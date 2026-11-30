@@ -10,7 +10,6 @@ tags:
 - error-control
 - cosmology
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations would take fewer steps for the same accuracy, and users would know the error they accept at each step.
@@ -39,9 +38,7 @@ The ask: a step-size rule with an explicit error estimate, tested on cosmologica
 
 Teams that generate many simulations for a survey need a fixed accuracy at the lowest cost. On day one, a group would use this rule to set up a large suite of boxes and know the error budget of each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference runs use very small global steps on the same initial conditions, which are generated with fixed seeds. Test boxes are drawn from a set of seeds chosen after the rule is frozen. The harness reports the position error at z = 0, the number of force evaluations, and the power spectrum error on one 64-core CPU node.
 

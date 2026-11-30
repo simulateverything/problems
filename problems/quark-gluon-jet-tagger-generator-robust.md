@@ -10,7 +10,6 @@ tags:
 - machine learning
 - collider
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches and measurements could use quark-gluon separation without a large systematic uncertainty from the choice of simulation program.
@@ -39,9 +38,7 @@ The task is to build a quark-gluon tagger whose performance does not change much
 
 Analyses that need to separate quark and gluon jets use the tagger to select events and to measure their composition. On day one, a team could apply the tagger to its simulated events from two programs and check the size of the difference in efficiency.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Quark and gluon jets are generated with at least two independent simulation programs. The tagger is trained on one program and tested on a separate, held-out sample from the same program and on a second program that it does not see in training. The sample is generated after the code is frozen. The harness reports gluon rejection at 50 % quark efficiency, and the change in quark efficiency between the two programs.
 

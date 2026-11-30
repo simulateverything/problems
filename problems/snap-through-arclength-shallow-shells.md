@@ -10,7 +10,6 @@ tags:
 - shells
 - path-following
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of thin domes, canopies and deployable structures could see the whole load path, including the snap, and set a margin against the real collapse load.
@@ -39,9 +38,7 @@ The ask is a path-following method for shallow shells that traces the full equil
 
 Designers of thin domes, membrane roofs and deployable structures would use it on day one. They would trace the load path for each candidate shape, see where the snap occurs, and set a design load below it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference curves come from published analyses of shallow spherical caps under point load, which give limit and snap-back loads for known rise-to-thickness ratios. The held-out set is 200 shallow shell cases generated after the code is frozen, each with a reference path from a trusted reference code. The harness reports the load error at the limit points, the share of cases traced without manual steps, and the time per case on one reference node.
 

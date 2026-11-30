@@ -10,7 +10,6 @@ tags:
 - knockdown
 - post-buckling
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Aerospace and tank designers could test many imperfection shapes for a shell in an hour and set a collapse load with fewer safety margins than today's conservative rules allow.
@@ -42,9 +41,7 @@ The ask is a tool that takes a measured or simulated imperfection shape, traces 
 
 Launch vehicle and storage tank engineers would use it on day one. They would feed in the measured geometry of a new shell, see how sensitive its collapse load is to the imperfection shape, and decide whether to add stiffeners or relax a thickness margin.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published test series of axially compressed cylinders that report measured imperfections and collapse loads. Fine-mesh nonlinear shell runs in a reference code provide the path-level check. Imperfection shapes for the held-out set are generated after the code is frozen, and the harness compares the traced path and the collapse load with the fine-mesh results. Timing is measured on one 32-core CPU node.
 

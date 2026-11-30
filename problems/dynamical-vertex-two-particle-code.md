@@ -10,7 +10,6 @@ tags:
 - correlated-metals
 - beyond-dmft
 difficulty: 88
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could estimate how strongly electrons fluctuate together in correlated metals, which controls many ordering tendencies that DMFT misses.
@@ -44,9 +43,7 @@ The task is to write a vertex code that starts from a DMFT solution, computes th
 
 Theorists modelling correlated metals near magnetic or charge-ordering transitions would use it on day one to see whether beyond-DMFT correlations move the transition, where DMFT alone cannot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Converged exact-diagonalization or quantum Monte Carlo results on small two-dimensional Hubbard clusters are the references for the vertex test. Held-out models with ordering temperatures are chosen by the benchmark keepers after the code is frozen, and reference values come from a trusted quantum Monte Carlo code. Reference hardware is one 128-core CPU node. The harness reports vertex errors, ordering temperature errors and run times.
 

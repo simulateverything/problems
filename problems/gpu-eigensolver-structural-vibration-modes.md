@@ -10,7 +10,6 @@ tags:
 - sparse
 - gpu
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers and safety engineers could check resonance across whole vehicles, buildings or turbines in one run, at a resolution that is out of reach today.
@@ -44,9 +43,7 @@ The problem asks for a GPU eigensolver that finds the lowest modes of a very lar
 
 Structural and mechanical engineers use mode analysis to check designs against resonance and to size dampers. On day one, an analyst would run the modes of a new full-vehicle model, check which frequencies fall in the range of engine or road input, and flag the design for a change.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU eigensolver on the same discretised matrices, run to a tight tolerance. The benchmark uses finite element models of elastic structures, built from public geometry, on meshes of up to 10⁸ degrees of freedom. The benchmark keepers generate a held-out set of geometries after the code is frozen, including some with closely spaced eigenvalues. The harness compares eigenvalues with the reference, checks residuals, and records wall time on one H100 GPU.
 

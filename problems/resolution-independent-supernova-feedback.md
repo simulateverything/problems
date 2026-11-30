@@ -10,7 +10,6 @@ tags:
 - galaxies
 - momentum
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy outflows could be trusted across resolutions, so simulations of galaxy growth would agree across codes.
@@ -39,9 +38,7 @@ The ask: a supernova feedback model that gives the right momentum at each resolu
 
 Galaxy growth models depend on how strongly supernovae push gas out. On day one, a team would run a set of galaxy boxes with this feedback and compare their stellar masses with observations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The analytic Sedov-Taylor momentum sets the reference for the blast test, and the observed stellar mass relation comes from public galaxy surveys. Test boxes use seeds chosen after the feedback model is frozen. The harness reports the momentum error at three resolutions, the stellar mass offset near 10¹² solar masses, and the wall time for a 100 Mpc box on one 64-core CPU node.
 

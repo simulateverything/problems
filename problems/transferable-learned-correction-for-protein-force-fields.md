@@ -10,7 +10,6 @@ tags:
 - correction
 - protein energy
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A single protein force field could be trusted across enzymes, membranes and disordered regions, without a separate tuning effort for each class.
@@ -47,9 +46,7 @@ The task is to build an open learned correction for a protein force field, and t
 
 Teams that simulate many different proteins and need one energy model they can apply without retuning. They use it on day one to set up a new protein family, knowing the energy model has been checked on classes like it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use quantum reference energies on fragments cut from held-out proteins, grouped by protein class, and hold out whole classes that are absent from training. Run 1 µs simulations on held-out proteins, starting from experimental folds, and report folded-state fractions against experimental structures. Time one 150-residue protein on one H100.
 

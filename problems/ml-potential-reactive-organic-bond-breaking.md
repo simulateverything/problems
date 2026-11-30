@@ -10,7 +10,6 @@ tags:
 - reaction dynamics
 - organic reactions
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction dynamics for organic molecules, including unexpected products, could be followed at quantum-level energies instead of being guessed from a fixed force field.
@@ -45,9 +44,7 @@ Such a model would let researchers follow reactions, including unexpected produc
 
 Mechanistic chemists want to know which products form in a reaction, not only the expected one. On day one, a team could run many reactive trajectories from a suspected intermediate and see which products appear, then test the most interesting ones with a quantum calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies, forces and barrier heights come from coupled cluster calculations along reaction paths, generated before the model is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of training. The harness reports barrier and reaction energy errors, force errors along held-out trajectories, and the time for one evaluation of a 30-atom system on one H100 GPU.
 

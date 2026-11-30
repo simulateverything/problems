@@ -10,7 +10,6 @@ tags:
 - kinetics
 - functional design
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reaction rates could be estimated with a standard density functional code at a level of accuracy that is currently only reached by expensive methods.
@@ -45,9 +44,7 @@ A functional with this accuracy would let mechanism studies run on standard code
 
 Physical organic chemists and process developers use barrier heights to predict which pathway a reaction takes and how fast it goes. On day one, a team could check two competing mechanisms for a synthetic step and see which barrier is lower with an error they can trust.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers and reaction energies come from published coupled cluster calculations extrapolated to the complete basis set, collected before the functional is frozen. A held-out set of reactions is chosen once by the benchmark keepers and never used in the fit. The harness reports the barrier and reaction energy errors on that set and times one transition state single point on one 32-core CPU node.
 

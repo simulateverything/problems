@@ -10,7 +10,6 @@ tags:
 - redshift-space
 - mocks
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tests of large-scale clustering at the largest scales, where these effects are biggest, could use mocks that include them, instead of ignoring them.
@@ -39,9 +38,7 @@ The problem asks for a method that adds the relativistic light-cone effects to a
 
 Survey teams testing large-scale clustering and magnitude-limited samples would use it on day one. Without these effects, a mock can show an apparent signal on the largest scales that is not in the sky.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference counts and clustering come from a full general-relativistic ray-traced light cone for 10 realizations, with setup fixed before freezing. A held-out set of realizations is chosen by the benchmark keepers after freezing, with different magnitude limits. The harness compares number counts, the correlation function above 100 Mpc/h, and the magnification bias. Timing is measured on one 64-core CPU node for 10⁸ galaxies.
 

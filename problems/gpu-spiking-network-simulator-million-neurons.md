@@ -10,7 +10,6 @@ tags:
 - neural network model
 - brain simulation
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Modellers could test circuit hypotheses at cortical-column scale on one workstation instead of waiting in a cluster queue.
@@ -47,9 +46,7 @@ The problem is to build a GPU simulator that runs networks of about a million ne
 
 Computational neuroscientists use these simulators most days to test whether a proposed circuit produces realistic activity. A researcher with a cortical model would run a parameter sweep on one GPU overnight rather than wait for a cluster queue.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference runs use NEST on the same network files, with identical connectivity and delays, for published benchmark models such as the balanced random network of Brunel (2000). The held-out part is test networks whose parameters, such as firing rate and synaptic strength, are chosen by the benchmark keepers after the code is frozen. The harness compares firing rates, spike interval statistics and spike times on deterministic tests, and reports memory and wall time on one H100.
 

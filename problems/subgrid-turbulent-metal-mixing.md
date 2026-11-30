@@ -10,7 +10,6 @@ tags:
 - hydrodynamics
 - chemistry
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of galaxy chemistry could drop a common artificial pattern in metal maps and gas abundances.
@@ -39,9 +38,7 @@ The ask: a subgrid mixing model that gives the right metal scatter and profiles,
 
 Groups that compare simulated metal maps with observed galaxies need the scatter right. On day one, a team would run a set of galaxy boxes with this model and compare the metal profiles with observed galaxies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution box run with the same physics, where turbulence is resolved better. Test boxes use seeds chosen after the model is frozen. The harness reports the metal scatter at fixed density, the profile difference at 10 to 100 kpc against a zoom reference, and the cost of the mixing step on one 64-core CPU node.
 

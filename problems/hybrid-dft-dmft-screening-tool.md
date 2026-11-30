@@ -10,7 +10,6 @@ tags:
 - materials-discovery
 - classification
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could sort a long list of candidate compounds and spend their DMFT compute only on those that need it.
@@ -44,9 +43,7 @@ The task is to build a screening tool that reads the output of a density functio
 
 Materials scientists with long candidate lists would use it on day one to choose which compounds get a full DMFT calculation, which saves most of the compute for the cases that need it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference verdicts come from full DFT-plus-DMFT calculations on 40 compounds, labelled by a fixed rule on the spectral weight. The benchmark keepers hold out a set of compounds after the tool is frozen, and generate their verdicts with the same reference workflow. Reference hardware is one 16-core CPU node. The harness reports the accuracy, the missed cases and the time per compound.
 

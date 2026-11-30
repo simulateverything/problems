@@ -10,7 +10,6 @@ tags:
 - cmb
 - features
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches for leftover signals of the early universe, such as sharp features in the starting spectrum, could test many inflation models with the same data instead of one at a time.
@@ -45,9 +44,7 @@ The problem asks for a solver that takes an oscillating starting spectrum, sampl
 
 Cosmologists testing early-universe models against CMB and survey data would use it on day one. Inflation model builders would use it to check which feature shapes are still allowed, without writing custom solver code for each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers are full CLASS runs with a modified primordial spectrum, at settings tight enough to resolve the wiggles. Test models are drawn across feature frequency, amplitude and phase before freezing. A held-out set of wiggle shapes is chosen by the benchmark keepers after freezing, including the highest frequencies. The harness compares C_ℓ^TT with the reference for ℓ ≤ 2500, and times each model on one 64-core CPU node.
 

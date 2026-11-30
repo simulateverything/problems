@@ -9,7 +9,6 @@ tags:
 - uncertainty
 - reconstruction
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Structural biologists could see the full range of shapes a machine-like protein takes, and tell real motions from noise.
@@ -44,9 +43,7 @@ The problem asks for a reconstruction method that takes raw particle images of a
 
 Structural biology groups working on molecular machines and drug targets need to know which shapes a molecule takes, and how often. On day one, a lab would process its own dataset and compare the states to find the shape a drug could lock.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Ground truth comes from simulated cryo-EM datasets built from known structures and motions, a standard way to test heterogeneity methods, plus published datasets with reference maps from the EMDB. Datasets are held out, and a blind set of simulated datasets with motions unknown to the developers, held back by the benchmark keepers, gives the final score. The harness reports state recovery, uncertainty calibration, and wall time on one H100 GPU.
 

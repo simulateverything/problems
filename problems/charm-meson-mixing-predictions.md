@@ -10,7 +10,6 @@ tags:
 - flavour physics
 - long distance
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Charm mixing data could constrain a new-physics model in a scan as easily as kaon and B mixing already do.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts the mixing parameters and the CP-viola
 
 Charm physicists and model builders use these predictions to test new particles against mixing measurements. On day one, a group could enter a model's parameters and compare the predicted mixing with the published fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published charm mixing fit for the reference inputs, and a reference calculation of the CP-violating asymmetry. Fresh input sets are drawn after the tool is frozen. The harness reports the mixing parameters against the published fit, and the asymmetry against the reference calculation.
 

@@ -10,7 +10,6 @@ tags:
 - nonlinear
 - tokamak
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Burst sizes and wall loads could be simulated for a candidate design, so the edge is checked on the same footing as the core.
@@ -39,9 +38,7 @@ The problem asks for a GPU extended MHD code that reproduces the growth and cras
 
 Plasma edge theorists and divertor designers need the crash energy to estimate wall loads. On day one, a team could simulate a candidate discharge's burst and see whether the wall load is within limits.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published nonlinear run of an edge instability in an established extended MHD code, with the growth rate and crash energy. A second case with different parameters is generated after the code is frozen and held out. The harness compares growth rates and crash energies on both cases, and times one crash simulation on one 8-GPU node.
 

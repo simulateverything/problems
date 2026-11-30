@@ -10,7 +10,6 @@ tags:
 - conventional-superconductors
 - automation
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could screen new metallic compounds for superconductivity overnight, and could tell which predictions are reliable enough to test.
@@ -44,9 +43,7 @@ The task is to build an automated workflow that takes a crystal structure of a c
 
 Materials groups searching for new conventional superconductors would use it on day one to rank candidate metals by predicted transition temperature, and to decide which ones to synthesise.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured transition temperature for each compound. The benchmark keepers choose 25 held-out conventional superconductors after the workflow is frozen, and they are run with the workflow's fixed settings and no per-case tuning. Reference hardware is one 64-core CPU node. The harness reports the mean error, the completion rate and the run time per compound.
 

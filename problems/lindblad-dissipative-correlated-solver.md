@@ -10,7 +10,6 @@ tags:
 - correlated electrons
 - master equation
 difficulty: 47
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of light-driven materials could include the loss channels that real samples have, and predict how fast a signal decays.
@@ -42,9 +41,7 @@ The solver is judged against exact dense evolution on small systems, and against
 
 Quantum device and materials groups use open-system models to explain how fast a driven signal fades, and to decide whether a loss channel matters. A solver that handles more sites would let them test models that are too large for exact evolution.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact dense Lindblad evolution on an 8-site Hubbard chain, and from a converged reference method on a 14-site system. The benchmark uses loss rates and interaction strengths sealed after the code is frozen. A separate set of loss channels is held back for the final run. The harness reports the error in local densities and in the steady state, and the wall time on one reference node.
 

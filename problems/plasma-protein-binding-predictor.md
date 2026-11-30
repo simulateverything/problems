@@ -9,7 +9,6 @@ tags:
 - pharmacokinetics
 - blood
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could see how much of a candidate would be free in the blood, and avoid molecules that are almost fully locked up by blood proteins.
@@ -44,9 +43,7 @@ The problem asks for an open predictor that takes a molecule and returns the fra
 
 Pharmacokinetics and medicinal chemistry teams use binding predictions to set the dose range and to choose candidates. On day one, a team would screen a set of candidates and drop ones predicted to be almost fully bound, unless the design is meant to use that.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured results published in public collections. Training uses public plasma protein binding datasets with the measurement method recorded, such as those in Therapeutics Data Commons. Scoring uses a blind set of measurements released after the predictor was frozen, held back by the benchmark keepers. The harness reports the fraction-bound error, class accuracy, and runtime on one 8-core laptop CPU, with a separate score for molecules above 99 per cent bound.
 

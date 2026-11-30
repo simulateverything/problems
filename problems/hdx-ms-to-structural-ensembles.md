@@ -9,7 +9,6 @@ tags:
 - ensembles
 - protein dynamics
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs using exchange measurements could compare protein states, such as bound and free, through shapes instead of a single number per region.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes exchange data for two protein states and 
 
 Biophysics and drug discovery groups use exchange data to see how a ligand or a mutation changes a protein. On day one, a team would compare the ensembles of a free and a bound protein and see which region moves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured deuterium uptake curves for peptides from published exchange studies, with reference structures from the PDB for some of the same proteins. Datasets are held out by protein, and a blind set of recent exchange measurements, kept back by the benchmark keepers, gives the final score. The harness reports uptake error, the rate of correct state differences, and runtime on one 16-core CPU node.
 

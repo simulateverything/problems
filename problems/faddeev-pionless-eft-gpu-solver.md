@@ -10,7 +10,6 @@ tags:
 - gpu
 - nuclear-forces
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Few-body benchmarks could be recomputed quickly for many force choices, which makes it cheap to test the theory and to calibrate few-body inputs.
@@ -35,9 +34,7 @@ Pionless effective field theory describes few-nucleon systems using only contact
 
 Few-body theorists use these solutions to calibrate contact interactions and to test approximate methods. On day one, a user sets up a new contact interaction and gets the bound-state energies and the convergence report.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are published few-nucleon solutions for the same contact interaction, from converged codes. The benchmark fixes a set of interactions before the freeze, and a held-out set of interaction parameters, chosen by the benchmark keepers after the freeze, is used for the final check. The harness compares the energies with the reference, reports convergence in the mesh size, and times the four-nucleon run on one H100 GPU.
 

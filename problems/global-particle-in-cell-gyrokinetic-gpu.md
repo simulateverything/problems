@@ -10,7 +10,6 @@ tags:
 - global simulation
 - electromagnetic
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Edge-to-core turbulence predictions that do not depend on a guess about where the simulated region should end.
@@ -42,9 +41,7 @@ The problem asks for a GPU global gyrokinetic code that keeps the electromagneti
 
 Pedestal and edge groups need heat-flux predictions that include the edge, because the edge sets the boundary of the whole discharge. On day one, a group could test a pedestal design against turbulence that the local models cannot resolve.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published global case from an established code, with its heat fluxes and the electromagnetic contribution. The harness runs the new code on that case and on one held-out case with different profiles, generated after the code is frozen. Both are compared to the reference code run on the same inputs.
 

@@ -10,7 +10,6 @@ tags:
 - halo-occupation
 - catalogs
 difficulty: 44
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mock galaxy catalogs could be made for new cosmologies and survey designs, with the clustering right at the scales that matter.
@@ -42,9 +41,7 @@ The ask: a galaxy assignment rule that matches the survey number density and the
 
 Survey teams need mock catalogs to test their analysis and their error bars. On day one, a team would assign galaxies with this rule to a set of halo catalogs and compare the clustering with their survey data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Targets come from published survey measurements of galaxy number density and clustering. Test catalogs come from simulations with seeds held out and chosen after the rule is frozen. The harness reports the number density difference, the clustering difference at 1 to 20 Mpc, and the assignment time for a 1024³-particle catalog on one 64-core CPU node.
 

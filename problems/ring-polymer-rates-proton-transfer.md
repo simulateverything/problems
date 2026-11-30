@@ -10,7 +10,6 @@ tags:
 - tunnelling
 - simulation
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Proton-transfer rates in complex molecules could be computed with quantum corrections at a cost close to classical simulation, instead of with ad hoc tunnelling factors.
@@ -45,9 +44,7 @@ A reliable method would give kinetics groups quantum-corrected rates for the pro
 
 Kinetics groups studying acid-base and tautomer steps in atmospheric and biological chemistry need proton-transfer rates. On day one, a group could compute the rate of a proton shift in a candidate intermediate and see whether it is fast enough to matter in their mechanism.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rates come from experimental measurements and from converged quantum dynamics on published proton-transfer reactions, collected before the method is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of tuning. The harness reports the rate and isotope effect errors on that set, and times one rate on one 32-core CPU node.
 

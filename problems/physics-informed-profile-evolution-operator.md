@@ -10,7 +10,6 @@ tags:
 - tokamak
 - physics-informed
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario and control studies could run full discharge simulations in minutes, with transport physics kept in the loop.
@@ -45,9 +44,7 @@ This problem asks for a trained operator that advances the profiles over a disch
 
 Scenario and transport teams want faster discharge simulations for planning and control. On day one, a team would run the operator on a set of planned discharges and compare the profile history with the reference code for each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are profile histories from a reference transport code on a public set of discharges with known heating and fuelling. A held-out set of discharges is generated with a fixed seed after the operator is frozen, and each profile history is checked against the reference code. The test includes discharges with strong edge gradients.
 

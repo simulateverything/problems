@@ -10,7 +10,6 @@ tags:
 - collider
 - boosted jets
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysis of boosted heavy particles, such as top quarks or Higgs bosons decaying into jets, could run on whole datasets in minutes instead of hours.
@@ -39,9 +38,7 @@ The task is to write a GPU code that runs soft-drop grooming and N-subjettiness 
 
 Analysts searching for new heavy particles use these variables to tag boosted decays. On day one, a group could run its full selection of boosted jets on a GPU and compare the groomed masses with the reference code for the same events.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the FastJet contrib implementation of soft-drop grooming and N-subjettiness, run on a fixed set of simulated jets generated after the code is frozen. The harness compares groomed masses and substructure values jet by jet, and reports the largest relative difference.
 

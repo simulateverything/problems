@@ -10,7 +10,6 @@ tags:
 - gradients
 - cosmology
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Parameter fits over many cosmological inputs could use gradient-based sampling, cutting the number of solver runs by a large factor.
@@ -45,9 +44,7 @@ The problem asks for a solver written so that derivatives come out of the same c
 
 Cosmologists fitting survey data with Markov chain Monte Carlo would use it on day one. A gradient from the solver lets them run gradient-based sampling and Fisher forecasts without extra runs, and forecast teams could test many more parameter choices in the same time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference outputs come from a trusted code run at tight precision settings, such as CLASS or CAMB at their tightest tolerances, on parameter sets drawn before the code is frozen. A held-out set of points is chosen by the benchmark keepers after freezing, including extensions the solver was not tuned on. The harness compares spectra and gradients at each point, with gradients checked against central finite differences from the reference code. Timings are measured on one H100 GPU and on one 64-core CPU node.
 

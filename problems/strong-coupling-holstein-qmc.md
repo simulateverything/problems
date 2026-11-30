@@ -10,7 +10,6 @@ tags:
 - strong-coupling
 - lattice-vibrations
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could check how electron-phonon coupling reshapes electron behaviour in the strong-coupling regime, which is where many polaron and charge-density-wave effects appear.
@@ -41,9 +40,7 @@ The task is to write a Monte Carlo code for the Holstein model that reaches the 
 
 Theorists studying polarons and charge order in electron-phonon systems would use it on day one to get reference results for strong coupling, where approximate theories are not reliable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Exact diagonalization on one-dimensional Holstein chains with small phonon cutoffs gives exact energies for the chain test. The 12×12 structure factor is compared with a converged reference from an independent code at the same couplings, and the benchmark keepers choose held-out couplings and cutoffs after the code is frozen. Reference hardware is one H100 GPU. The harness reports the energy error, the structure factor error and the run time.
 

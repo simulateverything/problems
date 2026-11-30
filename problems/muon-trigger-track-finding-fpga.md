@@ -10,7 +10,6 @@ tags:
 - trigger
 - muon detector
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hardware triggers could select muons using momentum estimates close to the offline values, which would cut the rate of low-value muon events.
@@ -42,9 +41,7 @@ The task is to build a muon track finder that runs in a hardware trigger within 
 
 Trigger teams use muon selections in nearly every search. On day one, a team could run the new track finder on simulated events and compare its efficiency and momentum estimates with the current trigger.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the generator truth and the offline muon reconstruction. Simulated muon and background events are generated after the code is frozen. The harness reports efficiency, momentum resolution against the offline values, and latency measured on one FPGA hardware board.
 

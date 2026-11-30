@@ -10,7 +10,6 @@ tags:
 - star formation
 - simulation
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies of disks could use a physically calibrated size for every protostar, so that disk-size predictions can be compared with the observed disks in each survey.
@@ -39,9 +38,7 @@ The problem asks for an emulator that predicts disk radius from the rotation and
 
 Planet-formation theorists use disk sizes as the starting point for their models. Observers use the emulator to interpret the sizes of disks they measure in young stellar objects.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference disk radii come from magnetised collapse simulations run with public codes on cloud models that the benchmark keepers hold back, chosen after the emulator is frozen. These models are not used in calibration. The harness reports the log error and the fraction of large errors on that set, and times evaluation on the stated CPU core.
 

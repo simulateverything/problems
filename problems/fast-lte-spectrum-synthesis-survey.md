@@ -10,7 +10,6 @@ tags:
 - radiative-transfer
 - lte
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey teams could fit stellar abundances to millions of spectra, because each model spectrum would cost milliseconds instead of minutes.
@@ -35,9 +34,7 @@ A stellar spectrum is a dense set of absorption lines on top of a continuum. The
 
 Galactic archaeology groups use abundances of many elements to date stars and to trace how the Milky Way was assembled. A fast synthesis step makes it practical to fit the full survey rather than a subsample.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a line-by-line calculation on a set of model atmospheres covering the survey parameter space, computed with the same line list. Test atmospheres are chosen after the engine is frozen and include stars not used to build the opacity grid. The harness reports RMS flux error against the reference, the abundance bias recovered from synthetic spectra with added noise, and the time for one spectrum on one CPU core.
 

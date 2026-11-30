@@ -10,7 +10,6 @@ tags:
 - resummation
 - perturbative-qcd
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Predictions for the transverse momentum of Drell-Yan pairs and Higgs bosons would be fast enough for fits, and their uncertainties would be stated consistently.
@@ -42,9 +41,7 @@ The ask is a code that evaluates the spectrum at the stated order, reproduces a 
 
 Precision measurements of the W and Z bosons and of the Higgs boson use the transverse momentum spectrum. Predictions with controlled uncertainties are needed to extract the W mass and to fit the TMD distributions themselves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established resummation code run at the same order and with the same scale choices. Measured spectra from published Drell-Yan experiments serve as the comparison data. The held-out part is a set of spectra at invariant masses not used in the validation, chosen after the code is frozen. The harness reports the relative difference from the reference and the χ² with the measured data. Reference hardware is one 64-core CPU node.
 

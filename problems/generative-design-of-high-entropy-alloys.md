@@ -10,7 +10,6 @@ tags:
 - alloy-design
 - composition
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Alloy designers could pick a short list of multi-metal compositions to make and test, instead of trying the combinations by hand.
@@ -39,9 +38,7 @@ The ask is a generative model for alloy compositions, which proposes new mixture
 
 Alloy developers in tool, turbine and wear-resistant component industries would use it on day one. They would generate a list of compositions, check the stability estimate, and choose a few to cast and measure.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured hardness and phase observations from published studies of high-entropy alloys, with the processing route recorded. Phase stability references come from a standard thermodynamic estimate for each composition. The benchmark keepers hold back a held-out set of alloy families, which is not released. The harness reports the hardness error and the phase agreement on the held-out set, and times the proposal step on one laptop CPU.
 

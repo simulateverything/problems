@@ -10,7 +10,6 @@ tags:
 - cross-sections
 - langevin
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists could choose reactions and beam energies with a predicted yield before a long beam run, instead of relying on trial runs.
@@ -37,9 +36,7 @@ To make a superheavy element, two heavy nuclei must touch and stay together long
 
 Groups that run superheavy element experiments need to choose beams and energies before expensive runs. On day one, a user enters a planned reaction and gets a predicted survival yield with a range, to decide whether the beam time is worth it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured evaporation residue cross sections and mass-angle distributions for heavy-ion reactions in the heavy and superheavy region, taken from published campaigns. Twelve reactions form a blind, held-out set kept by benchmark keepers. The harness compares cross sections and quasi-fission fractions on that set. It times one reaction scan on 64 CPU cores.
 

@@ -10,7 +10,6 @@ tags:
 - confinement
 - fusion
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could explore a wide family of confined-particle stellarator shapes in a week, and drop shapes that lose heat early.
@@ -45,9 +44,7 @@ This problem asks for an optimizer that searches quasi-isodynamic shapes using a
 
 Design teams working on quasi-isodynamic stellarators would use the tool to pick a shape family before committing to coils. On day one they would run it on a set of candidate boundaries and keep the top five for detailed review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are drift-kinetic results on a set of published stellarator shapes, plus a benchmark of quasi-isodynamic shapes with known confinement. A separate set of shapes is generated with a fixed random seed after the code is frozen, so the tool cannot have been tuned on it. Each held-out shape is checked against a high-accuracy drift-kinetic code.
 

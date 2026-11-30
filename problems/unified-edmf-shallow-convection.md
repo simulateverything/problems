@@ -10,7 +10,6 @@ tags:
 - unified scheme
 - cloud cover
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could represent the whole lower atmosphere with one consistent scheme, which removes many of the seams that cause errors in cloud cover.
@@ -39,9 +38,7 @@ This problem asks for a unified scheme that treats turbulence and shallow convec
 
 Climate modellers would use it on day one to remove seams in the lower atmosphere. The cumulus to stratocumulus transition is an important test of how clouds respond to a warmer and drier climate.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of shallow cumulus and stratocumulus cases, including the transition between them. A hidden set of cases, generated after the scheme is frozen, is held back by the benchmark keepers. The harness reports the profile errors, the cloud fraction error across the transition and the cost on one 64-core CPU node.
 

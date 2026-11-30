@@ -10,7 +10,6 @@ tags:
 - parametrisation
 - molecular dynamics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Protein simulations would rest on energies from physics rather than on years of tuning to the particular proteins used in testing.
@@ -47,9 +46,7 @@ The task is to build an open protein force field whose backbone terms come from 
 
 Computational biologists and drug designers who need protein simulations that they can trust without relying on a specific set of benchmark proteins. They use it on day one for a new protein, starting from the parameters rather than a tuned set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use dipeptide models for the quantum reference, with conformers fixed before fitting and a held-out set of residue types. Test the held-out small proteins against experimental structures with 1 µs simulations, each started from the experimental fold. Report the energy error, the folded-state fraction and the backbone RMSD. Time one 100-residue protein on one H100.
 

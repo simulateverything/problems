@@ -10,7 +10,6 @@ tags:
 - fitting
 - nuclear-data
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Resonance regions, which drive many reactor and shielding results, could be evaluated with a tool that is open, tested, and easy to re-run when new data arrive.
@@ -35,9 +34,7 @@ At low energies, a neutron interacting with a nucleus excites sharp resonances. 
 
 Evaluators and reactor groups use resonance parameters to predict cross sections in the resonance region, where shielding and self-shielding effects are large. On day one, a user fits the resonances of one nucleus and computes the resulting cross section for a shielding calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured resonance cross sections for a few nuclei, and published resonance parameters from an established evaluation for three of them. The benchmark fixes the nuclei and the fitting ranges before the freeze. A held-out nucleus, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the χ² per point, the agreement of the parameters, and the run time on one 64-core CPU node.
 

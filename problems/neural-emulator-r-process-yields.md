@@ -10,7 +10,6 @@ tags:
 - nucleosynthesis
 - neutron stars
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A merger simulation could report the heavy-element pattern for every ejecta packet on the fly, and population studies could sweep many ejecta models at almost no cost.
@@ -42,9 +41,7 @@ The problem asks for an emulator, a fast learned model, that maps ejecta conditi
 
 Astrophysicists who model kilonovae and galactic element production use these patterns to compare merger models with the observed abundances of the Sun and old stars. A fast emulator lets them test many models against data in one afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference abundances come from full network runs on a set of thermodynamic histories generated with public network codes. The benchmark keepers hold back a set of trajectories chosen after the emulator is frozen, drawn from a different sampling of the conditions. The harness reports the average log abundance error and the fraction of trajectories with large errors. It times prediction on the stated GPU.
 

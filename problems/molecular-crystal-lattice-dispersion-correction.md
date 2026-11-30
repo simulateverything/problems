@@ -10,7 +10,6 @@ tags:
 - periodic dft
 - polymorphism
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pharmaceutical teams could rank crystal forms of a drug by energy with a method they trust, before running costly crystallization experiments.
@@ -45,9 +44,7 @@ A reliable correction would let a team compare candidate crystal forms before co
 
 Pharmaceutical solid-form scientists need to know which polymorph will persist during manufacture and storage. On day one, a team could compare the energies of several predicted forms of a candidate drug and decide which ones to test experimentally.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference lattice energies come from measured sublimation enthalpies and from published high-level calculations on molecular crystals, collected before the correction is frozen. A held-out set of crystals and polymorph pairs is chosen once by the benchmark keepers. The harness reports the lattice energy error and polymorph ordering on that set, and it times one 200-atom single point on one 32-core CPU node.
 

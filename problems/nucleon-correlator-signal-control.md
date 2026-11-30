@@ -10,7 +10,6 @@ tags:
 - correlators
 - statistics
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Nucleon matrix elements, such as the proton spin and charge content, could be measured with errors that shrink with the available compute.
@@ -42,9 +41,7 @@ The ask is a method that reduces the statistical error on the nucleon axial char
 
 Nucleon matrix elements feed into neutron decay analyses, dark matter searches, and the spin structure of the proton. A method that cuts errors at fixed cost would make these quantities useful for experimental comparisons sooner.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-statistics measurement on a set of public fine-lattice ensembles, with light quarks and a standard action. The held-out data are configurations from a separate ensemble generated after the method is frozen. The harness compares the statistical error and bias of the nucleon axial charge at several time separations, with the cost of all measurements counted. Reference hardware is one 8-GPU node.
 

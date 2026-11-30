@@ -10,7 +10,6 @@ tags:
 - gpu
 - column model
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Climate models could resolve droplet size spectra and rain formation without the bulk assumptions that now limit them.
@@ -39,9 +38,7 @@ This problem asks for a super-droplet scheme that is fast enough to run in every
 
 Cloud physicists and climate modellers would use it on day one to test whether bulk rain schemes miss important effects in clouds. A column-ready version would let climate models use a more physical treatment of droplets without a large increase in cost.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a bin-resolved cloud microphysics code run on a set of 2D cloud cases, with different aerosol loads, updrafts and wind shears. Some cases are generated after the method is frozen and held back by the benchmark keepers. The harness reports the spectrum error, the rain rate error, the conservation error and the wall time on one H100 GPU for 10⁴ columns.
 

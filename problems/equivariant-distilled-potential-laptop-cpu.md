@@ -10,7 +10,6 @@ tags:
 - laptop
 - model compression
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Long molecular dynamics of molecules with quantum-level accuracy could run on a laptop, so that small groups do not need a GPU cluster.
@@ -45,9 +44,7 @@ A laptop-scale model would let a small group run quantum-level dynamics for its 
 
 Academic groups without a GPU cluster often want to simulate their own molecules, such as a catalyst or a drug candidate, for nanoseconds. On day one, a student could run a month of dynamics on a laptop and compare the results with a measured property.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are coupled cluster energies on held-out geometries generated before the compact model is frozen, and predictions from the large teacher model. A held-out set of molecules is chosen once by the benchmark keepers. The harness reports the errors against coupled cluster and the teacher, times one dynamics step on a laptop, and measures energy drift in a one-nanosecond run.
 

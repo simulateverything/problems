@@ -10,7 +10,6 @@ tags:
 - space-weather
 - mhd
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar wind environments of planet-hosting stars could be estimated from magnetic maps, which feeds habitability and atmospheric escape studies.
@@ -35,9 +34,7 @@ A star's corona is shaped by its magnetic field, and the field lines open up int
 
 Teams studying planetary atmospheres around other stars need the wind pressure and mass loss to estimate how much atmosphere a planet keeps. A model that matches the Sun gives them a reference to test against.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Solar magnetograms and in situ solar wind measurements at 1 AU from spacecraft form the reference for the Sun. The stellar test set is a small group of Sun-like stars with magnetograms and wind estimates from astrospheric observations, chosen after the model is frozen. The harness reports solar wind speed errors, the stellar mass-loss ratios, and the time for one model on a 32-core node.
 

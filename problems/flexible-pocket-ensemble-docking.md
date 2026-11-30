@@ -10,7 +10,6 @@ tags:
 - ensemble docking
 - pocket
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Docking would stop failing on targets where the pocket reshapes around the drug, which covers many of the most useful kinase and receptor targets.
@@ -47,9 +46,7 @@ The task is to build an open docking method that uses a pocket ensemble, or a fl
 
 Drug discovery teams on targets with large pocket changes, such as kinases with flexible activation loops. They use it on day one to see whether a ligand's pose agrees with a plausible induced shape, rather than with a single crystal structure.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use complexes with large pocket rearrangements that have both an apo structure and a bound structure, and hold out a set that was not used in development. Generate the pocket ensemble without the bound structure. Count a pose as correct when its heavy atoms are within 2 Å of the experimental pose. Report the success rate and pocket placement error, and time one ligand on one H100.
 

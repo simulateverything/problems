@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - layered
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could run sign-free Hubbard studies on bilayer and thin-film geometries in an afternoon, instead of queuing for cluster time.
@@ -41,9 +40,7 @@ The task is to port a determinant QMC code to a GPU, keeping its results identic
 
 Condensed-matter researchers studying layered and thin-film Hubbard models would use it on day one to get reliable energies and double occupancies in a short run, and then to test a new layer design.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged CPU determinant QMC result on the same lattice and parameters is the reference, and it is run with a longer sampling time. The held-out parameter sets are chosen by the benchmark keepers after the port is frozen, and each is run on both codes with the same random seeds where possible. Reference hardware is one 32-core CPU node and one H100 GPU. The harness reports the observable errors, the statistical error and the speed-up.
 

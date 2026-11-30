@@ -10,7 +10,6 @@ tags:
 - background
 - fitting
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theory and experiment papers could report agreement in one consistent way, instead of by eye.
@@ -42,9 +41,7 @@ The toolkit is simple to write, but its value lies in a common, documented treat
 
 Groups that test spectral models against measured data need a common way to compare them. A shared toolkit makes results easier to check, and makes it clear when a difference is within the errors.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic spectra with known resolution, background and offset, and from a set of published pairs of simulated and measured spectra with the authors' conclusions. The benchmark uses synthetic settings fixed after the toolkit is frozen, and a second set of published pairs held back for the final check. The harness reports the recovered peak positions, the model ranking agreement, and the batch run time.
 

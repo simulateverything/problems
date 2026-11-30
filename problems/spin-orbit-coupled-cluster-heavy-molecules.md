@@ -10,7 +10,6 @@ tags:
 - heavy elements
 - electronic structure
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Energies of heavy-element compounds, such as those with iodine, lead or uranium, could include spin-orbit effects at coupled cluster quality instead of a rough correction.
@@ -45,9 +44,7 @@ With such a method, researchers could model heavy-element chemistry with fewer a
 
 Chemists who study heavy-element catalysts, lanthanide and actinide compounds, and photochemistry of iodine-containing molecules need spin-orbit effects to get the right answer. On day one, a team could check whether a heavy-atom spin state is the one that drives a reaction.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from measured spin-orbit splittings of atoms and simple diatomics, and from four-component relativistic coupled cluster results on small heavy-element molecules. A held-out set of molecules is chosen once by the benchmark keepers before the method is frozen. The harness reports splitting errors against experiment and bond energy errors against the reference, with timing on one 32-core CPU node.
 

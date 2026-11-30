@@ -10,7 +10,6 @@ tags:
 - gpu
 - pipeline
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each new genome could get a complete structural atlas as soon as it is sequenced, so that comparative studies start from shapes rather than from guesses.
@@ -47,9 +46,7 @@ The task is to build an open pipeline that predicts every protein in a standard 
 
 Comparative genomics groups, structural annotation projects and teams that screen whole organisms for drug targets. They use it on day one to get a structure for every gene in a new genome, then search that set for families and pockets.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Choose a proteome with many experimentally solved structures, such as a model organism, and hold out 300 proteins from the structure-based evaluation. Run a slow, full-accuracy reference configuration once, then the pipeline on the same set. Report TM-score agreement with the reference and with experiment, the completion rate, and the wall time and GPU-hours on one eight-GPU H100 node.
 

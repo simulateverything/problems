@@ -10,7 +10,6 @@ tags:
 - precision
 - renormalisation group
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Precision data could constrain many new interactions at once, with the energy dependence included, so that a new model can be checked against the full set of constraints in one step.
@@ -42,9 +41,7 @@ The task is to build a fast global SMEFT fit that includes the running, and that
 
 Theorists who study new physics use SMEFT fits to test models against precision data. On day one, a group could enter a new model's matching conditions and see which coefficients it constrains, with the running included.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full SMEFT fit by an established global fitting framework, run on the same pseudo-data. The pseudo-data sets are generated after the code is frozen. The harness compares the best-fit coefficients and their intervals with the reference, and checks the running against a numerical solution of the renormalisation-group equations.
 

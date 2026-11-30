@@ -10,7 +10,6 @@ tags:
 - boundary layer
 - turbulence
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test boundary layer and low cloud schemes on dozens of cases, not one or two, in the same week.
@@ -39,9 +38,7 @@ This problem asks for a GPU version of a large-eddy model for stratocumulus. It 
 
 Boundary layer scheme developers would use it on day one to run many cases quickly. Cloud physicists would use it to test how well the cloud deck is represented before running a full climate model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU large-eddy model run on a set of standard stratocumulus cases, with different sea surface temperatures, subsidence rates and cloud amounts. A hidden set of cases, generated after the GPU code is frozen, is held back by the benchmark keepers. The harness reports the cloud errors, the budget errors and the wall time for one case on one H100 GPU.
 

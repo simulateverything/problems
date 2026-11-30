@@ -10,7 +10,6 @@ tags:
 - reduced model
 - tokamak
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Divertor heat loads for a new machine could be estimated in minutes, before the full edge code is set up.
@@ -39,9 +38,7 @@ The problem asks for a reduced model of the heat-flux width that is faster than 
 
 Divertor designers need the peak heat load early, to choose materials and cooling. On day one, a team could screen many candidate machines and operating points and flag the ones with a dangerous heat load.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of SOLPS-ITER or EMC3-EIRENE runs for different geometries and operating points, plus measured widths from existing machines where the data is public. The held-out machines and operating points are generated after the model is frozen. The harness reports the relative error in the decay length and the peak heat flux, and times one case on one laptop CPU.
 

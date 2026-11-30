@@ -10,7 +10,6 @@ tags:
 - diagnostics
 - catalysis
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Catalysis groups could know, before a long study, which catalysts need a more careful method and which will give reliable results with standard tools.
@@ -42,9 +41,7 @@ The task is to build a diagnostic that flags metal complexes whose electronic st
 
 Catalysis chemists and inorganic groups would use it on day one to decide which method to trust for a new complex. It prevents months of work on a model that cannot give a reliable answer.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are spin-state energy orderings from published high-level multireference studies and measured spin-state properties where available. The benchmark keepers hold out first-row metal complexes not used in setting the diagnostic thresholds. The harness reports flag agreement and ordering accuracy on the stated CPU node.
 

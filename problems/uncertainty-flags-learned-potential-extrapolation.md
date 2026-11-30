@@ -10,7 +10,6 @@ tags:
 - calibration
 - molecular dynamics
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users of learned potentials could run long simulations with an automatic warning whenever the model leaves the region where it was trained, instead of discovering errors afterwards.
@@ -45,9 +44,7 @@ With such a flag, a researcher could stop a simulation when it leaves the model'
 
 Groups that run long simulations with learned potentials need to know when a trajectory has gone wrong. On day one, a team running a month-long simulation could set the flag to stop the run and add reference data for the one geometry that caused the trouble.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from coupled cluster calculations on held-out geometries, collected before the estimator is frozen. A held-out set of geometries, including trajectory snapshots from unseen chemistry, is chosen once by the benchmark keepers. The harness measures how many bad predictions are flagged, the false alarm rate, and the extra cost on one H100 GPU.
 

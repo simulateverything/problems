@@ -10,7 +10,6 @@ tags:
 - hydrodynamics
 - surrogate
 difficulty: 73
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy catalogs for any cosmology could be made from halo catalogs alone, which would replace costly hydrodynamic runs for many survey tasks.
@@ -39,9 +38,7 @@ The ask: a learned model that predicts central and satellite stellar masses from
 
 Survey teams need galaxy catalogs for many cosmologies and cannot afford a full run for each. On day one, a team would use the model to produce catalogs across a grid of cosmologies and compare the stellar mass functions with the runs they have.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data comes from full hydrodynamic simulations with seeds fixed before training. Held-out simulations are chosen after the model is frozen, and fresh seeds are used for the final test. The harness reports the central stellar mass error above 10¹¹ solar masses, the stellar mass function difference, and the prediction time for a 1024³-particle catalog on one H100 GPU.
 

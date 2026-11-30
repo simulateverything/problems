@@ -10,7 +10,6 @@ tags:
 - calcium
 - magnesium
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of channels, pumps and enzymes that need calcium or magnesium would stop depending on ion settings chosen by trial and error.
@@ -47,9 +46,7 @@ The task is to fit an open set of ion parameters that matches hydration free ene
 
 Structural biologists who simulate channels, pumps and enzymes with bound metals. They use it on day one to set up a run with calcium or magnesium that behaves as the experiments suggest.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use experimental hydration free energies, ion-pair binding constants and hydration structure data as the references. Hold out a set of ion pairs and ion-water properties that were not used to fit the parameters. Run each ion in water with a fixed water model, and compare to the references. Report the error for each property and each ion.
 

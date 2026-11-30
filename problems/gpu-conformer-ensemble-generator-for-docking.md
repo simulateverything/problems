@@ -10,7 +10,6 @@ tags:
 - ligand shape
 - cheminformatics
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Large docking screens could prepare ligand shapes in the same pass as the library, so that the shape set is no longer a separate project.
@@ -45,9 +44,7 @@ The task is to write a GPU conformer generator that covers the low-energy shapes
 
 Virtual screening teams who dock large libraries and need shapes for each molecule before the docking run. They use it on day one to prepare a library in a few hours instead of days.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use drug-like molecules with known low-energy shapes from experimental and high-level reference data, and hold out a set that was not used in development. Compare the coverage of reference shapes by the generator's output, using heavy-atom RMSD after alignment. Time the generation of 50 conformers per molecule for a batch of 1,000 molecules on one H100.
 

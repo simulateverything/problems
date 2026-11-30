@@ -10,7 +10,6 @@ tags:
 - real time
 - silicon
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tracks could be accurate from the start of each data run, and calibration would no longer have to wait for an offline pass over the data.
@@ -42,9 +41,7 @@ The task is to build an online alignment method that tracks the module positions
 
 Tracking calibration teams use alignment for every data run. On day one, a team could run the online method on a simulated run with known shifts and check the residuals against the offline result.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Simulated tracks are generated with known random module displacements, and a perfectly aligned simulation is used as the reference. The sample is generated after the code is frozen. The harness reports the displacement of the fitted module positions from the injected values, the time to a stable alignment, and the momentum bias.
 

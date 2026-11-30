@@ -10,7 +10,6 @@ tags:
 - single-photon
 - nanocavity
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum photonics groups could test cavity designs for single-photon sources on a computer and choose a layout before fabricating a device.
@@ -39,9 +38,7 @@ The ask is an open model that takes a cavity mode from a full-wave result and re
 
 Quantum optics and photonic chip researchers would use it on day one. They would choose a cavity size and a dot position, and see the expected rate and photon quality, before a long nanofabrication run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values for the cavity mode come from full-wave calculations with an open Maxwell solver on a set of standard cavity geometries. Quantum reference values come from exact calculations on small emitter-cavity systems solved in full Hilbert space. A hidden set of cavity geometries that is not released to developers. The harness compares the Purcell factor and indistinguishability with the references, and times the sweep on a reference CPU node.
 

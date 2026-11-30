@@ -10,7 +10,6 @@ tags:
 - gpu
 - kinetic
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Kinetic codes could use a full collision operator in every run, not a cheaper approximation chosen to save time.
@@ -42,9 +41,7 @@ The problem asks for a GPU implementation of the Landau operator that matches a 
 
 Kinetic code developers need the operator inside every simulation, and the speed tails it controls set the heating and runaway rates. On day one, a group could switch its code to the full operator without a large cost increase, and check the tail results directly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a converged CPU implementation of the Landau operator on benchmark velocity grids, with relaxation curves and moment changes. A second set of distributions and grid sizes is generated after the operator is frozen and held out. The harness compares relaxation rates and moment conservation on that set, and times one evaluation on one H100 at the fixed grid.
 

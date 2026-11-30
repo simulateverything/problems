@@ -10,7 +10,6 @@ tags:
 - image analysis
 - neurons
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A wiring diagram of a piece of brain could be produced in weeks, with people checking only the places where the software is unsure.
@@ -46,9 +45,7 @@ The problem is to segment a volume and detect its synapses with few enough error
 
 Connectomics labs and groups building cell-type atlases need the wiring of real tissue. A lab working on one brain region would run the tool on day one to turn a new imaging run into a candidate wiring map, then send the flagged parts to proofreaders.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a public electron microscopy volume with a dense, human-proofread segmentation and synapse list, such as the public MICrONS mouse cortex data. The held-out part is subvolumes not used for training, with the ground truth kept by the benchmark keepers. The harness counts merge and split errors per mm of axon, computes synapse F1 and the flagged fraction, and reports runtime on one 8-GPU H100 node.
 

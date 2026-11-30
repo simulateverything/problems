@@ -10,7 +10,6 @@ tags:
 - cosmic-rays
 - subgrid-model
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Shock acceleration models could predict the maximum particle energy from the shock's properties, instead of using a fixed field value.
@@ -35,9 +34,7 @@ Cosmic rays streaming ahead of a shock excite waves in the plasma, and these wav
 
 The maximum energy of cosmic rays from a remnant is one of the main outputs of cosmic-ray models. A rule with a physical basis lets those models predict the knee of the spectrum from the remnant's properties.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is kinetic plasma simulations of shocks with cosmic-ray streaming, at several shock strengths and gas densities. Conditions not used in calibration are chosen after the rule is frozen. The harness reports the amplified field ratio and the maximum energy error against the kinetic runs, and the overhead of the rule in a remnant simulation on one H100.
 

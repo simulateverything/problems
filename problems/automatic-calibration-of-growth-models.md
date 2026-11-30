@@ -10,7 +10,6 @@ tags:
 - growth-models
 - optimisation
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A lab could load its own growth curves and get a calibrated model for a new material in one working day, instead of weeks of manual fitting.
@@ -39,9 +38,7 @@ The ask is a general pipeline that works with any rate-based growth model, that 
 
 Teams that run thin film growth experiments would use it on day one. They would feed in their curves, run the fit, and use the calibrated model to choose the next experiment, which saves many lab runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published in situ growth curves for several metals, plus synthetic curves from a known set of rates, which test whether the pipeline recovers the true values. The benchmark keepers hold back 20 curves from a material family, which the pipeline never sees during fitting.
 

@@ -10,7 +10,6 @@ tags:
 - global model
 - localization
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Research groups could run full data assimilation cycles on their own models, and test new observations, without an operational centre's system.
@@ -42,9 +41,7 @@ This problem asks for an open LETKF system for a global atmosphere model, with l
 
 Research groups and national services that cannot run an operational system need a tested filter to study observation impact, model error and new instruments. An open LETKF gives them a common base to compare methods.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the analysis from an established assimilation system, run on the same observations and model. Held-out radiosonde observations are withheld from assimilation by the benchmark keepers, and a held-out month is generated after the code is frozen. Analysis errors are scored against these observations, and the spread is compared with the error.
 

@@ -10,7 +10,6 @@ tags:
 - lanczos
 - dmft
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users could solve DMFT impurity problems with more bath sites, which reduces the error from truncating the bath.
@@ -44,9 +43,7 @@ The task is to write an exact-diagonalization impurity solver that runs on one G
 
 DMFT users who need accurate impurity solutions for a single correlated orbital would use it on day one to reduce the error from a small bath without moving to a costlier cluster of machines.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a CPU exact-diagonalization code run on the same impurity models with bath sizes up to 10 sites, which is exact for those sizes. Held-out models with 12 to 14 bath sites are chosen by the benchmark keepers after the code is frozen, and their reference values come from a second, independent CPU code. The reference hardware is one H100 GPU for speed. The harness reports errors, timings and the largest bath size solved.
 

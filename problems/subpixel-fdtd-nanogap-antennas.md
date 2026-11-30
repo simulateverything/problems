@@ -10,7 +10,6 @@ tags:
 - feed-gap
 - field-enhancement
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Antenna and sensor designers could size narrow gaps correctly in a fast FDTD run, without waiting for a very fine mesh.
@@ -44,9 +43,7 @@ The task is a subpixel FDTD method that gets the gap field right on a coarse gri
 
 Groups building infrared and optical nanoantennas for sensing would use this on day one to check gap sizes before lithography. A correct gap field means fewer fabrication rounds and less guesswork about which design to make.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a fine-mesh FDTD run of the same geometry, at a grid at least four times finer than the test grid. The benchmark keeper generates 30 antenna geometries after the code is frozen, varying gap size and antenna shape. The harness compares enhancement, resonance wavelength and runtime on the stated 32-core node.
 

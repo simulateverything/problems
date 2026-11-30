@@ -9,7 +9,6 @@ tags:
 - enzymes
 - estimation
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug teams could rank many inhibitors or mutants by how well they slow an enzyme's chemistry, without a full mechanistic study for each one.
@@ -44,9 +43,7 @@ The problem asks for a method that takes an enzyme and a reaction, and returns a
 
 Drug design groups use barrier estimates to rank inhibitors that act by blocking a chemical step, and enzyme engineers use them to rank mutants. On day one, a team would estimate barriers for a mutant library and pick the variants to study with full QM/MM.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference barriers come from full QM/MM calculations on enzyme reactions, generated with an open code such as CP2K or from published studies that report the same level of theory. Reactions are held out by enzyme family, and a blind set of reactions generated after the method is frozen gives the final score. The harness reports barrier error, rank correlation across mutants, and wall time on one H100 GPU and one 32-core CPU node.
 

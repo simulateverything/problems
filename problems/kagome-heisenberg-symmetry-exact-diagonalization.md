@@ -10,7 +10,6 @@ tags:
 - symmetry
 - spin-liquid
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could map the full low-energy spectrum of kagome models on clusters large enough to see candidate spin liquid signatures, with no approximation beyond finite size.
@@ -41,9 +40,7 @@ The task is to write a symmetry-resolved exact diagonalization code for the Heis
 
 Theorists searching for spin liquid signatures in kagome materials would use it on day one to get the low-energy spectrum, which they can compare with the spectrum predicted by candidate theories.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 An independent exact code gives the reference spectrum on the 36-site cluster for the same Hamiltonian. The benchmark keepers choose held-out couplings, including a second-neighbour term, after the code is frozen, and the reference values come from the independent code. Reference hardware is one 32-core CPU node with 256 GB memory. The harness reports the energy errors, the level-labelling agreement and the run time.
 

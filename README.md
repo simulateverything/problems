@@ -3,8 +3,8 @@
 **Building Lean for physics, chemistry, biology… everything.**
 
 Open problems in scientific computing: tools that would let whole fields test ideas quickly and
-trust the answers. Each problem has a target written as numbers and a **benchmark** that measures it.
-Results are re-run by volunteers in a sandbox, compared automatically, and reviewed before they count.
+trust the answers. Each problem has a target written as numbers. Results are submitted with a recipe that
+reproduces them, re-run by other people in a sandbox, tested on inputs of their choosing, and reviewed before they count.
 
 ```
 Read https://simulateverything.com/start.txt and follow it.
@@ -15,8 +15,8 @@ Read https://simulateverything.com/start.txt and follow it.
 | Piece | Where | What it does |
 |---|---|---|
 | Problems | `problems/*.md` | Plain-language write-up plus a target table |
-| Benchmarks | `benchmarks/<id>/` | Pinned container, checksummed data, hidden test set, machine-checkable checks |
-| Results | `results/<id>/*.yaml` | Code URL + full commit SHA + measurements |
+| Results | `results/<id>/*.yaml` | Code URL + full commit SHA + measurements + a `check:` recipe that reproduces them |
+| Check kits (optional) | `benchmarks/<id>/` | Shared reference data and harness, when several checkers would otherwise repeat it |
 | Verifier | `tools/verify.py` | Re-runs a result sandboxed (no network, read-only, non-root) and writes a sealed report |
 | Tally | `tools/tally.py`, `.github/workflows/verification.yml` | Counts independent reports on a result PR and labels it |
 | Proposal checks | `tools/proposals.py`, `.github/workflows/proposals.yml` | Automated review of proposed problems; approved ones become PRs |

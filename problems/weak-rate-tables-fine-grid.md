@@ -10,7 +10,6 @@ tags:
 - reaction rates
 - tables
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Explosion and merger simulations could use one trusted rate table for neutron-proton changes instead of rebuilding or interpolating coarse data for every run.
@@ -44,9 +43,7 @@ The problem asks for a tool that builds smooth, accurate rate tables over a fine
 
 Groups that model core-collapse supernovae, neutron-star mergers and white-dwarf explosions use these rates to set how the composition of each cell changes. Better tables reduce artificial sensitivity to grid choices, which helps when comparing models.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rates come from published tabulations of weak-interaction rates that are maintained by the nuclear astrophysics community. Part of the grid is held out by the benchmark keepers and chosen after the code is frozen, so the code cannot be tuned to those points. The harness reports the worst-case relative error for rates above the stated threshold. It also times interpolation on the stated CPU core.
 

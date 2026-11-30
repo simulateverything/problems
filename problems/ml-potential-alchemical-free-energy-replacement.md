@@ -10,7 +10,6 @@ tags:
 - drug binding
 - molecular dynamics
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Binding strength could be predicted with a learned energy model that handles chemistry the force field misses, such as strained or unusual ligands.
@@ -50,9 +49,7 @@ The task is to build an open workflow that uses a learned potential for the liga
 
 Drug designers who need relative potency for a large set of analogues, and teams that already run force-field free energies and want to test where they fail. They use it on day one to check the cases where the force field is least reliable.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use protein-ligand series with experimental affinities, and hold out whole series that are absent from the potential's training data. Compare the predicted differences with a reference relative free energy method run on the same pairs with the same sampling. Report error against experiment and against the reference, and time one pair on one H100.
 

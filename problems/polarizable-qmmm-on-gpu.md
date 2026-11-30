@@ -9,7 +9,6 @@ tags:
 - gpu
 - electrostatics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme reaction energies could include how the protein's electric field responds to the reaction, which current fixed-charge models miss.
@@ -44,9 +43,7 @@ The problem asks for a GPU implementation of polarisable embedding for enzyme QM
 
 Enzyme mechanism groups and drug design teams want to know whether the protein's electric field is part of why an enzyme is fast. On day one, a team would compare barriers with and without polarisation for a series of mutants, to find which residues shape the field.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference polarisation effects come from published polarisable QM/MM studies of enzyme reactions and from calculations with a reference code on fixed test systems. Reactions are held out by enzyme family, and a blind set generated after the code is frozen gives the final score. The harness measures the polarisation effect on barriers, step time on one H100 GPU relative to fixed-charge QM/MM, and energy drift over a 10 ps run.
 

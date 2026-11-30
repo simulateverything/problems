@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - kondo
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could test how the heavy-fermion state forms at finite temperature in a model that Monte Carlo can treat without a sign problem.
@@ -41,9 +40,7 @@ The task is to write a determinant Monte Carlo code for the Anderson lattice tha
 
 Theorists modelling heavy-fermion metals would use it on day one to test a phase picture at finite temperature, where mean-field theories give different answers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A converged reference comes from an independent Monte Carlo or exact code on 4×4 and 6×6 lattices at the same parameters. The benchmark keepers choose held-out temperatures and hybridisation strengths after the code is frozen, and they run them with the reference code. Reference hardware is one 32-core CPU node. The harness reports the moment and gap errors, the susceptibility error and the run time.
 

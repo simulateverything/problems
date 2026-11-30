@@ -10,7 +10,6 @@ tags:
 - maximum entropy
 - imaginary time
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum Monte Carlo results could be compared with spectra from experiments on the same footing, with honest uncertainty on each peak.
@@ -42,9 +41,7 @@ The task is an open continuation code that returns a spectrum with error bars, a
 
 Researchers who compute spectra with quantum Monte Carlo need real-frequency results to compare with experiments. A tested code with calibrated error bars would make the comparison fair, and would show which peaks the data support.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic imaginary-time data generated from exact spectra of a 6-site Hubbard cluster, with known noise levels, and from a set of 200 synthetic spectra with known answers. The benchmark uses noise levels and spectra fixed after the code is frozen, plus a held-out set of spectra kept back for the final check. The harness reports the peak errors, the coverage of the error bars, and the run time on one reference laptop.
 

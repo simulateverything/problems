@@ -10,7 +10,6 @@ tags:
 - error-control
 - simulation
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Multi-dimensional simulations could carry accurate nucleosynthesis at a fraction of the cost of the full network, with the error stated for each run.
@@ -37,9 +36,7 @@ Full nucleosynthesis networks have hundreds or thousands of isotopes, and they a
 
 Simulation groups that model explosions in three dimensions cannot afford the full network for every particle. On day one, a group uses the reduction in its code, and it reports the error bound alongside each result.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the full network run on fresh trajectories generated after the reduction is frozen, using an established open network code. The benchmark keepers hold back thirty trajectories as a blind set, and the author does not see their output. The harness compares the target elements, the kept fraction of isotopes, the speed-up and the error bound, using one 64-core CPU node.
 

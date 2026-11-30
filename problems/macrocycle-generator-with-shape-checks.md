@@ -9,7 +9,6 @@ tags:
 - conformers
 - drug design
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug teams working on hard targets, such as protein surfaces, could explore macrocycle designs on a computer and spend lab effort only on promising ones.
@@ -44,9 +43,7 @@ The problem asks for a generator of macrocycles, with a fast shape check that re
 
 Drug teams working on protein-protein interfaces and hard targets use macrocycles as a way to bind large surfaces. On day one, a team would generate a set of macrocycles on a chosen scaffold and send the shape-checked ones to a conformer study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference shapes come from quantum-chemical conformer searches on macrocycles, made with an open code such as xtb or a DFT code at a fixed level of theory. Training uses public macrocycle structures, and the final check runs on a blind set of macrocycles generated after the code is frozen. The harness reports the fraction with a matching low-energy shape, novelty against a fixed reference library, and runtime on one H100 GPU and one 16-core CPU node.
 

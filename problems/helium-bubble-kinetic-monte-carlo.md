@@ -10,7 +10,6 @@ tags:
 - bubble growth
 - plasma-facing materials
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Wall materials could be ranked by how they hold helium, so wall choices are based on simulated bubble growth.
@@ -42,9 +41,7 @@ This problem asks for a kinetic Monte Carlo model that grows helium bubbles in t
 
 Materials teams working on tungsten walls need to know how helium changes the surface over a campaign. On day one, a team would run the model for a candidate tungsten grade and compare its bubble density to the microscopy data from a previous test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are bubble densities and sizes from published electron microscopy after known helium doses, and size distributions from molecular dynamics on a public set of conditions. A held-out set of doses and temperatures is generated with a fixed seed after the model is frozen, and each is checked against a molecular dynamics result. Microscopy data are used only as a final check.
 

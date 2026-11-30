@@ -10,7 +10,6 @@ tags:
 - fission
 - uncertainty
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Reactor experiments could predict their expected spectrum for any fuel history quickly, which would sharpen the test of mixing parameters at short distances.
@@ -39,9 +38,7 @@ The task is to build a fast spectrum model that takes a fuel history, returns th
 
 Reactor experiments use this prediction to compare their data with the expected spectrum. On day one, a group could enter its fuel history and check the predicted spectrum against its own measurement.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured antineutrino spectrum and the published per-bin uncertainties of one reactor experiment. The fuel histories used for the final test are generated after the model is frozen. The harness reports the χ² of the prediction against the measured spectrum, and the ratio of the predicted uncertainty to the published one in each bin.
 

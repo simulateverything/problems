@@ -10,7 +10,6 @@ tags:
 - coordination complexes
 - catalysis
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dynamics of metal complexes could be followed with the right spin state and near-quantum energies, instead of fixing the spin by hand or running a costly calculation at each step.
@@ -45,9 +44,7 @@ Such a model would let catalysis and bioinorganic groups follow metal complexes 
 
 Catalysis chemists designing iron or cobalt catalysts need to know how the spin state changes during a reaction. On day one, a team could run dynamics of a catalyst intermediate and see where the spin state crosses over, then check the crossing point with a targeted calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spin-state gaps and forces come from multireference or high-level calculations on complexes, generated before the model is frozen. A held-out set of complexes with ligand types absent from training is chosen once by the benchmark keepers. The harness reports spin-state gap errors and force errors on that set, and times one evaluation of a 60-atom complex on one H100 GPU.
 

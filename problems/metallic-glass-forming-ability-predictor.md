@@ -10,7 +10,6 @@ tags:
 - alloys
 - composition
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Alloy designers could pick compositions that are likely to form bulk metallic glasses, and skip the many that will crystallise on cooling.
@@ -39,9 +38,7 @@ The ask is a model that takes a metal alloy composition and returns how likely i
 
 Alloy developers making structural and sensor metallic glasses would use it on day one. They would score their candidate compositions, and choose the few to melt and test for glass formation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured critical cooling rates and critical casting thicknesses from published studies of metallic glass alloys, with the measurement method recorded. The benchmark keepers hold back a held-out set of alloy families, which is not released, and test the model only on those families. The harness reports the classification accuracy and the ranking score on the held-out families, and times scoring on one laptop CPU.
 

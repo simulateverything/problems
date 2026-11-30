@@ -10,7 +10,6 @@ tags:
 - kinetic-monte-carlo
 - alloys
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Predicted tracer diffusion in alloys would be corrected for vacancy return hops automatically, closing a gap between simulated and measured values.
@@ -45,9 +44,7 @@ The difficulty is that the correlation factor depends on many hop barriers at on
 
 Researchers modelling diffusion in alloys for heat treatment or nuclear materials need tracer diffusion values that match experiments. On day one they would compute the correction for their alloy and use it to correct a simulated diffusion coefficient before comparison.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 High-accuracy correlation factors for six pure metals come from published simulations and measurements, with fixed settings. Tracer diffusion for one dilute fcc alloy is compared with measured tracer data from the literature. A held-out set of barrier tables for three further alloys is kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one 64-core CPU node.
 

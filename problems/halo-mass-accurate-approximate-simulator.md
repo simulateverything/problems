@@ -10,7 +10,6 @@ tags:
 - n-body
 - surveys
 difficulty: 64
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy cluster counts could be predicted for many cosmologies at low cost, which would sharpen the cluster tests of dark energy.
@@ -42,9 +41,7 @@ The ask: an approximate simulator whose halo mass function matches full N-body r
 
 Teams using cluster counts to test dark energy need many cosmologies at low cost. On day one, a group would run a grid of approximate boxes over a range of dark energy models and compare the cluster counts they predict.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of full N-body runs with the same initial conditions, from a validated code. Tuning uses one set of cosmologies, and testing uses 20 others chosen after the simulator is frozen. The harness reports the halo mass function error in the mass range, the worst case across the test cosmologies, and the wall time with halo finding on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - shocked-plasma
 - atomic-data
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: X-ray observations of remnants could be fitted with models that include the ionisation state of the gas, which tells how old the shock is and what the gas is made of.
@@ -35,9 +34,7 @@ When a shock heats gas, the electrons heat quickly but the ions take much longer
 
 X-ray astronomers fit remnant spectra to measure the ages and chemistry of shocked gas. A fast model makes those fits practical across all regions of a remnant, and not only a few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published non-equilibrium ionisation code run on a grid of shock ages and temperatures, with its atomic data. Test conditions not used to build the tables are chosen after the model is frozen. The harness reports the ionisation fraction and line flux errors, the recovered temperature and age bias from synthetic spectra, and the time for one spectrum on a laptop CPU.
 

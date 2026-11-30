@@ -9,7 +9,6 @@ tags:
 - stability
 - nucleic acids
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams making RNA drugs and vaccines could choose which modifications to add, using the predicted shape and stability instead of trial and error.
@@ -44,9 +43,7 @@ The problem asks for a tool that takes an RNA sequence with a set of modificatio
 
 Teams that make RNA therapeutics and diagnostic probes choose modifications to balance stability and safety. On day one, a team would list the candidate modifications for a therapeutic RNA and see which ones keep the duplex stable at body temperature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured melting temperatures for modified and unmodified RNA duplexes from published thermodynamic studies. Modifications are held out, so the test set contains chemistries not used for fitting. A blind set of recent measurements, held by the benchmark keepers, gives the final score. The harness reports melting temperature error, direction accuracy, and runtime on one 8-core CPU node.
 

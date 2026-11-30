@@ -10,7 +10,6 @@ tags:
 - density-functional-theory
 - materials-design
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A lab with a fixed compute budget could find stable new crystals faster, because each check is used to steer the next round of proposals.
@@ -42,9 +41,7 @@ The ask is a workflow that runs this loop on a fixed reference budget, finds mor
 
 Groups that have a fixed budget of reference calculations would use it on day one. They would start the loop on their chemistry of interest, check the proposals each round, and send the stable, new ones to a more detailed study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are energies from a trusted electronic structure method on the proposed structures, computed under the same settings for the loop and for the random baseline. The benchmark keepers hold back a held-out set of proposals from a chemistry family, with their reference energies, which is not released. The harness reports the stable new crystals per 1000 reference calculations, the stability of the final proposals, and the run time for one round on the stated hardware.
 

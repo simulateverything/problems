@@ -10,7 +10,6 @@ tags:
 - metals
 - diffusion
 difficulty: 84
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hydrogen embrittlement and storage in metals could be predicted at low temperature, where classical simulations are known to fail.
@@ -45,9 +44,7 @@ The difficulty is combining the quantum sampling with an accurate potential, whi
 
 Engineers designing hydrogen storage or assessing hydrogen embrittlement of steels need diffusion at service temperature, where tunnelling and zero-point effects matter. On day one they would compute the hydrogen diffusion for a candidate metal and use it to judge the risk.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured hydrogen permeation or tracer diffusion for one bcc metal from the literature is the external reference over 150 K to 400 K. Quantum hop rates for 10 hops come from published path-integral calculations, with fixed settings. A held-out set of two further metals is kept by the benchmark keepers and revealed after the method is frozen. Reference hardware is one H100 GPU.
 

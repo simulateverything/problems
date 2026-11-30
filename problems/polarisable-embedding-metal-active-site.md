@@ -10,7 +10,6 @@ tags:
 - active-site
 - electrostatics
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Bioinorganic chemists could model reactions at metal centres in proteins with the surroundings responding, which changes whether a proposed mechanism looks plausible.
@@ -42,9 +41,7 @@ The task is to build a polarisable embedding for the protein environment around 
 
 Bioinorganic chemists studying metalloenzymes, and groups designing metal-based drugs that act inside proteins, would use it on day one. It tells them whether a mechanism depends on protein response, which a fixed-charge model might miss.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are reaction energies from high-level cluster calculations on metal sites, and measured effects of mutations on barriers from published enzyme kinetics. The benchmark keepers hold out sites and mutants not used in tuning the polarisation model. The harness reports energy errors and the sign test on the stated CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - solvation
 - drug-design
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Drug designers could check the lipophilicity of a candidate from simulation for molecules where empirical estimates are unreliable.
@@ -42,9 +41,7 @@ The task is to build a simulation method that predicts log P from free energies 
 
 Medicinal chemists use log P to decide whether a candidate is too greasy or too polar. On day one they would use the method to check candidates that the empirical estimate handles poorly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured octanol-water partition coefficients from public chemistry databases and the published literature, for drug-like molecules. The benchmark keepers hold out a set of molecules not used in tuning, including ionisable ones. The harness reports log P error on held-out molecules and run time on the stated GPU.
 

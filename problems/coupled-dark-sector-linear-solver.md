@@ -10,7 +10,6 @@ tags:
 - linear-perturbations
 - boltzmann
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Tests of whether dark matter and dark energy exchange energy would move from one special case at a time to a full scan of interaction models.
@@ -42,9 +41,7 @@ The problem asks for a linear solver that covers a broad class of coupled models
 
 Dark energy theorists and survey teams testing for a dark-sector coupling would use it on day one. They could scan coupling models against CMB and lensing data and see which ones are excluded.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference solutions come from a high-precision solver for the coupled equations, on a grid of coupling strengths and equation of state values chosen before freezing. A held-out set of coupling forms and parameter values is chosen by the benchmark keepers after freezing. The harness compares spectra with the reference and checks the energy-momentum balance at each time step. Timings are measured on one 64-core CPU node.
 

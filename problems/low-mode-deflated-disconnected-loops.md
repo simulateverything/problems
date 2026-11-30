@@ -10,7 +10,6 @@ tags:
 - disconnected-diagrams
 - variance-reduction
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantities that need disconnected loops, such as strange and charm contributions to nucleon properties, could be measured with errors that fit inside experimental uncertainties.
@@ -42,9 +41,7 @@ The ask is a method that combines exact low modes with stochastic noise, with an
 
 Strange and charm contributions to nucleon and meson observables, and some Higgs and dark matter inputs, depend on these loops. Lower noise makes these inputs precise enough to compare with experiment, which is the reason these calculations are run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an exact low-mode calculation on a small public lattice, where all eigenmodes can be computed. The held-out part is a set of fine-lattice configurations generated after the method is frozen, with noise sources drawn from a seed set fixed in advance. The harness compares variance, bias and total cost against the point-source estimator. Reference hardware is one 8-GPU node.
 

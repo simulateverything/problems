@@ -10,7 +10,6 @@ tags:
 - curve-fitting
 - spectroscopy
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could turn a full night of calibration scans into accurate device settings without a person checking each fit by hand.
@@ -42,9 +41,7 @@ The task is to build a fitting tool that takes raw scan data and returns the par
 
 Teams that run superconducting, ion or spin qubits repeat these scans every few hours to keep a device tuned. A group running a chip overnight uses the fitted frequencies to set the next day's pulses. Faster, more reliable fits mean less idle machine time and fewer failed runs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data comes from an open simulator of a driven two-level system, run with known parameters and realistic shot noise. The hidden test set of 5000 scans is generated from a random seed that the benchmark keepers hold back until the code is frozen. Each fitted value is scored against the true value used to make the scan. The harness also checks whether the fitter's failure flags match the fits that are actually wrong. Timing is measured on one 64-core CPU node.
 

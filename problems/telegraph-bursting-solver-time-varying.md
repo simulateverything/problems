@@ -10,7 +10,6 @@ tags:
 - promoter
 - gene-expression
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimenters could predict the mRNA count distribution for a pulsed or ramped drug input before running a single-cell experiment, and choose the sampling times that best separate two models.
@@ -39,9 +38,7 @@ The ask is a solver that handles time-varying promoter rates with up to four rat
 
 Systems biologists and quantitative biologists designing single-cell experiments would use it on day one. They could test whether a proposed drug pulse would produce a distinct mRNA pattern, and pick sampling times that separate two candidate promoter models before spending lab time.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference distributions come from exact stochastic simulation of the telegraph model with time-varying rates, run with a standard Gillespie-type code. A fresh grid of rate schedules is generated after the solver is frozen, and the benchmark keepers hold back the schedules so the authors cannot tune to them. The harness reports relative error in mean, variance and total variation distance, plus timing on one laptop CPU and one H100 GPU.
 

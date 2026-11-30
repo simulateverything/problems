@@ -10,7 +10,6 @@ tags:
 - gluon-scattering
 - event-generation
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Matrix elements for high-multiplicity final states would be cheap enough to run inside every event generation step.
@@ -42,9 +41,7 @@ The ask is a tree-level code for many-gluon and quark processes that matches a r
 
 Event generators call tree-level matrix elements at every step of a simulation. Faster matrix elements cut the cost of simulating high-multiplicity final states at the Large Hadron Collider.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established tree-level generator and a quadruple-precision evaluation of the same amplitudes. The held-out part is a set of processes with more final-state particles than those used in development, chosen after the code is frozen. The harness compares squared amplitudes at random phase-space points, checks stability against the quadruple-precision values, and times evaluation on one core of a 64-core CPU node.
 

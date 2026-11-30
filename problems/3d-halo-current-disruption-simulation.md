@@ -10,7 +10,6 @@ tags:
 - extended mhd
 - vessel forces
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Vessel force limits could be checked from a simulation that includes the halo currents, not from scaled data.
@@ -39,9 +38,7 @@ The problem asks for a GPU code that simulates a disruption in three dimensions,
 
 Vessel designers need halo current forces to size supports and check the vessel. On day one, a team could test a design against a simulated disruption and find the forces at each support.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published nonlinear disruption run from an established code, with its thermal and current quench times and halo current, and measured halo currents from public discharges. A second scenario with a different shape and current is generated after the code is frozen and held out. The harness compares the halo currents and quench times on both, and times one full run on one 8-GPU node.
 

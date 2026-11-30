@@ -9,7 +9,6 @@ tags:
 - uncertainty
 - sparse data
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: NMR labs could report which regions of a protein are truly defined and which are not, which protects against over-reading a single model.
@@ -44,9 +43,7 @@ The problem asks for a structure calculation that takes NMR restraints and retur
 
 NMR groups studying proteins with flexible regions and drug binding sites need to know which parts of an ensemble to believe. On day one, a team would run its restraints and see which loops are defined well enough to design a mutation against.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference structures come from proteins solved by another method, such as X-ray crystallography or cryo-EM, deposited in the wwPDB archive, with the NMR restraint sets from the BMRB. Proteins are held out by fold, and a blind set of recent NMR data sets, kept back by the benchmark keepers, gives the final score. The harness reports ensemble RMSD, uncertainty coverage, and runtime on one 8-core CPU node.
 

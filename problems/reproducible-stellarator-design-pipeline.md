@@ -10,7 +10,6 @@ tags:
 - coil design
 - open source
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Published stellarator results could be rebuilt and checked by anyone, so new designs start from solid ground.
@@ -45,9 +44,7 @@ This problem asks for that pipeline. It must be open, it must run from a clean i
 
 Stellarator groups and reviewers would use the pipeline to check published results and to start new designs from a known baseline. On day one, a student would rebuild a published coil set and then change one setting to see its effect.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are published target shapes and the coil sets reported for them, along with the settings the authors gave. A separate set of target shapes is generated with a fixed seed after the pipeline is frozen, and the pipeline's output is compared with an independent run of the same setup. The harness checks that a clean install reproduces every published case.
 

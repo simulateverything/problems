@@ -10,7 +10,6 @@ tags:
 - reproducibility
 - automation
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Libraries could be kept current as new measurements arrive, with every change traced to the data that caused it, instead of waiting for large periodic releases.
@@ -35,9 +34,7 @@ Nuclear data libraries change in large, infrequent releases. New measurements ca
 
 Library maintainers would use the pipeline to keep libraries current between releases. On day one, a user adds a new measurement set for one target and receives an updated evaluation with a report of the changes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are the results of expert re-evaluations of the affected channels for a set of new measurement sets, and the existing evaluations for the same targets. The benchmark fixes the test measurement sets before the freeze. A held-out set of new measurements, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the agreement with the expert results, the reproducibility check, and the run time on one 64-core CPU node.
 

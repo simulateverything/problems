@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - thin-films
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Growers could scan substrate temperature and flux in seconds, and only run the lab reactor on the few settings that look promising.
@@ -39,9 +38,7 @@ The ask is a surrogate, a trained model that maps growth conditions to the growt
 
 Thin film growers at research labs and device fabs would use it on day one. They would scan a grid of temperatures and fluxes, pick a few conditions that look promising, and run only those in the reactor.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data for training come from kinetic Monte Carlo runs over a fixed set of rate tables, which the code author generates. The benchmark keepers hold back a held-out set of rate tables and conditions that are not released, and the surrogate is tested only on those.
 

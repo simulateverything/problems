@@ -10,7 +10,6 @@ tags:
 - round-trip-model
 - laser-design
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Builders of frequency combs and ultrafast lasers could test a cavity layout and see whether it locks into clean pulses, instead of tuning hardware by trial.
@@ -39,9 +38,7 @@ The ask is a fast round-trip solver for common mode-locked cavities, built on a 
 
 Laser engineers and frequency comb builders would use it on day one. They would set the cavity length, gain and loss, and get a pulse width and noise estimate in minutes. They would use it to pick a design to build, and to avoid cavities that will not lock.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference pulses come from full split-step or time-domain propagation of the same cavity, run to convergence. For noise, published measurements of relative intensity noise on standard cavities give an experimental check. A hidden set of cavity designs, with parameters not released to developers, to test whether the code generalizes.
 

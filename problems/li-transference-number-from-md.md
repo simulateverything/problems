@@ -10,7 +10,6 @@ tags:
 - molecular-dynamics
 - transport
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrolyte designers could check the lithium share of current before measuring it in the lab, which is slow and error-prone.
@@ -45,9 +44,7 @@ The task is to build a method that takes the simulated motion of all ions in an 
 
 Electrolyte chemists use the transference number to choose salts and solvents, since it sets how much the lithium concentration changes during charge. A fast estimate lets them compare many mixtures early.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured transference numbers for liquid electrolytes at a stated temperature, from published work. Twenty electrolytes are held out by the benchmark keepers, with values measured for the benchmark and private until scoring. The harness runs each system with a fixed machine-learned potential supplied by the team, or with a stated reference potential, and reports the value with its error bar.
 

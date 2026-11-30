@@ -10,7 +10,6 @@ tags:
 - electronic structure
 - stochastic
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quantum Monte Carlo could give near-exact energies for molecules with many electrons, without a researcher designing the nodal surface for each system.
@@ -45,9 +44,7 @@ If this works, a chemist could use a high-accuracy stochastic method without an 
 
 Groups that benchmark other electronic structure methods need reference energies they trust. On day one, a team building a new density functional could use the automatic workflow to produce reference atomization energies for a set of molecules without hand-tuning each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from published fixed-node quantum Monte Carlo energies and experimental atomization energies, collected before the generator is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness compares each automatic energy with the reference and with the best hand-built nodal surface, and it times one production run on four GPUs in a single node.
 

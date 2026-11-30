@@ -10,7 +10,6 @@ tags:
 - inhaler
 - deposition
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Inhaler designers could compare particle sizes and device settings across many airway shapes, including narrowed airways, during design.
@@ -42,9 +41,7 @@ The problem is to build a fast model that predicts deposition by lung region and
 
 Inhaler designers and drug-delivery teams would use the model to compare device settings and particle sizes across many airway shapes. They need answers during design, when changes are still cheap.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are 3D CFD runs with particle tracking in OpenFOAM, on airway trees taken from published anatomical studies or generated from branching rules, and in-vitro deposition measurements from published experiments for a subset. Benchmark keepers hold back a set of airway trees and particle conditions, generated after the code is frozen. The harness reports regional deposition and pressure drop against the reference, and times one inhalation on the stated CPU node.
 

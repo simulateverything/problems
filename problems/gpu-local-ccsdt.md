@@ -5,7 +5,6 @@ short: CCSD(T)-quality energies for 200-atom molecules in under an hour on one G
 field: chemistry
 tags: [local correlation, DLPNO, CCSD(T), GPU, open source]
 difficulty: 70
-benchmark: draft
 status: open
 unlocks: Cheap gold-standard training data for machine-learned potentials, and routine coupled cluster for drug-sized and catalyst-sized molecules.
 target:
@@ -17,7 +16,7 @@ target:
     goal: ≤ 1 hour
   - metric: Licence
     goal: OSI-approved, builds from source
-compute: Development fits on one GPU. The benchmark's reference calculations need a few thousand CPU-hours.
+compute: Development fits on one GPU. The reference calculations used to check it need a few thousand CPU-hours.
 starting_points:
   - name: PySCF
     url: https://pyscf.org
@@ -44,13 +43,11 @@ This problem asks for an open-source local CCSD(T) that runs on GPUs and makes a
 
 Machine-learned potentials are only as good as their training data, and almost all of it is DFT because coupled cluster costs too much. A cheap, open, GPU coupled-cluster code is the factory that every accurate potential, including the one in [Coupled-cluster accuracy at force-field speed](../ccsdt-mlip/), needs.
 
-## The benchmark
-
-Status: **draft**.
+## How it gets checked
 
 1. **Small molecules.** A set where canonical CCSD(T) is affordable. The submission's local approximation must stay within the target error.
 2. **Large molecules.** Molecules of 100 to 200 atoms, with references from established local methods at very tight thresholds, cross-checked between two programs.
-3. **Wall time.** The benchmark times the 200-atom set on a reference 8-GPU node.
+3. **Wall time.** Checkers time the 200-atom set on an 8-GPU node.
 
 Part of each set stays hidden, chosen and computed after a submission's code is frozen.
 

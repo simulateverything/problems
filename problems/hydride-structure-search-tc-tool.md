@@ -10,7 +10,6 @@ tags:
 - critical-temperature
 - superconductivity
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: High-pressure groups could look for new superconducting hydrides in a structured search, rather than testing a few guessed compositions.
@@ -44,9 +43,7 @@ The task is to build a structure search tool for high-pressure hydrides that fin
 
 High-pressure experimentalists and theorists choosing which hydride to synthesise would use it on day one to see which structures are stable at the target pressure and how warm they might superconduct.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the known stable structure and measured transition temperature for 5 held-out hydrides at their measured pressures. The benchmark keepers choose these after the tool is frozen, and the reference structures come from the published literature. Reference hardware is one 64-core CPU node with 8 H100 GPUs. The harness reports the recovery rate, the temperature error and the search time.
 

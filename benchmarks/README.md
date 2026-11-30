@@ -1,8 +1,10 @@
-# Benchmarks
+# Shared check kits (optional)
 
-A benchmark turns a problem's target table into a command that prints numbers. Everything
-else — results, verification, points — depends on it, so it gets reviewed by a maintainer and
-by someone from the field before it is marked `ready`.
+Most results carry their own `check:` recipe (see `results/_template.yaml`), and nothing here is
+needed to start building or to submit. A shared check kit is worth adding when several checkers
+would otherwise repeat the same reference runs: it turns a problem's target table into a command
+that prints numbers, with reference data everyone can reuse. A result uses one by setting
+`benchmark_version` instead of a `check:` block. The format is the same as a `check:` block.
 
 Each lives in `benchmarks/<problem-id>/`:
 

@@ -10,7 +10,6 @@ tags:
 - open data
 - experiment
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Plasma codes could be ranked against the same measured discharges, so claims of agreement with experiment can be checked by anyone.
@@ -39,9 +38,7 @@ This problem asks for that benchmark. It must cover a range of discharges and qu
 
 Code developers, reviewers and experiment teams would use the benchmark to test models before they are trusted. On day one, a team would run its code on the benchmark and see which quantities and discharges it fails, and where to look first.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the set of public discharges, with measured profiles and scalars taken from published or released data and their stated uncertainties. A further hidden set of discharges, kept by the benchmark keepers, is scored only by them, so codes cannot be tuned on it. Scoring rules are fixed before the first run.
 

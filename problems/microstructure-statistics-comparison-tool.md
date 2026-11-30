@@ -10,7 +10,6 @@ tags:
 - image-analysis
 - metallography
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Modellers could show, with one command, how close a simulated microstructure is to a micrograph, and report the same measures for every paper.
@@ -39,9 +38,7 @@ The ask is a tool that takes a simulated or measured image, computes a fixed set
 
 Computational materials researchers who publish microstructure models would use it on day one. They would run it on their output and on their micrographs, and report the same statistics in their paper.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are synthetic structures with known exact statistics, such as a Voronoi tessellation with a known grain size distribution, plus a published set of micrographs analysed by an independent image analysis package. The benchmark keepers hold back a held-out set of micrographs with its analysis that is not released. The harness reports the errors on the exact cases, the agreement on the held-out set, and the time on one laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - ignition
 - active-learning
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Combustion labs could plan a small set of measurements that cuts the uncertainty in a mechanism much more than an arbitrary set would.
@@ -42,9 +41,7 @@ The task is to build a tool that ranks candidate ignition experiments by their v
 
 Combustion laboratories and mechanism developers would use it on day one to plan their next round of measurements. It turns a list of possible experiments into a short, justified plan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays from published shock-tube and rapid-compression experiments. The benchmark keepers hold out a set of conditions that is not used when ranking the candidates, and that is measured after the ranking is frozen. The harness reports the uncertainty reduction and the held-out accuracy on the stated CPU node.
 

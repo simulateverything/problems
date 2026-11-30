@@ -10,7 +10,6 @@ tags:
 - alloys
 - experimental-data
 difficulty: 14
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Phase-prediction tools could be compared on equal terms, and a user would know in advance how far a given tool can be trusted for their alloy system.
@@ -45,9 +44,7 @@ The difficulty is not technical. It is in reading sources carefully, recording u
 
 Developers of phase-prediction software and metallurgists choosing a model both need trusted reference diagrams. On day one a developer would score a new tool on the set, and a materials engineer would check a predicted diagram against the entries for similar systems.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The set is built from critically reviewed diagrams in the scientific literature, and each entry records its source, its uncertainty and any conflicting data. Consistency is tested with automatic checks on the phase rule and lever rule. A held-out set of 10 systems is kept by the benchmark keepers, and tools are scored on it without seeing its entries. Reference hardware is a laptop CPU.
 

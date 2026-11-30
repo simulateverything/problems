@@ -10,7 +10,6 @@ tags:
 - numerical-methods
 - perturbative-qcd
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: PDF fits and LHC predictions could run many more replicas and scale variations in the same time, with evolution no longer the bottleneck.
@@ -42,9 +41,7 @@ The ask is a GPU implementation of NNLO evolution that matches a reference evolu
 
 Every PDF-based prediction at a collider needs evolved distributions. Faster evolution means that fits, uncertainty studies and scale variations can be run for more replicas and more orders at the same cost.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established evolution code run at NNLO on a set of public PDF sets, with the same strong coupling and quark masses. The held-out part uses PDF sets from a recent fit released after the code is frozen. The harness compares evolved distributions on a grid, and measures the time per set on one H100 GPU and one 64-core CPU node.
 

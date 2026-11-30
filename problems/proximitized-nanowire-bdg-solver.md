@@ -10,7 +10,6 @@ tags:
 - self-consistency
 - disorder
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Device designers could predict where Majorana phases appear in a real wire with disorder and a self-consistent pairing gap, instead of using a clean-wire guess.
@@ -44,9 +43,7 @@ The task is to build a self-consistent Bogoliubov-de Gennes solver for a disorde
 
 Device designers choosing wire geometry and disorder limits for Majorana experiments would use it on day one to find the field range where the topological phase is expected in their wire.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 A clean wire with a known self-consistent gap is the reference for the pairing test. Disordered wires are compared with a converged reference code on the same inputs, with 100 held-out disorder realisations chosen by the benchmark keepers after the solver is frozen. Reference hardware is one 32-core CPU node. The harness reports the gap error, the field-boundary error and the run time.
 

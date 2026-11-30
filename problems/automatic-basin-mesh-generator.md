@@ -10,7 +10,6 @@ tags:
 - seismology
 - hpc
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A city could model shaking in a new basin model the same day the geology is updated, rather than waiting weeks for an expert to build a mesh by hand.
@@ -45,9 +44,7 @@ The task is to write a mesher that reads a 3D seismic velocity model and topogra
 
 City and regional hazard teams, and engineers designing structures in basins, use shaking simulations to estimate ground motion for a design earthquake. On day one, a team could build meshes for several candidate basin models overnight and compare the predicted shaking across them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of basin models for which expert users have built hand-tuned meshes and run the solver to convergence. Test models are drawn from a withheld set of velocity models that the benchmark keepers generate after the mesher is frozen, so the tool cannot be tuned to them. The harness runs the same solver on both meshes, compares seismograms at surface receivers, and reports element counts and wall time on one 64-core CPU node.
 

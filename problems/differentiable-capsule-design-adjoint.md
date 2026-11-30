@@ -10,7 +10,6 @@ tags:
 - automatic differentiation
 - capsule
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Capsule designers could search shell and drive parameters together, with each run guided by the gradient of predicted yield.
@@ -42,9 +41,7 @@ This problem asks for a gradient-based design tool for capsules, built on a one-
 
 Capsule designers need to explore many shell and drive choices before each campaign. On day one, a team would set up the design problem for a new shell material and get a candidate design overnight, which they then check with a full code.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are optima found by dense grid searches on a public set of one-dimensional capsule design problems, plus finite-difference gradients. A held-out set of design problems is generated with a fixed seed after the tool is frozen, and each optimum is checked against a grid search at the same resolution. The harness counts simulations used.
 

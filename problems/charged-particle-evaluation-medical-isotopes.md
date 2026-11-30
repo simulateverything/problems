@@ -10,7 +10,6 @@ tags:
 - evaluation
 - cross-sections
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Producers could plan the yield of diagnostic and therapeutic isotopes from a cyclotron with an evaluated, uncertainty-tagged cross section, rather than from scattered data.
@@ -35,9 +34,7 @@ Medical isotopes for imaging and therapy are often made in cyclotrons, by bombar
 
 Radiopharmacy and cyclotron production groups would use the evaluation to plan production runs and to set target and beam conditions. On day one, a user looks up the cross section for one isotope and computes the expected yield for a target thickness and beam energy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured production cross sections and thick-target yields for a set of medical isotopes produced by protons, from published experiments. The benchmark fixes the isotopes and the energy range before the freeze. A held-out set of isotopes and measured yields, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports agreement with the measured curves, the band coverage for the yields, and the run time on one 64-core CPU node.
 

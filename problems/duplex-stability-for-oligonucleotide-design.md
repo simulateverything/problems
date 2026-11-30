@@ -9,7 +9,6 @@ tags:
 - primer design
 - thermodynamics
 difficulty: 12
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could check every primer and probe for stability before ordering it, which saves failed reactions and wasted reagent.
@@ -41,9 +40,7 @@ The problem asks for a fast, open predictor that takes a pair of short nucleic a
 
 Molecular biology labs and diagnostic developers check strand stability before they order or run an assay. On day one, a lab would screen a panel of primers and probes and drop the ones with poor predicted stability before any wet-lab test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured duplex free energies and melting temperatures for short DNA and RNA oligonucleotides from published thermodynamic studies. Sequences are held out by sequence family, and a blind set of measurements that were not public at the time the code was frozen gives the final score. The harness reports energy and melting temperature errors, and runtime on one 8-core laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - fabrication
 - full-wave
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could see the likely spread of device performance before a mask is made, and design with margin on purpose.
@@ -44,9 +43,7 @@ The task is an uncertainty method that returns accurate statistics with few full
 
 Metasurface and optics engineers would use this before tape-out to set process tolerances and to see which feature needs tighter control. It turns a vague worry about variation into a number they can act on.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference statistics come from 10⁴ Monte Carlo runs of a fixed full-wave solver, MEEP, for each of 8 metasurface designs. The benchmark keeper creates these after the method is frozen, using random size errors the author never sees. The harness compares the mean and percentile interval, counts the full-wave solves used, and times the 10-parameter study on the stated node.
 

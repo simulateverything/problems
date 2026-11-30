@@ -10,7 +10,6 @@ tags:
 - accretion
 - radiative transfer
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Observers could fit the X-ray spectrum of a black hole binary in seconds, and infer the temperature and size of the hot corona from many observations at once.
@@ -39,9 +38,7 @@ The problem asks for a model that gives the coronal spectrum quickly and matches
 
 X-ray astronomers fit these models to data from black hole binaries and active galaxies. The fitted coronal temperature and size tell them about the physics of the corona. Faster models let them process large archives.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from a public Monte Carlo radiative-transfer approach run on a grid of coronal temperatures and optical depths. A held-out set of parameter values, kept by the benchmark keepers, is used only for the final accuracy check. Recovery tests generate simulated observations with known coronal temperature and check how well the model recovers it. The harness reports the spectral error and the evaluation time on the stated CPU.
 

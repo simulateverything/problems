@@ -10,7 +10,6 @@ tags:
 - neutrino
 - detector
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coherent neutrino scattering experiments could predict their rates for any target material, which would let them choose targets and check the Standard Model prediction more precisely.
@@ -39,9 +38,7 @@ The task is to build a tool that gives the nuclear form factor for any nucleus o
 
 Experimentalists designing coherent neutrino detectors need the cross section for each candidate target material. On day one, a group could enter a list of materials and compare the predicted rates for each.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the measured charge distribution of nuclei from public electron-scattering data, and a Hartree-Fock calculation for 20 nuclei. Fifty fresh nuclei are chosen after the tool is frozen, so the tool cannot be tuned to them. The harness reports the form factor and the cross section against these references.
 

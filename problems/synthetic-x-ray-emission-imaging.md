@@ -10,7 +10,6 @@ tags:
 - tomography
 - plasma
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulated hot-spot and core shapes could be compared with the same X-ray images the cameras record, with the instrument response included.
@@ -39,9 +38,7 @@ This problem asks for an open synthetic X-ray imaging code. It must match a full
 
 Hot-spot and core teams use X-ray images to judge the size and shape of the hot region. On day one, a team would run the code on a simulated plasma and compare the emission size with the one measured by its camera.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are images from a full ray-traced calculation on public camera geometries and filter and detector responses. A held-out set of plasmas is generated with a fixed seed after the code is frozen, and each image is checked against the reference on the same inputs. Measured images from published experiments are used only as a final check.
 

@@ -10,7 +10,6 @@ tags:
 - pulsation
 - machine-learning
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Asteroseismic fits could run on whole catalogues of stars, because the slow mode calculation would be replaced by a lookup that costs milliseconds.
@@ -38,9 +37,7 @@ Stars ring like bells. Their surface shows tiny brightness wiggles that come fro
 
 Asteroseismology groups fitting thousands of red giants from space telescope data need frequencies for every trial model. An accurate emulator lets them run a full Bayesian fit on a laptop instead of a cluster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training models come from GYRE calculations on a grid of stellar models with published physics. A held-out set of models, with parameters drawn from a different random design and computed after the emulator is frozen, forms the test. The harness reports frequency error against GYRE for p and g modes, the fraction of models within the error band, the emulator's flag rate on out-of-range inputs, and timing on one CPU core.
 

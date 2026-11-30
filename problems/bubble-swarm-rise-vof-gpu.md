@@ -10,7 +10,6 @@ tags:
 - gpu
 - two-phase-flow
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers of bubble columns and aerated reactors could check gas holdup and mixing for a new layout before building a pilot plant.
@@ -42,9 +41,7 @@ The ask is a GPU volume-of-fluid simulator that resolves bubbles in a column and
 
 Chemical and biochemical engineers would use it on day one to check whether a column design gives enough gas holdup and mixing. This shortens the design loop, which otherwise depends on pilot columns.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The single-bubble check uses 20 cases against the Clift-Grace-Weber correlation and published rise measurements. The swarm check compares gas holdup with published column data at 10 held-out gas flow rates, not used when the code was tuned. The harness reports the rise velocity error, the holdup error and the wall time on one reference H100 GPU. Cases where the swarm settles into a state that is not comparable are reported separately.
 

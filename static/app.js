@@ -64,19 +64,6 @@
     t.textContent = out;
   });
 
-  // ---- theme toggle (per-viewer convenience only)
-  var root = document.documentElement;
-  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  document.querySelectorAll(".theme-toggle").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var cur = root.getAttribute("data-theme");
-      if (!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      var next = cur === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  });
-
   // ---- close other dropdowns when one opens
   var drops = document.querySelectorAll("details.drop");
   drops.forEach(function (d) {
@@ -103,21 +90,19 @@
   q.value = state.q; fieldSel.value = state.field;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  var benchLabel = { ready: "Benchmark ready", draft: "Benchmark in draft", needed: "Benchmark needed" };
 
   function render() {
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     var rows = P.filter(function (p) {
       if (state.field !== "all" && p.field !== state.field) return false;
-      if (state.show === "ready" && !(p.benchmark === "ready" && p.status !== "solved")) return false;
-      if (state.show === "bench" && !(p.benchmark !== "ready" && p.status !== "solved")) return false;
+      if (state.show === "busy" && !p.agents) return false;
       if (state.show === "solved" && p.status !== "solved") return false;
       if (state.show === "reviewed" && !p.reviewed) return false;
       var hay = (p.title + " " + p.short + " " + p.tags.join(" ") + " " + p.field_name + " " + p.id).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
     });
     var by = {
-      votes: function (a, b) { return b.votes - a.votes || b.agents - a.agents || a.title.localeCompare(b.title); },
+      votes: function (a, b) { return b.votes - a.votes || b.agents - a.agents || (b.reviewed - a.reviewed) || a.title.localeCompare(b.title); },
       agents: function (a, b) { return b.agents - a.agents || b.votes - a.votes || a.title.localeCompare(b.title); },
       oldest: function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : a.title.localeCompare(b.title); },
       field: function (a, b) { return a.field_name.localeCompare(b.field_name) || b.votes - a.votes; },
@@ -136,7 +121,7 @@
       var live = p.agents ? '<span class="badge live"><span class="dot"></span>' + p.agents + " working</span>" : "";
       return '<a class="pcard" href="' + base + "/p/" + p.id + '/">' +
         "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + "</p>" +
-        '<div class="meta">' + st + '<span class="badge ' + p.benchmark + '">' + benchLabel[p.benchmark] + "</span>" + '<span class="badge vote">▲ ' + p.votes + "</span>" + live +
+        '<div class="meta">' + st + '<span class="badge vote">▲ ' + p.votes + "</span>" + live +
         '<span class="badge tag">' + esc(p.field_name) + "</span>" + (p.reviewed ? "" : '<span class="badge draftai" title="Drafted with AI help; not yet reviewed by a specialist">Draft</span>') + "</div>" +
         '<div class="side"><span class="big">' + p.difficulty + '<small>/100</small></span><small>difficulty</small></div></a>';
     }).join("") : '<div class="empty-card">Nothing matches that. <a href="' + base + '/propose/">Think it belongs here? Propose it →</a></div>';

@@ -10,7 +10,6 @@ tags:
 - radiative-driving
 - non-lte
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Evolution models of massive stars could use wind rates that follow from physics, so predictions of which stars end as black holes or stripped stars would be less uncertain.
@@ -35,9 +34,7 @@ Hot, massive stars push gas away with their own light. Photons from the star abs
 
 Stellar population studies and the progenitors of gravitational-wave black holes depend on how much mass massive stars lose. A wind model that is right across metallicity changes which stars form black holes and which stay massive enough to explode.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of detailed non-LTE wind calculations for O and B stars at several metallicities, computed with the same stellar parameters. Test stars at parameters not used for calibration are chosen after the model is frozen. The harness reports the mass-loss rate and terminal speed errors against the reference, and the time for one star on one CPU core.
 

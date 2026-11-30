@@ -10,7 +10,6 @@ tags:
 - atomistic
 - machine learning
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Alloy designers could predict how strong a new multi-element alloy will be from its atomic structure, before casting it.
@@ -42,9 +41,7 @@ The task is a tool that computes the solute-dislocation interaction for a given 
 
 Alloy designers use solute-strengthening models to choose the composition of structural materials. A fast and reliable estimate would let them pick the most promising candidates for testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are density functional theory calculations of the energy of a screw dislocation in a series of small cells with different local compositions. Hold out 40 arrangements not used in fitting. Measured yield stresses from published tests of a five-element alloy at room temperature are the second check.
 

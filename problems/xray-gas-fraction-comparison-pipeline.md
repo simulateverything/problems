@@ -10,7 +10,6 @@ tags:
 - pipeline
 - comparison
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Feedback models could be checked against cluster X-ray data in one step, which would make model comparisons fair across groups.
@@ -39,9 +38,7 @@ The ask: a pipeline that turns simulated halos into the same gas fraction measur
 
 Feedback groups need to compare their models with cluster data in a consistent way. On day one, a team would run the pipeline on a set of simulations and produce the gas fraction plot for a paper.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a hand-checked calculation on the same halos, following the observational definitions in the published cluster papers. Test halos are held out: they come from simulation outputs chosen after the pipeline is frozen. The harness reports the gas fraction difference against the reference, the processing time for 10⁴ halos on one 64-core CPU node, and whether the output is identical for a fixed set of halos.
 

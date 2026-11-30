@@ -10,7 +10,6 @@ tags:
 - model-space
 - nuclear-structure
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users could report a converged energy with a defensible error bar without running the largest model space, which saves most of the compute.
@@ -35,9 +34,7 @@ Ab initio calculations are done in a series of model spaces of growing size, and
 
 Theorists use the converged energy to compare with experiment and with other interactions. On day one, a user runs the tool on a finished model-space series and gets a value with an interval that can go straight into a paper.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from calculations in model spaces large enough to be converged, or from published converged energies for the same interaction. The harness fits the tool on the smaller model spaces, then checks the estimate against the large-space value. Part of the test set is fixed beforehand. A held-out set of nuclei and interactions, chosen by the benchmark keepers after the tool is frozen, is used for the final score. The harness measures error, interval coverage, and run time on a laptop CPU.
 

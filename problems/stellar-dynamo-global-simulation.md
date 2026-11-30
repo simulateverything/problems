@@ -10,7 +10,6 @@ tags:
 - 3d-simulation
 - gpu
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Magnetic cycles and field strengths of stars could be predicted from their rotation and mass, instead of being fitted to activity records.
@@ -35,9 +34,7 @@ The Sun's magnetic field is made by motion inside it. Hot plasma convects in the
 
 Activity cycles of stars affect the habitability of planets, the space weather they produce and their brightness. Predicting these from a physical model would let astronomers estimate them for stars that have not been monitored.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the observed solar cycle and published activity cycle periods of Sun-like stars. Simulations at two resolutions and two numerical schemes give an internal reference for convergence. A rotation rate and stellar model not used to tune the simulation are held out and set after the code is frozen. The harness reports the cycle period, field strength ratios, and wall time for 100 rotations on a 128-GPU node.
 

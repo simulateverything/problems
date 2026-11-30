@@ -10,7 +10,6 @@ tags:
 - variational method
 - cluster
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Excited states, which set optical and transport responses, could be obtained for lattice models too large for exact methods.
@@ -42,9 +41,7 @@ The task is a neural method for the lowest four to six excited states of a Hubba
 
 Those who compute optical and spectroscopic responses for lattice electrons need excited states as input. A reliable neural method would allow response calculations on clusters too large for exact diagonalization.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact diagonalization of a 16-site Hubbard cluster, where the low excited states are known exactly. The benchmark uses parameter values fixed after the method is frozen, and a 24-site cluster with a converged reference held back for the final check. The harness reports the excited-state energy error, the orthogonality, and the wall time for four states on one reference GPU.
 

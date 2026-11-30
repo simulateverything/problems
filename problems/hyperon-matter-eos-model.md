@@ -10,7 +10,6 @@ tags:
 - dense-matter
 - strangeness
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutron star researchers could test whether strange particles appear in the cores of real stars, with a model that matches laboratory hypernuclear data and the largest measured neutron star masses.
@@ -37,9 +36,7 @@ At the densest points in a neutron star's core, neutrons may be joined by heavie
 
 Nuclear physicists and neutron star modellers want to know whether hyperons exist in real stars. On day one, a user runs the model with their own hyperon forces and checks whether the heaviest pulsars are still allowed.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from measured hypernuclear binding energies, and from measured masses of neutron stars and radius inferences from observations. Twenty benchmark hypernuclei and five pulsars form a blind, held-out set kept by benchmark keepers, and the author does not see their values. The harness checks binding energies, the pass test on the heaviest stars and the radius line.
 

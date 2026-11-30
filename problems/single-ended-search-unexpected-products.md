@@ -10,7 +10,6 @@ tags:
 - reaction pathways
 - search
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could test a reactant for unexpected reactions before running an experiment, instead of relying on the products they thought of first.
@@ -45,9 +44,7 @@ Such a search would give experimental chemists a list of plausible surprise reac
 
 Process and safety chemists need to know what a molecule can do under heat or in a mixture before it is scaled up. On day one, a team could search a candidate intermediate for reactions that would produce a hazardous product, and check the most likely ones in the lab.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark is a set of known reactions with unexpected products, collected from published studies before the search is frozen, with reference barriers from high-level calculations. A held-out set of reactants is chosen once by the benchmark keepers and never used in tuning. The harness reports recall, barrier errors and the quantum cost on that set, timed on one 32-core CPU node.
 

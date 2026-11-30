@@ -10,7 +10,6 @@ tags:
 - rheology
 - finite-element
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mission planners could predict which icy moons keep liquid water, and how that heating changes with orbit, before a spacecraft arrives.
@@ -42,9 +41,7 @@ The ask is a solver for tidal heating in layered moons with more realistic rheol
 
 Planetary geophysicists use these heating estimates to decide whether a moon has a liquid ocean and how long it could last. Mission teams use them to choose flyby geometry and to plan measurements of tidal signals.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Analytic solutions for homogeneous Maxwell spheres give exact dissipation values to check the solver. For realistic cases, a reference computation at much higher resolution, with the same physics, gives the target values. The harness runs a set of layered moon models, with viscosity laws in a hidden set kept by the benchmark keepers, and compares dissipated power and tidal Love numbers. Speed is measured on one 32-core CPU node.
 

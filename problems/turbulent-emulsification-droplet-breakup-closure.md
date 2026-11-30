@@ -10,7 +10,6 @@ tags:
 - closure-model
 - mixing
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mixer designers could size a process for a target drop size from a simulation of the whole tank, instead of relying on pilot trials.
@@ -42,9 +41,7 @@ The ask is a breakup closure, fitted to direct simulations of drops in turbulenc
 
 Process engineers designing mixers and homogenisers for food, paint and fuel emulsions would use it on day one to choose impeller speed and tank layout for a target drop size.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of direct numerical simulations of single drops in homogeneous isotropic turbulence, covering a range of Weber numbers and viscosity ratios. Forty held-out conditions are drawn after the closure is frozen and are simulated only for testing. The harness compares breakup frequency and daughter size distributions with these simulations, and reports the cost of one closure evaluation on the reference CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - supernova-remnants
 - transport-equation
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of cosmic-ray origin could include the feedback of accelerated particles on the shock, so that the particle spectrum that reaches Earth is predicted from the remnant's properties.
@@ -35,9 +34,7 @@ Shocks in supernova remnants accelerate charged particles to very high energies 
 
 Teams modelling the origin of Galactic cosmic rays need to know how much energy shocks put into particles, and what spectrum results. A solver that includes feedback gives them spectra tied to the remnant's gas, not to a fixed index.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is kinetic particle-in-cell simulations of strong shocks at several Mach numbers, with published spectral indices and cutoffs. Mach numbers not used in calibration are chosen after the solver is frozen. The harness reports the spectral index and cutoff errors against the reference, and the time for one model on a 32-core node.
 

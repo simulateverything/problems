@@ -10,7 +10,6 @@ tags:
 - optimisation
 - molecular dynamics
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Alchemical campaigns could run on smaller budgets, so more ligands per project could get a free energy estimate.
@@ -45,9 +44,7 @@ The task is to build an open optimiser that chooses window positions from a shor
 
 Teams that run free energy calculations for many transformations on a fixed budget. They use it on day one to plan a campaign, so that more of the budget goes to the ligands that matter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use a set of transformations with dense reference schedules, held out from the optimiser's development. Run a uniform schedule and the optimised schedule with the same total sampling budget, and compare the free energy error against the dense reference. Report the window counts needed for each target accuracy, and time the schedule choice on one CPU node.
 

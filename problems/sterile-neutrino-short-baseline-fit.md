@@ -10,7 +10,6 @@ tags:
 - flux uncertainty
 - anomaly
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The question of whether a sterile neutrino exists could be answered by one consistent fit that includes the flux uncertainties, rather than by comparing experiments one at a time.
@@ -39,9 +38,7 @@ The task is to build a sterile-neutrino fit that combines the short-baseline dat
 
 Neutrino physicists use these fits to judge whether the sterile neutrino explanation is supported by the data. On day one, a group could add its own experiment's likelihood and see how the significance changes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published sterile-neutrino fit of the same short-baseline data. Pseudo-data sets are generated after the code is frozen, and used for the χ² comparison. The harness reports the best-fit parameters, the difference in χ² between the two hypotheses, and the time for one full fit on one 64-core CPU node.
 

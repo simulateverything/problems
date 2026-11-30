@@ -10,7 +10,6 @@ tags:
 - nanoparticles
 - curved-geometry
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Plasmonics researchers could model real, rounded nanoparticles without stair-step errors, so sensor and catalyst designs match what is built.
@@ -47,9 +46,7 @@ The task is a time-domain DG solver for metal nanoparticles with curved boundari
 
 Plasmonics and nanophotonics groups would use this to design sensors and colour surfaces. On day one they could compare curved and flat-faced models of a real particle and see whether the surface details change the answer they need.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The sphere case uses Mie theory, an exact solution, so its error is known without a reference code. The dimer and other curved shapes are checked against a finer mesh of the same solver and against a boundary-element reference. The benchmark keeper generates these on held-out shapes the author never sees, after the code is frozen. Speed is timed on a 32-core CPU node. The harness reports the observed convergence order from three refinement levels.
 

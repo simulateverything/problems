@@ -10,7 +10,6 @@ tags:
 - reaction pathways
 - efficiency
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs with a fixed compute budget could map more barriers per week, since the search would spend its quantum calls where they help most.
@@ -45,9 +44,7 @@ A better scheduler would let a lab map more barriers for the same compute spend.
 
 Groups building barrier databases for kinetics or machine learning training need many barriers for a fixed budget. On day one, a team with two weeks of cluster time could find barriers for twice as many reactions, and so cover more of their reaction class.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark is a set of reactions with reference transition states and barriers from high-level calculations, collected before the scheduler is frozen. A held-out set of reactions is chosen once by the benchmark keepers and not used in tuning. The harness counts how many reactions find the correct saddle point within 50 quantum calls each, compares with a fixed-order baseline, and measures the scheduler's overhead on one 8-core node.
 

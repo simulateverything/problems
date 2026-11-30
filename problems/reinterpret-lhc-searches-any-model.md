@@ -10,7 +10,6 @@ tags:
 - bsm
 - collider
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A theorist could check a new model against the full set of published LHC searches in one run, which would replace weeks of manual checks for each idea.
@@ -42,9 +41,7 @@ The task is to build a tool that takes any new model, runs its events through th
 
 Theorists and phenomenology groups use reinterpretation to decide which new models are still allowed by the searches. On day one, a group could enter a new model and see which searches exclude it, with the results compared to the published limits of the closest model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published efficiency maps and limits of the searches used, which are public for the chosen searches. Two benchmark models are used, and fresh signal points are generated after the tool is frozen, so the tool cannot be tuned to them. The harness reports the agreement of the efficiencies and of the exclusion decisions with the published values.
 

@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - machine-learning
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Groups could produce the large ensembles that strong-force calculations need for a fraction of the cost, and reach finer lattice spacings than today allows.
@@ -45,9 +44,7 @@ The ask is a sampler that gives much shorter autocorrelation times for the topol
 
 Groups that compute hadron masses, decay constants and matrix elements use these configurations as the input to nearly every number they publish. A faster sampler would let them reach finer lattice spacings and larger volumes with the same allocation, and it would shorten the time from a new idea to a usable ensemble.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference ensembles come from standard HMC runs with documented gauge actions, such as the Wilson or Lüscher-Weisz actions, on lattices where prior results fix the expected observables. The held-out part is a set of fresh HMC runs with seeds chosen after the sampler code is frozen. The harness compares topological charge histograms, plaquette and Wilson loop averages, and autocorrelation times. Reference hardware is one H100 GPU. Exactness is checked by reweighting, and speed is measured as wall time per effectively independent configuration.
 

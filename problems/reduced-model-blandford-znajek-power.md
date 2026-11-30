@@ -10,7 +10,6 @@ tags:
 - magnetic fields
 - reduced model
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Population studies of black holes could estimate jet power from spin and field strength in a single line of code, instead of relying on one published fit.
@@ -39,9 +38,7 @@ The problem asks for a reduced model that gives the jet power for any spin and f
 
 High-energy astrophysicists use jet power to predict the radio brightness of black holes in surveys. Population modellers use it to estimate how many black holes produce jets, which feeds into models of galaxy growth.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference powers come from full general-relativistic simulations run by public codes at settings chosen by the benchmark keepers after the model is frozen. These blind settings are never used for calibration. The harness reports the log error on the blind set and the evaluation time on the stated CPU. The analytic check uses the standard split-monopole result.
 

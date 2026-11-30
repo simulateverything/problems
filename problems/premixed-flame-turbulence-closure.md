@@ -10,7 +10,6 @@ tags:
 - premixed
 - les
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could predict flame speed and blow-off limits for a new burner from one set of tests, instead of re-tuning a model for each new geometry.
@@ -40,9 +39,7 @@ The problem asks for a flame-turbulence model that predicts turbulent flame spee
 
 Engine and burner designers, and teams building large-eddy simulation codes. On day one they would use the model to predict flame speed and blow-off limits for a new burner geometry, and to choose which design to build.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from direct numerical simulations of premixed flames at several turbulence levels, and from published measurements of turbulent flame speed on burners. Held-out part: turbulence intensities, Reynolds numbers and pressures not used in fitting, and burner cases kept out of the fitting process until the model is frozen. Reference hardware is a 512-core CPU cluster for the burner case. The harness reports mean flame speed error against both references and the run time.
 

@@ -10,7 +10,6 @@ tags:
 - radiative-zones
 - transport
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar models could include wave-driven mixing and spin transfer in the stable layers of stars, the part that has been left out or tuned by hand.
@@ -38,9 +37,7 @@ Convection stirs the inside of a star, and its edges send waves into the calm la
 
 Models of stellar rotation, chemical mixing and the spin of compact remnants all depend on how waves move angular momentum through a star. A prescription with a physical basis lets population studies predict these properties with fewer free choices.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are 3D simulations of wave excitation at convective boundaries of massive and intermediate-mass stars, run at higher resolution than the 1D model. The calibration uses a subset of the simulated boundaries, and the test uses others, chosen after the prescription is frozen. The harness reports the transport rate ratio and diffusivity profile error against the 3D reference, and the wall time of a 5 M☉ track on one CPU core.
 

@@ -10,7 +10,6 @@ tags:
 - boltzmann
 - batching
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Emulators could be trained on far more models in days rather than months, which makes them more reliable across parameter space.
@@ -45,9 +44,7 @@ The problem asks for a batched solver that computes many CMB spectra at once, to
 
 Teams that build emulators for survey pipelines would use it on day one. Training a neural emulator for a new parameter set needs 10⁵ to 10⁶ spectra, and a batched solver turns months of cluster time into days.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference spectra come from CLASS run at fixed high-precision settings on random ΛCDM models drawn from the training prior before the code is frozen. A held-out set is drawn by the benchmark keepers after freezing, with parameter ranges wider than the training prior. The harness checks each spectrum against the reference and counts failed runs. Throughput is measured on one H100 GPU, and reference spectra are generated on one 64-core CPU node.
 

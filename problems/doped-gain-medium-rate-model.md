@@ -10,7 +10,6 @@ tags:
 - pump-absorption
 - amplifier
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Laser builders could size a pump source and choose a dopant level for a target output power before buying parts or drawing fibres.
@@ -39,9 +38,7 @@ The ask is an open model that solves the population dynamics along a doped fibre
 
 Laser and fibre amplifier engineers would use it on day one. They would enter a dopant level, pump power and length, and get the expected output and pump absorption. They would use it to size the pump laser and pick the fibre length.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured power curves and absorption spectra from published doped-fibre and rod lasers that report their dopant level, length and cross-sections. A set of devices kept as a hidden set by the benchmark keepers, with parameters not released to developers, tests generalization. The harness compares output power and absorbed fraction with the measurements, and times one sweep on a reference laptop CPU.
 

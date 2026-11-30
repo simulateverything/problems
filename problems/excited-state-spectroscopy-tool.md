@@ -10,7 +10,6 @@ tags:
 - variational-method
 - hadrons
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could scan many channels for resonances and check each result against the same error procedure, rather than hand-tuning fits for each channel.
@@ -42,9 +41,7 @@ The ask is a tool that takes a correlator matrix and returns a set of excited-st
 
 Lattice groups use these masses to identify resonances, to compare with experimental spectra and to test quark models. Automated, validated analysis would let them scan many channels quickly and avoid one-off fitting choices that are hard to reproduce.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark creates synthetic correlator matrices with known spectra, operator overlaps and noise levels that mimic realistic lattice statistics. The held-out part is a set of spectra and noise models generated after the tool is frozen. The harness reports the recovered masses against the true values and checks confidence interval coverage on 500 datasets. Reference hardware is a 64-core CPU node. Real lattice correlators from public ensembles are added as a secondary check.
 

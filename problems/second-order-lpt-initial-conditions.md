@@ -10,7 +10,6 @@ tags:
 - n-body
 - cosmology
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations could start closer to the right state, so the first part of each run is less biased.
@@ -42,9 +41,7 @@ The ask: a second-order initial conditions method that uses an exact transfer fu
 
 Groups using simulations for precision analysis need the start of their runs to be accurate. On day one, a team would generate initial conditions with this method for a set of cosmologies and check the early-time spectra.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of N-body runs started at a high redshift with the same seeds, using a validated code. The transfer functions come from a standard Boltzmann code. Test seeds are chosen after the method is frozen. The harness measures the early density field against a reference built with exact transfer functions, and the power spectrum at z = 0 on one 64-core CPU node.
 

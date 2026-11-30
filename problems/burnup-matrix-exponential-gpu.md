@@ -10,7 +10,6 @@ tags:
 - fuel-cycle
 - matrix-exponential
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Fuel designers and waste analysts could track the isotopes in every fuel region over a full cycle, instead of a few representative regions.
@@ -37,9 +36,7 @@ As fuel burns, its isotopes change, and some of them absorb neutrons, which chan
 
 Fuel cycle and waste analysts need the isotopic makeup of fuel regions at the end of each cycle. On day one, a team runs the solver on a core inventory and reads off the isotopes in the discharged fuel.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from an established depletion solver run on fifty fresh burnup problems, generated after the solver is frozen. Benchmark keepers hold back a blind set of these problems, and the author does not see their reference concentrations. The harness compares isotope amounts above the threshold, checks heavy metal conservation, and times 10⁴ fuel regions on one H100 GPU.
 

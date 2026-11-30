@@ -10,7 +10,6 @@ tags:
 - relaxation
 - molecular-dynamics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass scientists could predict how fast a glass will slow down near its glass transition, which controls how it can be processed and how stable it is over time.
@@ -42,9 +41,7 @@ The ask is an accelerated simulation method for the relaxation time of a glass-f
 
 Glass scientists and process engineers who need to know how stable a glass will be over time would use it on day one. They would set a composition and a temperature, read the relaxation time, and decide whether the glass will hold its structure at the use temperature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are relaxation times from long molecular dynamics runs on small systems, which are fully sampled in the range they can reach, and measured viscosity data from published studies of the same glass where available. The benchmark keepers hold back a held-out composition that is not released. The harness reports the agreement with the reference, the extrapolation error on the held-out composition, and the wall time on one H100 GPU.
 

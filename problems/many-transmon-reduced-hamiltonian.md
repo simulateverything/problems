@@ -11,7 +11,6 @@ tags:
 - many-body
 - tensor network
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers and simulation teams could model whole processors with hundreds of qubits, not just small clusters, while keeping the errors known.
@@ -46,9 +45,7 @@ The open problem is a reduction method that takes a chip Hamiltonian and returns
 
 Teams that design processors need to predict how errors spread across a chip. A reduced model with a known error lets them run long-range studies that exact simulation cannot reach, such as scans over frequency plans and crosstalk patterns.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is exact diagonalization or converged time evolution on chains and small lattices of up to 12 transmons, with parameters drawn from a fixed distribution. Larger chips are tested on a separate set of lattices and frequency plans fixed before the method is run. The harness reports the maximum energy error on the small cases, the gate error against full simulation, and the wall time on a 64-core CPU node. The held-out part is a hidden set kept back by the benchmark keepers, and it is generated after the code is frozen.
 

@@ -10,7 +10,6 @@ tags:
 - validation
 - emulator
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulation results could be reported with error bars that mean something, so a difference from experiment can be called real or noise.
@@ -39,9 +38,7 @@ This problem asks for an open framework that calibrates a plasma simulation to p
 
 Plasma simulation teams and validation groups need to say whether a model agrees with experiment. On day one, a team would run the framework on its own transport model and see which inputs the data constrain, and which remain open.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured profiles and scalars from a public set of discharges with stated measurement errors, and simulations of a public transport model over a design of inputs. A held-out set of discharges is chosen with a fixed rule after the framework is frozen, and the intervals are checked against the measured values. The test includes discharges outside the calibration set.
 

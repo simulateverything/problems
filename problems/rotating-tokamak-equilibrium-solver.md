@@ -10,7 +10,6 @@ tags:
 - tokamak
 - mhd
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designs and experiment analyses could include rotation effects in the equilibrium, not only as a correction afterwards.
@@ -39,9 +38,7 @@ The problem asks for a rotating equilibrium solver that matches a reference code
 
 Experiment analysts and designers need equilibria that include rotation, because it shifts the edge and the stability limits. On day one, a team could reconstruct a rotating discharge without a hand correction.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of rotating equilibria from an established code, for benchmark tokamak cases with a range of rotation speeds. A held-out set of cases with new speeds and shapes is generated after the solver is frozen. The harness compares flux surfaces, pressures and axis shifts on that set, and times one solve on one 64-core node.
 

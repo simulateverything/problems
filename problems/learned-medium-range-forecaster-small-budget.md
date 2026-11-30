@@ -10,7 +10,6 @@ tags:
 - compute budget
 - reanalysis
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Universities and national services could train and adapt their own global forecasters, without a large industrial cluster.
@@ -45,9 +44,7 @@ This problem asks for an open global forecaster that matches the three-day skill
 
 Universities and national forecasting services want to adapt global forecasters to their own needs and regions. A reproducible model trained on a modest budget lets them do this without depending on a single company's system.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is ERA5 reanalysis, used as truth on a held-out test period from 2020 to 2022, with the test years kept back from training by the benchmark keepers. The score is the 500 hPa geopotential RMSE at 3 days, compared with the published GraphCast score on the same test set, using the WeatherBench 2 framework.
 

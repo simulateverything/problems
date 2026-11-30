@@ -10,7 +10,6 @@ tags:
 - machine learning
 - polymer melt
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could judge how a new polymer will flow and toughen before making it, since entanglement sets both.
@@ -44,9 +43,7 @@ The task is a predictor that takes a repeat-unit structure and returns the entan
 
 Materials designers use entanglement molecular weight to judge toughness and processing before synthesis. On day one, a predictor lets them shortlist monomers for a target stiffness.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published collection of measured plateau moduli and entanglement molecular weights for many polymers, drawn from the literature. The held-out part is a set of polymer families left out of training, including a backbone family not seen in the training set. The harness compares predicted values with the measured ones and reports prediction time on one laptop CPU.
 

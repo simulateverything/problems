@@ -10,7 +10,6 @@ tags:
 - nonlocal transport
 - reduced model
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hydrodynamic codes could carry the correct heat flow for hot-spot and corona physics, without a full kinetic solve for every shot.
@@ -39,9 +38,7 @@ This problem asks for a model of nonlocal electron heat flux that can be added t
 
 Capsule and corona physics teams use hydrodynamic codes to plan shots. On day one, a team would switch the heat-flux model in its code and check whether the predicted drive and burn history move in the direction the experiments show.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are kinetic Fokker-Planck solutions for steep-gradient test problems and one-dimensional implosions in public papers and public codes. A held-out set of profiles is generated with a fixed seed after the model is frozen, and each one is checked against a kinetic solve. Experimental data are used only as a final check.
 

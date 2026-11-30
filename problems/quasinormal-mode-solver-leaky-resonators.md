@@ -10,7 +10,6 @@ tags:
 - nanophotonics
 - perfectly-matched-layer
 difficulty: 76
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could predict how long a nanoresonator holds light and which mode it uses, from a few computed frequencies instead of a long spectral sweep.
@@ -44,9 +43,7 @@ The task is a solver that finds the lowest quasinormal modes of 3D nanoresonator
 
 Nanophotonics and sensing groups would use a QNM solver on day one to rank resonators by how long they hold light, and to decide which mode to excite. The answer guides the geometry before any fabrication.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The sphere check uses exact Mie theory, and the held-out shapes below are kept back from the author. Silicon nanodisks and other shapes are compared with a converged FEM reference that the benchmark keeper computes for 15 shapes not given to the author, using a fine mesh with perfectly matched layers. The harness matches modes by order and field pattern, then compares complex frequencies and runtime on the stated node.
 

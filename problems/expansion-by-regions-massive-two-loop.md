@@ -10,7 +10,6 @@ tags:
 - massive-particles
 - loop-amplitudes
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Amplitudes in high-energy limits, where some masses are small, could be written as fast series, which gives quick predictions for many kinematic points.
@@ -42,9 +41,7 @@ The ask is an evaluator that generates the regions automatically, sums their con
 
 Expansions of this kind are used to get analytic results in high-energy limits, which show up in Higgs and top quark calculations. A fast and reliable expansion lets groups check and extend the numerical codes they use for these processes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is exact numerical values for a set of two-loop integrals with two or more scales, computed with a high-precision numerical method. The held-out part is a set of integrals and expansion regions chosen after the evaluator is frozen, with the expansion parameter spanning the range where the series is valid. The harness compares expanded and exact values at 500 points and times the evaluation on one core.
 

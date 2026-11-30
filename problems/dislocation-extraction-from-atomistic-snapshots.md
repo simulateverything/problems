@@ -10,7 +10,6 @@ tags:
 - burgers vector
 - image analysis
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could track dislocations through long molecular dynamics runs automatically, rather than by hand, and compare them directly with mesoscale models.
@@ -42,9 +41,7 @@ The task is a robust extraction tool. It should take a snapshot, return a set of
 
 Atomistic modelers use dislocation counts and line lengths to test whether their potentials reproduce known plasticity. A reliable extraction tool gives them those numbers for every snapshot in a run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels come from snapshots of several metals, traced by hand by experts who mark each dislocation line and assign its Burgers vector. Keep 30 snapshots as a blind set held by the benchmark keepers, including at least two temperatures not seen during tuning. Labels are fixed before the tool is run.
 

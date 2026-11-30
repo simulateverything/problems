@@ -10,7 +10,6 @@ tags:
 - unit-cell
 - emulator
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Designers could scan a large library of unit-cell shapes in seconds and run full solves only on the best candidates.
@@ -44,9 +43,7 @@ The task is a surrogate that predicts phase and amplitude for new cell shapes, w
 
 Metasurface designers would use a fast surrogate on day one to screen libraries of cells, then confirm the best few with full-wave runs. The surrogate turns a multi-week scan into an afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference numbers come from full-wave MEEP solves on randomly drawn cells, which also serve as training and validation data. The test set of 2000 cells is generated after the model is frozen by the benchmark keeper, and includes shape families not used in training, such as new polygon types. The harness measures phase and amplitude error and inference time on the stated GPU, and checks the out-of-range flag on cells placed deliberately outside the training range.
 

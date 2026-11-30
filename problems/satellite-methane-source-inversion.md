@@ -10,7 +10,6 @@ tags:
 - atmospheric transport
 - data assimilation
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Methane monitoring could update each month, with regional emission estimates that carry honest uncertainty.
@@ -44,9 +43,7 @@ This problem asks for an inversion code that estimates regional methane sources 
 
 Governments and companies use regional methane estimates to find leaks and track progress on emissions. An open inversion code lets others rerun the estimate with new data and new priors, and see how far the answer moves.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Ground-based column measurements from the public TCCON database are held out of the inversion, and used only to check the posterior concentrations the model predicts at those sites. The forward model and its settings are fixed before testing. The benchmark keepers add a later period of stations after the code is frozen.
 

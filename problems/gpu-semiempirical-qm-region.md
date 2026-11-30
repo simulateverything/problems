@@ -9,7 +9,6 @@ tags:
 - qm/mm
 - quantum chemistry
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme simulations could use quantum forces at every step of a long run, instead of a coarse model, which makes bond-breaking steps far easier to trust.
@@ -44,9 +43,7 @@ The problem asks for a GPU implementation of a semi-empirical quantum method, tu
 
 Computational enzymology groups use these models to run many reaction trajectories and sample reactive shapes. On day one, a team would sample the reaction in a dozen mutants and compare the barriers across the set in a single week.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from range-separated DFT calculations on enzyme-like model reactions, generated with an open code such as PySCF or ORCA at a fixed level of theory. Reactions are held out by reaction class, and a blind set generated after the code is frozen gives the final score. The harness measures reaction-energy error, time per gradient on one H100 GPU, and drift in a short dynamics run.
 

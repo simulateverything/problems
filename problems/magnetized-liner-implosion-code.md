@@ -10,7 +10,6 @@ tags:
 - magnetohydrodynamics
 - implosion
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pulsed-power fusion concepts could be screened with a shared code, so teams compare designs on the same footing.
@@ -42,9 +41,7 @@ This problem asks for an open code that simulates magnetized liner implosions in
 
 Pulsed-power fusion groups need to compare liner and fuel designs before a machine shot. On day one, a team would run a set of liner thicknesses and fuel magnetizations overnight and choose the ones to test on the next machine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are velocity and temperature measurements from published experiments, and yields from a reference multi-physics code on a public set of designs. A held-out set of designs is generated with a fixed seed after the code is frozen, and each one is compared with the reference code on the same inputs. Experimental data are used only for a final check.
 

@@ -10,7 +10,6 @@ tags:
 - error analysis
 - molecular dynamics
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Teams could see which parts of a relative free energy map are unreliable before they spend money acting on them, and rerun only those links.
@@ -47,9 +46,7 @@ The task is to build an open diagnostic that reads the results of a free energy 
 
 Teams that run relative free energy networks for a set of ligands and must decide which results to trust. They use it on day one to choose which links to rerun before reporting potency or making a synthesis decision.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use networks from published relative free energy sets, with each link's result and its stored data, and hold out networks that were not used to set the flag thresholds. Choose a set of links to rerun for a long reference result, held out from the diagnostic's development. Report precision and recall of the flags against the reruns, and time one network on one CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - carbon cycle
 - surrogate
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario studies of ocean carbon, nutrients and oxygen could run hundreds of experiments, instead of a few.
@@ -39,9 +38,7 @@ This problem asks for an emulator of a full set of ocean carbon and nutrient tra
 
 Teams studying how the ocean will take up carbon, and how oxygen and nutrients will change, need many scenario runs. An emulator would let them explore a range of futures and uncertain inputs, and check the full model only at a few points.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is held-out simulation years from the full ocean biogeochemistry model, under a scenario not used for training. The emulator is run for decades and compared with the full model after each decade, including the budgets. The benchmark keepers generate the held-out scenario from the frozen full model.
 

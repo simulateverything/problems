@@ -10,7 +10,6 @@ tags:
 - survey-geometry
 - estimator
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could measure power spectra on real survey footprints for many mock maps at once, which speeds up both pipeline tests and covariance estimates.
@@ -45,9 +44,7 @@ The problem asks for an estimator that corrects for an arbitrary mask quickly, i
 
 Survey teams would use it on day one to measure clustering in their real footprints, and to test their pipeline on mock maps. A fast estimator makes it practical to run the full measurement many times.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference power spectra come from a high-precision estimator on 100 random masks and maps, fixed before freezing. A held-out set of survey-like masks is chosen by the benchmark keepers after freezing, with footprints not seen in tuning. The harness checks bias on 500 Gaussian maps with a known input spectrum, and compares the mask-corrected spectrum with the reference. Timing is measured on one 64-core CPU node at nside = 4096.
 

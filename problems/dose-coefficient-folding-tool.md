@@ -10,7 +10,6 @@ tags:
 - radiation-protection
 - conversion
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Every transport result could be turned into a dose quantity with one checked step, so that dose comparisons between teams use the same conversion.
@@ -37,9 +36,7 @@ Transport codes report particle fluence, which counts particles per unit area at
 
 Radiation protection teams compare transport results against dose limits. On day one, a team folds its fluence spectra with the tool and reports the dose equivalent behind a shield.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from standard folding calculations of reference fluence spectra, using published conversion coefficients. Twenty fresh spectra form a blind set kept by benchmark keepers, and the author does not see their reference doses. The harness compares dose equivalents on that set, tests resampling error, and times 10⁴ spectra on one 8-core laptop CPU.
 

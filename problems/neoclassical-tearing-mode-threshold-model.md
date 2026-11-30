@@ -10,7 +10,6 @@ tags:
 - disruption
 - validation
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Operators and designers could tell in advance which discharges risk island locking, and how much control action buys.
@@ -39,9 +38,7 @@ The problem asks for a model of the locking threshold that uses shared physics t
 
 Operators and control teams use the threshold to decide when to apply control coils or cut the heating. On day one, a team could check a planned discharge against the threshold and adjust the plan before the shot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured island widths and locking events from public discharge data across several devices, with held-out devices chosen and frozen before the model is built. A further set of discharges is generated after the model is frozen. The harness reports the threshold error and the locking classification accuracy on the held-out devices, and times one prediction on one 64-core CPU node.
 

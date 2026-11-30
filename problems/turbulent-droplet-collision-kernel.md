@@ -10,7 +10,6 @@ tags:
 - rain formation
 - closure
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cloud schemes could include the effect of turbulence on rain formation without running a full turbulence simulation.
@@ -39,9 +38,7 @@ This problem asks for a closure that predicts the collision kernel from a few tu
 
 Cloud microphysics teams would use it on day one to add turbulence to bin and bulk schemes. It would show when turbulence matters for rain, which is useful for both models and field interpretation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is direct numerical simulations of droplets in turbulent flow, run over a grid of turbulence strengths and droplet size pairs. The team holds back some turbulence levels and size pairs, generated after the closure is frozen. The harness reports the kernel error on the training grid and on the held-out set, and it times evaluations on one 64-core CPU node.
 

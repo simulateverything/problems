@@ -10,7 +10,6 @@ tags:
 - half-life
 - ode
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could predict which proteins will accumulate or vanish after a gene is switched off, and plan time-course experiments without measuring every protein first.
@@ -39,9 +38,7 @@ The ask is a proteome-wide turnover model that predicts half-lives on held-out p
 
 Proteomics groups and systems biologists would use it on day one. They could predict which proteins will drop after a knockdown or a drug, and check whether an observed delay in protein change is caused by slow turnover or by slow transcription.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public pulse-labelling and proteomics time courses in a human cell line, with proteins split by a random but fixed seed into calibration and held-out sets. A set of proteins from a later study, released after the model is frozen, is kept by the benchmark keepers as a blind test. The harness reports rank correlation, the error in predicted protein change after transcription is cut, and wall time on one 16-core CPU node.
 

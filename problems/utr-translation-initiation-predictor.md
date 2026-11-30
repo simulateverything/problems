@@ -10,7 +10,6 @@ tags:
 - mrna
 - prediction
 difficulty: 47
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Vaccine and mRNA-therapy designers could choose untranslated regions that give a target protein level before building a construct.
@@ -39,9 +38,7 @@ The ask is a predictor that gives the mean ribosome load of a 5′ untranslated 
 
 Designers of mRNA vaccines and therapies would use it on day one to pick untranslated regions that give a target protein level. Academic labs studying translation would use it to propose sequence changes for testing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from public massively parallel translation reporter assays, with sequences split by design library so that related designs stay in the same set. A blind library, designed and measured after the model is frozen, is kept by the benchmark keepers. Start codon use is checked against published ribosome profiling calls on held-out transcripts. The harness reports correlation, start codon agreement and timing on one H100 GPU.
 

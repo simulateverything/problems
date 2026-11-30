@@ -10,7 +10,6 @@ tags:
 - n-body
 - neural-network
 difficulty: 76
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations could be made cheap enough to fill large cosmology parameter grids, which is the main cost in many survey analyses.
@@ -39,9 +38,7 @@ The ask: a learned time-stepping surrogate that keeps particle positions and the
 
 Survey groups need many simulations to map a parameter space. On day one, a team would use this surrogate to fill a grid of cosmologies and compare it with a few full runs to confirm the grid.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training data comes from full N-body runs with seeds chosen before the surrogate is built. Test initial conditions are fresh seeds chosen after the surrogate is frozen, and the reference is a validated full N-body code. The harness reports the 90th-percentile position error, the power spectrum error below 0.5 h/Mpc, and the wall time on one H100 GPU against a full run on the same card.
 

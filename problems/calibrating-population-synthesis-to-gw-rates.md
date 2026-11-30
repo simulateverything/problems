@@ -10,7 +10,6 @@ tags:
 - merger rates
 - bayesian inference
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Binary physics could be fitted to the full set of detections in one run, so that predictions for future detectors come from a model that matches the present catalogue.
@@ -42,9 +41,7 @@ The problem asks for a calibration method that fits population physics to detect
 
 Stellar physicists use the fitted rules to judge which binary channels are realistic. Gravitational-wave teams use the calibrated predictions to plan searches and to interpret new detections.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the published catalogue of detected mergers, with its rates and mass distributions. The benchmark keepers hold back a subset of events, chosen after the calibration method is frozen, and check the predictions on them. The harness reports the agreement with the withheld rates and mass bins, the coverage of withheld counts, and the time for the calibration on the stated CPU node.
 

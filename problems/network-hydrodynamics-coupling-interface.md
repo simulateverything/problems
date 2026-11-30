@@ -10,7 +10,6 @@ tags:
 - simulation
 - multiphysics
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Explosion and merger simulations could include the nuclear energy release and the composition in every cell, so that the heating and element yields come from the same model.
@@ -37,9 +36,7 @@ In an explosion or merger, nuclear reactions release heat and change the composi
 
 Teams that model supernovae and mergers need the element yields and the heating from one consistent model. On day one, a team plugs the interface into its hydrodynamics code and runs a model that reports element yields and energy release together.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a coupled three-dimensional test explosion run with a fully coupled code on a fixed set of initial conditions. Benchmark keepers hold back a blind set of two further test problems that the author does not see. The harness checks energy conservation and element yields on those problems, and it measures the overhead on 512 cores of a CPU cluster.
 

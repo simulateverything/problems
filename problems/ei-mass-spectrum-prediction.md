@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - identification
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Analysts could search a library of candidate molecules for the one whose predicted fragment pattern matches an unknown sample, including compounds that are not in any library.
@@ -42,9 +41,7 @@ The task is to build a model that predicts electron-ionisation spectra from stru
 
 Environmental, forensic and industrial analysts would use it on day one to shortlist candidates for an unknown peak. It turns an unmatched spectrum into a ranked list of structures to confirm with a standard.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured electron-ionisation spectra from public libraries, with spectra normalised by a fixed rule. The benchmark keepers hold out molecules from chemical families absent in training. Candidate lists of decoy structures are generated for each unknown. The harness reports spectrum similarity and the rank of the correct structure on the stated hardware.
 

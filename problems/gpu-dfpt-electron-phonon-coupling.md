@@ -10,7 +10,6 @@ tags:
 - phonons
 - superconductivity
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Screening of conventional superconductors and hydrides could run at several times the current rate on the same hardware, which makes large surveys practical.
@@ -44,9 +43,7 @@ The task is to port the phonon and electron-phonon part of a density functional 
 
 Groups running large superconductivity surveys would use it on day one to get the same coupling inputs faster, so that more compounds can be checked in a given budget.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the CPU run of the existing code on the same test materials with the same settings. The benchmark keepers choose 10 held-out materials after the port is frozen, and both codes are run on the same inputs. Reference hardware is one 32-core CPU node for the reference and one H100 GPU for the port. The harness reports the coupling and frequency errors and the speed-up.
 

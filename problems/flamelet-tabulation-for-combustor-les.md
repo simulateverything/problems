@@ -10,7 +10,6 @@ tags:
 - tabulated-chemistry
 - gas-turbines
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Gas turbine teams could predict pollutant levels in a full combustor at the design stage, instead of relying on rough correlations or rig tests alone.
@@ -40,9 +39,7 @@ The difficulty is that the table must capture how the flame responds to turbulen
 
 Gas turbine and aero-engine designers, and emissions engineers. On day one they would run a combustor with pollutant predictions to compare burner designs and check them against emissions limits before building a rig.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a detailed LES with full chemistry on the same combustor geometry, and from measured exhaust and temperature data in published combustor test studies. Held-out part: one operating point, chosen and frozen before tuning, that is not used to build the table. Reference runs use a CPU cluster. The harness reports mean temperature error, major species error and nitrogen oxide error at the held-out point, and the cost ratio against a non-reacting run.
 

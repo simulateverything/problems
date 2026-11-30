@@ -10,7 +10,6 @@ tags:
 - droplets
 - engines
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engine teams could compare injector nozzle designs in simulation for how well they mix fuel, before ordering hardware.
@@ -40,9 +39,7 @@ The problem asks for a breakup model with physically grounded terms, which predi
 
 Diesel and gasoline engine designers, and injector manufacturers. On day one they would compare nozzle geometries and injection pressures in simulation, and choose which to build and test on a spray rig.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published spray measurements of droplet size and liquid penetration on injector test rigs, and from a high-resolution breakup simulation for selected nozzles. Held-out part: nozzle geometries and injection pressures not used for fitting, chosen and frozen before testing. Reference hardware is a 32-core CPU node for the injection case. The harness reports droplet size and penetration errors on the held-out data and the run time.
 

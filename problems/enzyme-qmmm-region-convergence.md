@@ -10,7 +10,6 @@ tags:
 - qm-mm
 - validation
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enzyme modellers could state how large their quantum region needs to be for a given reaction, and show that the answer is not an artefact of the cut.
@@ -42,9 +41,7 @@ The task is to build a tool that runs a fixed convergence series for an enzyme r
 
 Enzyme modellers would use it on day one to make a model defensible in a paper or a grant. It also tells a group how much cost a given accuracy needs.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are reaction energies from published enzyme studies, and converged quantum-region results from high-level references on a subset. The benchmark keepers hold out enzyme reactions not used in setting the growth rule. The harness reports the energy change at convergence and the flag on the stated CPU node.
 

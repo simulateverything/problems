@@ -10,7 +10,6 @@ tags:
 - scale-aware
 - boundary layer
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models could be run at a range of grid sizes without retuning their boundary layer mixing, which makes resolution tests trustworthy.
@@ -39,9 +38,7 @@ This problem asks for a boundary layer turbulence scheme that scales with the re
 
 Regional modellers and forecast developers would use it on day one to run the same model at several resolutions. It would make it clearer how much of any change comes from resolution and how much from the scheme.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is large-eddy simulations of the same boundary layer cases at several grid spacings, plus coarse runs for comparison. The benchmark keepers hold back a hidden set of cases, generated after the scheme is frozen. The harness reports the heat flux and mixed layer errors at each grid spacing, the surface temperature change between spacings and the cost on one 64-core CPU node.
 

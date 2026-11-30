@@ -10,7 +10,6 @@ tags:
 - new physics
 - couplings
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimental limits on lepton-flavour violation could be turned into limits on a model's couplings in one step, for any model that generates them.
@@ -39,9 +38,7 @@ The task is to build a tool that takes an arbitrary set of couplings and predict
 
 Flavour and model-building physicists use these rates to test models with new lepton couplings. On day one, a group could enter the couplings of a model and see which decay limits it satisfies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published loop-level expressions for the processes, checked against published numerical results. Fresh coupling sets are drawn after the tool is frozen. The harness reports the branching ratios against the reference for each process, and the timing on one 64-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - stellar-interiors
 - numerical-methods
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Stellar evolution codes could mix dozens of species at once, with a guarantee that total mass is conserved, so chemistry errors stop building up over long runs.
@@ -38,9 +37,7 @@ Inside a star, mixing moves chemical elements from one layer to another, and eac
 
 Stellar modellers who track the chemistry of many species, from surface abundances to the products of core burning, need a mixing step they can trust. A solver that conserves mass lets them run long evolution sequences without a hidden leak.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from fine-grid solutions of the same diffusion problems, computed with a much smaller time step. Test problems include stiff mixing between regions with different diffusivities and a moving convective boundary. They are generated after the solver is frozen, so no test case was used in development. The harness reports the total mass drift over the run, the profile error against the fine-grid reference, and wall time on one CPU core.
 

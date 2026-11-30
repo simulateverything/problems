@@ -10,7 +10,6 @@ tags:
 - posterior
 - evidence
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Model comparison, which needs the evidence of each model, could be done for many models in a single study, instead of picking one or two.
@@ -42,9 +41,7 @@ The task is to build a nested sampler that runs on GPUs, computes posteriors and
 
 Model comparison and posterior estimation in phenomenology and cosmology need these fits. On day one, a team could run its high-dimensional fit on the sampler and compare the evidence with its current CPU run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values come from analytic test likelihoods, whose evidence and posterior are known to high precision, and from a long reference run of a standard CPU nested sampler. A fresh set of test likelihoods is generated after the sampler is frozen. The harness reports the log-evidence error and the posterior mean error on each test, and the time for the full fit on one NVIDIA H100 GPU.
 

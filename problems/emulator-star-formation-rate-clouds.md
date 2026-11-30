@@ -10,7 +10,6 @@ tags:
 - emulator
 - galaxy simulations
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy simulations could use a physically calibrated star formation rule for each cloud, instead of a single efficiency set by hand.
@@ -39,9 +38,7 @@ The problem asks for an emulator that predicts the star formation efficiency of 
 
 Galaxy modellers need a physically grounded star formation rule to predict how galaxies grow and quench. Cloud theorists use the same rule to link their simulations to galaxy-scale observations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference efficiencies come from turbulent cloud simulations with star formation run with a public code. The benchmark keepers hold back a set of cloud models, chosen after the emulator is frozen, that are not used in calibration. The harness reports the efficiency error and the fraction of large errors on that set, and times evaluation on the stated CPU core.
 

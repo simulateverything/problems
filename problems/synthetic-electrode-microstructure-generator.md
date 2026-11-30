@@ -10,7 +10,6 @@ tags:
 - tomography
 - statistics
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could generate large sets of realistic virtual electrodes for transport studies, without waiting for scans of each new recipe.
@@ -42,9 +41,7 @@ A working tool would let researchers study how microstructure controls performan
 
 Battery modelers need many realistic structures to test transport codes and surrogate models. On day one, a modeler would generate a set of virtual electrodes with a chosen porosity and particle size, run a transport solver on each, and compare the trends with those seen in measured electrodes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference statistics come from tomography scans of battery electrodes, segmented with a fixed documented threshold. The benchmark keepers hold out a set of scans that are not used to tune the generator. The harness compares two-point correlation functions and tortuosity between generated volumes and these held-out scans, checks overlap and connectivity on every generated volume, and measures generation time on one H100 GPU.
 

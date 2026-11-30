@@ -10,7 +10,6 @@ tags:
 - 2d-hydrodynamics
 - anisotropy
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of rotating massive stars could include the lower mass loss at the poles and the stronger loss at the equator, which changes angular momentum and final stellar spins.
@@ -35,9 +34,7 @@ Fast rotation flattens a massive star, and its surface is hotter at the poles an
 
 Stellar evolution teams that model rotating massive stars need the change in mass and spin across their surface. A tested 2D wind rule would let them include the anisotropy in population grids without running full 2D calculations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of two-dimensional hydrodynamic wind calculations for rotating massive stars at rotation rates up to 80% of breakup, using the same surface temperature and gravity variation. Test rotation rates not used in calibration are chosen after the model is frozen. The harness reports the equator to pole mass-loss ratio, the angular momentum loss error, and the wall time on one H100.
 

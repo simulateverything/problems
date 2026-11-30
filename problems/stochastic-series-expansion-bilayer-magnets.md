@@ -10,7 +10,6 @@ tags:
 - monte-carlo
 - spin-models
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimentalists studying coupled-layer magnets could compare magnetic susceptibility and specific heat with a model at low temperature, without a sign problem.
@@ -41,9 +40,7 @@ The task is to write an expansion code for a bilayer spin model that reports obs
 
 Experimental and theory groups studying coupled-layer magnets would use it on day one to compare measured susceptibility with a model that includes the interlayer coupling.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference values come from a converged run of a trusted Monte Carlo code on the same bilayer models, which are sign-free. The benchmark keepers choose held-out interlayer couplings and temperatures after the code is frozen, and check them with the independent code. Reference hardware is one 16-core CPU node. The harness reports the observable errors, the error-bar coverage on repeated runs and the run time.
 

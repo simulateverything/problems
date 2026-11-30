@@ -10,7 +10,6 @@ tags:
 - kinetics
 - thin-films
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chip and membrane engineers could choose a dose and purge time for a deep trench before running a costly batch, because the model shows where coating will be thin.
@@ -39,9 +38,7 @@ The ask is a simulator that takes a pore shape, a precursor and the pulse and pu
 
 Semiconductor process engineers and makers of filtration membranes would use it on day one. They would enter a pore shape and a pulse time, and read off the dose and purge needed to get an even coating at the bottom.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured growth profiles in trench and pore test structures from published ALD studies, with the geometry and process times recorded. The benchmark keepers hold back a held-out set of chemistries and aspect ratios that is not released.
 

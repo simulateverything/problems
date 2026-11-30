@@ -10,7 +10,6 @@ tags:
 - transfer-learning
 - alloys
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A metallurgist could take a broad atomic model and specialise it to their own alloy in an afternoon, skipping the months of data generation that a model trained from scratch needs.
@@ -47,9 +46,7 @@ The hard part is choosing which structures to compute and how far to move the we
 
 Alloy developers screening new compositions need accurate models quickly. On day one they would fine-tune once per alloy family and run molecular dynamics for phase stability or mechanical properties, without building a new dataset for each composition.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference labels are DFT with the same settings as the general model's training data, for one alloy family such as a ternary titanium alloy, sampled from molecular dynamics and random structures. Fine-tuning uses at most 50 structures, chosen before testing. The blind set of 300 alloy structures and the 20 vacancy and stacking-fault cases are generated after the code is frozen and labelled by the benchmark keepers. A separate check on 100 general structures measures forgetting. Reference hardware is one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - dust-formation
 - cool-giants
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models of the gas and dust that old giant stars return to galaxies could predict their output from first principles, which feeds chemical evolution models.
@@ -35,9 +34,7 @@ Old giant stars on the asymptotic giant branch lose most of their mass in a slow
 
 Chemical evolution models of galaxies and models of dust in the early universe depend on how much dust and gas these stars return. A calibrated wind model makes that return predictable from stellar properties.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are mass-loss rates and outflow speeds of Galactic asymptotic giant branch stars from published CO and infrared observations, with distances and luminosities from parallax. The calibration uses a subset of these stars, and the test uses the rest, chosen after the model is frozen. The harness reports the mass-loss ratio and speed error against the observations, and the wall time of one solution on one CPU core.
 

@@ -10,7 +10,6 @@ tags:
 - correlated metal
 - comparison
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Theory and experiment could be compared at the level of the spectra, with the same resolution and background treatment on both sides.
@@ -42,9 +41,7 @@ The task is a tool that turns a DMFT spectral function into a simulated momentum
 
 Groups who combine DMFT with ARPES data use this step to judge whether a model explains the measured quasiparticle features. A common bridge makes those judgements consistent across studies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from DMFT spectral functions for a two-band model and a reference calculation of the same spectra with the same resolution model. The benchmark uses model parameters fixed after the tool is frozen, and a second set of parameters held back for the final check. The harness reports the peak position and width errors, the intensity error, and the run time for a map on one reference laptop.
 

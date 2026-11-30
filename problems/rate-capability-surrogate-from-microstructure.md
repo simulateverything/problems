@@ -10,7 +10,6 @@ tags:
 - microstructure
 - machine learning
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Electrode designers could score thousands of candidate microstructures in seconds, using a model that stands in for slow transport simulations.
@@ -42,9 +41,7 @@ A working tool would let a designer filter a large set of candidate microstructu
 
 Battery developers compare electrode options before committing to a costly test cycle. On day one, a developer would score a list of candidate coatings with the surrogate, keep the top few, and confirm them with a resolved simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference numbers come from resolved transport simulations on synthetic microstructures produced by a fixed open packing code. Two hundred microstructures are held out and never used for training, and a further set uses particle sizes outside the training range. The harness reports error on both sets and measures prediction time on one laptop CPU.
 

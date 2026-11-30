@@ -10,7 +10,6 @@ tags:
 - markov model
 - trajectory analysis
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rates for protein changes could be reported with trustworthy error bars, so that a predicted rate can be compared with an experimental one without guesswork.
@@ -47,9 +46,7 @@ The task is to build an open rate estimator with error bars that cover the true 
 
 Biophysicists and drug designers who need to compare a simulated rate with an experimental one, or to decide whether a state change is fast enough to matter. They use it on day one to report kinetics that can be defended.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use synthetic Markov chains with known rates, which are fixed before the estimator is written, and hold out a set of chains not used in development. Compute the 95% error interval for each rate and count how often it covers the true value. Time 1,000 trajectories of one microsecond each on one 16-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - simulation
 - fragments
 difficulty: 75
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radiation safety and detector teams could predict the light charged particles from ternary fission, which add to fuel and detector backgrounds.
@@ -37,9 +36,7 @@ Most fissions split a nucleus into two pieces. In a small fraction of events, a 
 
 Reactor and radiation safety teams need the light charged particles from ternary fission, which add to backgrounds and fuel effects. On day one, a team generates ternary events for a shielding or detector response study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ternary fission rates, light particle energy spectra and angular distributions for a few actinides, from public experiments and evaluations. Five nuclei form a blind, held-out set kept by benchmark keepers. The harness compares rates, spectra and angles on that set. It times a fixed sample batch on 64 CPU cores.
 

@@ -10,7 +10,6 @@ tags:
 - reduced-chemistry
 - combustion
 difficulty: 64
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engine designers could find the compression ratio, fuel blend and spark timing that avoid knock before building a prototype engine.
@@ -37,9 +36,7 @@ The problem asks for a knock prediction method, based on reduced chemistry and a
 
 Engine calibration and design teams at vehicle and engine makers. On day one they would test spark timing and compression ratio choices, and select the design with the best efficiency that stays clear of knock.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from measured knock onset in single-cylinder engine tests published in the open literature, and from detailed-chemistry ignition delays computed with a reference code. Held-out part: fuel blends and operating points not used for calibration, chosen and frozen before testing. Reference hardware is a 256-core CPU cluster for the engine cases. The harness reports onset timing error on held-out points and ignition delay error on the chemistry test set.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - alloys
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Casting engineers could predict the arm spacing and the segregation pattern of a casting before the mould is built.
@@ -39,9 +38,7 @@ The ask is a GPU three-dimensional phase-field model of dendrite growth, which r
 
 Foundry and casting engineers would use it on day one. They would enter a cooling rate and an alloy, and read the likely arm spacing and the segregation pattern, to decide the mould design or the cooling plan.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the analytic solvability theory for a single two-dimensional dendrite tip, and measured arm spacings from published casting studies of one alloy. The benchmark keepers hold back a held-out casting study, with its cooling conditions, that is not released. The harness reports the tip error, the spacing error on the held-out study, and the wall time on one H100 GPU.
 

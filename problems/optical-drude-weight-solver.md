@@ -10,7 +10,6 @@ tags:
 - infrared
 - kubo formula
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Infrared measurements of correlated metals could be fitted with one consistent model, so the mass enhancement and the scattering are both pinned down.
@@ -42,9 +41,7 @@ The task is a solver that gives the optical conductivity and the Drude weight of
 
 Infrared spectroscopists use these curves to test whether a model explains their data. A solver that gives both the peak and the tail lets them check a model against the full measured spectrum, not only one feature.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact optical response on a 12-site Hubbard cluster, and from a converged reference on a 2D lattice. The benchmark uses model parameters fixed after the code is frozen, and a second lattice held back for the final check. The harness reports the optical conductivity error, the Drude weight error, and the scan time on one reference node.
 

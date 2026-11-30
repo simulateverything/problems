@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - surrogate-model
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Spectral fitting could run on the full survey in minutes, with error bars that say when the emulator should not be trusted.
@@ -35,9 +34,7 @@ A stellar spectrum depends smoothly on temperature, gravity, metallicity and the
 
 Survey pipelines fit many parameters at once, and each fit calls the spectrum model thousands of times. A reliable emulator makes that fit possible without a cluster, and the error bars tell the pipeline where to distrust the result.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training spectra are computed with a reference synthesis code on a parameter grid. Held-out stars are drawn from a different random design after the emulator is frozen, and some lie outside the training range. The harness reports flux error against the reference, the coverage of the stated uncertainty, and inference time on one laptop CPU.
 

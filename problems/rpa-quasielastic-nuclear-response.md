@@ -10,7 +10,6 @@ tags:
 - neutrino cross section
 - nuclear physics
 difficulty: 62
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cross section predictions for detector materials could include nucleon correlations, which would reduce a major source of model uncertainty in oscillation measurements.
@@ -39,9 +38,7 @@ The task is to build a nuclear response model that includes the correlations for
 
 Neutrino experiments use these cross sections to convert measured events into neutrino energy and flavour information. On day one, a group could compare its cross section model with one that includes the correlations, and see the change in its predicted event rates.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is measured inclusive electron-scattering data on carbon and argon, and a published reference calculation of the neutrino cross section. Ten fresh energy points are chosen after the model is frozen. The harness reports the response against the electron data and the cross section against the reference.
 

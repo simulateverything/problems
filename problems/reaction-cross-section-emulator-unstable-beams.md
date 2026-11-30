@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - surrogate-model
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Planning of rare-isotope experiments and of reaction-based studies could check many isotopes at once, rather than one at a time.
@@ -35,9 +34,7 @@ Total reaction cross sections tell us how likely a projectile is to react with a
 
 Experimentalists planning rare-isotope runs would use it to estimate rates and transmissions before the beam time. On day one, a user enters a list of isotopes and a target, and gets predicted cross sections with intervals.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are measured total reaction cross sections for projectile-target pairs above 100 MeV per nucleon, from published data. The benchmark fixes the training pairs before the freeze, and a held-out set of pairs, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the mean relative error, the interval coverage, and the evaluation time on a laptop CPU.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - free boundary
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coil and shape choices could be screened in bulk, with each equilibrium solved in a fraction of a second.
@@ -39,9 +38,7 @@ The problem asks for a GPU free-boundary equilibrium solver that matches a refer
 
 Tokamak designers and operators screen coil and shape choices with equilibria before every other calculation. On day one, a team could scan a range of coil currents and keep only the ones that give the target plasma shape.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of benchmark tokamak equilibria with published boundaries and profiles, from a CPU free-boundary solver. A second set, with different coil currents and shapes, is generated after the solver is frozen and held out. The harness compares the boundaries and flux profiles on both sets, and times one solve on one H100.
 

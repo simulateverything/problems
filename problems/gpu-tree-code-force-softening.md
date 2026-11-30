@@ -10,7 +10,6 @@ tags:
 - gpu
 - dark-matter
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Cosmologists could run large dark matter boxes on one GPU node and trust the structure inside halos.
@@ -42,9 +41,7 @@ The ask: a GPU tree code with a documented softening rule, force errors measured
 
 Teams building cosmological simulations use this kind of code to produce dark matter halos for every new model. On day one, a researcher would run a set of boxes with different dark energy settings and compare halo profiles across them.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference forces come from a direct-summation code with a fixed, high-precision sum, run on a 64-core CPU node. Test configurations are generated with a random seed chosen after the code is frozen, so the code cannot be tuned to them. The harness reports force error percentiles, timing on one H100 GPU, and halo profile differences against a published reference run with the same initial conditions.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - geant4
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Detector teams could simulate the large sample of events needed for calibration and analysis in days instead of months, and test new detector designs more often.
@@ -40,9 +39,7 @@ When a high-energy particle enters a dense block of material, it creates a showe
 
 Detector teams use simulated showers to calibrate their instruments and to plan new detectors. On day one, a team generates a sample of simulated events for a calibration study and compares the energy response with real data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is Geant4 run with the same geometry and physics list on 2000 fresh electron and photon events, generated after the simulator is frozen. Benchmark keepers hold back a blind set of these events, and the author does not see the reference output. The harness compares cell energies and shower shapes on that set, and times 10⁶ showers on one H100 GPU.
 

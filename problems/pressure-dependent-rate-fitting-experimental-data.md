@@ -10,7 +10,6 @@ tags:
 - experimental data
 - kinetics
 difficulty: 29
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rate expressions for mechanisms could be fitted consistently to measured data, with a stated uncertainty, instead of by hand for each study.
@@ -42,9 +41,7 @@ A consistent fitting method would make published rate expressions more comparabl
 
 Mechanism builders need one rate expression for each important reaction, and it must hold across the conditions of their model. On day one, a modeller could refit a published rate with its uncertainty and see where the old expression would give misleading predictions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses published experimental rate measurements over pressures and temperatures, with the measurements split into a training set and a held-out set chosen once by the benchmark keepers before the method is frozen. The harness reports the held-out errors, the coverage of the stated uncertainties, and the time for one fit on one 8-core node.
 

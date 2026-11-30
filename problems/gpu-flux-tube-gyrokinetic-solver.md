@@ -10,7 +10,6 @@ tags:
 - fusion
 - flux-tube
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scans of heat loss over many plasma shapes and temperatures could run on one workstation, not in a cluster queue.
@@ -45,9 +44,7 @@ The problem asks for a GPU solver for the flux-tube model that reproduces the re
 
 Plasma physicists use flux-tube codes to scan turbulent heat loss across temperature, density and magnetic shape. On day one, a group could run a full scan of a new reactor design overnight and see which settings are worth a full simulation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the Cyclone base case, a standard ion-temperature-gradient test with published GENE and GS2 results, plus the GENE runs on the held-out shaped cases. The shaped cases are generated after the solver is frozen, so they were not used in development. The harness re-runs GENE on the same inputs on a CPU cluster and compares growth rates and time-averaged heat flux.
 

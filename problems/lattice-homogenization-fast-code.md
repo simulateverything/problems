@@ -10,7 +10,6 @@ tags:
 - fuel-assembly
 - cross-sections
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Core designers could generate few-group data for new assembly designs in minutes, and test many designs before a full-core run.
@@ -37,9 +36,7 @@ A full reactor core is far too large to model pin by pin in every design study. 
 
 Core designers need few-group data for each assembly design before a full-core analysis. On day one, a designer generates the data for a new assembly and checks the multiplication factor against the reference.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from detailed transport calculations of assembly designs, using a reference code. Twenty fresh assembly designs form a blind, held-out set kept by benchmark keepers, and the author does not see their reference results. The harness compares the assembly multiplication factor and few-group cross sections on that set, and times one design on an 8-core laptop CPU.
 

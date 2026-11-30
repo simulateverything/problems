@@ -10,7 +10,6 @@ tags:
 - spiking network
 - fast simulation
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could scan thousands of model settings for a brain region in a day, and check only the best few with full spiking simulations.
@@ -45,9 +44,7 @@ A tool that does this lets researchers screen many settings before running the d
 
 Whole-brain modellers and researchers who study epilepsy or sleep rhythms use reduced models to scan parameters. A modeller would use the tool on day one to scan hundreds of coupling settings in an afternoon, and then check the best few with spiking simulations.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is NEST spiking network simulations of published cortical circuit models, run for a fixed simulation length with fixed random seeds. The held-out part is parameter settings, such as input strength, connectivity and delays, chosen by the benchmark keepers after the reduced model is frozen. The harness compares mean rates, oscillation onset and time-course error, and reports runtime on one 8-core laptop CPU.
 

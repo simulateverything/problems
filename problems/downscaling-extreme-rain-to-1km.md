@@ -10,7 +10,6 @@ tags:
 - gpu
 - climate impacts
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Flood and drainage planners could get 1 km extreme rainfall for any scenario in a long climate run, instead of coarse averages.
@@ -42,9 +41,7 @@ This problem asks for a fast downscaling tool, trained on radar and station data
 
 Flood risk studies, sewer design and urban drainage need hourly extremes at fine scale. A downscaling tool that runs across many climate scenarios would let them ask how these extremes change, and where they change most.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is radar-derived hourly rainfall at 1 km, held out by year and by region. The benchmark keepers hold back one region and a set of years that the tool does not see in training, and add them after the code is frozen. Gauge records are used as a further check.
 

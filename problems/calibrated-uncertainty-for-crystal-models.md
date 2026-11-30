@@ -9,7 +9,6 @@ tags:
 - model quality
 - refinement
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Users of crystal structures in drug design could see which parts of a binding site are well defined, and avoid building on the rest.
@@ -44,9 +43,7 @@ The problem asks for a method that takes a deposited crystal structure and its m
 
 Drug design teams use crystal structures to plan ligand changes, and they need to know which atoms in the pocket they can rely on. On day one, a team would check the error estimates for a binding site before choosing which atoms to model a new ligand against.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference errors come from paired structures of the same protein at different resolutions in the wwPDB archive, where the higher-quality structure serves as the reference for the lower one. Pairs are held out by protein family, and a blind set of recent pairs, kept back by the benchmark keepers, gives the final score. The harness reports calibration, interval coverage, and runtime on one 8-core CPU node.
 

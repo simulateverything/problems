@@ -10,7 +10,6 @@ tags:
 - tracking
 - collider
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Searches for long-lived particles and the tagging of heavy flavor jets could use precise decay points in every event, not only in the cleanest cases.
@@ -42,9 +41,7 @@ The task is to build a secondary vertex finder that locates decay points accurat
 
 Heavy-flavor physicists use secondary vertices to tag jets and to find long-lived particles. On day one, a group could run the new finder on its simulated jets and compare the number of correctly found vertices with its current tool.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of simulated jets generated with known decay points, including high-pileup events, generated after the code is frozen. The harness compares the fitted vertex position with the generator truth, and counts the fraction of true secondary vertices that are found with correctly assigned tracks.
 

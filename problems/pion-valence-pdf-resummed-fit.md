@@ -10,7 +10,6 @@ tags:
 - parton-distributions
 - fitting
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The pion's valence quark distribution would be known well enough to test lattice predictions and to inform theory of the strong force at low mass.
@@ -42,9 +41,7 @@ The ask is a fit of the pion's valence distribution that includes resummed Drell
 
 The pion's valence distribution sets the baseline for meson structure. Lattice calculations of the pion's structure are compared with it, and it is used in models of the strong force at low energy.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses published Drell-Yan data sets from pion-induced processes, with a fixed split between fit and test data. The held-out part is a set of data not used in the reference fit, released after the method is frozen. The harness computes χ² on the held-out sets, compares the valence momentum fraction with a reference fit, and records wall time on a 64-core CPU node.
 

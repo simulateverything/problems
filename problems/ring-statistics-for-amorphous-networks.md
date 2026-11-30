@@ -10,7 +10,6 @@ tags:
 - structure-analysis
 - glass
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass modellers could compare the structure of their models with each other and with published analyses, using the same counting rules every time.
@@ -42,9 +41,7 @@ The ask is a tool that counts rings in a bonded network with clear, stated rules
 
 Glass modellers and computational materials researchers would use it on day one. They would load a simulated glass, get the ring distribution with the rules written in the output, and compare it with a published model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are small test networks built with known ring counts, and a published silica model analysed by an independent code, with the rules used recorded. The benchmark keepers hold back a held-out set of models that is not released. The harness reports the exact-count match on the test networks, the agreement on the held-out models, and the time on one 16-core CPU node.
 

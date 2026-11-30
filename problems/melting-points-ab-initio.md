@@ -5,11 +5,10 @@ short: A fully automated pipeline that predicts the melting point of an inorgani
 field: materials
 tags: [phase diagrams, free energy, foundation MLIPs, automation]
 difficulty: 55
-benchmark: needed
 status: open
 unlocks: Phase stability for high-throughput materials discovery, beyond the zero-temperature energies that databases contain today.
 target:
-  - metric: Melting temperature vs experiment, 100 benchmark compounds
+  - metric: Melting temperature vs experiment, 100 reference compounds
     goal: Mean absolute percentage error ≤ 5%
   - metric: Calibrated uncertainty
     goal: ≥ 90% of experimental values inside the reported 95% interval
@@ -40,9 +39,9 @@ Predicting a melting point from scratch sounds simple: heat the crystal in a sim
 
 Foundation machine-learned potentials now cover almost the whole periodic table. This problem asks for the pipeline on top: give it a crystal, get a melting point you can trust, no expert required.
 
-## The benchmark
+## How it gets checked
 
-Status: **needed**. The benchmark needs a list of about 100 compounds with reliable experimental melting points across elements, oxides, halides and intermetallics, a held-out split, and a harness that hands the pipeline only a composition and structure.
+Checking needs a list of about 100 compounds with reliable experimental melting points across elements, oxides, halides and intermetallics, from which checkers draw compounds the author didn’t tune on, handing the pipeline only a composition and structure.
 
 ## Where to start
 

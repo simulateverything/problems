@@ -10,7 +10,6 @@ tags:
 - plasma-physics
 - particle-injection
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The fraction of particles that a shock injects into acceleration could be computed from first principles, which sets the normalisation of cosmic-ray spectra.
@@ -35,9 +34,7 @@ A shock in a plasma with a magnetic field does not form by collisions between pa
 
 Injection sets how much energy cosmic rays take from a remnant. Teams that build cosmic-ray models need the injection fraction as an input, and a code that gives it from first principles removes a free parameter.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a published set of two-dimensional particle-in-cell simulations of quasi-parallel shocks at several Mach numbers and magnetic angles. Parameters not used in calibration are chosen after the code is frozen. The harness reports the injection fraction error against the reference, the energy drift over a run, and the wall time of one run on one H100.
 

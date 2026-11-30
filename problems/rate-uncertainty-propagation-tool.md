@@ -10,7 +10,6 @@ tags:
 - r-process
 - monte-carlo
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Astrophysicists could see which nuclear measurements would most reduce the uncertainty in predicted gold and platinum yields, and direct experiments toward them.
@@ -37,9 +36,7 @@ Many rates in a nucleosynthesis network are not measured. Their values come from
 
 Experimentalists who measure nuclear rates want to know which measurement would reduce the uncertainty most. On day one, a nuclear physics group runs the tool, reads the top rates, and plans a beam experiment around the most influential one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a full Monte Carlo study with a fixed rate set and sampling rule, run with an established open network code on the same scenarios. The author receives the scenarios and the sampling rule, but not the reference widths, which benchmark keepers hold back as a blind set. The harness compares spreads and the top-20 ranking, and times 10⁴ samples on one H100 GPU.
 

@@ -10,7 +10,6 @@ tags:
 - photochemistry
 - automation
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Photochemists could map the routes a light-driven reaction can take in a few hours, instead of weeks of manual searching.
@@ -42,9 +41,7 @@ The task is to write a tool that locates conical intersections automatically for
 
 Computational photochemists and the teams that design light-responsive molecules would use it on day one. It gives a list of candidate funnels to study further with dynamics, and it lets a group compare molecules by the geometry of their funnels.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are conical intersection geometries and energies from published studies of organic molecules. Some molecules are held out and kept blind by the benchmark keepers, including several not in the literature that are checked later by a higher-accuracy method. The harness reports energy agreement and detection rate on the stated CPU node.
 

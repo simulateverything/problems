@@ -10,7 +10,6 @@ tags:
 - statistics
 - measurement
 difficulty: 25
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Published spectra could be unfolded quickly for any model, so theorists could compare their predictions directly with corrected data.
@@ -42,9 +41,7 @@ The task is to build an unfolding method that gives unbiased spectra with correc
 
 Measurement groups publish unfolded spectra, and theorists compare their predictions with them. On day one, a group could unfold its own data with the new method and compare the bins with its current result.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Pseudo-experiments are generated from a known true spectrum and a detector response, with the response generated after the code is frozen. The reference is the generator truth. The harness reports the bias in each bin and the coverage of the 68 % interval over many pseudo-experiments.
 

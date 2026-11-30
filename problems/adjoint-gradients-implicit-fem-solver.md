@@ -10,7 +10,6 @@ tags:
 - sensitivity
 - optimization
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design optimisation could use gradient-based methods on full simulations, so a design can be tuned in tens of steps rather than thousands of trial runs.
@@ -44,9 +43,7 @@ The problem asks for an adjoint implementation for an implicit finite element so
 
 Engineers doing topology and shape optimisation depend on gradients to converge in a sensible number of design iterations. On day one, a designer would plug the adjoint into an optimiser, run it on a bracket or heat sink, and see whether the design converges in tens of steps rather than thousands.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is central finite differences computed with the forward solver, using step sizes checked for convergence. The benchmark uses linear elastic and steady heat models on meshes of several sizes, with 100 inputs each. Fifty parameter settings are held out by the benchmark keepers and released after the code is frozen. The harness compares each gradient entry against finite differences, and records the time for one gradient against one forward solve on a 16-core CPU node.
 

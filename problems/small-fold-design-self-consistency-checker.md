@@ -10,7 +10,6 @@ tags:
 - inverse folding
 - structure prediction
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design teams could run one agreed check on every backbone, so that results from different labs can be compared on equal terms.
@@ -47,9 +46,7 @@ The task is to write one open checker with fixed settings, and to show that it a
 
 Protein designers and the teams that review their work. They use it on day one to filter a batch of backbones, and to report results in a form that other teams can repeat.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Build a labelled set of designed backbones with known outcomes, drawn from published design work and from fresh designs whose structures are fixed before the checker is written. Compare pass and fail calls with the reference protocol. Repeat each run three times with fixed seeds and report the spread of the RMSD. Time one 150-residue backbone on one H100.
 

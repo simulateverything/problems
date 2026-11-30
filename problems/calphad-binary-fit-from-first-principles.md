@@ -10,7 +10,6 @@ tags:
 - dft
 - fitting
 difficulty: 26
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new binary system could get a usable thermodynamic model in a day, which can then feed phase diagram and process calculations.
@@ -45,9 +44,7 @@ The difficulty is choosing how many parameters each phase needs, and keeping the
 
 Groups building thermodynamic databases for alloy design need models for many binary systems. On day one they would fit a new system from first-principles data and use it in a phase diagram calculation for the first design study.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 DFT energies with fixed settings come from pure elements, ordered compounds and disordered structures. Measured liquidus and solidus points for 15 binary systems from the literature are used as the external reference, with 15 further systems held back by the benchmark keepers and revealed after the procedure is frozen. The mixing-enthalpy check uses 100 structures generated after the code is frozen. Reference hardware is one 16-core CPU node.
 

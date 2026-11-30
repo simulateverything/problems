@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - multi-device
 difficulty: 68
-benchmark: needed
 status: open
 reviewed: false
 unlocks: A new tokamak could start with a working emulator on day one, instead of waiting years for its own training data.
@@ -39,9 +38,7 @@ This problem asks for emulators pre-trained on several tokamaks that adapt to a 
 
 New tokamak projects and smaller devices lack the data to train their own emulators. On day one, a team would adapt the emulator to its first few shots and see which operating points it can already predict, and which need more data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are profile and scalar outputs from public discharges on several tokamaks, with each device's geometry and heating listed. Held-out devices are chosen with a fixed rule after the pre-training recipe is frozen, and the adapted emulator is checked against a reference model trained on the held-out device's full data.
 

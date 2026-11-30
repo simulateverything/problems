@@ -10,7 +10,6 @@ tags:
 - storms
 - weather model
 difficulty: 33
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Regional studies of storms could run at full resolution over a whole season, not only in short cases.
@@ -42,9 +41,7 @@ This problem asks for a faithful GPU port of a kilometre-scale storm model. It s
 
 Regional climate and weather scientists would use it on day one to run storm-resolving experiments for whole seasons. Better statistics on storms would support studies of extreme rain and flood risk.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the original CPU model run on a set of regional cases with fixed forcing and initial conditions. Two cases are kept back: a hidden 40-day case generated after the port is frozen, and a different season. The harness compares the rainfall and updraft statistics against the reference and times the 40-day case on one H100 GPU. It also checks that two runs with the same inputs give identical output.
 

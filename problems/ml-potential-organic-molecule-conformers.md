@@ -10,7 +10,6 @@ tags:
 - energies
 - force field
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Conformer searches for drug-like molecules could be run with near-quantum energies on a laptop, replacing crude force fields for ranking shapes.
@@ -45,9 +44,7 @@ Such a model would let chemists sort conformers with near-quantum energies in se
 
 Medicinal chemists need to know which shape a candidate molecule adopts when it binds a protein. On day one, a team could rank a library of conformers for a lead molecule and choose which shapes to pass to docking or to a quantum calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from coupled cluster CCSD(T) single points on conformers generated before training is frozen. A held-out set of molecules and geometries is chosen once by the benchmark keepers and never shown to the model. The harness reports energy-difference and force errors on that set and times one evaluation of a 50-atom molecule on a laptop CPU.
 

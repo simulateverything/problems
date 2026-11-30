@@ -10,7 +10,6 @@ tags:
 - pocket
 - scoring
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Pockets could be prepared on the fly for many targets at once, which helps when a screen runs against a set of protein structures.
@@ -45,9 +44,7 @@ The task is to write a GPU grid generator that gives the same maps as the refere
 
 Structure-based drug groups that dock against many protein structures or many pockets. They use it on day one to prepare a screen against a set of structures without waiting on the setup step.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use pockets from experimental structures and hold out a set that was not used during development. The reference grid generator is run on the same inputs, and grid values are compared at each point inside 10 Å of the pocket. The test set is fixed before the GPU code is frozen. Time one 30 Å box on one H100 and report the median over all pockets.
 

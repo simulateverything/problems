@@ -10,7 +10,6 @@ tags:
 - classification
 - electronic-structure
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could screen large lists of compounds for topological bands before running expensive surface or transport calculations.
@@ -41,9 +40,7 @@ The task is to write a classifier that takes a compound's symmetry group and ban
 
 Materials scientists searching for new topological compounds would use it on day one to sort candidates, so that surface and transport calculations are run only on the likely cases.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published topological classification of known compounds, which is treated as the ground truth. The benchmark keepers choose 50 held-out compounds after the classifier is frozen, and check the labels against the published records. Reference hardware is one 8-core CPU node. The harness reports the label agreement, the run time and the fraction of automatic labels.
 

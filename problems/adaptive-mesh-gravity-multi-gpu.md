@@ -10,7 +10,6 @@ tags:
 - amr
 - n-body
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Dense regions of a box could be resolved on a single multi-GPU node, which would let small groups run zoomed studies without a cluster.
@@ -41,9 +40,7 @@ The ask: an AMR gravity solver that runs on eight GPUs in one node, keeps force 
 
 Groups studying the inner structure of galaxy clusters and halos need resolution in a small region of a large box. On day one, a researcher would set up a zoomed run around one halo and compare its profile with a particle run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a uniform fine-grid run on the same cells, computed on a larger allocation. Test problems use fixed initial conditions with seeds chosen after the code is frozen. The harness reports force errors in dense cells, wall time on one node with 8 H100 GPUs, parallel efficiency from 1 to 8 GPUs, and the halo profile against a particle run.
 

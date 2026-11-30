@@ -10,7 +10,6 @@ tags:
 - high-accuracy
 - electronic-structure
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Benchmark makers could produce reference binding energies for many solids, which would let other, cheaper methods be checked against them.
@@ -42,9 +41,7 @@ The ask is a faster quantum Monte Carlo workflow for solid cohesive energies, wh
 
 Benchmark groups and developers of cheaper electronic structure methods would use it on day one. They would generate reference cohesive energies for a list of solids, and test their cheaper methods against those numbers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured cohesive energies from published thermochemical compilations for simple solids, and quantum Monte Carlo results on the same cells from an established reference workflow. The benchmark keepers hold back a held-out set of 20 simple solids that are not released. The harness reports the error against experiment, the agreement with the reference workflow, and the cost on one H100 GPU.
 

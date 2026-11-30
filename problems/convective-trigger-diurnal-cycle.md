@@ -10,7 +10,6 @@ tags:
 - convection
 - climate models
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Models would show the right timing of afternoon storms, which matters for rain totals and for the heat that land stores at night.
@@ -42,9 +41,7 @@ This problem asks for a convective trigger that puts the afternoon peak of rain 
 
 Climate and weather modellers use the daily cycle as a test of their convection. Getting it right also affects heat exchange between land and air, and so near-surface temperatures and heat extremes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is gridded observed composites of the daily rainfall cycle over land regions, along with the model's own standard runs. The benchmark keepers hold back a hidden set of regions and seasons, and the trigger is frozen before they run. The harness reports the peak timing error and the amplitude error over the hidden regions, and the global run time on one 64-core CPU node.
 

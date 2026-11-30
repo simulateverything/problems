@@ -10,7 +10,6 @@ tags:
 - model comparison
 - ultrafast
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Experimental groups could test several physical models on the same trace, and see which ones the data support.
@@ -42,9 +41,7 @@ The toolkit is a practical aid. It does not replace theory, but it makes the lin
 
 Groups that run ultrafast experiments need to compare models on their traces. A shared toolkit gives consistent fits, and makes it harder to report a relaxation time that the data cannot support.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from synthetic traces generated from known models with known noise, plus a set of published pump-probe traces with the model choices reported by the original authors. The benchmark uses synthetic parameters fixed after the code is frozen, and a second set of public traces held back for the final check. The harness reports the recovered times, the model agreement, and the fit time.
 

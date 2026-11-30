@@ -10,7 +10,6 @@ tags:
 - statistics
 - cosmology
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Survey analyses could get reliable error matrices from a few hundred simulations instead of many thousands, which cuts the cost of every new data vector.
@@ -42,9 +41,7 @@ The problem asks for a covariance estimator that gives accurate error bars from 
 
 Survey analysts would use it on day one to set up a covariance for a new data vector. Fewer simulations means a covariance can be built for each variation of the analysis, not only for the baseline.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference covariances come from 10⁵ simulations for each of 20 test cosmologies, with the cosmologies fixed before freezing. A held-out set of cosmologies and data vectors is chosen by the benchmark keepers after freezing. The harness compares the covariance diagonal, counts the simulations used, and checks the effect on parameter widths in a Fisher forecast. Timing is measured on one 64-core CPU node.
 

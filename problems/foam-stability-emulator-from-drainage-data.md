@@ -10,7 +10,6 @@ tags:
 - machine-learning
 - stability
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Formulators could screen hundreds of surfactant mixtures in minutes, and send only the best few to the slow simulator or to the lab.
@@ -39,9 +38,7 @@ The ask is a trained emulator, with its training data and method, that predicts 
 
 Formulation chemists would use it on day one to shortlist surfactant blends before running slow simulations or lab tests. It turns a months-long search into a question of days.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated slow foam drainage and coarsening simulator. Training data comes from a fixed design of parameter sets. The held-out test has 500 parameter sets, drawn after the emulator is frozen, with a few deliberately outside the training range. The harness reports the error in log half-life, the ranking of the top 10 mixtures, and the prediction time on the reference laptop. Out-of-range cases are scored separately, and must be flagged.
 

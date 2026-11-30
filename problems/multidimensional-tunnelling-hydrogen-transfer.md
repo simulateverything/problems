@@ -10,7 +10,6 @@ tags:
 - transition state theory
 - kinetics
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rate constants for hydrogen-transfer steps, which are often dominated by tunnelling at low temperatures, could be predicted without a separate fit for each reaction.
@@ -42,9 +41,7 @@ A dependable correction would let kinetics modellers include tunnelling in every
 
 Combustion and atmospheric modellers use rate constants for hydrogen transfer in almost every mechanism. On day one, a modeller could correct the rate constants in a mechanism for low-temperature ignition and see how much the predicted ignition delay changes.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference rate constants come from published experimental measurements for hydrogen-transfer reactions, and reference tunnelling factors come from converged multidimensional calculations, both collected before the correction is frozen. A held-out set of reactions is chosen once by the benchmark keepers and kept out of tuning. The harness reports the rate and tunnelling errors on that set and times one correction on one 8-core node.
 

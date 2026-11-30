@@ -10,7 +10,6 @@ tags:
 - multireference
 - automation
 difficulty: 65
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Anyone could run a multireference calculation on a new metal complex without first learning which orbitals to include, which is now the main barrier.
@@ -45,9 +44,7 @@ An automatic choice would let inorganic chemists explore many complexes without 
 
 Catalyst designers working on iron, cobalt or manganese complexes need to know which spin state is lowest. On day one, a team screening a series of cobalt catalysts could rank their spin states without a separate expert study for each one.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference answers come from expert-chosen active spaces on a set of transition-metal complexes, with their spin-state orderings published before the method is frozen. A held-out set of complexes is chosen once by the benchmark keepers and never used to tune the selection rule. The harness compares spin-state orderings and energy gaps on that set, and it times runs on one 32-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - subgrid
 - galaxies
 difficulty: 74
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Galaxy surveys that measure cold gas could be compared with simulations directly, which would test how stars form in the models.
@@ -39,9 +38,7 @@ The ask: a cold gas and molecular hydrogen model that runs in a 50 Mpc box, matc
 
 Teams studying how galaxies use their gas need the cold phase right. On day one, a group would run a box with this model and compare the molecular gas in its galaxies with survey data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The targets are published, measured values from public surveys of molecular and atomic gas in galaxies. Test boxes use seeds chosen after the model is frozen. The harness reports the molecular mass offsets for galaxies above 10⁹ solar masses, the offsets in the molecular gas and star formation relation, and the time for 1000 steps of a 50 Mpc box on one H100 GPU.
 

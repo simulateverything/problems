@@ -10,7 +10,6 @@ tags:
 - climate
 - epidemiology
 difficulty: 58
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Local health teams could see weeks ahead when weather is favouring mosquito growth in their district, and time spraying and clinic staffing to match.
@@ -41,9 +40,7 @@ The problem asks for a weather-driven simulator that tracks mosquito life stages
 
 District health offices and vector-control teams plan spraying, testing capacity and public messaging weeks in advance. On day one, a team would feed the latest weather forecast and recent case counts into the model, then decide which districts to prepare for a rise in cases.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark combines public gridded weather reanalysis, national dengue surveillance counts and measured mosquito trap records from several regions. Models are fitted on earlier seasons only. The held-out seasons, and a set of districts left out of fitting, are chosen and kept by the benchmark keepers, and their data are released only after the code is frozen. The harness reports forecast error, trap-count correlation and wall time on a 16-core CPU node.
 

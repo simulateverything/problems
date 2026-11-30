@@ -10,7 +10,6 @@ tags:
 - excited-states
 - automation
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Multireference calculations on organic chromophores and transition-metal complexes could be set up in minutes by someone who is not a specialist in the method.
@@ -42,9 +41,7 @@ The task is to write a selector that proposes an active space from orbital and o
 
 Computational chemists who study light absorption in organic dyes and metal complexes would use it on day one. It lets a student set up a hard calculation without a specialist, and it gives a reproducible choice that a group can record in a paper.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are excitation energies from published CASPT2 or NEVPT2 calculations with expert-chosen active spaces, plus regenerated reference runs for molecules not in the literature. The held-out set is kept by the benchmark keepers and includes molecules added after the selector is frozen. The harness reports energy error and agreement with the expert choice on the stated CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - basis sets
 - fitting
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Calculations on molecules with heavy metals or lanthanides could run without a costly all-electron treatment, opening up catalyst and materials design for those elements.
@@ -45,9 +44,7 @@ The result would let researchers study heavy-element catalysts and materials wit
 
 Organometallic and materials chemists who work with heavy metals need reliable core potentials before they can run any calculation. On day one a group making a new gold catalyst could use an open set to model its reaction without building their own fit.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from four-component relativistic all-electron calculations that are generated before the fits begin, using public settings. A held-out set of diatomic and small hydride molecules is chosen once by the benchmark keepers and never shown to the fitting process. The harness reports bond length and energy errors on that set, and it times a 100-atom calculation on one 16-core CPU node.
 

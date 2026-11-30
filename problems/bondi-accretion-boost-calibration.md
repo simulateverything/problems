@@ -10,7 +10,6 @@ tags:
 - calibration
 - subgrid
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Black hole growth in large boxes would follow a rule that is calibrated and checked, not one chosen by eye.
@@ -42,9 +41,7 @@ The ask: an accretion rule with a calibrated boost that matches high-resolution 
 
 Black hole growth drives much of the feedback in large simulations. On day one, a team would run a box with this rule and compare the black hole masses with a published relation to see what the galaxies are doing.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a set of high-resolution runs of isolated halos that resolve the gas near the black hole, using seeds chosen after the rule is frozen. The black hole mass relation comes from public galaxy catalogs. The harness reports the accretion rate offset, the mass relation offset in a 100 Mpc box, and the wall time on one 64-core CPU node.
 

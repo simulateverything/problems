@@ -10,7 +10,6 @@ tags:
 - ckm element
 - heavy quark
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The magnitude of the CKM elements from inclusive decays could be fitted with a consistent theory prediction, which would sharpen the test of quark mixing.
@@ -39,9 +38,7 @@ The task is to build a tool that predicts the inclusive semileptonic decay rate 
 
 Flavour physicists use these predictions to extract the magnitude of a CKM element, which is needed to test quark mixing. On day one, a group could feed in its input values and see the predicted rate with its corrections.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the published calculation of the inclusive rate and the spectrum moments, and the reference expansion for the moments. Fresh sets of heavy-quark inputs are drawn after the tool is frozen. The harness reports the rate against the published value and the moments against the reference expansion.
 

@@ -10,7 +10,6 @@ tags:
 - localized electrons
 - density functional theory
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials and catalysis teams could describe reduced and oxidized metal sites in oxides with one standard functional and a correction whose error they can estimate.
@@ -45,9 +44,7 @@ A general correction would let materials and catalysis teams model many oxides w
 
 Catalysis and battery researchers use oxides whose metal sites change oxidation state during reaction. On day one, a team studying a cobalt oxide catalyst could check whether a proposed reaction step is favourable with an energy they can defend.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference band gaps, reaction energies and magnetic states come from published high-accuracy and experimental data for a set of transition-metal oxides, collected before the correction is frozen. A held-out set of oxides is chosen once by the benchmark keepers, and their reference values come from multireference cluster calculations. The harness reports the errors and the magnetic state accuracy, and it times one 100-atom run on one 32-core CPU node.
 

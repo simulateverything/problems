@@ -10,7 +10,6 @@ tags:
 - electron correlation
 - strong correlation
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could run near-exact calculations on strongly correlated molecules and know the size of the remaining error, instead of guessing from a convergence trend.
@@ -45,9 +44,7 @@ With a trustworthy error bar, a chemist can stop when the answer is good enough 
 
 Theoretical chemists use selected methods as reference values to test cheaper approximations. On day one, a group developing a new density functional could use the method to produce an exact-quality energy for a stretched molecule and check their functional against it.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from full configuration interaction on small molecules, run before the method is frozen. A held-out set of larger molecules with strong correlation is chosen once by the benchmark keepers, and their reference energies come from converged extrapolation published before the test. The harness records the energy error, whether each error bar covers the true error, and the wall time on one 64-core CPU node.
 

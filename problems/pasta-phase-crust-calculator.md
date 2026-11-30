@@ -10,7 +10,6 @@ tags:
 - nuclear-matter
 - simulation
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Neutron star transport and oscillation models could use the actual pasta structure, rather than assuming a uniform crust.
@@ -37,9 +36,7 @@ Deep in a neutron star's crust, nuclei are squeezed until they merge into rods, 
 
 Neutron star researchers working on crust transport and oscillations need the structure of the crust for each dense-matter model. On day one, they run the calculator on a model and use the phase boundaries in a transport calculation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from published pasta calculations for a set of dense-matter models, and from full three-dimensional runs for a few cases. Thirty fresh models form a blind, held-out set kept by benchmark keepers, and the author does not see their reference shapes. The harness checks phase boundaries, conductivities and the lowest-energy shape on that set, and times one model on one H100 GPU.
 

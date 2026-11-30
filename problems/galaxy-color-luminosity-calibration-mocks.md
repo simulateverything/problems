@@ -10,7 +10,6 @@ tags:
 - galaxy-surveys
 - statistics
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Mocks would reproduce the colour and luminosity statistics that selection depends on, so analyses that cut on colour would be tested against realistic galaxy populations.
@@ -39,9 +38,7 @@ The problem asks for a calibration method that brings a mock's luminosity functi
 
 Survey teams building mocks for selection-dependent analyses would use it on day one. Matching the colour distribution means the mock selects the same galaxies as the survey, which is needed to test analysis choices fairly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference statistics come from a public survey catalog with luminosity functions and colour distributions in 10 redshift slices, fixed before freezing. A held-out set of selection cuts is chosen by the benchmark keepers after freezing, with cuts not used for calibration. The harness compares the luminosity function, colour distribution and number counts after selection. Timing is measured on one 64-core CPU node for a mock of 10⁸ galaxies.
 

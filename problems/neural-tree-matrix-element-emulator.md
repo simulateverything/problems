@@ -10,7 +10,6 @@ tags:
 - neural-networks
 - event-generation
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Event weights for many-jet processes would cost a small fraction of the exact calculation, which speeds up generation for high-multiplicity samples.
@@ -42,9 +41,7 @@ The ask is an emulator for a 2 → 7 QCD process that reproduces the exact squar
 
 Many-jet samples are needed for background estimates in searches and for studies of QCD radiation. Cheaper matrix elements would let groups generate these samples with more events.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the exact tree-level squared matrix element for a 2 → 7 QCD process, computed with an established generator at fixed scales. The held-out part is a set of phase-space points from a region not used in training, chosen after the emulator is frozen, including soft and collinear configurations. The harness compares predicted and exact values, checks the cross section of a weighted sample, and times evaluation on one core of a 64-core CPU node.
 

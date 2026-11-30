@@ -10,7 +10,6 @@ tags:
 - subgrid
 - gravitational-waves
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Black hole merger rates from simulations could be compared with gravitational wave catalogs on equal terms.
@@ -39,9 +38,7 @@ The ask: a sub-grid rule for dynamical friction and mergers that matches a high-
 
 Gravitational wave studies need merger rates from models, and the rules here set them. On day one, a team would use this rule to predict the merger rate in a box and compare with the rate from a separate model.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a high-resolution simulation that resolves each black hole's orbit within one halo, using seeds chosen after the rule is frozen. The harness reports the merger rate error per unit volume, the fraction of black holes that reach the centre within 1 Gyr, and the overhead of the merger step on one 64-core CPU node.
 

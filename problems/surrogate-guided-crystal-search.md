@@ -10,7 +10,6 @@ tags:
 - search
 - active-learning
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Structure searches could cover many more candidates for the same quantum budget, which makes unusual compounds practical to search.
@@ -47,9 +46,7 @@ The difficulty is to balance exploring new structure types with exploiting what 
 
 Teams searching ternary compounds for new electrolytes or ceramics need many candidates for each composition but cannot afford thousands of relaxations. On day one they would run the loop on a composition of interest and get a ranked shortlist for experiment.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The benchmark uses 30 ternary compounds with known measured or published lowest-energy structures, and DFT settings fixed in advance. The surrogate is tested on candidates that it did not see during training, with errors compared against DFT. The benchmark keepers hold back 10 compounds, revealed after the method is frozen. Reference hardware is one H100 GPU for the surrogate and a CPU cluster for DFT.
 

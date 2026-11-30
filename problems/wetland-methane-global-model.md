@@ -10,7 +10,6 @@ tags:
 - satellite
 - process model
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Methane budgets and climate models could use wetland emissions that respond to flooding and temperature, instead of fixed maps.
@@ -42,9 +41,7 @@ This problem asks for a process-based wetland methane model driven by satellite 
 
 Methane budgets and climate projections need wetland emissions that respond to a warming climate. A reusable model that runs globally, with clear links to flooding, lets researchers test scenarios and explain their differences.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Held-out sites are eddy-covariance and chamber flux records from public databases, not used in tuning. The model is driven by the same satellite flooding and reanalysis forcing at each site. Some sites and years are held out by the benchmark keepers and added after the code is frozen.
 

@@ -10,7 +10,6 @@ tags:
 - shells
 - collapse
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Quality teams could scan every shell coming off a production line and reject the ones whose shape puts them at risk, before a loaded test.
@@ -39,9 +38,7 @@ The ask is a surrogate that predicts collapse loads from scanned imperfections, 
 
 Quality and design engineers in aerospace and tank manufacturing would use it on day one. They would scan a batch of shells, get a collapse estimate for each, and flag the outliers for a closer look before a proof test.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Training shapes come from fine-mesh nonlinear shell runs in a reference code. The held-out set is generated after the model is frozen and is kept by the benchmark keepers. Real test data come from published test series of cylinders with measured scans and collapse loads. The harness reports the mean absolute error on the held-out set, the fraction of test cylinders within 10 %, and the inference time on one reference laptop CPU.
 

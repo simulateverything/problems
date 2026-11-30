@@ -10,7 +10,6 @@ tags:
 - steel
 - microstructure
 difficulty: 18
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rolling mill engineers could pick a rolling schedule that gives the grain size they need, and check it on a laptop before a trial on the mill.
@@ -39,9 +38,7 @@ The ask is a fast cellular automaton that takes a rolling schedule and a steel g
 
 Rolling mill metallurgists would use it on day one. They would set a planned schedule, see the grain size it gives, and change the waiting time between passes to reach the target before a trial rolling run.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured recrystallized fractions and grain sizes from published laboratory tests on hot-rolled steel samples, with schedules listed. The benchmark keepers hold back a held-out set of schedules for one steel grade, which is not released. The harness reports the fraction error, the grain size error on the held-out set, and the time on one laptop CPU.
 

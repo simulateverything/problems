@@ -10,7 +10,6 @@ tags:
 - dense cores
 - magnetic fields
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Simulations of collapsing cores could include the correct level of field-gas coupling in every cell, which decides whether a disk forms and how big it becomes.
@@ -39,9 +38,7 @@ The problem asks for a reduced chemical model that gives the ionisation fraction
 
 Star-formation theorists use these fractions to decide how strongly magnetic fields brake collapsing cores. The result feeds into predictions of disk size and of how often binaries form.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference abundances come from full chemical network runs at matched conditions, using public reaction data. A set of densities, temperatures and cosmic-ray rates is held back by the benchmark keepers, chosen after the reduced model is frozen. The harness reports the maximum relative error on that set and the evaluation time on the stated CPU core.
 

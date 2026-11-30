@@ -10,7 +10,6 @@ tags:
 - quadrature
 - hybrid functionals
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Hybrid density functional calculations on drug-sized molecules could run at the same speed as Hartree-Fock on a single graphics card.
@@ -45,9 +44,7 @@ With this in place, hybrid functional calculations would be as quick to run as H
 
 Drug discovery and materials groups use hybrid density functionals for most of their energies. On day one, a team could run a B3LYP single point on each conformer of a 150-atom candidate and rank them the same afternoon.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies come from the CPU grid integration in a trusted code, for the same functional, grid and basis, produced before the port is frozen. A held-out set of molecules is chosen once by the benchmark keepers. The harness compares total energies and gradients where they are available, then times one B3LYP single point on a 150-atom molecule on one H100 GPU and on one 32-core CPU node.
 

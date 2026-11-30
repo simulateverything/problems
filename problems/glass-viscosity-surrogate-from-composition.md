@@ -10,7 +10,6 @@ tags:
 - melts
 - oxide-glass
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Glass manufacturers could check the melting and forming temperatures of a new recipe on a computer, before a furnace trial.
@@ -39,9 +38,7 @@ The ask is a surrogate that takes an oxide glass composition and returns the vis
 
 Glass makers for containers, displays and fibre would use it on day one. They would enter a candidate recipe, read the working and melting temperatures, and decide which recipes to test in the furnace.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured viscosities of oxide glass melts from published compilations, with the method and the temperature range recorded. The benchmark keepers hold back a held-out set of glass families that is not released. The harness reports the viscosity error and the working temperature error on the held-out families, and times one prediction on a laptop CPU.
 

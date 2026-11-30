@@ -10,7 +10,6 @@ tags:
 - uncertainty
 - tokamak
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Scenario searches could cover thousands of discharge plans, with each one flagged if its prediction is uncertain.
@@ -39,9 +38,7 @@ This problem asks for an emulator of a zero-dimensional scenario model that matc
 
 Scenario planners search thousands of discharge plans to find fusion-power targets that fit the machine limits. On day one, a team would run the emulator over a grid of plans and send only the ones with a wide interval for a detailed check.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are outputs from the reference zero-dimensional model on a public set of discharge plans. A held-out set of plans is generated with a fixed seed after the emulator is frozen, and each one is checked against the reference model. The test covers plans near the limits of the machine.
 

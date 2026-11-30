@@ -9,7 +9,6 @@ tags:
 - shape
 - structure modelling
 difficulty: 45
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could turn a cheap chemical probing experiment into a three-dimensional model of their RNA, without a full structure study.
@@ -44,9 +43,7 @@ The problem asks for a method that takes an RNA sequence and its probing reactiv
 
 RNA biology labs use probing to study how a regulatory RNA changes shape in the cell. On day one, a lab would run probing on a wild-type and a mutant RNA and compare the two models to see which region has changed shape.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are public chemical probing datasets with known reference structures for the same RNAs, drawn from published probing studies. RNAs are held out by family, and a blind set of recent probing experiments, held back by the benchmark keepers, gives the final score. The harness reports the correlation with measured reactivities, base-pair F1, and runtime on one 16-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - free surface
 - coupling
 difficulty: 66
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Thin-film and micro-pillar studies could be simulated with the true surface effects, so that the size dependence of strength is predicted rather than fitted.
@@ -42,9 +41,7 @@ The task is to build a coupled code that handles free surfaces correctly. It mus
 
 Micro-mechanics researchers use these codes to interpret pillar and thin-film tests. A coupled tool lets them tell apart surface effects from bulk hardening before they design new tests.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Image stresses are checked against analytic solutions for simple geometries at 20 dislocation positions. Flow stress is compared with published compression data for micro-pillars of a copper-like metal at several sizes, with 2 sizes held out from calibration. Experimental data must be fixed before the simulations are compared.
 

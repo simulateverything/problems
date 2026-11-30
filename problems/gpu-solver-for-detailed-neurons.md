@@ -10,7 +10,6 @@ tags:
 - compartmental model
 - numerical solver
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs could run thousands of detailed neuron models in parallel on one workstation, which makes large circuit studies affordable.
@@ -47,9 +46,7 @@ A working tool would let a lab simulate many detailed cells at once on one machi
 
 Neuroscientists who build detailed models of cortex or of insect circuits need to run many cells together. A lab studying how dendrites process input would use the solver on day one to test hundreds of morphology and channel variants overnight.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference traces come from NEURON, run in double precision on a fixed set of published morphologies and channel models taken from public model databases. The benchmark uses held-out current and synaptic stimulus protocols, such as steps, ramps and short pulses, which the developer does not see until the code is frozen. The harness reports voltage error per compartment, spike time error and wall time on one H100 GPU.
 

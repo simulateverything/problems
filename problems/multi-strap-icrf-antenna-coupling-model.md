@@ -10,7 +10,6 @@ tags:
 - heating
 - reduced model
 difficulty: 34
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Antenna phasing and power sharing could be chosen by calculation for each plasma, not by a manual search on the machine.
@@ -39,9 +38,7 @@ The problem asks for a fast coupling model for a multi-strap antenna that predic
 
 Heating teams choose phasing and power for every discharge. On day one, an operator could find a better phasing for the planned density in minutes, and avoid a loss of coupling during the shot.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is coupled power fractions and optimal phasings from a full-wave antenna code for a set of plasma densities and phasing settings. The held-out plasma and phasing cases are generated after the model is frozen. The harness compares coupled power and the phasing choice on that set, and times one phasing scan on one laptop CPU.
 

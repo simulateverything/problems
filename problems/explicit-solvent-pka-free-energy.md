@@ -10,7 +10,6 @@ tags:
 - enhanced-sampling
 - acidity
 difficulty: 60
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists designing drugs and catalysts could predict the protonation state of a candidate at body or reaction pH, before making it.
@@ -42,9 +41,7 @@ The task is to build a workflow that predicts pKa for drug-like acids and bases 
 
 Medicinal chemists would use it on day one to find the charge state of a candidate at physiological pH. Catalysis chemists would use it to compare proton-transfer steps in different solvents.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured pKa values from the published literature and public chemistry databases, for drug-like acids and bases. The benchmark keepers hold out a set of molecules that does not overlap with the tuning set. The harness reports pKa error on held-out molecules and the run time on one H100 GPU.
 

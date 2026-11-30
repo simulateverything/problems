@@ -10,7 +10,6 @@ tags:
 - finite size
 - critical point
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Phase diagrams of new models could be sketched quickly from simulation snapshots, then checked with careful methods.
@@ -42,9 +41,7 @@ The task is a classifier that is trained on labelled snapshots, tested on held-o
 
 Those who map phase diagrams for new models, and who want a fast first pass before careful work, use classifiers to sketch the boundaries. A tested classifier gives a starting point they can trust.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from exact labels for the one-dimensional transverse-field Ising chain, where the critical coupling is known. The benchmark uses coupling values and system sizes fixed after the classifier is frozen, and a second set of snapshots held back for the final check. The harness reports the label accuracy on held-out data, the critical coupling error, and the inference time on one reference GPU.
 

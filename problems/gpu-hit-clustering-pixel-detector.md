@@ -10,7 +10,6 @@ tags:
 - tracking
 - reconstruction
 difficulty: 15
-benchmark: needed
 status: open
 reviewed: false
 unlocks: The first reconstruction step in a silicon tracker could run on the same GPU as the track fit, with no copy of the raw data back to a CPU.
@@ -42,9 +41,7 @@ The task is to write a GPU clustering code that matches the reference on fresh s
 
 Tracking software engineers in detector collaborations use this step for every event. On day one, a team could run the GPU clustering in place of its CPU step and compare the cluster lists event by event.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a standard CPU pixel clustering code, run on simulated events generated after the code is frozen, including events at 200 pileup vertices. The harness counts the clusters that agree with the reference on pixels and position, and reports the fraction matched.
 

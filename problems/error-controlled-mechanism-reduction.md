@@ -10,7 +10,6 @@ tags:
 - flames
 - error-control
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could run flame simulations with detailed chemistry in engine and burner design, rather than relying on crude models that skip most of the chemistry.
@@ -42,9 +41,7 @@ The task is to build a reduction tool with an error control that guarantees a st
 
 Combustion engineers and gas-turbine designers would use it on day one to run flame and ignition simulations in models that include detailed chemistry. Research groups would use it to test ideas about the full mechanism faster.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured ignition delays from published shock-tube and rapid-compression experiments, and measured laminar flame speeds from published flame studies. The benchmark keepers hold out a set of conditions that were not used in the reduction. Errors are measured against the full mechanism run on the same conditions. The harness reports the errors and the size reduction.
 

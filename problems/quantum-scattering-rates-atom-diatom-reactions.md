@@ -10,7 +10,6 @@ tags:
 - rate constants
 - gas phase
 difficulty: 85
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Rate constants for small gas-phase reactions could be computed from the potential energy surface alone, including quantum effects that simpler theories miss.
@@ -45,9 +44,7 @@ A fast and reliable code would let combustion and atmospheric groups check the r
 
 Atmospheric and combustion theorists use exact dynamics to test simpler rate theories. On day one, a theorist could compute the thermal rate for a key elementary step on a new surface and use it as the reference for a cheaper approximate method.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference probabilities and rates come from converged quantum scattering calculations and experimental measurements on published atom-diatom reactions, collected before the code is frozen. A held-out set of reactions is chosen once by the benchmark keepers. The harness compares the state-resolved probabilities and thermal rates on that set, and times one thermal rate on one 32-core CPU node.
 

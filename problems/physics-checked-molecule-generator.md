@@ -9,7 +9,6 @@ tags:
 - 3d shape
 - strain energy
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Design teams could fill their screening pipeline with new candidates that are physically sensible, instead of many that fall apart when modelled in 3D.
@@ -44,9 +43,7 @@ The problem asks for a generator that proposes new drug-like molecules and a fas
 
 Medicinal chemistry teams use generators to widen the set of structures they consider. On day one, a team would generate a batch of candidates around a lead series and send the physically checked ones to a docking or property step.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference strain values come from quantum-chemical conformer calculations on generated molecules, made with an open code such as xtb or a DFT code at a fixed level of theory. Training uses public molecule collections, and the final check runs on a blind set of molecules generated after the code is frozen. The harness reports the fraction that pass the strain check, novelty against a fixed reference library, and runtime on one H100 GPU and one 16-core CPU node.
 

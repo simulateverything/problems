@@ -10,7 +10,6 @@ tags:
 - fracture
 - finite elements
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coating lines could be set up to avoid cracks and delamination the first time they run a new recipe, which cuts scrap and lost production time.
@@ -42,9 +41,7 @@ A working tool would let a coating line set its speed and drying zones to avoid 
 
 Coating engineers set drying profiles and coating thickness for every new electrode recipe. On day one, an engineer would test a set of drying profiles in the model and keep the ones that stay below the crack threshold, which narrows the trial runs on the line.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference thresholds come from a finite-element fracture model with a fixed open implementation, run on 40 drying conditions chosen and kept by the benchmark keepers. The 40 conditions form a blind set, generated after the solver is frozen and not disclosed until then. The harness reports threshold error and classification accuracy on this set, and measures the run time for a 1 m coating on one 32-core CPU node.
 

@@ -10,7 +10,6 @@ tags:
 - separation
 - mesh
 difficulty: 48
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Aerodynamic and building-wind engineers could run one hybrid model across a design study, trusting that a mesh change does not move the separation point.
@@ -42,9 +41,7 @@ The task is to design a hybrid switch that depends on the flow, not the grid, so
 
 Vehicle and aircraft aerodynamicists and wind engineers use hybrid runs to predict separated flow. On day one they would use a mesh-independent hybrid to compare design variants without redoing the study whenever the mesh is refined.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from a published measured dataset on a three-dimensional hill with separation. One hill geometry or Reynolds number is held out and is run by the benchmark keepers after the code is frozen. The harness reports reattachment error and the change in separation point across a refinement pair. Speed is measured on one 64-core CPU node.
 

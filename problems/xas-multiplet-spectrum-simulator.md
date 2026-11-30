@@ -10,7 +10,6 @@ tags:
 - spectroscopy
 - local electronic structure
 difficulty: 38
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Oxidation states and local symmetry in oxides could be read from measured spectra with a shared, tested model.
@@ -42,9 +41,7 @@ The task is a simulator that takes an ion, its oxidation state and its local sym
 
 Chemists and materials scientists use these spectra to identify oxidation and coordination in oxides, including catalysts and batteries. A shared simulator makes those identifications reproducible.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from reference multiplet calculations for a d4 and a d6 ion in octahedral symmetry, and from measured spectra of five standard oxides with published peak assignments. The benchmark uses ions and symmetries fixed after the simulator is frozen, and a second set of oxides held back for the final check. The harness reports the peak position and intensity errors, the assignment agreement, and the run time on one reference laptop.
 

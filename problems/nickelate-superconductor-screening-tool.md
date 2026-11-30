@@ -10,7 +10,6 @@ tags:
 - electronic-structure
 - materials-discovery
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Materials groups could rank new nickelate structures for superconducting potential before synthesis, which is slow and costly for these compounds.
@@ -44,9 +43,7 @@ The task is to build a screening tool that takes a nickelate structure, computes
 
 Synthesis chemists and materials physicists working on nickelates would use it on day one to choose which new structures to make, from a long list of possibilities.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the reported superconducting or non-superconducting status of 30 nickelate compounds from the published literature. The benchmark keepers choose the held-out set after the tool is frozen, and the reference band features come from a converged calculation with the same settings. Reference hardware is one 32-core CPU node. The harness reports the classification accuracy, the feature error and the run time.
 

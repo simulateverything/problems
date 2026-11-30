@@ -10,7 +10,6 @@ tags:
 - iron
 - alloys
 difficulty: 72
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Magnetic steels and magnets could be simulated at high temperature, where magnetism and atomic motion affect each other, instead of treating magnetism as frozen.
@@ -47,9 +46,7 @@ The challenge is that the magnetic signal is subtle and the reference calculatio
 
 Researchers designing steels and magnetic alloys need to know how magnetism and lattice motion interact at service temperatures. On day one they would use the potential to map magnetic transition temperatures across a set of alloy compositions.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference energies and forces come from spin-polarised DFT with fixed settings, for bcc iron, cobalt and nickel structures with several magnetic arrangements, and from molecular dynamics at high temperature. The measured Curie temperature of iron and measured thermal expansion are external checks. The blind set of 500 Fe-Co-Ni structures is generated after the code is frozen and labelled by the benchmark keepers. Reference hardware is one H100 GPU for the potential and CPU nodes for DFT.
 

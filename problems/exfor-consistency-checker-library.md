@@ -10,7 +10,6 @@ tags:
 - validation
 - cross-sections
 difficulty: 20
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Each new library release could be checked against the full set of measurements in minutes, which catches errors before they reach users.
@@ -35,9 +34,7 @@ Evaluated nuclear data libraries are large, and each release changes thousands o
 
 Data evaluators and library maintainers would use the checker before each release. On day one, a user checks a new evaluation for one nucleus and gets a list of points to review.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are the compiled measurements for a set of target nuclei, and the discrepancies reported in a published validation of a library. The benchmark fixes the target set and the matching rules before the freeze. A held-out set of evaluations, chosen by the benchmark keepers after the freeze, is used to check precision, with a human reviewer confirming the flags. The harness reports precision, the number of flags, and the run time on one laptop CPU.
 

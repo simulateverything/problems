@@ -10,7 +10,6 @@ tags:
 - generalisation
 - protein dynamics
 difficulty: 70
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Enhanced sampling could be set up for a new protein without hand-picking the distances that describe its motion, which is often where projects stall.
@@ -47,9 +46,7 @@ The task is to build an open method that learns a collective variable for a new 
 
 Groups that want to run enhanced sampling on a protein for which no good variables are known. They use it on day one to get a starting set of variables, which they then check and refine.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Use proteins with known end states and reference barriers, and hold out whole families that are absent from training. For each protein, learn the variable from short unbiased simulations, then compare the barrier with the reference. Recover the timescale from a Markov model of unbiased simulations and compare it with the reference. Report results per family.
 

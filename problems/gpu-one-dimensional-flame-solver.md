@@ -10,7 +10,6 @@ tags:
 - chemical-kinetics
 - laminar-flames
 difficulty: 28
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chemists could screen hundreds of fuel mechanisms overnight and keep only those that predict flame speeds well, before any turbulent simulation is run.
@@ -37,9 +36,7 @@ The problem is to write an open solver that finds the flame speed and profiles f
 
 Fuel chemists and combustion model developers. On day one they would rank a new fuel mechanism by how well it predicts flame speeds over a range of mixtures, and find which reactions need better rate data.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from Cantera, run on the same mechanism and transport data. Held-out part: 500 conditions of pressure, temperature and mixture ratio, chosen and frozen after the solver is written, including lean and rich mixtures not in the development set. Reference hardware is one laptop CPU for the single flame and one H100 GPU for the sweep. The harness reports the largest relative flame speed difference and whether each flame converges.
 

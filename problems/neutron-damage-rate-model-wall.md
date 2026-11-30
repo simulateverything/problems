@@ -10,7 +10,6 @@ tags:
 - fusion
 - wall
 difficulty: 35
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Component designers could compare damage rates for each wall and divertor design, and plan replacements from the numbers.
@@ -39,9 +38,7 @@ This problem asks for a damage-rate model that uses a particle transport calcula
 
 Component designers need damage rates to choose materials and set replacement intervals. On day one, a team would run the model on two divertor designs and see which one has the lower damage rate at its hottest tile.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are displacements per atom from a reference transport and damage calculation on a public set of spectra and component geometries. A held-out set of spectra and geometries is generated with a fixed seed after the model is frozen, and each is checked against the reference calculation on the same inputs.
 

@@ -10,7 +10,6 @@ tags:
 - gpu
 - clouds
 difficulty: 24
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Developers of fast radiation codes could test them against a photon-level reference on every change.
@@ -39,9 +38,7 @@ This problem asks for a photon transport code on a graphics card. It should matc
 
 Radiation developers would use it on day one to test their fast codes, and cloud physicists would use it to measure how much 3D cloud structure changes reflected sunlight.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is an established Monte Carlo radiation code run on a set of cloud fields with different shapes, water contents and sun angles. A hidden set of cloud fields, generated after the GPU code is frozen, is held back by the benchmark keepers. The harness reports the flux error on the hidden fields, the energy conservation error and the wall time for 10⁶ photons on one H100 GPU.
 

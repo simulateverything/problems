@@ -10,7 +10,6 @@ tags:
 - measurement
 - sampling
 difficulty: 42
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could check many properties of a prepared quantum state with far fewer runs, so state checks would cost less machine time.
@@ -39,9 +38,7 @@ The task is to build a method that chooses measurement bases adaptively, using t
 
 Teams that prepare entangled states on quantum hardware need to check fidelity, correlations and other properties after each change to a circuit. A method that needs fewer shots lets them run more checks per day. It also helps quantum chemists who want to estimate energies from measured states.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The test set is 12-qubit states generated from random circuits and from noisy versions of known target states, with 100 random observables for each state. The exact expectation values are computed with a state-vector simulator on one large-memory node. The state and observable seeds are held back until the code is frozen. The harness reports the relative error and the shots used for each method. Timing is measured on one 64-core CPU node.
 

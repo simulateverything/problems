@@ -10,7 +10,6 @@ tags:
 - kinetics
 - open source
 difficulty: 52
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Kinetic models could cover many more reactions in a family without a full calculation for each, with checks that show where the estimate is weak.
@@ -42,9 +41,7 @@ An open tool with honest flags would let modellers fill their mechanisms with es
 
 Mechanism builders fill most of a large mechanism with estimates, and the weak ones decide the final prediction. On day one, a modeller could run the tool on a new family, see which estimates are flagged, and calculate only those barriers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The training set is a set of reactions with calculated or measured rates, collected before the tool is frozen. A held-out set of reactions in the same families is chosen once by the benchmark keepers, along with reactions the tool should flag as outside the reliable range. The harness reports the rate errors, the flagging accuracy, and the run time on one 8-core node.
 

@@ -10,7 +10,6 @@ tags:
 - coupled-channels
 - reaction-theory
 difficulty: 55
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Breakup reactions of loosely bound nuclei could be modelled quickly for many targets and energies, which makes fits and predictions practical.
@@ -35,9 +34,7 @@ Some projectiles, such as the deuteron, break apart easily when they hit a targe
 
 Reaction theorists and experimental groups using light loosely bound beams would use the solver to interpret elastic and breakup measurements. On day one, a user computes the deuteron elastic cross section at one energy and compares it with a measured data set.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values are converged continuum-discretized calculations for deuteron scattering on a few targets at fixed energies, from an established code. The benchmark fixes the targets and energies before the freeze. A held-out set of targets and energies, chosen by the benchmark keepers after the freeze, is used for the final score. The harness reports the cross-section differences, the convergence in the continuum basis, and the GPU run time on one H100.
 

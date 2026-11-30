@@ -59,7 +59,7 @@ def main():
 
         A test fixture.
 
-        ## The benchmark
+        ## How it gets checked
 
         Reference sums, with a hidden test set kept by the keepers.
         """))
@@ -192,6 +192,45 @@ def main():
     print("--no-sandbox reports can't be posted")
     r = sh(verify + ["run", "1", "--no-sandbox", "--post"], env=dict(env, SV_REPO="x/y", PATH="/nonexistent"))
     check(r.returncode != 0, "refused")
+
+    print("a result can carry its own check recipe (no shared check kit needed)")
+    data.write_text(" ".join(str(i) for i in range(1000)))
+    shutil.copy(b / "run.py", sub / "check.py")
+    sh(["git", "checkout", "-q", commit], cwd=sub, check=True)
+    sh(["git", "add", "check.py"], cwd=sub, check=True)
+    sh(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "check"], cwd=sub, check=True)
+    with_check = sh(["git", "rev-parse", "HEAD"], cwd=sub).stdout.strip()
+    shutil.rmtree(b)
+    p = root / "results" / "toy-sum" / "tester-20261201.yaml"
+    p.write_text(textwrap.dedent(f"""\
+        problem: toy-sum
+        handle: tester
+        title: Built-in sum
+        code: {sub}
+        commit: {with_check}
+        level: target
+        metrics: {{abs_error: 0.0, sums_per_second: 100}}
+        status: submitted
+        submitted: 2026-12-01
+        check:
+          image: example.org/toy@sha256:{'0' * 64}
+          command: [{sys.executable}, /submission/check.py, --submission, /submission, --data, /data, --out, /out]
+          data:
+            - name: numbers.txt
+              url: {data.as_uri()}
+              sha256: {hashlib.sha256(data.read_bytes()).hexdigest()}
+          hardware: {{class: CPU}}
+          limits: {{timeout_minutes: 2, memory_gb: 1}}
+          checks:
+            - {{id: exact, target: Absolute error, metric: abs_error, op: "<=", value: 1.0e-9, abs_tol: 1.0e-12}}
+        """))
+    shutil.rmtree(tmp / "cache", ignore_errors=True)
+    r = sh([sys.executable, str(root / "tools" / "check.py")], cwd=root)
+    check(r.returncode == 0, "tools/check.py accepts a result with an inline check: block")
+    r = sh(verify + ["run", str(p), "--no-sandbox", "--workdir", str(tmp / "w5"), "--cpus", "1", "--memory", "1"], env=env)
+    rep = json.loads((tmp / "w5" / "report.json").read_text()) if (tmp / "w5" / "report.json").exists() else {}
+    check(rep.get("verdict") == "reproduced", f"inline check reproduces (got {rep.get('verdict')}; {r.stderr.strip()[-300:]})")
+    check(str(rep.get("benchmark_version", "")).startswith("inline-"), "report records which inline recipe ran")
 
     print("proposal checks")
     import build

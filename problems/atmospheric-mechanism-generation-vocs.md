@@ -10,7 +10,6 @@ tags:
 - oxidation
 - air-quality
 difficulty: 46
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Air-quality modellers could include the products of many more emitted compounds in their models, instead of leaving most of them out.
@@ -42,9 +41,7 @@ The task is to build a tool that generates atmospheric oxidation mechanisms for 
 
 Air-quality agencies and atmospheric chemists would use it on day one to add missing compounds to models, and to test which emitted molecules matter most for ozone.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are measured oxidation products and ozone formation from published smog-chamber experiments on organic compounds. The benchmark keepers hold out compounds not used in tuning the rules. The harness reports product recall and the ozone error on the stated CPU node.
 

@@ -11,7 +11,6 @@ tags:
 - chip design
 - qubit frequency
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Chip designers could screen thousands of layouts in an afternoon and send only the best few to slow electromagnetic solvers.
@@ -46,9 +45,7 @@ The open problem is a model that learns the mapping from layout geometry to qubi
 
 Chip design teams and groups building small processors use frequency estimates on every layout revision. A fast, reliable estimate lets them pick qubit positions and junction sizes before they order a fabrication run. Each fabrication run is costly, so better early screening saves months.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference frequencies come from converged full electromagnetic simulations of transmon layouts, using a well-known open solver or a commercial one run under documented settings. The training set uses one family of layouts. The held-out set is a separate family of layouts with different qubit spacing, pad shapes and resonator lengths, generated after the model code is frozen. The harness reports mean absolute error and the 95th percentile of the error, and the time per prediction on a 16-core CPU node.
 

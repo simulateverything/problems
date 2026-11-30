@@ -10,7 +10,6 @@ tags:
 - parallel-computing
 - performance
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Labs without GPU clusters could run million-atom simulations of alloys with accurate potentials, so their choice of model would not depend on which hardware they can reach.
@@ -47,9 +46,7 @@ The main work is in neighbour handling, data layout and communication between no
 
 Groups with CPU-only university clusters that study alloys, ceramics or grain structures need million-atom runs that they can repeat. On day one they would run a set of alloy simulations across many nodes at once with a machine-learned potential.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the original model's own implementation, run on the same trained weights for alloy boxes of 10³ to 10⁶ atoms. Forces are compared on 1,000 random configurations, and energy drift over a 10⁶-step constant-energy run is compared with the reference. Throughput and parallel efficiency are measured on one 64-core CPU node and on 16 nodes of the same type. A held-out set of weights and configurations, produced after the code is frozen, is used for the final check.
 

@@ -10,7 +10,6 @@ tags:
 - land surface
 - seamless forecasting
 difficulty: 82
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Forecasts from days to months ahead could start from one consistent picture of the planet, instead of separate, mismatched starts.
@@ -44,9 +43,7 @@ This problem asks for a coupled assimilation system that updates atmosphere, oce
 
 Seasonal and sub-seasonal forecasts depend on the starting state of the ocean and the land. A coupled system gives one start for every forecast length, and removes the mismatch at the boundaries that current systems carry.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is the uncoupled analysis and forecast from the same model, using the same observations. Held-out cases are chosen by the benchmark keepers, including the years not used in tuning, and a further set is generated after the code is frozen. The harness scores analyses against held-out radiosondes and drifting buoys, and forecasts against reanalysis.
 

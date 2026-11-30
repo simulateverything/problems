@@ -10,7 +10,6 @@ tags:
 - automation
 - crystals
 difficulty: 27
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Researchers could get a fast band model for transport calculations for any crystal in their list, with no hand-tuned starting points.
@@ -42,9 +41,7 @@ The ask is a tool that takes a standard band calculation and produces a Wannier 
 
 Computational groups that screen crystals for transport and optical properties would use it on day one. They would run the tool on their list, and use the models to compute conductivity or optical spectra quickly.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are full band calculations on crystals from a public database, run with the same settings, which serve as the reference bands. The benchmark keepers hold back a held-out set of 30 crystals with their calculations that are not released to developers. The harness reports the maximum band error inside the window, the fraction of automatic successes, and the time on one 16-core CPU node.
 

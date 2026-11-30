@@ -10,7 +10,6 @@ tags:
 - stellar
 - nucleosynthesis
 difficulty: 40
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Collapse and merger models could use weak rates for many more nuclei than are currently tabulated, with the effect of temperature on the excited states included.
@@ -37,9 +36,7 @@ In a hot, dense star, electrons are captured by nuclei, and neutron-rich nuclei 
 
 Core-collapse and merger modellers need weak rates to set the electron fraction of the matter they simulate. On day one, a modeller loads the table into a collapse model and gets electron capture rates for the nuclei in the hot, dense layers.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference values come from measured beta decay half-lives and from published electron capture rates at stellar conditions for a set of nuclei. Fifteen nuclei form a blind, held-out set kept by benchmark keepers, with reference rates the author does not see. The harness compares rates on that set and times the table build on one 64-core CPU node with a fixed grid.
 

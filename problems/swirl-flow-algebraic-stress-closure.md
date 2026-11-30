@@ -10,7 +10,6 @@ tags:
 - reynolds-stress
 - closure
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Engineers could size swirl burners, cyclone separators and draft tubes in minutes on a laptop, with some trust in the swirl strength the model predicts.
@@ -42,9 +41,7 @@ The task is to build such an algebraic closure with a swirl-aware correction tha
 
 Burner designers, cyclone and separator engineers, and hydro-turbine teams all depend on swirl predictions. On day one they would use a faster model to screen geometries before running a costly full simulation on the best few.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from published laboratory measurements of swirling pipe flows and confined swirling jets. The benchmark keeps a set of swirl levels held out. Those cases are not released to developers and are run by the benchmark keepers after the code is frozen. The harness reports profile error on the hidden pipe flows and breakdown-onset error on the hidden jets. Speed is measured on one 8-core CPU node.
 

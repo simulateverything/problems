@@ -11,7 +11,6 @@ tags:
 - resonator
 - cryogenics
 difficulty: 30
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Lab groups could fit their readout data to a model that already includes cable reflections, instead of correcting the trace by hand.
@@ -46,9 +45,7 @@ The open problem is a simulator that models the resonator and the whole microwav
 
 Experimentalists fit readout data every day. A model that includes the line reflections gives more accurate resonance frequencies and coupling values, which feed into the qubit calibration. That saves time on every cooldown.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Measured transmission data come from vector network analyzer sweeps of readout resonators across several cooldowns and two or more cryostat wiring setups. The model is fitted on some cooldowns and tested on separate ones taken later, with the line lengths and attenuation values fixed from separate measurements. The harness compares the modelled and measured complex transmission and reports the time for a 1000-point sweep on a laptop CPU. The held-out part is a hidden set kept back by the benchmark keepers, and it is generated after the code is frozen.
 

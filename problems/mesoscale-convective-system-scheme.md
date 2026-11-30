@@ -10,7 +10,6 @@ tags:
 - stratiform rain
 - convection
 difficulty: 80
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Coarse models could represent the wide, long-lived rain areas that a single-cloud scheme cannot.
@@ -39,9 +38,7 @@ This problem asks for a scheme that represents organised storm systems, with a r
 
 Tropical meteorologists and climate modellers would use it on day one to get the wet season and the rainfall patterns right. It would also improve the link between convection and large-scale circulation, such as the Madden-Julian oscillation.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is storm-resolving simulations of tropical and mid-latitude cases with organised convection. The benchmark keepers hold back a hidden set of cases, generated after the scheme is frozen. The harness reports the stratiform area and lifetime errors, the 30-day rain total error in a tropical test and the cost per column on one 64-core CPU node.
 

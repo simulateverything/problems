@@ -10,7 +10,6 @@ tags:
 - quantum phase transition
 - finite size
 difficulty: 50
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Phase boundaries of models with no obvious order parameter could be located with a single, shared method.
@@ -42,9 +41,7 @@ The task is a tool that takes entanglement data for a range of sizes and couplin
 
 Researchers who study models with exotic phases, where no order parameter is known, use entanglement to find their phase boundaries. A tested tool would give them a location they can trust.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data come from the exact entanglement scaling of the one-dimensional transverse-field Ising chain, and from a converged reference for a second model. The benchmark uses coupling ranges fixed after the tool is frozen, and a second model kept back for the final check. The harness reports the critical coupling error, the error bar coverage on the Ising chain, and the analysis time on one reference laptop.
 

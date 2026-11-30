@@ -10,7 +10,6 @@ tags:
 - n-body
 - cosmology
 difficulty: 44
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Surveys that measure the mass of neutrinos could check their models against simulations that treat neutrinos correctly.
@@ -42,9 +41,7 @@ The ask: an initial conditions method for simulations with massive neutrinos tha
 
 Groups measuring neutrino mass from surveys need simulations that treat neutrinos correctly. On day one, a team would build a set of starting states for several neutrino masses and check the spectra against their analysis.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The reference is a validated code run with neutrino particles on the same initial conditions, using seeds chosen after the method is frozen. The linear-theory prediction comes from a standard Boltzmann code. The harness reports the neutrino density error at the start, the z = 0 spectrum error below 0.5 h/Mpc, and the set-up time for 1024³ particles, all on the stated hardware.
 

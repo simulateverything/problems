@@ -10,7 +10,6 @@ tags:
 - tokamak
 - inversion
 difficulty: 22
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Radiated power maps could be produced for every shot in the same way, which makes impurity and edge radiation comparable across machines.
@@ -39,9 +38,7 @@ This problem asks for an open tomographic inversion for bolometer data. It must 
 
 Plasma edge and impurity teams need to know where power is radiated on each shot. On day one, a team would run the inversion on a set of its discharges and see whether the radiation moved to the edge before a disruption-like event.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 Reference data are phantom emission patterns with known values, and total radiated powers published for public discharges. A held-out set of phantoms is generated with a fixed seed after the code is frozen, and each reconstruction is compared with the known pattern. The test includes phantoms with edge-peaked and core-peaked emission.
 

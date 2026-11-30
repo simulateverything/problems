@@ -10,7 +10,6 @@ tags:
 - galaxy-scale
 - gas-dynamics
 difficulty: 78
-benchmark: needed
 status: open
 reviewed: false
 unlocks: Black hole growth and its feedback could be simulated without a calibrated accretion rule, which would test the rules used in large boxes.
@@ -39,9 +38,7 @@ The ask: a galaxy-scale simulation that follows cold gas to the black hole, matc
 
 Black hole growth is one of the main unknowns in galaxy formation. On day one, a team would run a galaxy with this method and compare its accretion history with observations of active galaxies.
 
-## The benchmark
-
-Status: **needed**.
+## How it gets checked
 
 The observed accretion relation comes from published measurements of nearby active galaxies. The reference is a high-resolution run of the same galaxy that resolves the inflow at 10 pc, using seeds chosen after the method is frozen. The harness reports the accretion relation offset, the inflow difference from the reference, and the wall time for 1 Gyr on 64 H100 GPUs.
 
