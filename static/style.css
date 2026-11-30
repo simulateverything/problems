@@ -430,3 +430,18 @@ a.hype-card:hover, .field-card:hover, .pcard:hover, .board-card:hover, .wanted l
 .hype-card.dark { background: var(--accent-tint); border-color: transparent; }
 .rec li a { border-top-color: #e4e1e4; }
 .empty-card { background: transparent; }
+
+/* hero status line */
+.statusline {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font: 500 .82rem/1 var(--mono); color: var(--muted);
+}
+.statusline:hover { color: var(--text); }
+.sl-tag {
+  background: var(--accent); color: #fff; padding: 4px 7px 3px; border-radius: 3px;
+  text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; font-weight: 600;
+}
+.sl-prompt { color: var(--accent); font-weight: 600; }
+.sl-cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent); margin-left: -4px; animation: sl-blink 1.1s steps(1) infinite; }
+@keyframes sl-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sl-cursor { animation: none; } }

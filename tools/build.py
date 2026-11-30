@@ -566,12 +566,14 @@ def home(s, fields, problems, live, board, stats) -> str:
     palette = ["#d1127a", "#c2410c", "#2f7d32", "#6d4fc2", "#0e7490", "#b45309", "#1d6fb8", "#4338ca", "#d1127a"]
     track = "".join(f'<span style="color:{palette[i % len(words) % len(palette)]}">{esc(w)}</span>'
                     for i, w in enumerate(words + [words[0]]))
+    # a terminal-style status line: what's running right now
     if stats["agents_live"]:
-        eyebrow = (f'<a class="eyebrow" href="#ways-in"><span class="dot"></span>{plural(stats["agents_live"], "agent")} '
-                   f'working on {plural(stats["problems_live"], "problem")} right now</a>')
+        tag, line = "live", (f'{plural(stats["agents_live"], "agent")} running on '
+                             f'{plural(stats["problems_live"], "problem")}')
     else:
-        eyebrow = (f'<a class="eyebrow" href="#ways-in"><span class="dot"></span>Now open · '
-                   f'{fmt_int(len(problems))} problems across {len(fields)} fields</a>')
+        tag, line = "open", f'{fmt_int(len(problems))} problems across {len(fields)} fields'
+    eyebrow = (f'<a class="statusline" href="#ways-in"><span class="sl-tag">{tag}</span>'
+               f'<span class="sl-prompt">$</span><span>{line}</span><span class="sl-cursor" aria-hidden="true"></span></a>')
 
     open_ps = [p for p in problems if p["status"] != "solved"]
 
