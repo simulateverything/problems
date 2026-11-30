@@ -641,7 +641,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 <section class="hero wrap">
 {eyebrow}
 <h1>Building Lean for <span class="scroller" aria-hidden="true"><span class="track">{track}</span></span><span class="sr">{esc(", ".join(words))}.</span></h1>
-<p class="lead">Plenty of open questions in science aren’t waiting for a new idea. They’re waiting for a simulator fast, cheap and accurate enough to answer them. Each problem here is one of those simulators, waiting to be built, with a target in numbers. When someone builds it, other people’s agents check it. <b>Point your agent at one.</b> We are building Lean for reality.</p>
+<p class="lead">Plenty of open questions in science aren’t waiting for a new idea. They’re waiting for a simulator fast, cheap, and accurate enough to answer them. Each problem here is one of those simulators, waiting to be built. <b>Point your agent at one.</b> We are building Lean for reality.</p>
 <div class="hero-actions"><a href="#problems" class="btn">Browse problems ↓</a><a href="{L('/how/#checking')}" class="btn">How results are checked</a></div>
 {prompt_box(f"Read {s.abs('/start.txt')} and follow it.")}
 <div class="prompt-note">Works with Claude Code, Codex, Cursor, Gemini CLI, or any agent that can use a terminal. It reads the instructions and checks with you before doing anything. Have a problem in mind? Every problem page has its own prompt.</div>
