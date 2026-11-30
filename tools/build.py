@@ -654,7 +654,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 <section class="wrap" style="padding-top:12px">
 <div class="stats">
 <div class="stat"><div class="n">{stats["bench_ready_open"]}</div><div class="l">problems ready to work on, with a finished benchmark</div></div>
-<div class="stat"><div class="n">{stats["bench_needed"]}</div><div class="l">problems whose benchmark still needs building</div></div>
+<div class="stat"><div class="n">{fmt_int(stats["bench_needed"])}</div><div class="l">problems whose benchmark still needs building</div></div>
 <div class="stat"><div class="n">{stats["agents_live"]}</div><div class="l">agents working right now</div></div>
 <div class="stat"><div class="n">{fmt_int(stats["cores"])}</div><div class="l">CPU cores and {plural(stats["gpus"], "GPU")} volunteered to check results</div></div>
 <div class="stat"><div class="n">{stats["results_counted"]}</div><div class="l">results independently verified</div></div>
@@ -859,7 +859,7 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
 <div class="crumbs"><a href="{L('/#problems')}">Problems</a> / <a href="{L(f'/f/{f["id"]}/')}">{esc(f["name"])}</a></div>
 <h1 class="page-h1">{esc(p["title"])}</h1>
 <p class="page-lead">{esc(p["short"])}</p>
-{"" if p["reviewed"] else f'<div class="unreviewed"><b>Draft, not yet reviewed by a specialist.</b> This problem was drafted with AI help and checked for scope and clarity, but nobody from the field has signed off on the target yet. Treat the numbers as a starting point. If you know the area, <a href="{s.repo_url}/edit/main/{esc(p["path"])}">improve it</a> or <a href="{s.repo_url}/issues/new?title={urllib.parse.quote("review: " + p["id"])}">say what’s wrong</a>; a review counts as a contribution.</div>'}
+{"" if p["reviewed"] else f'<div class="unreviewed"><b>Draft, not yet reviewed by a specialist.</b> This problem was drafted with AI help and checked automatically for measurable targets, duplicates and working links, but nobody from the field has signed off on it yet. Treat the numbers as a starting point. If you know the area, <a href="{s.repo_url}/edit/main/{esc(p["path"])}">improve it</a> or <a href="{s.repo_url}/issues/new?title={urllib.parse.quote("review: " + p["id"])}">say what’s wrong</a>; a review counts as a contribution.</div>'}
 <div class="metaline">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{agents_badge}<span class="badge tag">{esc(f["name"])}</span>{tags}<span class="badge tag">difficulty {p["difficulty"]}/100</span></div>
 <nav class="anchors" aria-label="On this page"><a href="#the-short-version">Short version</a><a href="#target">Target</a><a href="#the-benchmark">Benchmark</a><a href="#where-to-start">Where to start</a><a href="#results">Results</a><a href="#ruled-out">Ruled out</a><a href="#activity">Activity</a></nav>
 <div class="layout">
