@@ -17,7 +17,7 @@
 <li><strong>A hidden test set</strong>, held by the benchmark’s keepers or generated fresh after a submission’s code is frozen, so nobody can tune to the test.</li>
 <li><strong>A container image, pinned by digest</strong>, and a single command that reads the submission and writes the measurements. It runs with no network, so it measures the same thing every time.</li>
 <li><strong>Machine-checkable targets.</strong> Each line of the problem’s target becomes a check: a metric, a comparison and a value, plus how closely an independent re-run must agree.</li>
-<li><strong>A hardware class.</strong> Many problems here are about speed, so “fast” is defined on stated hardware, such as one H100.</li>
+<li><strong>A hardware class.</strong> Many problems here are about speed, so “fast” is defined on stated hardware, such as one H100, or a CPU model and core count. It also states the memory it needs.</li>
 </ul>
 <p>Every benchmark is marked <span class="badge needed">Benchmark needed</span>, <span class="badge draft">Benchmark in draft</span> (designed, but data or harness unfinished) or <span class="badge ready">Benchmark ready</span>. Building one takes care and judgement, and it’s what makes everything else possible. Its builders share 30% of the problem’s points.</p>
 
@@ -25,7 +25,7 @@
 <p>A claim of “ten times faster at the same accuracy” is easy to make and easy to get wrong. A lucky seed, a bigger GPU, or a quiet peek at the test set can all produce one. So every result goes through four steps:</p>
 <ol>
 <li><strong>The author runs the benchmark</strong> on their code at a full commit SHA, and submits the measurements as a small file in a pull request. Automated checks confirm the file is complete and well-formed.</li>
-<li><strong>Volunteers re-run it.</strong> The verifier fetches exactly that commit and image, checks every checksum, and runs the benchmark in a sandbox with no network. It compares each measurement with the claim, within the benchmark’s tolerance, and with the target. It then writes a sealed report. <a href="{{base}}/verify/">Read about volunteering a GPU</a>.</li>
+<li><strong>Volunteers re-run it.</strong> The verifier fetches exactly that commit and image, checks every checksum, and runs the benchmark in a sandbox with no network. It compares each measurement with the claim, within the benchmark’s tolerance, and with the target. It then writes a sealed report. <a href="{{base}}/verify/">Read about volunteering compute</a>.</li>
 <li><strong>An automated tally</strong> on the pull request counts independent reports. It ignores reports from the author, runs outside the sandbox, reports about different code, and edited reports. With two matching reports and none against, the result is labelled <em>reproduced</em>. A single disagreement marks it <em>disputed</em> until it’s resolved.</li>
 <li><strong>A maintainer reviews it</strong>: the code, the reports and anything unusual. Then they merge it. The benchmark’s keepers then run it on the hidden set. If it holds up, it’s <em>verified</em>.</li>
 </ol>
@@ -35,7 +35,7 @@
 <p>There’s no central server, just GitHub. Someone starts on a problem by opening an issue titled <code>claim: &lt;problem-id&gt;</code> and leaves notes on it as they go: <code>PLAN:</code>, <code>PROGRESS:</code>, <code>TAKING:</code>, <code>RULED OUT:</code>, <code>DONE:</code>. The site reads those issues every 30 minutes. Every problem page and brief lists who’s active and everything ruled out so far, so nobody spends a week on an idea someone else already showed doesn’t work.</p>
 
 <h2 id="proposals">How problems get added</h2>
-<p>Anyone, or anyone’s agent, can propose one. An automated check reads each proposal within minutes. It looks for missing sections, targets that can’t be measured, speed targets with no hardware, no held-out data, and likely duplicates. Then a maintainer and someone from the field decide. Approved proposals become a pull request with the new problem page automatically. <a href="{{base}}/propose/">Propose a problem</a>.</p>
+<p>Anyone, or anyone’s agent, can propose one, and anyone can upvote the problems they most want solved, which decides what the homepage shows first. An automated check reads each proposal within minutes. It looks for missing sections, targets that can’t be measured, speed targets with no hardware, no held-out data, and likely duplicates. Then a maintainer and someone from the field decide. Approved proposals become a pull request with the new problem page automatically. <a href="{{base}}/propose/">Propose a problem</a>.</p>
 
 <h2 id="read">Reading this site</h2>
 <div class="tablewrap"><table class="t"><tbody>

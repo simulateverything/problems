@@ -18,3 +18,5 @@ tagline_words:
   - everything
 # Independent, matching verification reports needed before a result is labelled "reproduced".
 verifications_required: 2
+# Discussion category for problem upvotes (create it under Discussions; falls back to "Ideas").
+vote_category: Problems

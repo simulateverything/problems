@@ -1,0 +1,74 @@
+name: Volunteer compute
+description: Offer CPU cores, memory and (optionally) GPUs to re-run submissions. The site shows only hardware totals, never who.
+title: "compute: <short description, e.g. 64-core EPYC + 4x H100>"
+labels: [compute]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! How verification works, and what is and isn't shared: https://simulateverything.com/verify/
+        You decide the allocation here and again on every run (`--cpus`, `--memory`, `--gpus`). Close this issue whenever you want to stop.
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU model
+      placeholder: AMD EPYC 9654 / Intel Xeon Platinum 8480+ / Apple M3 Max
+    validations:
+      required: true
+  - type: input
+    id: cores
+    attributes:
+      label: CPU cores to allocate
+      placeholder: "32"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM to allocate (GB)
+      placeholder: "128"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model
+      description: Leave empty if you're offering CPU only.
+      placeholder: NVIDIA H100 80GB
+  - type: dropdown
+    id: ngpu
+    attributes:
+      label: Number of GPUs
+      options: ["0", "1", "2", "4", "8", "16+"]
+    validations:
+      required: true
+  - type: input
+    id: disk
+    attributes:
+      label: Disk for benchmark data (GB)
+      placeholder: "500"
+  - type: dropdown
+    id: when
+    attributes:
+      label: Availability
+      options: [Now and then, Evenings and weekends, Most of the time, Always on]
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What may run on it
+      options: [Any result in the queue, Results for one problem (say which below), One specific pull request (say which below)]
+    validations:
+      required: true
+  - type: input
+    id: which
+    attributes:
+      label: Which problem or pull request, if one
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Understood
+      options:
+        - label: Submissions run sandboxed (no network, read-only, non-root, only what I allocate), and I'll review each report before posting it.
+          required: true

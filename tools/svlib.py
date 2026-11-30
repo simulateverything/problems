@@ -316,3 +316,39 @@ def proposal_to_markdown(p: dict, fields: dict, author: str, issue: int, pid: st
     body = "\n\n".join(f"## {h}\n\n{(t or '').strip()}" for h, t in sections if (t or "").strip())
     front = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000)
     return pid, f"---\n{front}---\n\n{body}\n"
+
+
+# --------------------------------------------------------------------------- volunteered compute
+def _num(text: str, default: float = 0) -> float:
+    m = re.search(r"\d+(?:\.\d+)?", (text or "").replace(",", ""))
+    return float(m.group(0)) if m else default
+
+
+def parse_compute(title: str, body: str) -> dict:
+    """A "compute: ..." (or older "gpu: ...") registration issue -> what is offered. Only hardware, never names."""
+    f = parse_issue_form(body)
+    gpu_model = f.get("gpu model", "").strip()
+    n_gpus = int(_num(f.get("number of gpus") or f.get("how many gpus") or ("1" if gpu_model else "0")))
+    if re.match(r"^\s*gpu\s*:", title, re.I) and not gpu_model:
+        gpu_model = re.sub(r"^\s*gpu\s*:\s*", "", title, flags=re.I)
+        n_gpus = max(n_gpus, 1)
+    if not gpu_model or gpu_model.lower() in ("none", "no gpu", "-"):
+        n_gpus, gpu_model = 0, ""
+    cpu = re.sub(r"\s+", " ", f.get("cpu model", "")).strip()[:60]
+    return {
+        "gpu_class": gpu_class(gpu_model) if n_gpus else "",
+        "gpus": n_gpus,
+        "cpu": cpu or "Unspecified CPU",
+        "cores": int(_num(f.get("cpu cores to allocate"))),
+        "ram_gb": int(_num(f.get("ram to allocate (gb)"))),
+        "hours": f.get("availability", ""),
+        "scope": f.get("what may run on it", ""),
+    }
+
+
+# --------------------------------------------------------------------------- votes
+def vote_marker(pid: str) -> str:
+    return f"<!-- simulateverything:problem={pid} -->"
+
+
+VOTE_MARKER_RE = re.compile(r"<!-- simulateverything:problem=([a-z0-9-]+) -->")

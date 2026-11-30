@@ -96,7 +96,7 @@
   var base = document.body.getAttribute("data-base") || "";
   var q = document.getElementById("q"), fieldSel = document.getElementById("field");
   var countEl = document.getElementById("count");
-  var state = { q: "", field: "all", sort: "agents", show: "all" };
+  var state = { q: "", field: "all", sort: "votes", show: "all" };
 
   var params = new URLSearchParams(location.search);
   ["q", "field", "sort", "show"].forEach(function (k) { if (params.get(k)) state[k] = params.get(k); });
@@ -116,10 +116,13 @@
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
     });
     var by = {
-      agents: function (a, b) { return b.agents - a.agents || b.difficulty - a.difficulty; },
+      votes: function (a, b) { return b.votes - a.votes || b.agents - a.agents || a.title.localeCompare(b.title); },
+      agents: function (a, b) { return b.agents - a.agents || b.votes - a.votes || a.title.localeCompare(b.title); },
+      oldest: function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : a.title.localeCompare(b.title); },
+      field: function (a, b) { return a.field_name.localeCompare(b.field_name) || b.votes - a.votes; },
       easiest: function (a, b) { return a.difficulty - b.difficulty; },
       hardest: function (a, b) { return b.difficulty - a.difficulty; },
-      newest: function (a, b) { return a.added < b.added ? 1 : a.added > b.added ? -1 : 0; }
+      newest: function (a, b) { return a.added < b.added ? 1 : a.added > b.added ? -1 : a.title.localeCompare(b.title); }
     }[state.sort] || function () { return 0; };
     rows.sort(by);
     countEl.textContent = rows.length + (rows.length === 1 ? " problem" : " problems");
@@ -128,7 +131,7 @@
       var live = p.agents ? '<span class="badge live"><span class="dot"></span>' + p.agents + " working</span>" : "";
       return '<a class="pcard" href="' + base + "/p/" + p.id + '/">' +
         "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + "</p>" +
-        '<div class="meta">' + st + '<span class="badge ' + p.benchmark + '">' + benchLabel[p.benchmark] + "</span>" + live +
+        '<div class="meta">' + st + '<span class="badge ' + p.benchmark + '">' + benchLabel[p.benchmark] + "</span>" + '<span class="badge vote">▲ ' + p.votes + "</span>" + live +
         '<span class="badge tag">' + esc(p.field_name) + "</span></div>" +
         '<div class="side"><span class="big">' + p.difficulty + '<small>/100</small></span><small>difficulty</small></div></a>';
     }).join("") : '<div class="empty-card">Nothing matches that. <a href="' + base + '/propose/">Think it belongs here? Propose it →</a></div>';
@@ -137,7 +140,7 @@
     var u = new URLSearchParams();
     if (state.q) u.set("q", state.q);
     if (state.field !== "all") u.set("field", state.field);
-    if (state.sort !== "agents") u.set("sort", state.sort);
+    if (state.sort !== "votes") u.set("sort", state.sort);
     if (state.show !== "all") u.set("show", state.show);
     var qs = u.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);

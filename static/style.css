@@ -389,3 +389,21 @@ footer.site .blurb { max-width: 36ch; margin: 10px 0 0; }
   .anchors { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .anchors a { white-space: nowrap; }
 }
+
+/* votes */
+.badge.vote { color: var(--text); font-variant-numeric: tabular-nums; }
+.wanted { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: w; }
+.wanted li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 10px 12px 10px 10px; counter-increment: w; }
+.wanted li:hover { border-color: var(--line-2); }
+.wanted-row { flex: 1; display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text); min-width: 0; }
+.wanted-row:hover .t { color: var(--accent); }
+.wv { flex: none; width: 64px; text-align: center; border-right: 1px solid var(--line); padding-right: 10px; display: flex; flex-direction: column; }
+.wv b { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; line-height: 1; }
+.wv small { color: var(--faint); font-size: .72rem; margin-top: 2px; }
+.wt { display: flex; flex-direction: column; min-width: 0; }
+.wt .t { font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+.wt small { color: var(--faint); font-size: .82rem; }
+.vote-btn { flex: none; padding: 7px 12px; font-size: .85rem; }
+.vote-big { width: 100%; justify-content: center; font-size: 1rem; }
+.vote-big span { background: color-mix(in srgb, var(--accent-ink) 20%, transparent); border-radius: 999px; padding: 0 9px; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .wanted .vote-btn { display: none; } .wv { width: 52px; } }

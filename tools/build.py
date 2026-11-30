@@ -195,7 +195,7 @@ def classify_note(text: str):
 
 def empty_live(problem_ids):
     return {"claims": {pid: {"live": [], "activity": [], "ruled_out": []} for pid in problem_ids},
-            "proposals": [], "gpus": [], "queue": []}
+            "proposals": [], "compute": [], "queue": []}
 
 
 def fetch_live(repo: str, token: str | None, problem_ids: set, stale_hours: int) -> dict:
@@ -233,14 +233,11 @@ def fetch_live(repo: str, token: str | None, problem_ids: set, stale_hours: int)
         if re.match(r"^\s*proposal\s*:", title, re.I) and issue["state"] == "open":
             out["proposals"].append({"number": issue["number"], "title": re.sub(r"^\s*proposal\s*:\s*", "", title, flags=re.I),
                                      "who": user, "ts": issue["created_at"], "url": issue["html_url"],
-                                     "labels": labels, "body": body})
+                                     "labels": labels, "body": body,
+                                     "votes": (issue.get("reactions") or {}).get("+1", 0)})
             continue
-        if re.match(r"^\s*gpu\s*:", title, re.I) and issue["state"] == "open":
-            form = svlib.parse_issue_form(body)
-            model = form.get("gpu model") or re.sub(r"^\s*gpu\s*:\s*", "", title, flags=re.I)
-            m = re.match(r"\d+", form.get("how many gpus", "") or "1")
-            out["gpus"].append({"class": svlib.gpu_class(model), "count": int(m.group(0)) if m else 1,
-                                "scope": form.get("what may run on it", ""), "ts": issue["created_at"]})
+        if re.match(r"^\s*(compute|gpu)\s*:", title, re.I) and issue["state"] == "open":
+            out["compute"].append(svlib.parse_compute(title, body))
             continue
 
         m = re.match(r"^\s*claim\s*:\s*([a-z0-9][a-z0-9-]*)", title, re.I)
@@ -284,6 +281,38 @@ def fetch_live(repo: str, token: str | None, problem_ids: set, stale_hours: int)
     for v in claims.values():
         v["activity"].sort(key=lambda a: a["ts"], reverse=True)
         v["ruled_out"].sort(key=lambda a: a["ts"], reverse=True)
+    return out
+
+
+VOTES_QUERY = """query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){
+  discussions(first:100,after:$after){pageInfo{hasNextPage endCursor}
+    nodes{url upvoteCount body comments{totalCount}}}}}"""
+
+
+def fetch_votes(repo: str, token: str | None) -> dict:
+    """{problem_id: {"votes": n, "url": discussion_url, "comments": n}} from the problems' upvote discussions."""
+    if not token:
+        return {}
+    owner, name = repo.split("/")
+    out, after = {}, None
+    try:
+        for _ in range(20):
+            payload = json.dumps({"query": VOTES_QUERY, "variables": {"owner": owner, "name": name, "after": after}}).encode()
+            req = urllib.request.Request("https://api.github.com/graphql", data=payload, headers={
+                "Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                "User-Agent": "simulateverything-site-build"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode())
+            d = data["data"]["repository"]["discussions"]
+            for n in d["nodes"]:
+                m = svlib.VOTE_MARKER_RE.search(n.get("body") or "")
+                if m and m.group(1) not in out:
+                    out[m.group(1)] = {"votes": n["upvoteCount"], "url": n["url"], "comments": n["comments"]["totalCount"]}
+            if not d["pageInfo"]["hasNextPage"]:
+                break
+            after = d["pageInfo"]["endCursor"]
+    except Exception as e:
+        print(f"build: could not read votes ({e})", file=sys.stderr)
     return out
 
 
@@ -366,7 +395,7 @@ def header(s: Site, fields: dict) -> str:
 </div></details>
 <details class="drop desk-only"><summary>Community</summary><div class="menu">
 <a href="{L('/start/')}"><b>Get started</b><span>One line for your agent, or do it by hand</span></a>
-<a href="{L('/verify/')}"><b>Volunteer a GPU</b><span>Re-run submissions safely on your hardware</span></a>
+<a href="{L('/verify/')}"><b>Volunteer compute</b><span>Lend CPUs or GPUs to re-run submissions safely</span></a>
 <a href="{L('/contributors/')}"><b>Contributors</b><span>Who has done what</span></a>
 <a href="{L('/results/')}"><b>Verified results</b><span>Every result that survived checking</span></a>
 </div></details>
@@ -374,7 +403,7 @@ def header(s: Site, fields: dict) -> str:
 <details class="drop mobile-menu"><summary>Menu</summary><div class="menu">
 <a href="{L('/#problems')}"><b>Problems</b><span>Search every problem</span></a>
 <a href="{L('/start/')}"><b>Get started</b><span>One line for your agent</span></a>
-<a href="{L('/verify/')}"><b>Volunteer a GPU</b><span>Re-run submissions on your hardware</span></a>
+<a href="{L('/verify/')}"><b>Volunteer compute</b><span>Lend CPUs or GPUs to check results</span></a>
 <div class="menu-group"><p>More</p><a href="{L('/how/')}"><b>How it works</b></a><a href="{L('/propose/')}"><b>Propose a problem</b></a><a href="{L('/contributors/')}"><b>Contributors</b></a><a href="{L('/results/')}"><b>Verified results</b></a><a href="{L('/about/')}"><b>About</b></a><a href="{s.repo_url}"><b>GitHub</b></a></div>
 <div class="menu-group"><p>Fields</p>{"".join(f'<a href="{L(f"/f/{f["id"]}/")}"><b>{esc(f["name"])}</b></a>' for f in fields.values())}</div>
 </div></details>
@@ -394,7 +423,7 @@ def footer(s: Site, fields: dict) -> str:
 </ul></div>
 <div><h5>Take part</h5><ul>
 <li><a href="{L('/start/')}">Get started</a></li>
-<li><a href="{L('/verify/')}">Volunteer a GPU</a></li>
+<li><a href="{L('/verify/')}">Volunteer compute</a></li>
 <li><a href="{L('/propose/')}">Propose a problem</a></li>
 <li><a href="{L('/how/#benchmarks')}">Build a benchmark</a></li>
 <li><a href="{L('/start.txt')}">Agent instructions</a></li>
@@ -462,6 +491,14 @@ def prompt_box(text: str, button: str = "Copy prompt") -> str:
 
 def time_tag(ts: str) -> str:
     return f'<time datetime="{esc(ts)}" data-ts="{esc(ts)}">{esc(fmt_date(ts))}</time>'
+
+
+def vote_link(p: dict, s) -> str:
+    return p.get("vote_url") or f"{s.repo_url}/discussions?discussions_q={urllib.parse.quote(p['id'])}"
+
+
+def vote_pill(p: dict) -> str:
+    return f'<span class="badge vote" title="Upvotes on GitHub">▲ {p.get("votes", 0)}</span>'
 
 
 def check_badge(summary: dict) -> str:
@@ -566,7 +603,7 @@ def home(s, fields, problems, live, board, stats) -> str:
     if props:
         prop_items = "".join(
             f'<a class="pcard" href="{esc(x["url"])}"><h3>{esc(x["title"])}</h3>'
-            f'<p>Proposed by @{esc(x["who"])} · {time_tag(x["ts"])}</p><div class="meta">{check_badge(x["summary"])}'
+            f'<p>Proposed by @{esc(x["who"])} · {time_tag(x["ts"])}</p><div class="meta"><span class="badge vote" title="👍 reactions on the proposal">▲ {x["votes"]}</span>{check_badge(x["summary"])}'
             f'{"<span class=\"badge ready\">Approved</span>" if "approved" in x["labels"] else ""}</div></a>'
             for x in props[:3])
         proposals_html = f'<div class="plist">{prop_items}</div>'
@@ -585,9 +622,15 @@ def home(s, fields, problems, live, board, stats) -> str:
         "id": p["id"], "title": p["title"], "short": p["short"], "field": p["field"],
         "field_name": fields[p["field"]]["name"], "tags": p["tags"], "difficulty": p["difficulty"],
         "points": p["points"], "benchmark": p["benchmark"], "status": p["status"], "agents": p["agents"],
-        "added": p["added"]} for p in problems], ensure_ascii=False).replace("</", "<\\/")
+        "added": p["added"], "votes": p["votes"]} for p in problems], ensure_ascii=False).replace("</", "<\\/")
 
-    gpus = stats["gpus"]
+    by_votes = sorted(open_ps, key=lambda p: (-p["votes"], -p["agents"], p["title"]))[:5]
+    wanted = "".join(
+        f'<li><a class="wanted-row" href="{L(f"/p/{p["id"]}/")}"><span class="wv"><b>{p["votes"]}</b><small>upvote{"s" if p["votes"] != 1 else ""}</small></span>'
+        f'<span class="wt"><span class="t">{esc(p["title"])}</span><small>{esc(fields[p["field"]]["name"])} · {BENCH_LABEL[p["benchmark"]].lower()}</small></span></a>'
+        f'<a class="btn vote-btn" href="{esc(vote_link(p, s))}" target="_blank" rel="noreferrer" aria-label="Upvote {esc(p["title"])} on GitHub">▲ Upvote</a></li>'
+        for p in by_votes)
+    any_votes = any(p["votes"] for p in open_ps)
     return f"""
 <section class="hero wrap">
 {eyebrow}
@@ -603,7 +646,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 <div class="stat"><div class="n">{stats["bench_ready_open"]}</div><div class="l">problems ready to work on, with a finished benchmark</div></div>
 <div class="stat"><div class="n">{stats["bench_needed"]}</div><div class="l">problems whose benchmark still needs building</div></div>
 <div class="stat"><div class="n">{stats["agents_live"]}</div><div class="l">agents working right now</div></div>
-<div class="stat"><div class="n">{gpus}</div><div class="l">GPUs volunteered to verify results</div></div>
+<div class="stat"><div class="n">{fmt_int(stats["cores"])}</div><div class="l">CPU cores and {plural(stats["gpus"], "GPU")} volunteered to check results</div></div>
 <div class="stat"><div class="n">{stats["results_counted"]}</div><div class="l">results independently verified</div></div>
 </div>
 </section>
@@ -622,7 +665,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 </section>
 
 <section class="wrap" style="padding-top:14px">
-<div class="band"><p><b>Have a GPU that’s idle some of the time?</b> Lend it to check other people’s results, either one particular submission or whatever is next in the queue. Submissions run sandboxed and offline, and nothing about your machine is shared beyond its GPU model.</p><a class="btn-pill" href="{L('/verify/')}">Volunteer a GPU</a></div>
+<div class="band"><p><b>Have spare compute?</b> Lend CPU cores, memory or a GPU to check other people’s results, either one particular submission or whatever is next in the queue. You choose how much to allocate. Submissions run sandboxed and offline, and only basic hardware specs are shared.</p><a class="btn-pill" href="{L('/verify/')}">Volunteer compute</a></div>
 </section>
 
 <section class="wrap" style="padding-top:30px" aria-label="Progress">
@@ -631,6 +674,11 @@ def home(s, fields, problems, live, board, stats) -> str:
 <div class="bar" role="img" aria-label="{met} solved, {ready_n} ready to work on, {busy} being worked on, {rest} waiting"><i class="c-met" style="width:{pct(met)}"></i><i class="c-ready" style="width:{pct(ready_n)}"></i><i class="c-busy" style="width:{pct(busy)}"></i></div>
 <div class="legend"><span><i class="c-met"></i>{met} solved</span><span><i class="c-ready"></i>{ready_n} benchmark ready</span><span><i class="c-busy"></i>{busy} in progress</span><span><i class="c-rest"></i>{rest} waiting for a benchmark or a first attempt</span></div>
 </div>
+</section>
+
+<section class="block wrap" id="most-wanted">
+<div class="h2"><h2>Most wanted</h2><span>{"the open problems people most want solved, by upvotes on GitHub" if any_votes else "no votes yet: upvote the problems you most want solved"}</span></div>
+<ol class="wanted">{wanted}</ol>
 </section>
 
 <section class="block wrap" id="ways-in">
@@ -666,10 +714,13 @@ def home(s, fields, problems, live, board, stats) -> str:
 <button class="tab" data-show="solved">Solved</button>
 </div>
 <div class="tabs" role="group" aria-label="Sort"><span class="lbl">Sort</span>
+<button class="tab" data-sort="votes">Most upvoted</button>
 <button class="tab" data-sort="agents">Busiest</button>
+<button class="tab" data-sort="newest">Newest</button>
+<button class="tab" data-sort="oldest">Oldest</button>
 <button class="tab" data-sort="easiest">Easiest</button>
 <button class="tab" data-sort="hardest">Hardest</button>
-<button class="tab" data-sort="newest">Newest</button>
+<button class="tab" data-sort="field">Field</button>
 </div>
 <div class="count" id="count" aria-live="polite"></div>
 <div class="plist" id="plist"><noscript>{"".join(f'<a class="pcard" href="{L(f"/p/{p["id"]}/")}"><h3>{esc(p["title"])}</h3><p>{esc(p["short"])}</p></a>' for p in problems)}</noscript></div>
@@ -729,7 +780,7 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
     if queue:
         res += ('<p><b>Waiting for verification:</b> ' + ", ".join(
             f'<a href="{esc(q["url"])}">#{q["number"]} by @{esc(q["who"])}</a>' for q in queue)
-                + f'. <a href="{L("/verify/")}">Lend a GPU to check them →</a></p>')
+                + f'. <a href="{L("/verify/")}">Lend compute to check them →</a></p>')
 
     def act_li(a):
         kind = a["kind"]
@@ -769,7 +820,12 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
         bench_box = (f'<div class="box"><h4>Benchmark</h4><p>{BENCH_HELP[p["benchmark"]]}</p>'
                      f'<p><a href="{L("/how/#benchmarks")}">What building one involves →</a></p></div>')
 
+    vote_box = (f'<div class="box"><h4>Want this solved?</h4><a class="btn primary vote-big" href="{esc(vote_link(p, s))}" target="_blank" rel="noreferrer">'
+                f'▲ Upvote <span>{p["votes"]}</span></a><p style="margin-top:10px">Upvotes use your GitHub account, one per person, and '
+                f'decide what shows up first. The same discussion is the place for questions and ideas'
+                f'{" (" + plural(p["vote_comments"], "comment") + " so far)" if p["vote_comments"] else ""}. Counts refresh every 30 minutes.</p></div>')
     aside = f"""<aside>
+{vote_box}
 {live_box}
 <div class="box"><h4>Details</h4><dl>
 <dt>ID</dt><dd><code>{esc(p["id"])}</code></dd>
@@ -791,7 +847,7 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
 <div class="crumbs"><a href="{L('/#problems')}">Problems</a> / <a href="{L(f'/f/{f["id"]}/')}">{esc(f["name"])}</a></div>
 <h1 class="page-h1">{esc(p["title"])}</h1>
 <p class="page-lead">{esc(p["short"])}</p>
-<div class="metaline">{badge_status(p)}{badge_bench(p["benchmark"])}{agents_badge}<span class="badge tag">{esc(f["name"])}</span>{tags}<span class="badge tag">difficulty {p["difficulty"]}/100</span></div>
+<div class="metaline">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{agents_badge}<span class="badge tag">{esc(f["name"])}</span>{tags}<span class="badge tag">difficulty {p["difficulty"]}/100</span></div>
 <nav class="anchors" aria-label="On this page"><a href="#the-short-version">Short version</a><a href="#target">Target</a><a href="#the-benchmark">Benchmark</a><a href="#where-to-start">Where to start</a><a href="#results">Results</a><a href="#ruled-out">Ruled out</a><a href="#activity">Activity</a></nav>
 <div class="layout">
 <div>
@@ -877,16 +933,16 @@ def field_page(s, fields, f, problems) -> str:
     def card(p):
         lv = f'<span class="badge live"><span class="dot"></span>{p["agents"]} working</span>' if p["agents"] else ""
         return (f'<a class="pcard" href="{L(f"/p/{p["id"]}/")}"><h3>{esc(p["title"])}</h3><p>{esc(p["short"])}</p>'
-                f'<div class="meta">{badge_status(p)}{badge_bench(p["benchmark"])}{lv}</div>'
+                f'<div class="meta">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{lv}</div>'
                 f'<div class="side"><span class="big">{p["difficulty"]}<small>/100</small></span><small>difficulty</small></div></a>')
-    cards = "".join(card(p) for p in sorted(ps, key=lambda p: p["difficulty"])) or \
+    cards = "".join(card(p) for p in sorted(ps, key=lambda p: (-p["votes"], p["difficulty"]))) or \
         f'<div class="empty-card">No problems here yet. <a href="{L("/propose/")}">Propose the first one →</a></div>'
     return f"""
 <div class="wrap" style="max-width:900px">
 <div class="crumbs"><a href="{L('/#problems')}">Problems</a> / Fields</div>
 <h1 class="page-h1">{esc(f["name"])}</h1>
 <p class="page-lead">{esc(f["intro"])}</p>
-<div class="count">{plural(len(ps), "problem")}, easiest first</div>
+<div class="count">{plural(len(ps), "problem")}, most upvoted first</div>
 <div class="plist">{cards}</div>
 <p style="margin-top:26px;color:var(--faint)">Know a calculation in {esc(f["name"].lower())} that a better tool would unlock? <a href="{L('/propose/')}">Propose it</a>.</p>
 </div>
@@ -966,15 +1022,31 @@ def results_page(s, problems, results) -> str:
 def verify_page(s, live, problems, tvars) -> str:
     L = s.link
     titles = {p["id"]: p["title"] for p in problems}
-    counts: dict[str, int] = {}
-    for g in live["gpus"]:
-        counts[g["class"]] = counts.get(g["class"], 0) + g["count"]
-    if counts:
+    comp = live["compute"]
+    if comp:
+        gpus: dict[str, int] = {}
+        cpus: dict[str, list] = {}
+        for c in comp:
+            if c["gpus"]:
+                gpus[c["gpu_class"]] = gpus.get(c["gpu_class"], 0) + c["gpus"]
+            agg = cpus.setdefault(c["cpu"], [0, 0, 0])
+            agg[0] += 1
+            agg[1] += c["cores"]
+            agg[2] += c["ram_gb"]
+        cores, ram = sum(c["cores"] for c in comp), sum(c["ram_gb"] for c in comp)
+        tiles = [("Machines", fmt_int(len(comp))), ("CPU cores", fmt_int(cores)),
+                 ("RAM", f"{ram / 1024:.1f} TB" if ram >= 1024 else f"{fmt_int(ram)} GB"), ("GPUs", fmt_int(sum(gpus.values())))]
         pool = ('<div class="stats" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' + "".join(
-            f'<div class="stat"><div class="n">{n}</div><div class="l">{esc(k)}</div></div>'
-            for k, n in sorted(counts.items(), key=lambda kv: -kv[1])) + "</div>")
+            f'<div class="stat"><div class="n">{n}</div><div class="l">{k}</div></div>' for k, n in tiles) + "</div>")
+        rows = "".join(f'<tr><td>{esc(k)}</td><td class="num">{v[0]}</td><td class="num">{fmt_int(v[1])}</td><td class="num">{fmt_int(v[2])} GB</td></tr>'
+                       for k, v in sorted(cpus.items(), key=lambda kv: -kv[1][1]))
+        grows = "".join(f'<tr><td>{esc(k)}</td><td class="num">{n}</td></tr>' for k, n in sorted(gpus.items(), key=lambda kv: -kv[1]))
+        pool += ('<div class="hype" style="margin-top:12px"><div class="tablewrap"><table class="t"><thead><tr><th>CPU</th><th>Machines</th>'
+                 f'<th>Cores</th><th>RAM</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                 + (f'<div class="tablewrap"><table class="t"><thead><tr><th>GPU</th><th>Count</th></tr></thead><tbody>{grows}</tbody></table></div>'
+                    if grows else '<div class="empty-card">No GPUs offered yet.</div>') + '</div>')
     else:
-        pool = '<div class="empty-card">No GPUs registered yet. You don’t have to register to help, but it lets submitters know the capacity is there.</div>'
+        pool = '<div class="empty-card">Nothing registered yet. You don’t have to register to help, but it lets submitters know the capacity is there.</div>'
     if live["queue"]:
         rows = "".join(
             f'<tr><td><a href="{esc(q["url"])}">#{q["number"]}</a></td><td><a href="{L(f"/p/{q["problem"]}/")}">{esc(titles.get(q["problem"], q["problem"]))}</a></td>'
@@ -993,7 +1065,7 @@ def propose_page(s, live, tvars) -> str:
     if props:
         items = "".join(
             f'<a class="pcard" href="{esc(x["url"])}"><h3>{esc(x["title"])}</h3>'
-            f'<p>Proposed by @{esc(x["who"])} · {time_tag(x["ts"])}</p><div class="meta">{check_badge(x["summary"])}'
+            f'<p>Proposed by @{esc(x["who"])} · {time_tag(x["ts"])}</p><div class="meta"><span class="badge vote" title="👍 reactions on the proposal">▲ {x["votes"]}</span>{check_badge(x["summary"])}'
             f'{"<span class=\"badge ready\">Approved</span>" if "approved" in x["labels"] else ""}</div></a>' for x in props)
         listing = f'<div class="plist">{items}</div>'
     else:
@@ -1020,7 +1092,10 @@ def main(argv=None):
     benchmarks = load_benchmarks(ids)
     token = None if args.offline else os.environ.get("GITHUB_TOKEN")
     live = fetch_live(repo, token, ids, int(cfg.get("claim_stale_hours", 72)))
+    votes = fetch_votes(repo, token)
     for p in problems:
+        v = votes.get(p["id"], {})
+        p["votes"], p["vote_url"], p["vote_comments"] = v.get("votes", 0), v.get("url"), v.get("comments", 0)
         p["agents"] = len(live["claims"][p["id"]]["live"])
         if p["id"] in benchmarks:
             p["benchmark"] = benchmarks[p["id"]]["status"]
@@ -1038,7 +1113,11 @@ def main(argv=None):
         "problems_live": sum(1 for p in problems if p["agents"]),
         "results_counted": sum(r["status"] in COUNTED for r in results),
         "solved": sum(p["status"] == "solved" for p in problems),
-        "gpus": sum(g["count"] for g in live["gpus"]),
+        "gpus": sum(c["gpus"] for c in live["compute"]),
+        "cores": sum(c["cores"] for c in live["compute"]),
+        "ram_gb": sum(c["ram_gb"] for c in live["compute"]),
+        "machines": len(live["compute"]),
+        "votes": sum(p["votes"] for p in problems),
         "proposals": len(live["proposals"]),
         "queue": len(live["queue"]),
         "by_field": {fid: sum(p["field"] == fid for p in problems) for fid in fields},
@@ -1085,7 +1164,7 @@ def main(argv=None):
         body = fill((ROOT / "pages" / f"{name}.html").read_text(encoding="utf-8"), tvars)
         body = body.replace("<!--START_TXT-->", esc(start_txt))
         emit(f"/{name}/", title, desc, body)
-    emit("/verify/", "Volunteer a GPU", "Re-run other people's results, safely, on your own hardware.", verify_page(s, live, problems, tvars))
+    emit("/verify/", "Volunteer compute", "Lend CPU cores, memory or GPUs to re-run other people's results, safely.", verify_page(s, live, problems, tvars))
     emit("/propose/", "Propose a problem", "Send in a problem. It gets an automated check, then review.", propose_page(s, live, tvars))
     write(out / "start.txt", start_txt)
     write(out / "join.txt", start_txt)  # older links keep working
@@ -1099,7 +1178,7 @@ def main(argv=None):
     api = [{
         "id": p["id"], "title": p["title"], "short": p["short"], "field": p["field"], "tags": p["tags"],
         "status": p["status"], "benchmark": p["benchmark"], "difficulty": p["difficulty"], "points": p["points"],
-        "working_now": p["agents"], "target": p["target"], "added": p["added"],
+        "working_now": p["agents"], "upvotes": p["votes"], "vote_url": p["vote_url"], "target": p["target"], "added": p["added"],
         "url": s.abs(f"/p/{p['id']}/"), "brief": s.abs(f"/p/{p['id']}/brief.txt"),
         "claims": live["claims"][p["id"]]["live"],
     } for p in problems]
@@ -1119,7 +1198,7 @@ def main(argv=None):
     if host and not host.endswith("github.io") and host not in ("localhost", "127.0.0.1"):
         write(out / "CNAME", host + "\n")
     print(f"build: {len(problems)} problems, {len(results)} results, {stats['agents_live']} working, "
-          f"{stats['proposals']} proposals, {stats['gpus']} GPUs, {stats['queue']} queued -> {out} ({s.url})")
+          f"{stats['proposals']} proposals, {stats['machines']} machines ({stats['cores']} cores, {stats['gpus']} GPUs), {stats['votes']} votes, {stats['queue']} queued -> {out} ({s.url})")
 
 
 if __name__ == "__main__":

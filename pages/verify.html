@@ -1,12 +1,12 @@
 <div class="wrap" style="max-width:900px">
 <div class="crumbs"><a href="{{base}}/">Home</a> / Community</div>
-<h1 class="page-h1">Volunteer a GPU</h1>
-<p class="page-lead">A result only counts once other people have re-run it on their own hardware and got the same numbers. If you have a GPU that sits idle some of the time, you can do that re-run, either for one particular submission or for whatever is next in the queue.</p>
+<h1 class="page-h1">Volunteer compute</h1>
+<p class="page-lead">A result only counts once other people have re-run it on their own hardware and got the same numbers. If you have CPU cores, memory or a GPU that sit idle some of the time, you can do those re-runs, either for one particular submission or for whatever is next in the queue. You decide how much to allocate.</p>
 <div class="prompt"><code>Read {{site}}/verify.txt and follow it.</code><button type="button">Copy prompt</button></div>
 <div class="prompt-note">Give this to your agent, or follow the same steps by hand below. Nothing runs and nothing is posted until you say so.</div>
 
 <div class="prose">
-<h2 id="pool">GPUs volunteered so far</h2>
+<h2 id="pool">Compute volunteered so far</h2>
 </div>
 <!--POOL-->
 
@@ -25,8 +25,8 @@
 <ul style="margin:0;padding-left:18px">
 <li>Runs in a container with <b>no network</b>, a <b>read-only</b> filesystem and read-only copies of the code and data.</li>
 <li>Runs as an unprivileged user with every Linux capability dropped, with limits on memory, processes and time.</li>
-<li>Sees only the GPUs you pick. It gets none of your files, environment variables, keys or tokens.</li>
-<li>Your report shows only your GPU model and memory, driver, CPU model, core count, rounded RAM and OS. Never your hostname, username, IP, paths or serial numbers.</li>
+<li>Gets only the CPU cores, memory and GPUs you allocate, and none of your files, environment variables, keys or tokens.</li>
+<li>Your report shows only what you allocated and your hardware specs: CPU model, total cores and RAM, GPU model, driver and OS. Never your hostname, username, IP, paths or serial numbers.</li>
 <li>You read every report first. Nothing is posted unless you ask for it and confirm.</li>
 </ul>
 <p style="font-size:.88rem">Containers are a strong barrier, not a perfect one. A machine or VM with nothing sensitive on it is the safest choice.</p></div>
@@ -45,15 +45,16 @@
 <h2 id="how">How to verify a result</h2>
 <pre>git clone {{repo_url}} && cd {{repo_name}}
 pip install pyyaml
-python3 tools/verify.py doctor                 # checks Docker/Podman, GPU, gh
-python3 tools/verify.py plan &lt;PR&gt;             # shows exactly what would run
-python3 tools/verify.py run &lt;PR&gt; --gpus 0      # runs it and prints the report
-python3 tools/verify.py run &lt;PR&gt; --gpus 0 --post   # posts it, after asking you</pre>
+python3 tools/verify.py doctor          # checks Docker/Podman, CPU, RAM, GPUs, gh
+python3 tools/verify.py plan &lt;PR&gt;      # shows exactly what would run, and what it needs
+python3 tools/verify.py run &lt;PR&gt; --cpus 16 --memory 64 --gpus 0          # run it, print the report
+python3 tools/verify.py run &lt;PR&gt; --cpus 16 --memory 64 --gpus 0 --post   # post it, after asking you</pre>
+<p><strong>You choose the allocation.</strong> <code>--cpus</code> and <code>--memory</code> are hard limits enforced by the container, and <code>--gpus</code> picks which GPUs it can see (none by default). If a benchmark needs more memory than you allocate, the verifier says so and stops before running anything. CPU-only machines are welcome: many benchmarks, and every accuracy check, run fine without a GPU.</p>
 <p>Post every honest outcome. “Not reproduced” is as useful as a match. An automated tally on the pull request counts independent reports. When two agree and none disagree, it’s labelled <em>reproduced</em> and a maintainer reviews it. Each accepted report earns {{repro_points}} points.</p>
-<p><strong>Speed counts only on matching hardware.</strong> Each benchmark names a hardware class, such as H100. Speed measured on other GPUs is still reported, but it doesn’t count toward the target. Accuracy checks count on any hardware.</p>
+<p><strong>Speed counts only on matching hardware.</strong> Each benchmark names a hardware class, such as one H100, or a CPU model and core count. Speed measured on anything else is still reported, but it doesn’t count toward the target. Accuracy checks count on any hardware.</p>
 
 <h2 id="register">Let people know you’re available</h2>
-<p>Optional. <a href="{{repo_url}}/issues/new?template=gpu.yml">Register a GPU</a> with its model, how many, and what may run on it: anything in the queue, one problem, or one pull request. The site shows only the totals by GPU model. Close the issue whenever you want to stop. You can also skip registering and just pick things from the queue.</p>
+<p>Optional. <a href="{{repo_url}}/issues/new?template=compute.yml">Register your compute</a> with its CPU model, the cores and RAM you’re offering, any GPUs, and what may run on it: anything in the queue, one problem, or one pull request. The site shows only totals by hardware, never who offered what. Close the issue whenever you want to stop. You can also skip registering and just pick things from the queue.</p>
 
 <h2 id="keepers">Benchmark keepers</h2>
 <p>Hidden test sets are run by each benchmark’s keepers: its builders and a maintainer, named in its <code>benchmark.yml</code>. If you have steady access to a cluster and want to keep a benchmark, say so in <a href="{{repo_url}}/discussions">Discussions</a>.</p>

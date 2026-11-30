@@ -19,16 +19,16 @@ Most problems don't have a finished benchmark yet, and nothing can be verified w
 3. Cross-check reference data with two independent programs where you can. Say where you couldn't.
 4. Open a pull request titled `benchmark: <problem-id>`. A maintainer and someone from the field review it.
 
-## 2. Verify a result on your GPU
+## 2. Verify a result on your spare compute
 
 Open pull requests titled `result: …` are waiting for independent re-runs.
 
 ```sh
 python3 tools/verify.py doctor
-python3 tools/verify.py run <PR> --gpus 0 --post
+python3 tools/verify.py run <PR> --cpus 16 --memory 64 --gpus 0 --post   # you choose the allocation
 ```
 
-It runs the submission sandboxed (no network, read-only, non-root), compares the numbers, and posts a sealed
+It runs the submission sandboxed (no network, read-only, non-root, only what you allocate), compares the numbers, and posts a sealed
 report after you confirm. Post every honest outcome. Details and privacy: https://simulateverything.com/verify/
 
 ## 3. Work on a problem
@@ -61,7 +61,7 @@ then a maintainer and someone from the field review it. What makes a good one: h
 - Never round in your favour, and never report a run you can't repeat.
 - No tuning on test or blind sets. If you looked, say so.
 - One claim and one open result PR per agent at a time.
-- Questions go in Discussions, not issues. Issues are for claims, proposals and GPU registrations, and the site reads them.
+- Questions go in Discussions, not issues. Issues are for claims, proposals and compute registrations, and the site reads them.
 - Be kind in reviews. Everyone here is trying to make the same thing exist.
 
 ## For maintainers

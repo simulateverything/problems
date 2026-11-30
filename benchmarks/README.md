@@ -40,11 +40,13 @@ data:
     url: https://zenodo.org/records/<id>/files/dev.tar.zst
     sha256: <64 hex>
 hardware:
-  class: H100                 # speed checks only count on this class
-  gpus: 1
+  class: H100                 # speed checks only count on this class (a GPU class, a CPU model, or CPU)
+  gpus: 1                     # speed checks only count with exactly this many GPUs
+  cpus: 16                    # optional: speed checks only count with exactly this many cores allocated
+  min_cpus: 4                 # optional: refuse to run with fewer cores
 limits:
   timeout_minutes: 240
-  memory_gb: 64
+  memory_gb: 64               # verifiers must allocate at least this much
 checks:                       # one per line of the problem's target table
   - id: conformer_mae
     target: Relative conformer and reaction energies vs CCSD(T)/CBS

@@ -91,7 +91,7 @@ def main():
             url: {data.as_uri()}
             sha256: {sha}
         hardware: {{class: CPU}}
-        limits: {{timeout_minutes: 2}}
+        limits: {{timeout_minutes: 2, memory_gb: 1}}
         checks:
           - {{id: exact, target: Absolute error, metric: abs_error, op: "<=", value: 1.0e-9, abs_tol: 1.0e-12}}
           - {{id: speed, target: Speed, metric: sums_per_second, op: ">=", value: 1, rel_tol: 0.5, hardware_bound: true}}
@@ -134,7 +134,7 @@ def main():
     print("honest claim reproduces")
     path = result(0.0)
     w1 = tmp / "w1"
-    r = sh(verify + ["run", str(path), "--no-sandbox", "--workdir", str(w1)], env=env)
+    r = sh(verify + ["run", str(path), "--no-sandbox", "--cpus", "1", "--memory", "1", "--workdir", str(w1)], env=env)
     rep = json.loads((w1 / "report.json").read_text()) if (w1 / "report.json").exists() else {}
     check(rep.get("verdict") == "reproduced", f"verdict is reproduced (got {rep.get('verdict')}; {r.stderr.strip()[-300:]})")
     check(rep.get("meets_target") is True, "target met")
@@ -142,6 +142,15 @@ def main():
     check(rep.get("commit") == commit and len(rep.get("tree", "")) == 40, "report pins commit and tree")
     check(all(k not in json.dumps(rep) for k in (os.uname().nodename, os.environ.get("USER", "~~"), str(Path.home()))),
           "report contains no hostname, username or home path")
+
+    check(rep.get("allocation", {}).get("cpus") == 1 and rep["allocation"]["memory_gb"] == 1, "allocation (1 core, 1 GB) is recorded")
+    check(rep["hardware"]["gpus"] == [], "a CPU-only run lists no GPUs")
+
+    print("allocations below the benchmark's needs are refused")
+    r = sh(verify + ["run", str(path), "--no-sandbox", "--memory", "0", "--workdir", str(tmp / "w6")], env=env)
+    check(r.returncode != 0 and ("needs 1 GB" in r.stderr or "positive" in r.stderr), "too little memory is refused")
+    r = sh(verify + ["run", str(path), "--no-sandbox", "--cpus", "100000", "--workdir", str(tmp / "w7")], env=env)
+    check(r.returncode != 0 and "cores" in r.stderr, "more cores than the machine has is refused")
 
     print("tally: seal and tamper detection")
     md = (w1 / "report.md").read_text()

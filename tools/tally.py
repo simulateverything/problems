@@ -121,7 +121,9 @@ def main():
                 if hashlib.sha256(canonical(body).encode()).hexdigest() != claimed_hash:
                     why = "report was edited after it was made"
             latest[who] = {"who": who, "verdict": rep.get("verdict"), "why": why, "url": cm["html_url"],
-                           "gpus": ", ".join(g.get("name", "") for g in (rep.get("hardware") or {}).get("gpus", [])) or "CPU",
+                           "gpus": (", ".join(g.get("name", "") for g in (rep.get("hardware") or {}).get("gpus", []))
+                                    or (rep.get("hardware") or {}).get("cpu") or "CPU")
+                                   + f" · {(rep.get('allocation') or {}).get('cpus', '?')} cores",
                            "date": (rep.get("created") or cm["created_at"])[:10],
                            "meets": rep.get("meets_target"), "metrics": rep.get("metrics") or {}}
         rows = list(latest.values())

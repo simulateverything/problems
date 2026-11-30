@@ -4,6 +4,7 @@
   python3 tools/verify.py doctor                    # check Docker/Podman, GPU, gh
   python3 tools/verify.py plan 123                  # show exactly what would run, run nothing
   python3 tools/verify.py run 123                   # verify result pull request #123
+  python3 tools/verify.py run 123 --cpus 16 --memory 64 --gpus 0   # choose what to allocate
   python3 tools/verify.py run 123 --post            # ...and post the report after you confirm
   python3 tools/verify.py run results/<id>/<f>.yaml --local   # authors: run your own result the same way
 
@@ -15,13 +16,14 @@ What it does
   3. Runs the benchmark command in a locked-down container:
        no network, read-only filesystem, read-only code and data, non-root user,
        all Linux capabilities dropped, no new privileges, limits on memory, processes and time,
-       only the GPUs you choose, and none of your environment variables or files.
+       only the CPU cores, memory and GPUs you choose, and none of your environment variables or files.
   4. Compares every measurement with the author's claim (within the benchmark's tolerance)
      and with the target, and writes a report with hashes of everything that ran.
 
 Privacy
-  The report contains: GPU model and memory, driver version, CPU model, core count, RAM (rounded),
-  OS name, container runtime version, wall time, hashes and measurements. It never contains your
+  The report contains: what you allocated (cores, memory, GPUs), GPU model and memory, driver version,
+  CPU model, total core count, total RAM (rounded), OS name, container runtime version, wall time,
+  hashes and measurements. It never contains your
   hostname, username, IP address, file paths, serial numbers or GPU UUIDs. Nothing is posted
   unless you pass --post and confirm.
 """
@@ -140,17 +142,18 @@ def find_runtime(pref: str | None) -> str | None:
     return None
 
 
-def hardware_info(gpus: list[str] | None) -> dict:
+def hardware_info(gpus: list[str]) -> dict:
+    """Facts about this machine. Only the GPUs in `gpus` (indices) are listed; [] means none."""
     info = {"gpus": [], "driver": None, "cpu": None, "cpu_cores": os.cpu_count(), "ram_gb": None,
             "os": platform.system(), "arch": platform.machine()}
     if shutil.which("nvidia-smi"):
         q = sh(["nvidia-smi", "--query-gpu=index,name,memory.total,driver_version", "--format=csv,noheader,nounits"])
         for line in q.stdout.strip().splitlines():
             parts = [x.strip() for x in line.split(",")]
-            if len(parts) == 4 and (not gpus or parts[0] in gpus):
+            if len(parts) == 4 and parts[0] in gpus:
                 info["gpus"].append({"name": parts[1], "memory_mib": int(float(parts[2])), "class": svlib.gpu_class(parts[1])})
                 info["driver"] = parts[3]
-    elif shutil.which("rocm-smi"):
+    elif shutil.which("rocm-smi") and gpus:
         q = sh(["rocm-smi", "--showproductname", "--json"])
         try:
             for k, v in json.loads(q.stdout).items():
@@ -179,7 +182,8 @@ def cmd_doctor(args):
     ok &= bool(rt)
     if rt:
         print(f"  version         : {sh([rt, '--version']).stdout.strip()}")
-    hw = hardware_info(None)
+    hw = hardware_info([str(i) for i in range(16)])
+    print(f"CPU               : {hw['cpu'] or 'unknown'}, {hw['cpu_cores']} cores, {hw['ram_gb']} GB RAM")
     print(f"GPUs              : {', '.join(g['name'] for g in hw['gpus']) or 'none found'}")
     if rt == "docker" and hw["gpus"]:
         r = sh(["docker", "info", "--format", "{{json .Runtimes}}"])
@@ -226,15 +230,17 @@ def fetch_data(spec: dict) -> list[tuple[str, Path, str]]:
     return out
 
 
-def container_cmd(rt, name, image, spec, code, bench_dir, out, data, gpus, pid):
+def container_cmd(rt, name, image, spec, code, bench_dir, out, data, gpus, pid, cpus, memory_gb):
     lim = spec.get("limits") or {}
     cmd = [rt, "run", "--rm", "--name", name,
            "--network", "none", "--read-only", "--tmpfs", "/tmp:rw,exec,size=16g",
            "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
            "--pids-limit", str(int(lim.get("pids", 4096))),
-           "--memory", f"{int(lim.get('memory_gb', 64))}g", "--shm-size", f"{int(lim.get('shm_gb', 8))}g",
+           "--cpus", str(cpus), "--memory", f"{memory_gb}g", "--memory-swap", f"{memory_gb}g",
+           "--shm-size", f"{min(int(lim.get('shm_gb', 8)), memory_gb)}g",
            "--user", "65534:65534", "--workdir", "/tmp",
-           "-e", "HOME=/tmp", "-e", f"SV_PROBLEM={pid}", "-e", f"SV_GPU_COUNT={len(gpus) if gpus else 0}",
+           "-e", "HOME=/tmp", "-e", f"SV_PROBLEM={pid}", "-e", f"SV_GPU_COUNT={len(gpus)}",
+           "-e", f"SV_CPUS={cpus}", "-e", f"OMP_NUM_THREADS={int(cpus)}", "-e", f"SV_MEMORY_GB={memory_gb}",
            "-v", f"{code}:/submission:ro", "-v", f"{bench_dir}:/benchmark:ro", "-v", f"{out}:/out:rw"]
     for n, path, _ in data:
         cmd += ["-v", f"{path}:/data/{n}:ro"]
@@ -247,10 +253,18 @@ def container_cmd(rt, name, image, spec, code, bench_dir, out, data, gpus, pid):
     return cmd + [image] + list(spec["command"])
 
 
-def evaluate(spec: dict, claimed: dict, measured: dict, hw: dict) -> tuple[list, str, object]:
-    hw_class = str((spec.get("hardware") or {}).get("class", "")).upper()
-    classes = {g["class"].upper() for g in hw["gpus"]} or {"CPU"}
-    hw_match = hw_class in classes or any(hw_class in c for c in classes)
+def evaluate(spec: dict, claimed: dict, measured: dict, hw: dict, alloc: dict) -> tuple[list, str, object]:
+    want = spec.get("hardware") or {}
+    hw_class = str(want.get("class", "")).upper()
+    classes = {g["class"].upper() for g in hw["gpus"]}
+    if classes:
+        hw_match = hw_class in classes or any(hw_class in c for c in classes)
+    else:  # CPU-only run: class "CPU" matches any CPU, otherwise match the CPU model (e.g. "EPYC 9654")
+        hw_match = hw_class == "CPU" or (bool(hw_class) and hw_class in (hw.get("cpu") or "").upper())
+    if want.get("gpus") and len(hw["gpus"]) != int(want["gpus"]):
+        hw_match = False
+    if want.get("cpus") and float(alloc["cpus"]) != float(want["cpus"]):
+        hw_match = False
     rows = []
     for c in spec["checks"]:
         m = measured.get(c["metric"])
@@ -277,7 +291,9 @@ def evaluate(spec: dict, claimed: dict, measured: dict, hw: dict) -> tuple[list,
         else:
             row.update(claimed=None, agrees=None)
         if not row["counted"]:
-            row["note"] = f"hardware-bound; measured on {', '.join(sorted(classes))}, benchmark class is {hw_class}"
+            row["note"] = (f"hardware-bound; measured on {', '.join(sorted(classes)) or hw.get('cpu')} with "
+                           f"{alloc['cpus']} cores, benchmark needs {hw_class}"
+                           + (f" with {want['cpus']} cores" if want.get("cpus") else ""))
         rows.append(row)
     compared = [r for r in rows if r["counted"] and r["agrees"] is not None]
     if any(r["measured"] is None for r in rows):
@@ -313,6 +329,25 @@ def run(args, plan_only=False):
         die(f"result was measured with benchmark version {r['benchmark_version']}, current is {spec['version']}")
     image = r.get("image") or spec["image"]
     gpus = [g.strip() for g in args.gpus.split(",")] if args.gpus else []
+    host_cores = os.cpu_count() or 1
+    want_hw, lim = spec.get("hardware") or {}, spec.get("limits") or {}
+    cpus = args.cpus if args.cpus is not None else (want_hw.get("cpus") or host_cores)
+    memory_gb = int(args.memory if args.memory is not None else (lim.get("memory_gb") or 16))
+    if cpus <= 0 or memory_gb <= 0:
+        die("--cpus and --memory must be positive")
+    host_ram = hardware_info([])["ram_gb"]
+    if cpus > host_cores:
+        die(f"you asked for {cpus} cores; this machine has {host_cores}")
+    if host_ram and memory_gb > host_ram:
+        die(f"you asked for {memory_gb} GB; this machine has about {host_ram} GB")
+    if lim.get("memory_gb") and memory_gb < int(lim["memory_gb"]):
+        die(f"this benchmark needs {lim['memory_gb']} GB of memory; you allocated {memory_gb} GB (use --memory)")
+    if want_hw.get("min_cpus") and cpus < int(want_hw["min_cpus"]):
+        die(f"this benchmark needs at least {want_hw['min_cpus']} cores; you allocated {cpus} (use --cpus)")
+    if want_hw.get("gpus") and len(gpus) < int(want_hw["gpus"]):
+        print(f"note: this benchmark is timed on {want_hw['gpus']} GPU(s); with {len(gpus)}, speed checks won't count "
+              f"(accuracy checks still do). Choose GPUs with --gpus.", file=sys.stderr)
+    alloc = {"cpus": cpus, "memory_gb": memory_gb, "gpus": len(gpus)}
     rt = None if args.no_sandbox else find_runtime(args.runtime)
     if not args.no_sandbox and not rt:
         die("Docker or Podman is required. (Benchmark authors testing locally can use --no-sandbox; such reports never count.)")
@@ -324,7 +359,7 @@ def run(args, plan_only=False):
     print(f"Image       : {image}")
     print(f"Command     : {' '.join(spec['command'])}")
     print(f"Data        : {', '.join(d['name'] for d in spec.get('data') or []) or 'none'}")
-    print(f"GPUs        : {', '.join(gpus) or 'none'}   time limit {spec['limits']['timeout_minutes']} min")
+    print(f"Allocation  : {cpus} CPU cores, {memory_gb} GB memory, GPUs {', '.join(gpus) or 'none'}   time limit {spec['limits']['timeout_minutes']} min")
     print(f"Sandbox     : {'NONE (--no-sandbox: development only, report will not count)' if args.no_sandbox else rt + ', no network, read-only, non-root, capabilities dropped'}")
     if plan_only:
         return 0
@@ -339,7 +374,7 @@ def run(args, plan_only=False):
     tree, has_license = fetch_code(r["code"], r["commit"], code)
     data = fetch_data(spec)
     bench_hash = dir_hash(bench_dir)
-    hw = hardware_info(gpus or None)
+    hw = hardware_info(gpus)
     runtime_version = sh([rt, "--version"]).stdout.strip() if rt else None
     image_id = None
     if rt:
@@ -349,7 +384,8 @@ def run(args, plan_only=False):
 
     name = f"sv-verify-{uuid.uuid4().hex[:12]}"
     if args.no_sandbox:
-        env = {"PATH": os.environ.get("PATH", ""), "HOME": str(work), "SV_PROBLEM": pid, "SV_GPU_COUNT": str(len(gpus))}
+        env = {"PATH": os.environ.get("PATH", ""), "HOME": str(work), "SV_PROBLEM": pid, "SV_GPU_COUNT": str(len(gpus)),
+               "SV_CPUS": str(cpus), "OMP_NUM_THREADS": str(int(cpus)), "SV_MEMORY_GB": str(memory_gb)}
         mapping = {"/submission": str(code), "/benchmark": str(bench_dir), "/out": str(out), "/data": str(work / "data")}
         (work / "data").mkdir(exist_ok=True)
         for n, path, _ in data:
@@ -365,7 +401,7 @@ def run(args, plan_only=False):
         cwd = str(work)
     else:
         env, cwd = None, None
-        cmd = container_cmd(rt, name, image, spec, code, bench_dir, out, data, gpus, pid)
+        cmd = container_cmd(rt, name, image, spec, code, bench_dir, out, data, gpus, pid, cpus, memory_gb)
 
     print("\nRunning …", file=sys.stderr)
     t0 = time.monotonic()
@@ -396,7 +432,7 @@ def run(args, plan_only=False):
         except ValueError as e:
             problem = f"metrics.json is not a JSON object ({e})"
             measured = {}
-    rows, verdict, meets = evaluate(spec, r.get("metrics") or {}, measured, hw)
+    rows, verdict, meets = evaluate(spec, r.get("metrics") or {}, measured, hw, alloc)
     if problem:
         verdict = "error"
 
@@ -414,7 +450,7 @@ def run(args, plan_only=False):
         "image": image, "image_id": image_id,
         "benchmark_version": spec["version"], "benchmark_sha256": bench_hash,
         "data_sha256": {n: s for n, _, s in data},
-        "hardware": hw, "runtime": runtime_version,
+        "hardware": hw, "allocation": alloc, "runtime": runtime_version,
         "wall_seconds": wall, "problem_running": problem,
         "metrics": measured, "checks": rows,
         "verdict": verdict, "meets_target": meets,
@@ -449,11 +485,15 @@ def run(args, plan_only=False):
 
 def render(rep: dict, log: str) -> str:
     v = {"reproduced": "✅ Reproduced", "not-reproduced": "❌ Not reproduced", "error": "⚠️ Could not complete"}[rep["verdict"]]
-    gpus = ", ".join(g["name"] for g in rep["hardware"]["gpus"]) or "no GPU"
+    hw, al = rep["hardware"], rep.get("allocation") or {}
+    gpus = ", ".join(g["name"] for g in hw["gpus"]) or "no GPU"
     lines = [
         "### Verification report",
         "",
-        f"**{v}** · problem `{rep['problem']}` · benchmark {rep['benchmark_version']} · {gpus} · {rep['wall_seconds']} s",
+        f"**{v}** · problem `{rep['problem']}` · benchmark {rep['benchmark_version']} · {rep['wall_seconds']} s",
+        "",
+        f"Ran on {gpus} · {hw.get('cpu') or 'unknown CPU'}, {al.get('cpus')} of {hw.get('cpu_cores')} cores · "
+        f"{al.get('memory_gb')} GB of {hw.get('ram_gb')} GB RAM",
         "",
         "| Check | Target | Claimed | Measured | Agrees | Meets target |",
         "|---|---|---|---|---|---|",
@@ -481,6 +521,8 @@ def main():
         p = sub.add_parser(name)
         p.add_argument("target", help="pull request number, or path to a result YAML")
         p.add_argument("--gpus", help="GPU indices to use, e.g. 0 or 0,1 (default: none)")
+        p.add_argument("--cpus", type=float, help="CPU cores to allocate (default: the benchmark's, else all)")
+        p.add_argument("--memory", type=int, help="memory to allocate in GB (default: the benchmark's limit)")
         p.add_argument("--runtime", choices=["docker", "podman"])
         p.add_argument("--workdir", help="where to keep the run (default: a new temp dir)")
         p.add_argument("--local", action="store_true", help="you are the author, checking your own result")
