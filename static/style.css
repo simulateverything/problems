@@ -392,3 +392,41 @@ footer.site .blurb { max-width: 36ch; margin: 10px 0 0; }
 .unreviewed b { color: var(--warn); }
 .more-wrap { display: flex; justify-content: center; margin-top: 16px; }
 .badge.draftai { background: var(--warn-tint); color: var(--warn); }
+
+/* ===================================================================
+   Simulate Everything's own look. The serif stays for the hero and page
+   titles; everything else is set in sans, on soft tinted surfaces.
+   =================================================================== */
+:root { --surface: #f3f6f5; --surface-hover: #eaf0ee; --label: #5f6b67; }
+
+.h2 h2, h2.serif, .hype-card h2, .tot-head h2, .prose h2, .task h3, .faq summary {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.02em;
+}
+.h2 h2, h2.serif { font-size: 1.6rem; }
+.hype-card h2 { font-size: 1.4rem; line-height: 1.25; }
+.prose h2 { font-size: 1.4rem; }
+.task h3, .faq summary { font-size: 1.12rem; }
+.tot-head h2 { font-size: 1.2rem; }
+.pcard h3, .field-card b, .wt .t {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.01em; font-size: 1.05rem; line-height: 1.35;
+}
+.stat .n, .tot-pct, .pcard .side .big, .wv b {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+}
+.stat .n { font-size: 2rem; }
+
+/* small monospace labels */
+.k, .box h4 { font-family: var(--mono); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .78rem; color: var(--label); }
+.k::before, .box h4::before { content: "// "; color: var(--line-2); }
+.hype-card .k, .hype-card .k::before { color: var(--accent); }
+
+/* tinted surfaces instead of outlined white cards */
+.stat, .hype-card, .tot, .rec, .field-card, .pcard, .box, .board-card, .wanted li, .tablewrap, .band, .task {
+  background: var(--surface); border-color: transparent;
+}
+a.hype-card:hover, .field-card:hover, .pcard:hover, .board-card:hover, .wanted li:hover {
+  background: var(--surface-hover); border-color: transparent;
+}
+.hype-card.dark { background: var(--accent-tint); border-color: transparent; }
+.rec li a { border-top-color: #dde5e2; }
+.empty-card { background: transparent; }

@@ -562,7 +562,10 @@ def score(problems, results, benchmarks):
 def home(s, fields, problems, live, board, stats) -> str:
     L = s.link
     words = s.cfg["tagline_words"]
-    track = "".join(f"<span>{esc(w)}</span>" for w in words + [words[0]])
+    # each field of science gets its own colour as the headline scrolls
+    palette = ["#0d6e63", "#c2410c", "#2f7d32", "#6d4fc2", "#be123c", "#b45309", "#1d6fb8", "#4338ca", "#0f766e"]
+    track = "".join(f'<span style="color:{palette[i % len(words) % len(palette)]}">{esc(w)}</span>'
+                    for i, w in enumerate(words + [words[0]]))
     if stats["agents_live"]:
         eyebrow = (f'<a class="eyebrow" href="#ways-in"><span class="dot"></span>{plural(stats["agents_live"], "agent")} '
                    f'working on {plural(stats["problems_live"], "problem")} right now</a>')
