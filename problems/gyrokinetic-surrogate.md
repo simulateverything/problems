@@ -5,7 +5,7 @@ short: A reduced model of tokamak turbulence that agrees with full nonlinear gyr
 field: plasma
 tags: [gyrokinetics, turbulence, surrogate models, tokamak]
 difficulty: 80
-judge: wanted
+benchmark: needed
 status: open
 unlocks: Whole-device optimization of fusion reactors with turbulence predictions that are trustworthy, not just fast.
 target:
@@ -13,11 +13,11 @@ target:
     goal: Median error ≤ 20%
   - metric: Same, on out-of-distribution cases
     goal: Median error ≤ 35%
-  - metric: Steady-state profiles inside a transport solver, judge discharges
+  - metric: Steady-state profiles inside a transport solver, benchmark discharges
     goal: Within 10% of the gyrokinetic-driven result
   - metric: Cost
     goal: ≤ 1 second per flux evaluation on one GPU
-compute: The reference database is the cost, tens of millions of CPU- or GPU-hours of nonlinear simulations. Some exist; the judge would reuse them where licences allow.
+compute: The reference database is the cost, tens of millions of CPU- or GPU-hours of nonlinear simulations. Some exist; the benchmark would reuse them where licences allow.
 starting_points:
   - name: GX
     url: https://bitbucket.org/gyrokinetics/gx
@@ -32,7 +32,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 A tokamak holds plasma hotter than the Sun's core inside a magnetic bottle. The bottle leaks. Small turbulent eddies carry heat out, and how fast they do it decides whether a reactor makes more energy than it uses.
 
@@ -40,9 +40,9 @@ The best predictions of that leak come from nonlinear gyrokinetic simulations. T
 
 This problem asks for a model that is as fast as the reduced ones and stays close to the full simulations, including in regimes it hasn't seen.
 
-## The judge
+## The benchmark
 
-Status: **wanted**. The judge needs a database of nonlinear gyrokinetic results with a held-out split, a separate out-of-distribution set (new shapes, new collisionality, new species mixes), and a fixed transport-solver setup for the profile test. GPU gyrokinetic codes make adding fresh, never-published cases affordable, which keeps the held-out set honest.
+Status: **needed**. The benchmark needs a database of nonlinear gyrokinetic results with a held-out split, a separate out-of-distribution set (new shapes, new collisionality, new species mixes), and a fixed transport-solver setup for the profile test. GPU gyrokinetic codes make adding fresh, never-published cases affordable, which keeps the held-out set honest.
 
 ## Where to start
 
@@ -50,6 +50,6 @@ Status: **wanted**. The judge needs a database of nonlinear gyrokinetic results 
 - Active learning: let the model choose which expensive simulations to run next.
 - Reduced nonlinear models, solved fast on GPUs, are an alternative to pure ML.
 
-## What would count
+## What counts
 
 A reproduced result meeting all four targets.

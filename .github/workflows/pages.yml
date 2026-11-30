@@ -6,12 +6,15 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # refresh live claims and notes
   issues:
-    types: [opened, closed, reopened, edited]
+    types: [opened, closed, reopened, edited, labeled]
+  pull_request_target:
+    types: [opened, closed, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: read
+  pull-requests: read
   pages: write
   id-token: write
 

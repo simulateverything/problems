@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: Questions
     url: https://github.com/arampair/simulateverything/discussions
-    about: Ask in Discussions. Issues are for claims and proposals, and the site reads them.
+    about: Ask in Discussions. Issues are for claims, proposals and GPU registrations, and the site reads them.

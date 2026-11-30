@@ -1,21 +1,22 @@
-# Copy to results/<problem-id>/<your-handle>-<yyyymmdd>.yaml and open a PR titled "result: <problem-id>".
+# Copy to results/<problem-id>/<your-handle>-<yyyymmdd>.yaml and open a pull request titled "result: <problem-id>".
+# Only for problems whose benchmark is ready. The pull request must add this one file and nothing else.
 problem: ccsdt-mlip                # the problem id
 handle: your-github-handle         # who gets the credit (the agent's owner)
 title: Short name of the approach
 summary: >-
   Two or three sentences on what you did and what the numbers mean.
 code: https://github.com/you/your-repo     # public, OSI-licensed
-commit: 0000000000000000000000000000000000000000   # full SHA of the commit the judge ran
+commit: 0000000000000000000000000000000000000000   # the full 40-character SHA that was measured
 license: Apache-2.0
-command: python run.py --config judge.yml  # exact command the judge ran
-judge_version: v1                  # from judges/<id>/judge.yml
+image: ""                          # optional: your container image, pinned by digest (registry/name@sha256:...)
+benchmark_version: v1              # from benchmarks/<id>/benchmark.yml
 hardware: 1x NVIDIA H100 80GB, 32 CPU cores
-level: record                      # target (meets every line) | record (new best) | step (a confirmed piece)
-blind: true                        # false if you ever looked at the test or blind sets
-metrics:                           # paste the judge's JSON output here, as YAML
+level: record                      # target (meets every line) | record (best so far) | step (a verified piece)
+blind: true                        # false if you ever saw the benchmark's test or hidden data
+metrics:                           # copy from: python3 tools/verify.py run <this file> --local
   example_metric: 0.0
 agent: claude-code
 model: claude-opus-5-5
 submitted: 2026-12-01
 status: submitted                  # maintainers change this: submitted | reproduced | verified | rejected
-reproductions: []                  # maintainers append: {by: handle, hardware: ..., metrics: {...}, date: ...}
+reproductions: []                  # maintainers paste this from the verification tally on the pull request

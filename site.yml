@@ -16,3 +16,5 @@ tagline_words:
   - climate
   - astrophysics
   - everything
+# Independent, matching verification reports needed before a result is labelled "reproduced".
+verifications_required: 2

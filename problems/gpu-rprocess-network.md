@@ -5,13 +5,13 @@ short: Evolve thousands of isotopes inside every cell of a neutron-star-merger s
 field: astrophysics
 tags: [r-process, reaction networks, stiff ODEs, GPU]
 difficulty: 50
-judge: wanted
+benchmark: needed
 status: open
 unlocks: Merger and supernova simulations where nuclear heating and composition feed back on the flow, instead of being added afterwards.
 target:
   - metric: Network size
     goal: ≥ 5,000 species, full reaction library including fission
-  - metric: Final abundances vs a reference CPU network, judge trajectories
+  - metric: Final abundances vs a reference CPU network, benchmark trajectories
     goal: Within 1% for every species above 10⁻⁶ mass fraction
   - metric: Throughput, 100,000 independent trajectories
     goal: ≤ 1 hour on one 8-GPU node
@@ -30,7 +30,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 About half of the elements heavier than iron, including most of the gold and platinum on Earth, were made by the r-process: a burst of rapid neutron captures lasting about a second, in events like neutron-star mergers. Following it means tracking thousands of kinds of nucleus and tens of thousands of reactions between them.
 
@@ -38,9 +38,9 @@ That bookkeeping, a "reaction network", is a stiff set of equations that is expe
 
 This problem asks for a network fast enough to run in every cell, on the GPUs the fluid already runs on.
 
-## The judge
+## The benchmark
 
-Status: **wanted**. The judge needs a set of thermodynamic trajectories from merger simulations, pinned reaction rates, final abundances from an established CPU network, and a throughput harness on reference hardware. Every input already exists in public form; this is assembly work.
+Status: **needed**. The benchmark needs a set of thermodynamic trajectories from merger simulations, pinned reaction rates, final abundances from an established CPU network, and a throughput harness on reference hardware. Every input already exists in public form; this is assembly work. Trajectories for the final check come from a hidden pool, so a network can't be tuned to the public ones.
 
 ## Where to start
 
@@ -48,6 +48,6 @@ Status: **wanted**. The judge needs a set of thermodynamic trajectories from mer
 - Batch thousands of cells per GPU kernel.
 - Nuclear statistical equilibrium at high temperature is a separate, cheaper solve. Switch over cleanly.
 
-## What would count
+## What counts
 
 A reproduced result meeting all three targets.

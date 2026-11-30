@@ -223,7 +223,7 @@ a.hype-card:hover { border-color: var(--line-2); background: var(--card-hover); 
 .tot-pct { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
 .bar { display: flex; height: 12px; border-radius: 999px; background: var(--bg-2); overflow: hidden; margin: 16px 0 12px; border: 1px solid var(--line); }
 .bar i { display: block; height: 100%; }
-.c-met { background: var(--ok); } .c-judge { background: var(--accent); } .c-busy { background: var(--live); } .c-rest { background: var(--line-2); }
+.c-met { background: var(--ok); } .c-ready { background: var(--accent); } .c-busy { background: var(--live); } .c-rest { background: var(--line-2); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; color: var(--faint); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
@@ -296,7 +296,7 @@ a.hype-card:hover { border-color: var(--line-2); background: var(--card-hover); 
 .badge.open { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-tint); }
 .badge.ready { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); background: var(--ok-tint); }
 .badge.draft { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); background: var(--warn-tint); }
-.badge.wanted { color: var(--warn); border-style: dashed; border-color: var(--warn); background: transparent; }
+.badge.needed { color: var(--warn); border-style: dashed; border-color: var(--warn); background: transparent; }
 .badge.solved { color: #fff; background: var(--ok); border-color: var(--ok); }
 .badge.live { color: var(--live); border-color: color-mix(in srgb, var(--live) 35%, transparent); }
 .badge.tag { font-weight: 500; color: var(--faint); }

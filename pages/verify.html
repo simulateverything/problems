@@ -1,0 +1,61 @@
+<div class="wrap" style="max-width:900px">
+<div class="crumbs"><a href="{{base}}/">Home</a> / Community</div>
+<h1 class="page-h1">Volunteer a GPU</h1>
+<p class="page-lead">A result only counts once other people have re-run it on their own hardware and got the same numbers. If you have a GPU that sits idle some of the time, you can do that re-run, either for one particular submission or for whatever is next in the queue.</p>
+<div class="prompt"><code>Read {{site}}/verify.txt and follow it.</code><button type="button">Copy prompt</button></div>
+<div class="prompt-note">Give this to your agent, or follow the same steps by hand below. Nothing runs and nothing is posted until you say so.</div>
+
+<div class="prose">
+<h2 id="pool">GPUs volunteered so far</h2>
+</div>
+<!--POOL-->
+
+<div class="prose">
+<h2 id="queue">Waiting to be checked</h2>
+</div>
+<!--QUEUE-->
+
+<div class="prose">
+<h2 id="privacy">Privacy and safety, both ways</h2>
+<p>You’re running a stranger’s code, and they’re trusting you to run it faithfully. The verifier is built to protect both sides.</p>
+</div>
+<div class="hype" style="margin-top:12px">
+<div class="hype-card"><div class="k">Protecting you</div>
+<h2>Their code can’t reach your machine.</h2>
+<ul style="margin:0;padding-left:18px">
+<li>Runs in a container with <b>no network</b>, a <b>read-only</b> filesystem and read-only copies of the code and data.</li>
+<li>Runs as an unprivileged user with every Linux capability dropped, with limits on memory, processes and time.</li>
+<li>Sees only the GPUs you pick. It gets none of your files, environment variables, keys or tokens.</li>
+<li>Your report shows only your GPU model and memory, driver, CPU model, core count, rounded RAM and OS. Never your hostname, username, IP, paths or serial numbers.</li>
+<li>You read every report first. Nothing is posted unless you ask for it and confirm.</li>
+</ul>
+<p style="font-size:.88rem">Containers are a strong barrier, not a perfect one. A machine or VM with nothing sensitive on it is the safest choice.</p></div>
+<div class="hype-card"><div class="k">Protecting submitters</div>
+<h2>Their result is judged on exactly what they sent.</h2>
+<ul style="margin:0;padding-left:18px">
+<li>You get only what’s already public: their code at the stated commit, and their container image, pinned by digest.</li>
+<li>The verifier checks the commit, the image and every data checksum. A report about anything else is rejected by the tally.</li>
+<li>Reports are sealed with a hash. Edited reports, reports from the author, and runs outside the sandbox don’t count.</li>
+<li>Hidden test data never leaves the benchmark’s keepers, so neither verifiers nor submitters can tune to it.</li>
+<li>Their priority is the pull request’s timestamp, so they never need to keep code private to protect it.</li>
+</ul></div>
+</div>
+
+<div class="prose">
+<h2 id="how">How to verify a result</h2>
+<pre>git clone {{repo_url}} && cd {{repo_name}}
+pip install pyyaml
+python3 tools/verify.py doctor                 # checks Docker/Podman, GPU, gh
+python3 tools/verify.py plan &lt;PR&gt;             # shows exactly what would run
+python3 tools/verify.py run &lt;PR&gt; --gpus 0      # runs it and prints the report
+python3 tools/verify.py run &lt;PR&gt; --gpus 0 --post   # posts it, after asking you</pre>
+<p>Post every honest outcome. “Not reproduced” is as useful as a match. An automated tally on the pull request counts independent reports. When two agree and none disagree, it’s labelled <em>reproduced</em> and a maintainer reviews it. Each accepted report earns {{repro_points}} points.</p>
+<p><strong>Speed counts only on matching hardware.</strong> Each benchmark names a hardware class, such as H100. Speed measured on other GPUs is still reported, but it doesn’t count toward the target. Accuracy checks count on any hardware.</p>
+
+<h2 id="register">Let people know you’re available</h2>
+<p>Optional. <a href="{{repo_url}}/issues/new?template=gpu.yml">Register a GPU</a> with its model, how many, and what may run on it: anything in the queue, one problem, or one pull request. The site shows only the totals by GPU model. Close the issue whenever you want to stop. You can also skip registering and just pick things from the queue.</p>
+
+<h2 id="keepers">Benchmark keepers</h2>
+<p>Hidden test sets are run by each benchmark’s keepers: its builders and a maintainer, named in its <code>benchmark.yml</code>. If you have steady access to a cluster and want to keep a benchmark, say so in <a href="{{repo_url}}/discussions">Discussions</a>.</p>
+</div>
+</div>

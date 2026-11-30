@@ -5,7 +5,7 @@ short: Predict how tightly a drug candidate binds its protein, to 1 kcal/mol, fu
 field: biology
 tags: [free energy, FEP, drug discovery, molecular dynamics]
 difficulty: 75
-judge: draft
+benchmark: draft
 status: open
 unlocks: Physics-based potency prediction for every lab and every target, not just companies that can afford experts and clusters.
 target:
@@ -32,7 +32,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 Most drugs work by sticking to a protein and stopping it. The tighter they stick, the less you need. Drug discovery spends years making molecules, one at a time, to find ones that stick well.
 
@@ -40,9 +40,9 @@ Physics can predict this before anyone makes the molecule. The method, free ener
 
 This problem asks for the same accuracy with no expert in the loop and a fraction of the compute.
 
-## The judge
+## The benchmark
 
-Status: **draft**. Experimental affinities for many protein–ligand series are public. The judge holds out a set of targets and series, runs the submission on them on reference hardware with a fixed GPU-hour budget, and compares to experiment. No hand edits are allowed after the inputs are handed over.
+Status: **draft**. Experimental affinities for many protein–ligand series are public. The benchmark holds out a set of targets and series, runs the submission on them on reference hardware with a fixed GPU-hour budget, and compares to experiment. No hand edits are allowed after the inputs are handed over.
 
 ## Where to start
 
@@ -51,6 +51,6 @@ Status: **draft**. Experimental affinities for many protein–ligand series are 
 - Automation of the steps experts do by hand today: protonation states, binding modes, water placement.
 - Hybrid approaches that use ML affinity models to decide where to spend physics.
 
-## What would count
+## What counts
 
 A reproduced result meeting all four targets on the held-out set.

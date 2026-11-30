@@ -1,0 +1,35 @@
+name: Verification tally
+
+# Reads result pull requests and their comments as data. It never checks out or runs
+# code from a pull request, so it is safe to run with write access.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: tally-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  tally:
+    if: >-
+      (github.event_name == 'pull_request_target' && startsWith(github.event.pull_request.title, 'result:')) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.issue.title, 'result:')
+       && !contains(github.event.comment.body, 'simulateverything:tally'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4   # the base branch: trusted tools only
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python tools/tally.py ${{ github.event.pull_request.number || github.event.issue.number }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

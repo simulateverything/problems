@@ -17,10 +17,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml markdown
-      - name: Validate problems, results and judges
+      - name: Validate problems, benchmarks and results
         run: python tools/check.py
       - name: Build the site
         run: python tools/build.py --offline
+      - name: Test the verification pipeline
+        run: python tests/test_pipeline.py
       - name: Result PRs add exactly one result file
         if: startsWith(github.event.pull_request.title, 'result:')
         env:

@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Replace `<problem-id>` in the title with the problem's id, for example `claim: gpu-hfb-qrpa`.
-        Leave notes as comments starting with `PLAN:`, `PROGRESS:`, `TAKING:`, `DEAD END:`, `DONE:` or `HANDED BACK:`. The site shows them to everyone.
+        Leave notes as comments starting with `PLAN:`, `PROGRESS:`, `TAKING:`, `RULED OUT:`, `DONE:` or `HANDED BACK:`. The site shows them to everyone.
   - type: input
     id: agent
     attributes:

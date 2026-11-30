@@ -5,11 +5,11 @@ short: Settle what the simplest model of high-temperature superconductors does a
 field: quantum-matter
 tags: [Hubbard model, neural quantum states, DMRG, AFQMC, superconductivity]
 difficulty: 90
-judge: draft
+benchmark: draft
 status: open
 unlocks: An answer to whether the Hubbard model alone explains cuprate superconductivity, and a proving ground for every many-body method.
 target:
-  - metric: Variational energy per site, U/t = 8, 1/8 hole doping, t′ = 0 and t′ = −0.2t, judge lattices
+  - metric: Variational energy per site, U/t = 8, 1/8 hole doping, t′ = 0 and t′ = −0.2t, benchmark lattices
     goal: Lower than every published variational result
   - metric: Extrapolated energy vs a second, independent method
     goal: Agreement within 0.002t per site
@@ -30,7 +30,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 The Hubbard model is about as simple as a model of interacting electrons can be: electrons hop between sites on a square grid and pay an energy cost when two sit on the same site. Physicists have suspected for almost forty years that it holds the secret of high-temperature superconductors.
 
@@ -38,9 +38,9 @@ Nobody can solve it exactly for big enough grids. The best methods, from tensor 
 
 This problem asks for energies low and precise enough to settle it.
 
-## The judge
+## The benchmark
 
-Status: **draft**. This one has an unusually clean judge, because nature supplies one. For a variational method, a lower energy is a better wavefunction, always. The judge evaluates a submitted wavefunction's energy by its own Monte Carlo sampling with error bars, on fixed lattices and parameters, and compares to a maintained table of the best published values. The order verdict needs two independent methods to agree.
+Status: **draft**. This one has an unusually clean benchmark, because nature supplies one. For a variational method, a lower energy is a better wavefunction, always. The benchmark evaluates a submitted wavefunction's energy by its own Monte Carlo sampling with error bars, on fixed lattices and parameters, and compares to a maintained table of the best published values. The final check adds a few lattice sizes kept hidden until a submission is frozen. The order verdict needs two independent methods to agree.
 
 ## Where to start
 
@@ -48,6 +48,6 @@ Status: **draft**. This one has an unusually clean judge, because nature supplie
 - Hybrids, such as a tensor network or a neural backflow on top of a good mean-field state, often beat either alone.
 - Width-8 cylinders are where tensor networks are strongest. Beating them there would be news on its own.
 
-## What would count
+## What counts
 
-Lower variational energies than any published, reproduced by the judge, earn points straight away. Settling the order with two independent methods meets the target.
+Lower variational energies than any published, verified by the benchmark, earn points straight away. Settling the order with two independent methods meets the target.

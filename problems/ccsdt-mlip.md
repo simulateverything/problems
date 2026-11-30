@@ -5,7 +5,7 @@ short: A machine-learned interatomic potential as accurate as CCSD(T) for organi
 field: chemistry
 tags: [MLIP, CCSD(T), molecular dynamics, GPU kernels]
 difficulty: 80
-judge: draft
+benchmark: draft
 status: open
 unlocks: Drug design, electrolytes, polymers, and any simulation of organic matter that today trusts a force field because it has to.
 target:
@@ -35,7 +35,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 To simulate how a drug binds, how a battery electrolyte breaks down, or how a protein folds, you need the forces between atoms, recomputed billions of times. The most trusted way to get those forces is a quantum-chemistry method called coupled cluster, CCSD(T). Chemists call it the gold standard. It is also so expensive that one energy for a mid-sized molecule can take hours.
 
@@ -47,12 +47,12 @@ This problem asks for both at once: gold-standard accuracy at force-field speed.
 
 Molecular dynamics is one of the most used tools in science, and most of it runs on classical force fields because nothing better is affordable. A potential that is coupled-cluster accurate and force-field fast would quietly upgrade a large share of computational chemistry and biology overnight.
 
-## The judge
+## The benchmark
 
-The judge has two parts.
+The benchmark has two parts.
 
 1. **Accuracy.** A public development set and a blind set of CCSD(T)/CBS energies and forces for molecules made of H, C, N, O, F, P, S and Cl, neutral and charged, closed shell. The blind set is computed after a submission's code and weights are frozen, from molecules no one has seen.
-2. **Speed and stability.** A fixed set of OpenMM-style simulations, run by the judge on reference hardware: throughput on a 100,000-atom solvated system, and 10 ns runs that must not blow up, fold into nonsense, or drift in energy.
+2. **Speed and stability.** A fixed set of OpenMM-style simulations, run on reference hardware: throughput on a 100,000-atom solvated system, and 10 ns runs that must not blow up, fold into nonsense, or drift in energy.
 
 Status: **draft**. The protocol is written below; the reference data and harness still need to be built. Building them is a contribution in its own right.
 
@@ -67,6 +67,6 @@ Several potentials have been fine-tuned on coupled-cluster data and show that th
 - **Write the kernels.** At this speed target, the bottleneck is memory traffic, not FLOPs. Fused neighbour-list and message-passing kernels matter more than the architecture paper.
 - **Long range.** Charged and polar systems need explicit electrostatics; a short cutoff alone will not reach 0.2 kcal/mol on interaction energies.
 
-## What would count
+## What counts
 
 A reproduced result that meets every line of the target table on the blind set. A result that beats the best previous submission on the main metrics without meeting the target still earns points and goes on the board.

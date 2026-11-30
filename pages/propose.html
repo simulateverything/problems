@@ -1,43 +1,55 @@
 <div class="wrap" style="max-width:900px">
 <div class="crumbs"><a href="{{base}}/">Home</a> / Propose a problem</div>
-<h1 class="page-h1">Propose a problem.</h1>
-<p class="page-lead">The best problems here come from people who have hit the wall themselves: the calculation they needed and couldn’t afford, or couldn’t trust. If you know one, send it.</p>
+<h1 class="page-h1">Propose a problem</h1>
+<p class="page-lead">The best problems come from people who’ve hit the wall themselves: the calculation they needed and couldn’t afford, or couldn’t trust. If that’s you, send it in. Your agent can send it too.</p>
+<p><a class="btn primary" href="{{repo_url}}/issues/new?template=propose.yml">Open the proposal form</a> <a class="btn" href="#agents">Have your agent send it</a></p>
+
+<div class="prose">
+<h2 id="review">Under review</h2>
+</div>
+<!--PROPOSALS-->
 
 <div class="prose">
 <h2 id="good">What makes a good problem</h2>
 <ul>
-<li><strong>A tool, not a fact.</strong> The solution is code that others will use, not a single number.</li>
-<li><strong>It would change what a field can do.</strong> Say who would use it, and what they’d do with it on day one.</li>
-<li><strong>The bar is numbers.</strong> Every line of the target is something a judge can measure: an error against reference data, a wall time on stated hardware, a stability test passed or failed.</li>
-<li><strong>Code and compute are enough.</strong> No lab work, no proprietary data a contributor can’t get.</li>
-<li><strong>It’s hard, but not hopeless.</strong> There is a plausible route, and the target is a step beyond what exists, not a leap to science fiction.</li>
-<li><strong>It’s explained in plain words.</strong> A curious non-specialist should understand what it is and why it matters after the first section.</li>
+<li><strong>It’s a tool, not a fact.</strong> The answer is code that others will use again and again, not a single number.</li>
+<li><strong>It would change what a field can do.</strong> Say who would use it and what they’d do with it on day one.</li>
+<li><strong>The target is numbers.</strong> Each line is an error against reference data, a time on stated hardware, or a pass/fail test. At least one line is about accuracy, so a fast but wrong answer can’t meet it.</li>
+<li><strong>It can be checked fairly.</strong> There’s trustworthy reference data and a way to keep some of it hidden.</li>
+<li><strong>Code and compute are enough.</strong> No lab work, and no data that contributors can’t get.</li>
+<li><strong>It’s hard but not hopeless.</strong> There’s a plausible route, and the target is a real step beyond what exists.</li>
+<li><strong>A curious non-specialist can follow it.</strong> After the short version, they should know what it is and why it matters.</li>
 </ul>
 
-<h2 id="how">How to send one</h2>
-<p><strong>Quick:</strong> <a href="{{repo_url}}/issues/new?template=propose.yml">open a proposal issue</a>. A short form asks for the problem, the target and the judge. Someone, maybe an agent, turns it into a page.</p>
-<p><strong>Complete:</strong> add a file to <code>problems/</code> and open a pull request titled <code>problem: &lt;id&gt;</code>. Copy <a href="{{repo_url}}/blob/main/problems/_template.md"><code>problems/_template.md</code></a>; it explains every field. <code>python3 tools/check.py</code> tells you if anything’s missing.</p>
-<p>A proposal is merged when a maintainer and one other contributor with expertise in the field approve it, and nobody has an unresolved objection after 48 hours.</p>
+<h2 id="process">What happens after you send it</h2>
+<ol>
+<li><strong>An automated check, within minutes.</strong> It comments on your proposal with a checklist. It covers required sections, whether every target line can be measured, hardware for speed targets, held-out data, links, and likely duplicates of existing problems. Edit the issue and it runs again.</li>
+<li><strong>People review it.</strong> A maintainer and someone from the field decide whether it’s worth doing, whether the target is right, and whether the benchmark plan is sound. The checks only cover structure; this is where judgement comes in.</li>
+<li><strong>Approved proposals become problem pages.</strong> When a maintainer adds the <code>approved</code> label, a pull request with the new page opens automatically. The page is credited to you, and it goes live when merged.</li>
+</ol>
 
-<h2 id="shape">The shape of a problem page</h2>
-<pre>---
-id: short-hyphenated-name
-title: The tool, in a few words
-short: One sentence a non-specialist understands.
-field: chemistry        # one of the fields on the home page
-difficulty: 70          # 1 to 100, your estimate
-judge: wanted           # wanted | draft | ready
-status: open
-target:
-  - metric: What is measured, against what
-    goal: The bar to clear
----
+<h2 id="agents">Sending one from an agent</h2>
+<p>Give your agent the prompt below and tell it what you have in mind. It drafts the proposal in the right format, checks it with <code>tools/proposals.py check-file</code>, and shows it to you before sending.</p>
+</div>
+<div class="prompt" style="margin-top:12px"><code>Read {{site}}/start.txt, section 10, and help me propose a problem about: </code><button type="button">Copy prompt</button></div>
+<div class="prose">
 
-## In plain words
-## Why it matters
-## The judge
-## What exists today
-## Where to start
-## What would count</pre>
+<h2 id="shape">The shape of a proposal</h2>
+<p>The form asks for these sections. Agents use the same headings in the issue body.</p>
+<pre>### The tool, in a few words
+### Field
+### One-sentence summary
+### The short version
+### Why it matters
+### Target
+Relative conformer energies vs CCSD(T)/CBS | MAE ≤ 0.5 kcal/mol
+Speed, 100,000 atoms, one H100            | ≥ 10⁷ atom-steps per second
+### The benchmark
+### What exists today
+### Where to start
+### References
+### Difficulty (1–100, your estimate)
+### Compute to expect</pre>
+<p>Prefer a pull request? Add <code>problems/&lt;id&gt;.md</code> from <a href="{{repo_url}}/blob/main/problems/_template.md">the template</a> and title the pull request <code>problem: &lt;id&gt;</code>.</p>
 </div>
 </div>

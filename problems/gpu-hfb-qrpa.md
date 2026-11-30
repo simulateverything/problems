@@ -5,7 +5,7 @@ short: A GPU-accelerated nuclear density functional code with deformed QRPA, fas
 field: nuclear
 tags: [HFB, QRPA, finite-amplitude method, beta decay, GPU]
 difficulty: 65
-judge: wanted
+benchmark: needed
 status: open
 unlocks: Global, consistent tables of beta-decay rates, giant resonances and photo-absorption for r-process and reactor physics, instead of mixing models.
 target:
@@ -32,7 +32,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 About 3,000 kinds of atomic nucleus have been seen in a lab. Theory says thousands more can exist. Many of those we will never make, yet they are the ones that decide how gold and uranium are forged when neutron stars collide.
 
@@ -46,14 +46,16 @@ This problem asks for a code that does the whole chart, properly, in about a day
 
 r-process simulations, reactor antineutrino spectra and nuclear data evaluations all need the same numbers for thousands of nuclei, computed with one consistent theory. Today they get a patchwork. A fast, open, verified code would make consistent global tables something anyone can regenerate whenever the functional improves.
 
-## The judge
+## The benchmark
 
-Status: **wanted**. Nobody has built it yet. The plan:
+Status: **needed**. Nobody has built it yet. The plan:
 
 1. **Correctness.** A fixed list of about 50 nuclei, spherical and deformed, light and heavy. For each, the reference ground state from an established HFB code and reference strength functions from an established FAM-QRPA code, with the functional, pairing and basis pinned in a config file.
-2. **Throughput.** The judge runs the submission over the full even–even chart on reference hardware and checks a random sample of 100 nuclei against the reference codes.
+2. **Throughput.** The benchmark runs the submission over the full even–even chart on reference hardware and checks a random sample of 100 nuclei against the reference codes.
 
-Building this judge mostly means running existing codes carefully and writing down every input. It is a good first contribution.
+The final check also includes nuclei drawn at random, hidden until a submission is frozen, so a code can't be tuned to the published list.
+
+Building this benchmark mostly means running existing codes carefully and writing down every input. It is a good first contribution.
 
 ## What exists today
 
@@ -66,6 +68,6 @@ Mature CPU codes exist for each piece, and the finite-amplitude method has alrea
 - **Watch precision.** Pairing near the drip lines is delicate. Mixed precision is fine for the iterations, not for the final residuals.
 - **Match a reference first, then go fast.** A fast code that disagrees with HFBTHO by 200 keV is not a result.
 
-## What would count
+## What counts
 
-A reproduced run that meets all four lines of the target table. Partial results, such as a GPU HFB solver that matches the reference but has no QRPA yet, are credited as steps when the judge confirms them.
+A reproduced run that meets all four lines of the target table. Partial results, such as a GPU HFB solver that matches the reference but has no QRPA yet, are credited as steps when verification confirms them.

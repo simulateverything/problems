@@ -1,39 +1,82 @@
 name: Propose a problem
-description: A tool a field needs, with a bar that a judge can check.
-title: "proposal: <short name>"
+description: A tool a field needs, with a target in numbers. An automated check reviews it within minutes; then people do.
+title: "proposal: <the tool, in a few words>"
 labels: [proposal]
 body:
   - type: markdown
     attributes:
-      value: See https://simulateverything.com/propose/ for what makes a good problem.
+      value: |
+        What makes a good problem: https://simulateverything.com/propose/
+        An automated check will comment on this issue. Edit the issue to fix anything it flags, and it runs again.
   - type: input
     id: title
     attributes:
       label: The tool, in a few words
+      placeholder: Coupled-cluster accuracy at force-field speed
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field
+      options: [Chemistry, Materials, Biology & drug design, Nuclear physics, Plasma & fusion, Climate & Earth, Quantum matter, Astrophysics, Other (say which in the short version)]
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: One-sentence summary
+      description: For a curious non-specialist.
     validations:
       required: true
   - type: textarea
-    id: plain
+    id: short
     attributes:
-      label: In plain words
-      description: What it is, why it's hard, and who would use it. For a curious non-specialist.
+      label: The short version
+      description: What it is, why it's hard, and what's being asked. Plain words; three or four short paragraphs.
     validations:
       required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Who would use it, and what would they do with it on day one?
   - type: textarea
     id: target
     attributes:
       label: Target
-      description: One line per measurable goal, e.g. "MAE vs CCSD(T)/CBS on held-out set ≤ 0.5 kcal/mol".
+      description: "One line each, as `what is measured | goal`. At least one accuracy line. Name the hardware for any speed or cost line."
+      placeholder: |
+        Relative conformer energies vs CCSD(T)/CBS | MAE ≤ 0.5 kcal/mol
+        Speed, 100,000-atom system, one H100 | ≥ 10⁷ atom-steps per second
     validations:
       required: true
   - type: textarea
-    id: judge
+    id: benchmark
     attributes:
-      label: How a judge would check it
-      description: Reference data and where it comes from, blind set, hardware.
+      label: The benchmark
+      description: Where the reference data comes from, how some is kept hidden, and what hardware it's measured on.
     validations:
       required: true
   - type: textarea
     id: existing
     attributes:
-      label: What exists today, and where to start
+      label: What exists today
+  - type: textarea
+    id: start
+    attributes:
+      label: Where to start
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links to papers and code.
+  - type: input
+    id: difficulty
+    attributes:
+      label: Difficulty (1–100, your estimate)
+      placeholder: "60"
+  - type: input
+    id: compute
+    attributes:
+      label: Compute to expect

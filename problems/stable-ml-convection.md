@@ -5,18 +5,18 @@ short: Replace a climate model's convection and cloud physics with ML trained on
 field: climate
 tags: [parameterization, climate models, hybrid ML, ClimSim]
 difficulty: 75
-judge: draft
+benchmark: draft
 status: open
 unlocks: Climate projections where clouds come from physics-resolving simulations instead of hand-tuned guesses.
 target:
   - metric: Online run, coupled to the host climate model
-    goal: 100 simulated years, no crash, no drift
-  - metric: Online climate vs storm-resolving reference
-    goal: Lower RMSE than the conventional scheme on precipitation and temperature
-  - metric: Response to +4 K sea-surface warming
-    goal: Within the reference's uncertainty
-  - metric: Cost
-    goal: No more than the conventional scheme
+    goal: ≥ 100 simulated years with no crash, and global-mean temperature drift ≤ 0.1 K per century
+  - metric: Online RMSE vs the storm-resolving reference, precipitation and near-surface temperature
+    goal: ≤ the conventional scheme's RMSE, for both
+  - metric: Climate response to +4 K sea-surface warming
+    goal: Within the reference's uncertainty range
+  - metric: Cost per simulated year, same hardware
+    goal: ≤ the conventional scheme's
 compute: Training runs of hundreds of GPU-hours; online tests in the host model on a modest cluster.
 starting_points:
   - name: ClimSim
@@ -32,7 +32,7 @@ proposed_by: arampair
 added: 2026-12-01
 ---
 
-## In plain words
+## The short version
 
 Climate models divide the atmosphere into boxes tens of kilometres wide. Thunderstorms and clouds are smaller than a box, so the model can't see them. Instead it uses a "parameterization": a hand-built recipe that guesses what the clouds in each box are doing. These recipes are the largest source of disagreement between climate models about how much the planet will warm.
 
@@ -40,9 +40,9 @@ We can simulate clouds properly at high resolution, just not for the whole plane
 
 This problem asks for an ML scheme that survives a century online and makes the climate better, not just the offline score.
 
-## The judge
+## The benchmark
 
-Status: **draft**. The judge uses an open host model and an open storm-resolving reference, runs the submission online for 100 years, and compares climatologies and a warming experiment against the reference and the conventional scheme.
+Status: **draft**. The benchmark uses an open host model and an open storm-resolving reference, runs the submission online for 100 years, and compares, on years of reference simulation held out from training, climatologies and a warming experiment against the reference and the conventional scheme.
 
 ## Where to start
 
@@ -50,6 +50,6 @@ Status: **draft**. The judge uses an open host model and an open storm-resolving
 - Train with the model in the loop, not only on offline snapshots.
 - Small, well-conditioned networks often beat big ones online.
 
-## What would count
+## What counts
 
 A reproduced 100-year run meeting all four targets.

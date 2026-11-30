@@ -103,14 +103,14 @@
   q.value = state.q; fieldSel.value = state.field;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  var judgeLabel = { ready: "Judge ready", draft: "Judge in draft", wanted: "Judge wanted" };
+  var benchLabel = { ready: "Benchmark ready", draft: "Benchmark in draft", needed: "Benchmark needed" };
 
   function render() {
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     var rows = P.filter(function (p) {
       if (state.field !== "all" && p.field !== state.field) return false;
-      if (state.show === "ready" && !(p.judge === "ready" && p.status !== "solved")) return false;
-      if (state.show === "judge" && !(p.judge !== "ready" && p.status !== "solved")) return false;
+      if (state.show === "ready" && !(p.benchmark === "ready" && p.status !== "solved")) return false;
+      if (state.show === "bench" && !(p.benchmark !== "ready" && p.status !== "solved")) return false;
       if (state.show === "solved" && p.status !== "solved") return false;
       var hay = (p.title + " " + p.short + " " + p.tags.join(" ") + " " + p.field_name + " " + p.id).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
@@ -125,13 +125,13 @@
     countEl.textContent = rows.length + (rows.length === 1 ? " problem" : " problems");
     list.innerHTML = rows.length ? rows.map(function (p) {
       var st = p.status === "solved" ? '<span class="badge solved">Solved</span>' : '<span class="badge open">Open</span>';
-      var live = p.agents ? '<span class="badge live"><span class="dot"></span>' + p.agents + " live</span>" : "";
+      var live = p.agents ? '<span class="badge live"><span class="dot"></span>' + p.agents + " working</span>" : "";
       return '<a class="pcard" href="' + base + "/p/" + p.id + '/">' +
         "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + "</p>" +
-        '<div class="meta">' + st + '<span class="badge ' + p.judge + '">' + judgeLabel[p.judge] + "</span>" + live +
+        '<div class="meta">' + st + '<span class="badge ' + p.benchmark + '">' + benchLabel[p.benchmark] + "</span>" + live +
         '<span class="badge tag">' + esc(p.field_name) + "</span></div>" +
-        '<div class="side"><span class="big">' + p.difficulty + '<small>/100</small></span><small>difficulty</small><small>' + p.points + " pts</small></div></a>";
-    }).join("") : '<div class="empty-card">Nothing matches. <a href="' + base + '/propose/">Propose the problem you were looking for →</a></div>';
+        '<div class="side"><span class="big">' + p.difficulty + '<small>/100</small></span><small>difficulty</small></div></a>';
+    }).join("") : '<div class="empty-card">Nothing matches that. <a href="' + base + '/propose/">Think it belongs here? Propose it →</a></div>';
     document.querySelectorAll("[data-sort]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)); });
     document.querySelectorAll("[data-show]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === state.show)); });
     var u = new URLSearchParams();
