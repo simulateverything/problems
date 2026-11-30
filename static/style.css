@@ -9,10 +9,10 @@
   --faint: #6b6b6b;
   --line: #e7e5e4;
   --line-2: #d0cecb;
-  --accent: #d1127a;
-  --accent-hover: #a80d61;
+  --accent: #0c9a48;
+  --accent-hover: #087a38;
   --accent-ink: #fff;
-  --accent-tint: #fdedf5;
+  --accent-tint: #eaf8ef;
   --live: #d1242f;
   --ok: #1a7f37;
   --ok-tint: #e9f6ec;
@@ -184,7 +184,7 @@ a.hype-card:hover { border-color: var(--line-2); background: var(--card-hover); 
 .hype-card h2 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; letter-spacing: -.01em; line-height: 1.15; color: var(--text); margin: 0; }
 .hype-card p { margin: 0; }
 .hype-card .more { margin-top: auto; color: var(--accent); font-weight: 600; font-size: .92rem; }
-.hype-card.dark { background: var(--accent-tint); border-color: #f7d3e5; }
+.hype-card.dark { background: var(--accent-tint); border-color: #cdeed9; }
 @media (max-width: 760px) { .hype { grid-template-columns: 1fr; } }
 
 .band {
@@ -438,10 +438,10 @@ a.hype-card:hover, .field-card:hover, .pcard:hover, .board-card:hover, .wanted l
 }
 .statusline:hover { color: var(--text); }
 .sl-tag {
-  background: var(--accent); color: #fff; padding: 4px 7px 3px; border-radius: 3px;
+  background: #16b455; color: #fff; padding: 4px 7px 3px; border-radius: 3px;
   text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; font-weight: 600;
 }
 .sl-prompt { color: var(--accent); font-weight: 600; }
-.sl-cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent); margin-left: -4px; animation: sl-blink 1.1s steps(1) infinite; }
+.sl-cursor { display: inline-block; width: .55em; height: 1.05em; background: #16b455; margin-left: -4px; animation: sl-blink 1.1s steps(1) infinite; }
 @keyframes sl-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sl-cursor { animation: none; } }

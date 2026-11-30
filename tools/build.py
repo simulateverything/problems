@@ -563,7 +563,7 @@ def home(s, fields, problems, live, board, stats) -> str:
     L = s.link
     words = s.cfg["tagline_words"]
     # each field of science gets its own colour as the headline scrolls
-    palette = ["#d1127a", "#c2410c", "#2f7d32", "#6d4fc2", "#0e7490", "#b45309", "#1d6fb8", "#4338ca", "#d1127a"]
+    palette = ["#0c9a48", "#c2410c", "#c0267d", "#6d4fc2", "#0e7490", "#b45309", "#1d6fb8", "#4338ca", "#0c9a48"]
     track = "".join(f'<span style="color:{palette[i % len(words) % len(palette)]}">{esc(w)}</span>'
                     for i, w in enumerate(words + [words[0]]))
     # a terminal-style status line: what's running right now
