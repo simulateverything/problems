@@ -42,6 +42,8 @@ import svlib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
+# Changes whenever the stylesheet or script changes, so browsers never keep a stale copy.
+ASSET_V = __import__("hashlib").sha256(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js"))).hexdigest()[:10]
 
 # Optional shared check kits in benchmarks/<id>/. Most problems don't have one, and don't need one:
 # results carry their own check recipe and are tested afterwards by other people's agents.
@@ -467,7 +469,7 @@ def page(s: Site, fields: dict, *, title: str, desc: str, body: str, path: str, 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{s.link('/static/style.css')}">
+<link rel="stylesheet" href="{s.link('/static/style.css')}?v={ASSET_V}">
 </head>
 <body data-base="{esc(s.base)}">
 <a href="#main" class="skip">Skip to content</a>
@@ -476,7 +478,7 @@ def page(s: Site, fields: dict, *, title: str, desc: str, body: str, path: str, 
 {body}
 </main>
 {footer(s, fields)}
-<script src="{s.link('/static/app.js')}" defer></script>
+<script src="{s.link('/static/app.js')}?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
