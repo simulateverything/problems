@@ -975,7 +975,7 @@ def fields_page(s, fields, stats) -> str:
 (function () {{
   var q = document.getElementById("fq"), cards = document.querySelectorAll("#flist .field-card");
   q.addEventListener("input", function () {{
-    var w = q.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    var w = q.value.toLowerCase().split(/\\s+/).filter(Boolean), n = 0;
     cards.forEach(function (c) {{
       var ok = w.every(function (x) {{ return c.dataset.text.indexOf(x) !== -1; }});
       c.style.display = ok ? "" : "none"; if (ok) n++;
