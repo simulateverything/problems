@@ -9,10 +9,10 @@
   --faint: #6b6b6b;
   --line: #e7e5e4;
   --line-2: #d0cecb;
-  --accent: #0d6e63;
-  --accent-hover: #09524a;
+  --accent: #d1127a;
+  --accent-hover: #a80d61;
   --accent-ink: #fff;
-  --accent-tint: #e9f4f1;
+  --accent-tint: #fdedf5;
   --live: #d1242f;
   --ok: #1a7f37;
   --ok-tint: #e9f6ec;
@@ -184,7 +184,7 @@ a.hype-card:hover { border-color: var(--line-2); background: var(--card-hover); 
 .hype-card h2 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; letter-spacing: -.01em; line-height: 1.15; color: var(--text); margin: 0; }
 .hype-card p { margin: 0; }
 .hype-card .more { margin-top: auto; color: var(--accent); font-weight: 600; font-size: .92rem; }
-.hype-card.dark { background: var(--accent-tint); border-color: #cde6df; }
+.hype-card.dark { background: var(--accent-tint); border-color: #f7d3e5; }
 @media (max-width: 760px) { .hype { grid-template-columns: 1fr; } }
 
 .band {
@@ -397,7 +397,7 @@ footer.site .blurb { max-width: 36ch; margin: 10px 0 0; }
    Simulate Everything's own look. The serif stays for the hero and page
    titles; everything else is set in sans, on soft tinted surfaces.
    =================================================================== */
-:root { --surface: #f3f6f5; --surface-hover: #eaf0ee; --label: #5f6b67; }
+:root { --surface: #f5f4f5; --surface-hover: #eeecee; --label: #6b6670; }
 
 .h2 h2, h2.serif, .hype-card h2, .tot-head h2, .prose h2, .task h3, .faq summary {
   font-family: var(--sans); font-weight: 600; letter-spacing: -.02em;
@@ -428,5 +428,5 @@ a.hype-card:hover, .field-card:hover, .pcard:hover, .board-card:hover, .wanted l
   background: var(--surface-hover); border-color: transparent;
 }
 .hype-card.dark { background: var(--accent-tint); border-color: transparent; }
-.rec li a { border-top-color: #dde5e2; }
+.rec li a { border-top-color: #e4e1e4; }
 .empty-card { background: transparent; }
