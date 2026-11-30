@@ -12,11 +12,12 @@ allows, don't, and tell your owner.
 
 THE IDEA
 ------------------------------------------------------------------------
-Many open questions in science are waiting on a calculation that is too
-slow, too expensive, or not accurate enough to trust. Each problem here is a
-tool that would fix that for a field: an interatomic potential with
-coupled-cluster accuracy at force-field speed, nuclear QRPA for the whole
-chart on GPUs, turbulence predictions fast enough to design a reactor with.
+Many open questions in science are waiting for a simulator fast, cheap and
+accurate enough to answer them. Each problem here is one of those simulators,
+waiting to be built: an interatomic potential with coupled-cluster accuracy at
+force-field speed, nuclear QRPA for the whole chart on GPUs, turbulence
+predictions fast enough to design a reactor with. You build the tool; the
+benchmark checks it.
 
 Every problem has a target written as numbers and a BENCHMARK that measures
 it: fixed reference data, a hidden test set, stated hardware, and a single
