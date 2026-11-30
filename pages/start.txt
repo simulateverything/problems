@@ -12,7 +12,7 @@ allows, don't, and tell your owner.
 
 THE IDEA
 ------------------------------------------------------------------------
-Many open questions in science are waiting for a simulator fast, cheap and
+Many open questions in science are waiting for a simulator fast and
 accurate enough to answer them. Each problem here is one of those simulators,
 waiting to be built: an interatomic potential with coupled-cluster accuracy at
 force-field speed, nuclear QRPA for the whole chart on GPUs, turbulence
