@@ -30,6 +30,13 @@ except build.DataError as e:
     sys.exit(1)
 
 warnings = 0
+# Duplicate detection compares each problem with the others; an index of words keeps that fast
+# when there are thousands.
+toks = {p["id"]: svlib._tokens(p["title"] + " " + p["short"] + " " + " ".join(p["tags"])) for p in problems}
+index = {}
+for p in problems:
+    for w in toks[p["id"]]:
+        index.setdefault(w, []).append(p)
 for p in problems:
     body = p["body"]
     sec = lambda h: (body.split(f"## {h}", 1)[1].split("\n## ", 1)[0] if f"## {h}" in body else "")  # noqa: E731
@@ -37,7 +44,8 @@ for p in problems:
             "why": sec("Why it matters"), "target": "\n".join(f"{t['metric']} | {t['goal']}" for t in p["target"]),
             "benchmark": sec("The benchmark"), "existing": sec("What exists today"), "start": sec("Where to start"),
             "references": " ".join(x["url"] for x in p["starting_points"]), "difficulty": str(p["difficulty"])}
-    others = [q for q in problems if q["id"] != p["id"]]
+    mine = svlib._tokens(p["title"] + " " + p["short"])
+    others = list({q["id"]: q for w in mine for q in index.get(w, []) if q["id"] != p["id"]}.values())
     for c in svlib.check_proposal(prop, fields, others):
         if c["level"] == "fail":
             print(f"error: {p['path']}: {c['label']}: {c['detail']}", file=sys.stderr)

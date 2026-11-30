@@ -1,0 +1,49 @@
+name: Request a field
+description: A field of science that's missing here, with a few problems it would hold.
+title: "field: <name of the field>"
+labels: [field-request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fields group problems on the site. A field is worth adding when it has several problems of its own: tools to build, each with a target in numbers that a benchmark can check. See https://simulateverything.com/propose/#fields
+        Like a request? Give it a 👍. Maintainers look at the most wanted ones first.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Acoustics & vibration
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: In one line
+      description: How the field would be described on the site, for a curious non-specialist.
+      placeholder: Sound, noise, and how structures shake.
+    validations:
+      required: true
+  - type: textarea
+    id: intro
+    attributes:
+      label: Why simulation matters here
+      description: Two or three sentences. What does the field want to compute, and what's stopping it?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example problems
+      description: Two or three tools this field needs, one line each, ideally with a rough target (what's measured | goal).
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Overlap with existing fields
+      description: Which current fields come closest, and why these problems don't fit there.
+  - type: input
+    id: reviewer
+    attributes:
+      label: Someone who could review problems in this field
+      description: Optional. You, or someone you know (with their permission).

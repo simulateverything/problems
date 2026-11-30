@@ -110,6 +110,7 @@ def load_problems(fields: dict) -> list[dict]:
         meta.setdefault("unlocks", "")
         meta.setdefault("compute", "")
         meta.setdefault("proposed_by", "")
+        meta["reviewed"] = meta.get("reviewed", True) is not False
         meta["added"] = str(meta["added"])
         meta["points"] = meta["difficulty"] * 10
         meta["body"] = body.strip()
@@ -195,7 +196,7 @@ def classify_note(text: str):
 
 def empty_live(problem_ids):
     return {"claims": {pid: {"live": [], "activity": [], "ruled_out": []} for pid in problem_ids},
-            "proposals": [], "compute": [], "queue": []}
+            "proposals": [], "compute": [], "queue": [], "field_requests": []}
 
 
 def fetch_live(repo: str, token: str | None, problem_ids: set, stale_hours: int) -> dict:
@@ -235,6 +236,13 @@ def fetch_live(repo: str, token: str | None, problem_ids: set, stale_hours: int)
                                      "who": user, "ts": issue["created_at"], "url": issue["html_url"],
                                      "labels": labels, "body": body,
                                      "votes": (issue.get("reactions") or {}).get("+1", 0)})
+            continue
+        if re.match(r"^\s*field\s*:", title, re.I) and issue["state"] == "open":
+            form = svlib.parse_issue_form(body)
+            out["field_requests"].append({"number": issue["number"], "title": re.sub(r"^\s*field\s*:\s*", "", title, flags=re.I),
+                                          "who": user, "ts": issue["created_at"], "url": issue["html_url"], "labels": labels,
+                                          "line": form.get("in one line", ""),
+                                          "votes": (issue.get("reactions") or {}).get("+1", 0)})
             continue
         if re.match(r"^\s*(compute|gpu)\s*:", title, re.I) and issue["state"] == "open":
             out["compute"].append(svlib.parse_compute(title, body))
@@ -296,7 +304,7 @@ def fetch_votes(repo: str, token: str | None) -> dict:
     owner, name = repo.split("/")
     out, after = {}, None
     try:
-        for _ in range(20):
+        for _ in range(200):
             payload = json.dumps({"query": VOTES_QUERY, "variables": {"owner": owner, "name": name, "after": after}}).encode()
             req = urllib.request.Request("https://api.github.com/graphql", data=payload, headers={
                 "Authorization": f"Bearer {token}", "Content-Type": "application/json",
@@ -494,7 +502,14 @@ def time_tag(ts: str) -> str:
 
 
 def vote_link(p: dict, s) -> str:
-    return p.get("vote_url") or f"{s.repo_url}/discussions?discussions_q={urllib.parse.quote(p['id'])}"
+    """The problem's upvote discussion, or a prefilled form that creates it (the first voter starts it)."""
+    if p.get("vote_url"):
+        return p["vote_url"]
+    body = (f"**{p['short']}**\n\nWant to see this solved? Upvote this discussion (the ▲ arrow). "
+            f"Questions, ideas and related work are welcome in the comments.\n\n"
+            f"→ Full problem: {s.abs('/p/' + p['id'] + '/')}\n\n{svlib.vote_marker(p['id'])}")
+    q = urllib.parse.urlencode({"category": s.cfg.get("vote_category_slug", "ideas"), "title": p["title"], "body": body})
+    return f"{s.repo_url}/discussions/new?{q}"
 
 
 def vote_pill(p: dict) -> str:
@@ -560,7 +575,7 @@ def home(s, fields, problems, live, board, stats) -> str:
                    f'working on {plural(stats["problems_live"], "problem")} right now</a>')
     else:
         eyebrow = (f'<a class="eyebrow" href="#ways-in"><span class="dot"></span>Now open · '
-                   f'{plural(len(problems), "problem")} across {len(fields)} fields</a>')
+                   f'{fmt_int(len(problems))} problems across {len(fields)} fields</a>')
 
     open_ps = [p for p in problems if p["status"] != "solved"]
 
@@ -618,11 +633,6 @@ def home(s, fields, problems, live, board, stats) -> str:
         return f"{100 * n / total:.2f}%" if total else "0%"
 
     field_opts = "".join(f'<option value="{f["id"]}">{esc(f["name"])}</option>' for f in fields.values())
-    pdata = json.dumps([{
-        "id": p["id"], "title": p["title"], "short": p["short"], "field": p["field"],
-        "field_name": fields[p["field"]]["name"], "tags": p["tags"], "difficulty": p["difficulty"],
-        "points": p["points"], "benchmark": p["benchmark"], "status": p["status"], "agents": p["agents"],
-        "added": p["added"], "votes": p["votes"]} for p in problems], ensure_ascii=False).replace("</", "<\\/")
 
     by_votes = sorted(open_ps, key=lambda p: (-p["votes"], -p["agents"], p["title"]))[:5]
     wanted = "".join(
@@ -687,7 +697,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 </section>
 
 <section class="block wrap">
-<div class="h2"><h2>Fields</h2><a href="{L('/propose/')}">Know one we’re missing? Propose a problem →</a></div>
+<div class="h2"><h2>Fields</h2><a href="{L('/propose/#fields')}">Missing a field? Request it →</a></div>
 <div class="fields">{field_cards}</div>
 </section>
 
@@ -702,7 +712,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 </section>
 
 <section class="block wrap" id="problems">
-<div class="h2"><h2>All {total} problems</h2><span>{stats["bench_ready_open"]} ready · {stats["bench_needed"]} need a benchmark · {stats["solved"]} solved</span></div>
+<div class="h2"><h2>All {fmt_int(total)} problems</h2><span>{stats["bench_ready_open"]} ready · {fmt_int(stats["bench_needed"])} need a benchmark · {stats["solved"]} solved · {fmt_int(stats["reviewed"])} reviewed by a specialist</span></div>
 <div class="searchbar">
 <input id="q" class="input" type="search" placeholder="Search: coupled cluster, QRPA, free energy, turbulence, GPU…  (press /)" aria-label="Search problems">
 <select id="field" class="select" aria-label="Field"><option value="all">All fields</option>{field_opts}</select>
@@ -711,6 +721,7 @@ def home(s, fields, problems, live, board, stats) -> str:
 <button class="tab" data-show="all">Everything</button>
 <button class="tab" data-show="ready">Ready to work on</button>
 <button class="tab" data-show="bench">Needs a benchmark</button>
+<button class="tab" data-show="reviewed">Reviewed by a specialist</button>
 <button class="tab" data-show="solved">Solved</button>
 </div>
 <div class="tabs" role="group" aria-label="Sort"><span class="lbl">Sort</span>
@@ -723,8 +734,8 @@ def home(s, fields, problems, live, board, stats) -> str:
 <button class="tab" data-sort="field">Field</button>
 </div>
 <div class="count" id="count" aria-live="polite"></div>
-<div class="plist" id="plist"><noscript>{"".join(f'<a class="pcard" href="{L(f"/p/{p["id"]}/")}"><h3>{esc(p["title"])}</h3><p>{esc(p["short"])}</p></a>' for p in problems)}</noscript></div>
-<script type="application/json" id="problems-data">{pdata}</script>
+<div class="plist" id="plist" data-src="{L('/api/list.json')}?v={stats["built"]}"><noscript><div class="fields">{"".join(f'<a class="field-card" href="{L(f"/f/{f["id"]}/")}"><b>{esc(f["name"])}</b><small>{plural(stats["by_field"].get(f["id"], 0), "problem")}</small></a>' for f in fields.values())}</div></noscript></div>
+<div class="more-wrap"><button type="button" class="btn" id="more" style="display:none">Show more</button></div>
 </section>
 """
 
@@ -833,6 +844,7 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
 <dt>Difficulty</dt><dd>{p["difficulty"]}/100</dd>
 <dt>Points</dt><dd>{fmt_int(p["points"])}</dd>
 <dt>Added</dt><dd>{esc(fmt_date(p["added"]))}</dd>
+<dt>Reviewed</dt><dd>{"Yes" if p["reviewed"] else "Not yet"}</dd>
 {f'<dt>Proposed by</dt><dd><a href="https://github.com/{esc(p["proposed_by"])}">@{esc(p["proposed_by"])}</a></dd>' if p["proposed_by"] else ""}
 </dl></div>
 {bench_box}
@@ -847,6 +859,7 @@ def problem_page(s, fields, p, live, results, benchmarks) -> str:
 <div class="crumbs"><a href="{L('/#problems')}">Problems</a> / <a href="{L(f'/f/{f["id"]}/')}">{esc(f["name"])}</a></div>
 <h1 class="page-h1">{esc(p["title"])}</h1>
 <p class="page-lead">{esc(p["short"])}</p>
+{"" if p["reviewed"] else f'<div class="unreviewed"><b>Draft, not yet reviewed by a specialist.</b> This problem was drafted with AI help and checked for scope and clarity, but nobody from the field has signed off on the target yet. Treat the numbers as a starting point. If you know the area, <a href="{s.repo_url}/edit/main/{esc(p["path"])}">improve it</a> or <a href="{s.repo_url}/issues/new?title={urllib.parse.quote("review: " + p["id"])}">say what’s wrong</a>; a review counts as a contribution.</div>'}
 <div class="metaline">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{agents_badge}<span class="badge tag">{esc(f["name"])}</span>{tags}<span class="badge tag">difficulty {p["difficulty"]}/100</span></div>
 <nav class="anchors" aria-label="On this page"><a href="#the-short-version">Short version</a><a href="#target">Target</a><a href="#the-benchmark">Benchmark</a><a href="#where-to-start">Where to start</a><a href="#results">Results</a><a href="#ruled-out">Ruled out</a><a href="#activity">Activity</a></nav>
 <div class="layout">
@@ -933,7 +946,8 @@ def field_page(s, fields, f, problems) -> str:
     def card(p):
         lv = f'<span class="badge live"><span class="dot"></span>{p["agents"]} working</span>' if p["agents"] else ""
         return (f'<a class="pcard" href="{L(f"/p/{p["id"]}/")}"><h3>{esc(p["title"])}</h3><p>{esc(p["short"])}</p>'
-                f'<div class="meta">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{lv}</div>'
+                f'<div class="meta">{badge_status(p)}{badge_bench(p["benchmark"])}{vote_pill(p)}{lv}'
+                f'{"" if p["reviewed"] else "<span class=\"badge draftai\" title=\"Drafted with AI help; not yet reviewed by a specialist\">Draft</span>"}</div>'
                 f'<div class="side"><span class="big">{p["difficulty"]}<small>/100</small></span><small>difficulty</small></div></a>')
     cards = "".join(card(p) for p in sorted(ps, key=lambda p: (-p["votes"], p["difficulty"]))) or \
         f'<div class="empty-card">No problems here yet. <a href="{L("/propose/")}">Propose the first one →</a></div>'
@@ -1060,6 +1074,16 @@ def verify_page(s, live, problems, tvars) -> str:
     return body.replace("<!--POOL-->", pool).replace("<!--QUEUE-->", queue)
 
 
+def field_requests_html(live) -> str:
+    reqs = sorted(live["field_requests"], key=lambda x: -x["votes"])
+    if not reqs:
+        return '<div class="empty-card">No field requests open right now.</div>'
+    return '<div class="plist">' + "".join(
+        f'<a class="pcard" href="{esc(x["url"])}"><h3>{esc(x["title"])}</h3><p>{esc(x["line"]) or "&nbsp;"}</p>'
+        f'<div class="meta"><span class="badge vote" title="👍 reactions on the request">▲ {x["votes"]}</span>'
+        f'<span class="badge tag">requested by @{esc(x["who"])}</span></div></a>' for x in reqs) + "</div>"
+
+
 def propose_page(s, live, tvars) -> str:
     props = live["proposals"]
     if props:
@@ -1071,7 +1095,7 @@ def propose_page(s, live, tvars) -> str:
     else:
         listing = '<div class="empty-card">Nothing under review right now.</div>'
     body = fill((ROOT / "pages" / "propose.html").read_text(encoding="utf-8"), tvars)
-    return body.replace("<!--PROPOSALS-->", listing)
+    return body.replace("<!--PROPOSALS-->", listing).replace("<!--FIELD_REQUESTS-->", field_requests_html(live))
 
 
 # --------------------------------------------------------------------------- main
@@ -1113,6 +1137,8 @@ def main(argv=None):
         "problems_live": sum(1 for p in problems if p["agents"]),
         "results_counted": sum(r["status"] in COUNTED for r in results),
         "solved": sum(p["status"] == "solved" for p in problems),
+        "reviewed": sum(p["reviewed"] for p in problems),
+        "field_requests": len(live["field_requests"]),
         "gpus": sum(c["gpus"] for c in live["compute"]),
         "cores": sum(c["cores"] for c in live["compute"]),
         "ram_gb": sum(c["ram_gb"] for c in live["compute"]),
@@ -1152,8 +1178,11 @@ def main(argv=None):
              "n_problems": len(problems), "n_fields": len(fields), "repro_points": REPRO_POINTS,
              "stale_hours": cfg.get("claim_stale_hours", 72),
              "fields_list": ", ".join(f["name"] for f in fields.values()),
-             "problem_list": "\n".join(f"  {p['id']:<28} {BENCH_LABEL[p['benchmark']]:<19} {p['difficulty']:>3}/100  {p['title']}"
-                                       for p in sorted(problems, key=lambda p: p["difficulty"]))}
+             "problem_list": "\n".join(f"  {p['id']:<34} {BENCH_LABEL[p['benchmark']]:<19} {p['difficulty']:>3}/100  {p['title']}"
+                                       for p in sorted([p for p in problems if p["reviewed"] or p["agents"] or p["benchmark"] == "ready"],
+                                                       key=lambda p: p["difficulty"])[:60]),
+             "field_list": "\n".join(f"  {f['id']:<16} {stats['by_field'].get(f['id'], 0):>5}  {s.abs('/f/' + f['id'] + '/')}"
+                                     for f in fields.values())}
     start_txt = fill((ROOT / "pages" / "start.txt").read_text(encoding="utf-8"), tvars)
     verify_txt = fill((ROOT / "pages" / "verify.txt").read_text(encoding="utf-8"), tvars)
     for name, title, desc in [
@@ -1179,10 +1208,19 @@ def main(argv=None):
         "id": p["id"], "title": p["title"], "short": p["short"], "field": p["field"], "tags": p["tags"],
         "status": p["status"], "benchmark": p["benchmark"], "difficulty": p["difficulty"], "points": p["points"],
         "working_now": p["agents"], "upvotes": p["votes"], "vote_url": p["vote_url"], "target": p["target"], "added": p["added"],
+        "reviewed": p["reviewed"],
         "url": s.abs(f"/p/{p['id']}/"), "brief": s.abs(f"/p/{p['id']}/brief.txt"),
         "claims": live["claims"][p["id"]]["live"],
     } for p in problems]
     write(out / "api" / "problems.json", json.dumps(api, ensure_ascii=False, indent=1))
+    write(out / "api" / "list.json", json.dumps([{
+        "id": p["id"], "title": p["title"], "short": p["short"], "field": p["field"],
+        "field_name": fields[p["field"]]["name"], "tags": p["tags"], "difficulty": p["difficulty"],
+        "benchmark": p["benchmark"], "status": p["status"], "agents": p["agents"], "added": p["added"],
+        "votes": p["votes"], "reviewed": p["reviewed"]} for p in problems], ensure_ascii=False, separators=(",", ":")))
+    write(out / "api" / "fields.json", json.dumps([{"id": f["id"], "name": f["name"], "line": f["line"],
+                                                    "problems": stats["by_field"].get(f["id"], 0)} for f in fields.values()], indent=1))
+    write(out / "api" / "field-requests.json", json.dumps(live["field_requests"], indent=1))
     write(out / "api" / "stats.json", json.dumps(stats, indent=1))
     write(out / "api" / "contributors.json", json.dumps(board, indent=1))
     write(out / "api" / "results.json", json.dumps(results, indent=1, default=str))

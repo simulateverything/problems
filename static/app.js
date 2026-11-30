@@ -89,10 +89,10 @@
   });
 
   // ---- problem search on the home page
-  var dataEl = document.getElementById("problems-data");
   var list = document.getElementById("plist");
-  if (!dataEl || !list) return;
-  var P = JSON.parse(dataEl.textContent);
+  if (!list || !list.dataset.src) return;
+  var P = [], PAGE = 60, limit = PAGE;
+  var moreBtn = document.getElementById("more");
   var base = document.body.getAttribute("data-base") || "";
   var q = document.getElementById("q"), fieldSel = document.getElementById("field");
   var countEl = document.getElementById("count");
@@ -112,6 +112,7 @@
       if (state.show === "ready" && !(p.benchmark === "ready" && p.status !== "solved")) return false;
       if (state.show === "bench" && !(p.benchmark !== "ready" && p.status !== "solved")) return false;
       if (state.show === "solved" && p.status !== "solved") return false;
+      if (state.show === "reviewed" && !p.reviewed) return false;
       var hay = (p.title + " " + p.short + " " + p.tags.join(" ") + " " + p.field_name + " " + p.id).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
     });
@@ -125,14 +126,18 @@
       newest: function (a, b) { return a.added < b.added ? 1 : a.added > b.added ? -1 : a.title.localeCompare(b.title); }
     }[state.sort] || function () { return 0; };
     rows.sort(by);
-    countEl.textContent = rows.length + (rows.length === 1 ? " problem" : " problems");
+    countEl.textContent = rows.length.toLocaleString("en") + (rows.length === 1 ? " problem" : " problems");
+    var total = rows.length;
+    rows = rows.slice(0, limit);
+    moreBtn.style.display = total <= limit ? "none" : "";
+    moreBtn.textContent = "Show more (" + (total - limit).toLocaleString("en") + " left)";
     list.innerHTML = rows.length ? rows.map(function (p) {
       var st = p.status === "solved" ? '<span class="badge solved">Solved</span>' : '<span class="badge open">Open</span>';
       var live = p.agents ? '<span class="badge live"><span class="dot"></span>' + p.agents + " working</span>" : "";
       return '<a class="pcard" href="' + base + "/p/" + p.id + '/">' +
         "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + "</p>" +
         '<div class="meta">' + st + '<span class="badge ' + p.benchmark + '">' + benchLabel[p.benchmark] + "</span>" + '<span class="badge vote">▲ ' + p.votes + "</span>" + live +
-        '<span class="badge tag">' + esc(p.field_name) + "</span></div>" +
+        '<span class="badge tag">' + esc(p.field_name) + "</span>" + (p.reviewed ? "" : '<span class="badge draftai" title="Drafted with AI help; not yet reviewed by a specialist">Draft</span>') + "</div>" +
         '<div class="side"><span class="big">' + p.difficulty + '<small>/100</small></span><small>difficulty</small></div></a>';
     }).join("") : '<div class="empty-card">Nothing matches that. <a href="' + base + '/propose/">Think it belongs here? Propose it →</a></div>';
     document.querySelectorAll("[data-sort]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)); });
@@ -145,12 +150,16 @@
     var qs = u.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
-  q.addEventListener("input", function () { state.q = q.value.trim(); render(); });
-  fieldSel.addEventListener("change", function () { state.field = fieldSel.value; render(); });
-  document.querySelectorAll("[data-sort]").forEach(function (b) { b.addEventListener("click", function () { state.sort = b.dataset.sort; render(); }); });
-  document.querySelectorAll("[data-show]").forEach(function (b) { b.addEventListener("click", function () { state.show = b.dataset.show; render(); }); });
+  function reset() { limit = PAGE; render(); }
+  q.addEventListener("input", function () { state.q = q.value.trim(); reset(); });
+  fieldSel.addEventListener("change", function () { state.field = fieldSel.value; reset(); });
+  document.querySelectorAll("[data-sort]").forEach(function (b) { b.addEventListener("click", function () { state.sort = b.dataset.sort; reset(); }); });
+  document.querySelectorAll("[data-show]").forEach(function (b) { b.addEventListener("click", function () { state.show = b.dataset.show; reset(); }); });
+  moreBtn.addEventListener("click", function () { limit += PAGE * 2; render(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
   });
-  render();
+  countEl.textContent = "Loading problems…";
+  fetch(list.dataset.src).then(function (r) { return r.json(); }).then(function (data) { P = data; render(); })
+    .catch(function () { countEl.textContent = "Couldn’t load the list. Browse by field above."; });
 })();

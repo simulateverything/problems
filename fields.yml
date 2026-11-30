@@ -35,8 +35,8 @@
     works depends on turbulence that only enormous simulations can predict. Faster, still
     faithful predictions mean better reactors, sooner.
 - id: climate
-  name: Climate & Earth
-  line: Clouds, oceans, and the next hundred years.
+  name: Climate & weather
+  line: Clouds, oceans, storms, and the next hundred years.
   intro: >-
     Climate models are good at the large scales and guess at the small ones, like clouds.
     That guess is the biggest uncertainty in how much warming we will see. Machine learning
@@ -55,3 +55,113 @@
     Half the elements heavier than iron are made in a few seconds of violent events like
     neutron-star mergers. Simulating them means following thousands of nuclear species
     inside every cell of a fluid simulation. Right now we can't.
+- id: particle
+  name: Particle physics
+  line: Quarks, gluons, and the colliders that find them.
+  intro: >-
+    The Standard Model is known exactly, yet most of its predictions can only be computed
+    numerically, at enormous cost. Lattice calculations, collision generators and detector
+    simulations eat a large share of the world's scientific computing. Faster, exact-enough
+    versions would let experiments test far more ideas.
+- id: cosmology
+  name: Cosmology
+  line: The universe at the largest scales.
+  intro: >-
+    Telescopes now map billions of galaxies. Reading what they say about dark matter and dark
+    energy means simulating the universe many thousands of times, with gas, stars and black
+    holes included. Each simulation costs millions of CPU-hours. Emulators and faster codes
+    are how surveys will get their answers.
+- id: fluids
+  name: Fluids & turbulence
+  line: Air, water, and everything that flows.
+  intro: >-
+    The equations of fluid flow have been known for two centuries. Solving them for a whole
+    aircraft, a ship's hull or a beating heart valve, with the turbulence resolved, is still
+    out of reach for most engineers. Models that get turbulence right cheaply would change
+    how almost everything is designed.
+- id: earth
+  name: Earth & planets
+  line: Earthquakes, volcanoes, groundwater, and planetary interiors.
+  intro: >-
+    We can't drill to the core or watch a fault for ten thousand years, so we simulate them.
+    Seismic waves, mantle convection, ice sheets and aquifers all follow known physics, but
+    the scales involved make faithful simulation slow. Faster solvers mean better hazard maps
+    and better reads of the planet.
+- id: energy
+  name: Batteries & energy
+  line: Batteries, fuel cells, solar cells, and the grid.
+  intro: >-
+    A battery is chemistry, materials and engineering at once, and it's mostly designed by
+    trial and error, because the models are either too simple to trust or too slow to use.
+    Better simulators shorten every cycle of design and test.
+- id: electronics
+  name: Chips & devices
+  line: Transistors, semiconductors, and the chips built from them.
+  intro: >-
+    Every new chip is simulated before it's made, from the quantum behaviour of a few atoms
+    in a transistor up to heat flow across the whole die. Many of these tools are slow and
+    closed. Open, fast and accurate ones would make device research far more accessible.
+- id: photonics
+  name: Optics & photonics
+  line: Light, lasers, and the devices that steer them.
+  intro: >-
+    Designing a lens, a laser or a photonic chip means solving Maxwell's equations again and
+    again. The equations are exact; the cost is the problem. Fast, faithful solvers turn
+    weeks of design into minutes.
+- id: mechanics
+  name: Solids & structures
+  line: How things bend, crack, and wear out.
+  intro: >-
+    Whether a bridge, a turbine blade or a bone implant fails depends on what happens at the
+    scale of grains and cracks. Simulations that span those scales exist, but they are too
+    slow or too uncertain to replace testing. Making them trustworthy saves years of it.
+- id: soft-matter
+  name: Soft matter
+  line: Polymers, gels, foams, and living materials.
+  intro: >-
+    Plastics, paints, food and cells are soft matter: big, floppy molecules whose behaviour
+    emerges over long times and large scales. Atom-level simulation is too slow to reach
+    them, and coarse models often guess. Getting from one to the other faithfully is the
+    open problem.
+- id: quantum-tech
+  name: Quantum technology
+  line: Qubits, atom traps, and the devices built on them.
+  intro: >-
+    Building a quantum computer or a better atomic clock means simulating quantum devices,
+    often with classical computers that struggle by design. Faster, more accurate simulators
+    of qubits, noise and control are how the hardware gets better.
+- id: cells
+  name: Cell biology
+  line: Inside the cell, from genes to whole cells.
+  intro: >-
+    A cell runs thousands of reactions at once, many with only a handful of molecules each.
+    Simulating one well enough to predict what a mutation or a drug will do is a long-standing
+    goal. The pieces exist; the speed and accuracy don't yet.
+- id: neuroscience
+  name: Neuroscience
+  line: Neurons, circuits, and the brain at every scale.
+  intro: >-
+    Brains are being mapped synapse by synapse. Turning those maps into simulations that
+    behave like the real tissue needs neuron models that are both faithful and fast, and
+    ways to fit them to recordings. Both are open problems.
+- id: medicine
+  name: Physiology & medicine
+  line: Hearts, lungs, blood flow, and how drugs move through the body.
+  intro: >-
+    Doctors would use a simulation of a patient's heart or arteries if it were fast enough
+    to run before a decision and accurate enough to trust. Some already exist in research.
+    Making them fast, validated and open is the work left.
+- id: populations
+  name: Epidemics & ecology
+  line: How diseases spread and ecosystems change.
+  intro: >-
+    Epidemic and ecosystem models guide real decisions, often under time pressure. They are
+    only as good as their speed and their checks against what actually happened. Fast,
+    honest, well-tested simulators are worth building before the next outbreak, not during it.
+- id: methods
+  name: Numerical methods
+  line: The solvers underneath every simulation.
+  intro: >-
+    Most simulations spend their time in a few kinds of computation: solving huge linear
+    systems, finding eigenvalues, stepping equations forward in time. A faster solver for one
+    of these speeds up thousands of codes at once.

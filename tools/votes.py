@@ -6,7 +6,9 @@
 
 Discussions are matched to problems by a hidden marker in their body, so titles can be edited
 and discussions can be moved between categories freely. The category for new discussions is
-`vote_category` in site.yml (falls back to "Ideas" if that category doesn't exist).
+`vote_category` in site.yml (falls back to "Ideas" if that category doesn't exist). Only problems
+reviewed by a specialist get one up front; for the rest, the first person to upvote creates it from
+a prefilled form (`vote_category_slug` in site.yml), and the build picks it up by its marker.
 Runs in GitHub Actions on every push to main (.github/workflows/votes.yml).
 """
 from __future__ import annotations
@@ -78,7 +80,9 @@ def main():
     cat = cats.get(want) or cats.get("Ideas") or next(iter(cats.values()))
     created = 0
     for p in problems:
-        if p["id"] in found or p["status"] == "solved":
+        # Reviewed problems get a discussion up front. For the rest, the site's Upvote button opens a
+        # prefilled "new discussion" form, so the first voter creates it (and nothing is spammed).
+        if p["id"] in found or p["status"] == "solved" or not p["reviewed"]:
             continue
         body = (f"**{p['short']}**\n\n"
                 f"Want to see this solved? **Upvote this discussion** (the ▲ arrow). The most upvoted open problems "

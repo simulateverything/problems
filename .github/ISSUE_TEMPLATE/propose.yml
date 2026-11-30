@@ -19,7 +19,7 @@ body:
     id: field
     attributes:
       label: Field
-      options: [Chemistry, Materials, Biology & drug design, Nuclear physics, Plasma & fusion, Climate & Earth, Quantum matter, Astrophysics, Other (say which in the short version)]
+      options: [Chemistry, Materials, Biology & drug design, Nuclear physics, Plasma & fusion, Climate & weather, Quantum matter, Astrophysics, Particle physics, Cosmology, Fluids & turbulence, Earth & planets, Batteries & energy, Chips & devices, Optics & photonics, Solids & structures, Soft matter, Quantum technology, Cell biology, Neuroscience, Physiology & medicine, Epidemics & ecology, Numerical methods, Other (say which in the short version)]
     validations:
       required: true
   - type: input

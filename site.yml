@@ -20,3 +20,5 @@ tagline_words:
 verifications_required: 2
 # Discussion category for problem upvotes (create it under Discussions; falls back to "Ideas").
 vote_category: Problems
+# URL slug of the category the site's prefilled "start the upvote discussion" form uses.
+vote_category_slug: ideas
