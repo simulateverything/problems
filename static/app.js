@@ -64,6 +64,16 @@
     t.textContent = out;
   });
 
+  // ---- light / dark toggle (light by default; per-viewer convenience only)
+  var root = document.documentElement;
+  document.querySelectorAll(".theme-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  });
+
   // ---- close other dropdowns when one opens
   var drops = document.querySelectorAll("details.drop");
   drops.forEach(function (d) {

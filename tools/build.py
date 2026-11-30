@@ -445,7 +445,8 @@ def footer(s: Site, fields: dict) -> str:
 </ul></div>
 </div>
 <div class="fine"><span>© {dt.date.today().year} {esc(s.name)}. Code Apache-2.0, problem texts CC BY 4.0. Free to use, free to join.</span>
-</div>
+
+<button class="theme-toggle" type="button">Light / dark</button></div>
 </div></footer>"""
 
 
@@ -469,6 +470,7 @@ def page(s: Site, fields: dict, *, title: str, desc: str, body: str, path: str, 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="stylesheet" href="{s.link('/static/style.css')}?v={ASSET_V}">
 </head>
 <body data-base="{esc(s.base)}">
@@ -562,9 +564,8 @@ def score(problems, results, benchmarks):
 def home(s, fields, problems, live, board, stats) -> str:
     L = s.link
     words = s.cfg["tagline_words"]
-    # each field of science gets its own colour as the headline scrolls
-    palette = ["#0c9a48", "#c2410c", "#c0267d", "#6d4fc2", "#0e7490", "#b45309", "#1d6fb8", "#4338ca", "#0c9a48"]
-    track = "".join(f'<span style="color:{palette[i % len(words) % len(palette)]}">{esc(w)}</span>'
+    # each field of science gets its own colour as the headline scrolls (.f0–.f8 in style.css)
+    track = "".join(f'<span class="f{(i % len(words)) % 9}">{esc(w)}</span>'
                     for i, w in enumerate(words + [words[0]]))
     # a terminal-style status line: what's running right now
     if stats["agents_live"]:
