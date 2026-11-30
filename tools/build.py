@@ -293,6 +293,9 @@ class Site:
         self.cfg = cfg
         self.name = cfg["name"]
         self.url = url.rstrip("/")
+        host = urllib.parse.urlparse(self.url).hostname or ""
+        if self.url.startswith("http://") and host not in ("localhost", "127.0.0.1"):
+            self.url = "https://" + self.url[len("http://"):]  # Pages serves HTTPS once the certificate is issued
         self.base = urllib.parse.urlparse(self.url).path.rstrip("/")
         self.repo = repo
         self.repo_url = f"https://github.com/{repo}"
