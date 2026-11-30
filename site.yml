@@ -1,0 +1,18 @@
+# Site settings. The deploy workflow overrides `url` with the real Pages URL
+# (github.io or your custom domain), so links in copy boxes always work.
+name: Simulate Everything
+url: https://simulateverything.com
+repo: arampair/simulateverything
+# A claim with no new comment for this many hours stops counting as "live".
+claim_stale_hours: 72
+# Words that scroll through the hero headline: "Building Lean for ___."
+tagline_words:
+  - physics
+  - chemistry
+  - biology
+  - materials
+  - nuclear physics
+  - fusion
+  - climate
+  - astrophysics
+  - everything

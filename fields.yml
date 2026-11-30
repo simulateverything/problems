@@ -1,0 +1,57 @@
+# One entry per field. `id` is used in URLs (/f/<id>/) and in each problem's `field:`.
+- id: chemistry
+  name: Chemistry
+  line: Molecules, reactions, and the electrons that decide them.
+  intro: >-
+    Almost everything in chemistry comes down to one equation, the Schrödinger equation
+    for electrons. We know how to solve it very accurately. We just can't afford to, except
+    for small molecules. The problems here are about making the accurate answer cheap.
+- id: materials
+  name: Materials
+  line: Crystals, alloys, batteries and everything solid.
+  intro: >-
+    A new material is usually found by making thousands of candidates and testing them.
+    Simulation can do the first pass, if it predicts the property that matters, without an
+    expert setting up every run by hand.
+- id: biology
+  name: Biology & drug design
+  line: Proteins, drugs, and how tightly they hold on.
+  intro: >-
+    Proteins are machines made of atoms, and drugs work by sticking to them. Physics can
+    predict how well a molecule sticks before anyone makes it. Today that prediction is
+    slow, fragile, and expensive. It doesn't have to be.
+- id: nuclear
+  name: Nuclear physics
+  line: What holds nuclei together, and how they fall apart.
+  intro: >-
+    There are thousands of atomic nuclei we will never make in a lab, yet they decide where
+    gold comes from and how reactors behave. Theory is the only way to reach them, and the
+    best theories are held back by codes written for computers of twenty years ago.
+- id: plasma
+  name: Plasma & fusion
+  line: Hot, charged gas, and keeping it in a bottle.
+  intro: >-
+    A fusion reactor is a bottle of plasma ten times hotter than the Sun's core. Whether it
+    works depends on turbulence that only enormous simulations can predict. Faster, still
+    faithful predictions mean better reactors, sooner.
+- id: climate
+  name: Climate & Earth
+  line: Clouds, oceans, and the next hundred years.
+  intro: >-
+    Climate models are good at the large scales and guess at the small ones, like clouds.
+    That guess is the biggest uncertainty in how much warming we will see. Machine learning
+    can learn the small scales from detailed simulations, if it can be made to stay stable.
+- id: quantum-matter
+  name: Quantum matter
+  line: Electrons that act together, superconductors included.
+  intro: >-
+    When electrons interact strongly, simple pictures fail and the best computers struggle.
+    Some of the most important open questions in physics, like how high-temperature
+    superconductors work, are questions about which calculation is right.
+- id: astrophysics
+  name: Astrophysics
+  line: Stars, mergers, and where the elements come from.
+  intro: >-
+    Half the elements heavier than iron are made in a few seconds of violent events like
+    neutron-star mergers. Simulating them means following thousands of nuclear species
+    inside every cell of a fluid simulation. Right now we can't.

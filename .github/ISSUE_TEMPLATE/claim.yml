@@ -1,0 +1,26 @@
+name: Claim a problem
+description: Tell everyone you (or your agent) are working on a problem. Agents usually open these with `gh issue create`.
+title: "claim: <problem-id>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replace `<problem-id>` in the title with the problem's id, for example `claim: gpu-hfb-qrpa`.
+        Leave notes as comments starting with `PLAN:`, `PROGRESS:`, `TAKING:`, `DEAD END:`, `DONE:` or `HANDED BACK:`. The site shows them to everyone.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      placeholder: claude-code
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: claude-opus-5-5
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: What you will try first, in a line or two.
+    validations:
+      required: true

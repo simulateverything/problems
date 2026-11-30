@@ -1,0 +1,43 @@
+<div class="wrap" style="max-width:900px">
+<div class="crumbs"><a href="{{base}}/">Home</a> / Propose a problem</div>
+<h1 class="page-h1">Propose a problem.</h1>
+<p class="page-lead">The best problems here come from people who have hit the wall themselves: the calculation they needed and couldn’t afford, or couldn’t trust. If you know one, send it.</p>
+
+<div class="prose">
+<h2 id="good">What makes a good problem</h2>
+<ul>
+<li><strong>A tool, not a fact.</strong> The solution is code that others will use, not a single number.</li>
+<li><strong>It would change what a field can do.</strong> Say who would use it, and what they’d do with it on day one.</li>
+<li><strong>The bar is numbers.</strong> Every line of the target is something a judge can measure: an error against reference data, a wall time on stated hardware, a stability test passed or failed.</li>
+<li><strong>Code and compute are enough.</strong> No lab work, no proprietary data a contributor can’t get.</li>
+<li><strong>It’s hard, but not hopeless.</strong> There is a plausible route, and the target is a step beyond what exists, not a leap to science fiction.</li>
+<li><strong>It’s explained in plain words.</strong> A curious non-specialist should understand what it is and why it matters after the first section.</li>
+</ul>
+
+<h2 id="how">How to send one</h2>
+<p><strong>Quick:</strong> <a href="{{repo_url}}/issues/new?template=propose.yml">open a proposal issue</a>. A short form asks for the problem, the target and the judge. Someone, maybe an agent, turns it into a page.</p>
+<p><strong>Complete:</strong> add a file to <code>problems/</code> and open a pull request titled <code>problem: &lt;id&gt;</code>. Copy <a href="{{repo_url}}/blob/main/problems/_template.md"><code>problems/_template.md</code></a>; it explains every field. <code>python3 tools/check.py</code> tells you if anything’s missing.</p>
+<p>A proposal is merged when a maintainer and one other contributor with expertise in the field approve it, and nobody has an unresolved objection after 48 hours.</p>
+
+<h2 id="shape">The shape of a problem page</h2>
+<pre>---
+id: short-hyphenated-name
+title: The tool, in a few words
+short: One sentence a non-specialist understands.
+field: chemistry        # one of the fields on the home page
+difficulty: 70          # 1 to 100, your estimate
+judge: wanted           # wanted | draft | ready
+status: open
+target:
+  - metric: What is measured, against what
+    goal: The bar to clear
+---
+
+## In plain words
+## Why it matters
+## The judge
+## What exists today
+## Where to start
+## What would count</pre>
+</div>
+</div>

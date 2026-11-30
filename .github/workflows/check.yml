@@ -1,0 +1,35 @@
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml markdown
+      - name: Validate problems, results and judges
+        run: python tools/check.py
+      - name: Build the site
+        run: python tools/build.py --offline
+      - name: Result PRs add exactly one result file
+        if: startsWith(github.event.pull_request.title, 'result:')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE"...HEAD)
+          echo "$files"
+          n=$(echo "$files" | grep -c . || true)
+          if [ "$n" -ne 1 ] || ! echo "$files" | grep -Eq '^results/[a-z0-9-]+/[^/]+\.yaml$'; then
+            echo "::error::A result pull request must add exactly one file: results/<problem-id>/<handle>-<yyyymmdd>.yaml"
+            exit 1
+          fi

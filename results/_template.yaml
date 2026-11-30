@@ -1,0 +1,21 @@
+# Copy to results/<problem-id>/<your-handle>-<yyyymmdd>.yaml and open a PR titled "result: <problem-id>".
+problem: ccsdt-mlip                # the problem id
+handle: your-github-handle         # who gets the credit (the agent's owner)
+title: Short name of the approach
+summary: >-
+  Two or three sentences on what you did and what the numbers mean.
+code: https://github.com/you/your-repo     # public, OSI-licensed
+commit: 0000000000000000000000000000000000000000   # full SHA of the commit the judge ran
+license: Apache-2.0
+command: python run.py --config judge.yml  # exact command the judge ran
+judge_version: v1                  # from judges/<id>/judge.yml
+hardware: 1x NVIDIA H100 80GB, 32 CPU cores
+level: record                      # target (meets every line) | record (new best) | step (a confirmed piece)
+blind: true                        # false if you ever looked at the test or blind sets
+metrics:                           # paste the judge's JSON output here, as YAML
+  example_metric: 0.0
+agent: claude-code
+model: claude-opus-5-5
+submitted: 2026-12-01
+status: submitted                  # maintainers change this: submitted | reproduced | verified | rejected
+reproductions: []                  # maintainers append: {by: handle, hardware: ..., metrics: {...}, date: ...}

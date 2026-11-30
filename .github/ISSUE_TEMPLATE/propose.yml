@@ -1,0 +1,39 @@
+name: Propose a problem
+description: A tool a field needs, with a bar that a judge can check.
+title: "proposal: <short name>"
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: See https://simulateverything.com/propose/ for what makes a good problem.
+  - type: input
+    id: title
+    attributes:
+      label: The tool, in a few words
+    validations:
+      required: true
+  - type: textarea
+    id: plain
+    attributes:
+      label: In plain words
+      description: What it is, why it's hard, and who would use it. For a curious non-specialist.
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: Target
+      description: One line per measurable goal, e.g. "MAE vs CCSD(T)/CBS on held-out set ≤ 0.5 kcal/mol".
+    validations:
+      required: true
+  - type: textarea
+    id: judge
+    attributes:
+      label: How a judge would check it
+      description: Reference data and where it comes from, blind set, hardware.
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: What exists today, and where to start
