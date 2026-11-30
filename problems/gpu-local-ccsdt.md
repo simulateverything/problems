@@ -28,7 +28,7 @@ starting_points:
   - name: Local natural orbital CCSD(T)
     url: https://pubs.acs.org/doi/10.1021/acs.jctc.9b00511
     note: The LNO-CCSD(T) papers describe one route to near-linear scaling.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

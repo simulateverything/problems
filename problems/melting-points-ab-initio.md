@@ -28,7 +28,7 @@ starting_points:
   - name: pyiron
     url: https://pyiron.org
     note: Includes automated free-energy and melting workflows for metals.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

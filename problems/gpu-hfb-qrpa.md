@@ -28,7 +28,7 @@ starting_points:
   - name: Sky3D
     url: https://www.sciencedirect.com/science/article/pii/S0010465514000666
     note: 3D time-dependent Skyrme code; a different route to the same response.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

@@ -28,7 +28,7 @@ starting_points:
   - name: ACE
     url: https://github.com/ai2cm/ace
     note: Fast ML climate emulator. A different route, with useful stability tricks.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

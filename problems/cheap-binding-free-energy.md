@@ -28,7 +28,7 @@ starting_points:
   - name: Public FEP benchmark sets
     url: https://github.com/schrodinger/public_binding_free_energy_benchmark
     note: Curated protein–ligand series with experimental affinities.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

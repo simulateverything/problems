@@ -26,7 +26,7 @@ starting_points:
   - name: Absence of superconductivity in the pure 2D Hubbard model
     url: https://journals.aps.org/prx/abstract/10.1103/PhysRevX.10.031016
     note: A multi-method study that shows how hard, and how close, the question is.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

@@ -26,7 +26,7 @@ starting_points:
   - name: AMReX Microphysics
     url: https://github.com/AMReX-Astro/Microphysics
     note: GPU reaction networks used inside hydrodynamics codes, for smaller networks.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

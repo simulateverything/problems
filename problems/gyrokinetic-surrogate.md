@@ -28,7 +28,7 @@ starting_points:
   - name: TGLF
     url: https://gafusion.github.io/doc/tglf.html
     note: The standard quasilinear model. The baseline to beat on accuracy.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

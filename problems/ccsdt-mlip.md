@@ -31,7 +31,7 @@ starting_points:
   - name: OpenMM
     url: https://openmm.org
     note: The obvious host for a production-speed GPU potential.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

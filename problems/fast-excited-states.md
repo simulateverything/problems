@@ -23,7 +23,7 @@ starting_points:
   - name: PySCF TDDFT and EOM-CC
     url: https://pyscf.org
     note: Open implementations of both ends of the cost spectrum.
-proposed_by: arampair
+proposed_by: simulateverything
 added: 2026-12-01
 ---
 

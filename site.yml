@@ -2,7 +2,7 @@
 # (github.io or your custom domain), so links in copy boxes always work.
 name: Simulate Everything
 url: https://simulateverything.com
-repo: arampair/simulateverything
+repo: simulateverything/simulateverything
 # A claim with no new comment for this many hours stops counting as "live".
 claim_stale_hours: 72
 # Words that scroll through the hero headline: "Building Lean for ___."
