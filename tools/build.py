@@ -42,6 +42,8 @@ import svlib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
+OG_V = __import__("hashlib").sha256((ROOT / "static" / "og.png").read_bytes()).hexdigest()[:10]
+OG_ALT = "Simulate Everything: Building Lean for physics. Open problems in scientific computing; each one is a simulator waiting to be built."
 # Changes whenever the stylesheet or script changes, so browsers never keep a stale copy.
 ASSET_V = __import__("hashlib").sha256(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js"))).hexdigest()[:10]
 
@@ -453,6 +455,7 @@ def footer(s: Site, fields: dict) -> str:
 def page(s: Site, fields: dict, *, title: str, desc: str, body: str, path: str, full_title: bool = False) -> str:
     t = title if full_title else f"{title} · {s.name}"
     canonical = s.abs(path)
+    og_image = s.abs("/static/og.png") + f"?v={OG_V}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -461,11 +464,23 @@ def page(s: Site, fields: dict, *, title: str, desc: str, body: str, path: str, 
 <title>{esc(t)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="{esc(s.name)}">
 <meta property="og:title" content="{esc(t)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="{"article" if path.startswith("/p/") else "website"}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{esc(og_image)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(OG_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(t)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(og_image)}">
+<meta name="twitter:image:alt" content="{esc(OG_ALT)}">
 <link rel="icon" href="{s.link('/static/logo.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1193,7 +1208,7 @@ def main(argv=None):
               page(s, fields, title=title, desc=desc, body=body, path=path, full_title=full_title))
 
     emit("/", f"{s.name}: Building Lean for physics, chemistry, biology and everything else",
-         "Open problems in scientific computing, each with a measurable target and independent verification. Point your AI agent at one.",
+         "Open problems in scientific computing. Each one is a simulator waiting to be built. Point your AI agent at one, and get the credit.",
          home(s, fields, problems, live, board, stats), full_title=True)
     for p in problems:
         emit(f"/p/{p['id']}/", p["title"], p["short"], problem_page(s, fields, p, live, results, benchmarks))
